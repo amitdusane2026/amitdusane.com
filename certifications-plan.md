@@ -1,0 +1,223 @@
+# Certifications and Mock Tests — plan
+
+Drafted 3 December 2026 from the discussion with Amit that day. Two new
+sections, built from his nine CJA preparation apps (three per exam). Nothing is
+built yet. This plan waits for his approval.
+
+| Exam | Code | Lessons in the app | Mock-test questions | Screenshots |
+|---|---|---|---|---|
+| CJA Business Practitioner Professional | AD0-E608 | 28, plus How it works, Objectives, Glossary | 170 | 130 image paths |
+| CJA Developer Professional | AD0-E610 | 23, plus How it works, Glossary | 117, of which 30 must be replaced | 60 |
+| CJA Developer Expert | AD0-E604 | 27, plus How it works, Objectives, Glossary | 198 | 65 |
+
+The three exams share most screenshots: 135 unique image paths in all.
+AD2-E904 is out of scope.
+
+---
+
+## 1. Decisions already made
+
+1. **One page per lesson.** No single-page app. Each lesson gets its own URL, for search and for a normal reading journey.
+2. **One section design, three exams inside it.** The site gets a fourth section type, `certification`, next to curriculum, procedure and basics. AJO and RTCDP exams would later cost content only.
+3. **The app's teaching flow stays.** The problem (a real meeting, real people), then the idea, then step by step, then what to unlearn from Adobe Analytics, exact details, check yourself, takeaway. The Indigo Loom case and the figures stay.
+4. **A lesson reads like a book.** No links inside a lesson, no "see Lesson 1.3", no movement between exams. Repeated concepts, screenshots and figures stay repeated, inside one exam and across exams. The only navigation is the contents page and Previous / Next.
+5. **Written for the public.** Every note written for Amit alone goes: "your practice test", "Missed twice", "Updated 13 Nov", "What changed on 13 Nov 2026".
+6. **Uniform across exams.** Same page set, same lesson parts, same front-page facts for every exam.
+7. **The Summary app is not carried over.** Each exam gets three pages instead: **Numbers to know**, **Commonly confused** (the Pairs), and **Exam day** (how to answer, and the traps). Cram cards and flashcards are dropped: they repeat the lessons.
+8. **Adobe may be cited in this section.** "Adobe recommends" and official links are correct for exam preparation. This exception belongs to this section only.
+9. **Adobe screenshots are used, with credit.** Their GitHub repositories (`AdobeDocs/analytics-platform.en`, `AdobeDocs/experience-platform.en`) are MIT-licensed, and the licence covers "associated documentation files". Its one condition is that the copyright notice and licence text go with the copies. So: a credit line under every screenshot, one page carrying the full licence, and a plain statement that the site is not connected to or endorsed by Adobe. Images are copied onto the site, never loaded from GitHub.
+10. **Mock tests are one section for all exams.** The reader picks an exam and sits it under the official settings: question count, time, pass mark, section weights. Nothing about the reader is stored: no history, no past scores, no record of questions seen.
+11. **Questions cannot be extracted from the site.** Not from the page source, the stylesheet, the scripts or the network. A small server holds the bank and hands out one exam at a time. The report at the end shows everything: every question the reader saw, their answer, the correct answer, and why.
+12. **No question from Adobe's practice tests.** Amit's four documents (200 screenshotted questions) are the exclusion list. Same concept is allowed; same scenario, wording or options is not.
+
+Defaults Amit did not object to, 3 December 2026:
+
+- Official documentation links are removed from inside lessons. A short list of official pages closes each lesson, after the reading. Screenshot credits carry no link.
+- The design is built on one exam first, AD0-E608, and judged before the other two follow.
+- The mock test behaves like the real exam: countdown, mark for review, move back and forth, submit automatically when time runs out.
+- Amit asked for the private repository and the Cloudflare server to be set up as part of this work, not by him.
+
+---
+
+## 2. The Certifications section
+
+### Where it lives
+
+`/certifications/` is the section front page: the three exams as cards, with what each exam is for and who should sit it.
+
+Each exam sits under its own folder, for example `/certifications/cja-business-practitioner/`. The exam code goes in every title and headline, because people search by it ("AD0-E608"). Final titles, seotitles and slugs are fixed in a new naming document, `certifications-map.html`, before any page is built, in the same way `aep-mobile-sdk-map.html` governs the Mobile SDK guide.
+
+### Pages per exam
+
+| Page | Comes from | Notes |
+|---|---|---|
+| **Exam front page** | "How these lessons work", "Exam objectives", the exam facts | The facts (questions, minutes, pass mark, section weights), every objective listed against its lesson, the contents in reading order, and a button to the mock test. E610 has no objectives page today; its objective data exists in the app, so it gets one like the others. |
+| **Lessons** | The Lessons app | One page each. About 78 across three exams. |
+| **Glossary** | The app's glossary lesson | One page. |
+| **Numbers to know** | Summary: Numbers | One page. |
+| **Commonly confused** | Summary: Pairs | One page. |
+| **Exam day** | Summary: Exam eve | One page. |
+
+Plus one site-wide **Credits and licence** page for the screenshots.
+
+Roughly 100 new pages in all. The page-count baseline moves with every page added.
+
+### The lesson page
+
+The app's lesson shape becomes the template, and the layout enforces it so no lesson can drift:
+
+1. Kicker (lesson number, section, weight), headline, reading time, the exam objective it covers.
+2. **The problem.** The Indigo Loom story and the people in the meeting.
+3. **The idea.** The one thing to remember, the figure, and the key facts.
+4. **Step by step.** Each step carries where it lives in the product, the screenshot with its credit, and what to do.
+5. **Unlearn from Adobe Analytics.**
+6. **Exact details.**
+7. **Check yourself.** Short questions with the answer revealed on demand. These are learning, not testing, and none of them may appear in the mock-test bank.
+8. **Takeaway.**
+9. Official pages for this lesson (the only links), then Previous / Next.
+
+The app's own classes (`story`, `say`, `rule`, `step`, `where`, `shotfig`, `trap`, `unlearn`, `qa`, `take`) map onto one component vocabulary in a new `world-cert.css`, built on the site's existing tokens with only the accent swapped. The site header, fonts, search, print, byline and dark mode come from the global layer as they do for every world.
+
+### Exam-era wording notes
+
+The E608 and E604 lessons carry grey notes where the wording the exam was written in (June 2023) differs from today's product, such as "official" becoming "organization-approved": 82 and 55 mentions of 2023. E610 has none. These notes help a candidate read an old question correctly, so they become one standard component, **Exam wording**, used wherever it applies. E610 is checked for places where its exam's wording differs from today's product.
+
+### Rules for this section type
+
+Recorded in CLAUDE.md and `site-architecture.md` on 3 December 2026, in phase 0:
+
+| Rule elsewhere on the site | In Certifications |
+|---|---|
+| Never cite Adobe as the authority | Allowed: "Adobe recommends", official links at the end of a lesson |
+| Link concepts to the section that teaches them | No links inside a lesson; repeat instead |
+| Screenshots captured by us, two per section | Adobe's documentation screenshots, as many as the step needs, each credited |
+| Plain language, the non-native reader | **Unchanged.** The apps already measure well: sentence median 11 to 12, paragraph median 22 to 23, no dashes |
+| Second person, no first person | Unchanged. Quoted speech from the Indigo Loom characters is allowed |
+
+### How the lessons are carried over
+
+The figures and screenshots in the apps are built by JavaScript when a lesson opens. So the content is taken from the **rendered** lesson, not the source: each lesson is opened in a browser and its finished markup captured, with figures already drawn. That markup is then cleaned into the component vocabulary, and checked:
+
+- every lesson's step headings in the app against the built page, as the site already does for sections;
+- div balance, `diagram-check.js` in both themes, a 390px phone;
+- the language measurements, including figure text;
+- no link left inside a lesson body;
+- no personal notes left (a search for the known phrases).
+
+Screenshots are downloaded once, converted to webp, named for what they show, and stored on the site. The originals and their source paths are kept outside the site folder, as `screenshot-originals/` already does.
+
+---
+
+## 3. The Mock Tests section
+
+### Pages
+
+Six pages, agreed with Amit 3 December 2026. Only the four start pages are indexed.
+
+| Page | URL | Indexed | What it holds |
+|---|---|---|---|
+| **Mock Tests front page** | `/mock-tests/` | Yes | The three exams as cards. The reader picks one. |
+| **Exam start page**, one per exam | `/mock-tests/cja-business-practitioner/` and two more | Yes | Questions, minutes, pass mark, section weights, how the mock test works, and **Start**. |
+| **The test** | `/mock-tests/test/` | No | Loads questions one at a time from the Worker, under the chosen exam's settings. |
+| **The result** | `/mock-tests/result/` | No | Score, pass or fail, score per section, the full review, Download scorecard. |
+
+**One start page per exam, because people search by exam**, such as "AD0-E608 practice test". A page about one exam, carrying its own title, facts and settings, can rank for that search, where one shared page would compete for all three and do each worse. Each exam front page in Certifications links to its own start page. The cost is one click: front page, exam page, Start.
+
+**The test and result pages are kept out of search.** Their content arrives from the Worker after the reader starts, so a crawler sees an empty frame, and a result means nothing to anyone who did not sit the test. Both carry `noindex`, stay out of the sitemap and out of site search. They are shared by all three exams, as the Worker is.
+
+**The report passes from test to result inside the tab.** It is held in that tab's session storage, so reloading the result page still shows it, and closing the tab removes it. A result link opened anywhere else shows "Start a mock test" instead of an empty page. Leaving the test page while the clock runs asks the reader to confirm first.
+
+### What the reader sees
+
+- One question at a time, with the question count, a countdown, **Mark for review**, and Previous / Next.
+- Questions with more than one answer say how many to pick, as the real exam does.
+- At the end, or when time runs out: the score, pass or fail, a score per exam section, and the full review: each question, the reader's answer, the correct answer, why it is correct, and why each wrong option is wrong.
+- **Download scorecard**: the same report as a PDF. The first build uses the site's print system (Save as PDF), with no library. A real file download can be added if that proves clumsy on a phone.
+
+Reloading the test page keeps the exam running. Closing the tab ends it. Nothing survives between attempts.
+
+### Why it needs a server
+
+The site is fixed files on GitHub Pages. Anything a fixed page can show has already been downloaded, and can be read in the browser's developer tools. So the bank never goes to the browser in one piece. A Cloudflare Worker holds it and gives out one exam at a time.
+
+### How the server works
+
+It keeps nothing. No database, no accounts.
+
+1. **Start.** The browser sends the exam code. The Worker draws questions at random, in each section's official share, and returns a **signed token**: the question list, the start time and the deadline, signed with a secret only the Worker knows. The token holds IDs, not questions or answers.
+2. **Question.** The browser asks for question *n* with the token. The Worker checks the signature and the deadline, and returns that question and its options only. No answer.
+3. **Submit.** The browser sends the token and the answers. The Worker checks the signature and the time, marks the answers, and returns the full report for those questions only.
+
+Because the token is signed, it cannot be edited to ask for other questions or more time.
+
+**The limits, stated plainly.** A reader can screenshot every question they see. Someone who sits the same exam many times will slowly see most of its bank. Both are true of every online practice test. A larger bank is the only real answer, which is why each exam should grow toward 150 questions and more. Cloudflare's free plan allows 100,000 requests a day, which is about 1,900 complete attempts.
+
+### Where things live
+
+| What | Where | Why |
+|---|---|---|
+| The question bank and the Worker code | **A new private GitHub repository** under `amitdusane2026` | `amitdusane2026/amitdusane.com` is **public**. Anything committed there can be downloaded. |
+| The running Worker | Amit's Cloudflare account, on a `workers.dev` address | `amitdusane.com` DNS is at Namecheap and points at GitHub Pages. A `workers.dev` address needs no DNS change on the live domain. |
+| The signing secret | A Cloudflare Worker secret | Never in either repository. |
+| The 200 transcribed practice-test questions | Amit's local preparation folder only | They are Adobe's material. They are a checklist and never enter any repository. |
+| The six `/mock-tests/` pages | The public site repository | They hold no questions, only the exam settings and the code that talks to the Worker. |
+
+The Worker answers only `https://amitdusane.com`, plus `localhost` and the staging address for a separate development Worker, so testing never uses the production bank's address.
+
+### One-time setup that needs Amit
+
+I can create the private repository with the GitHub access already on this machine. Cloudflare is different: connecting the command-line tool to his account opens a Cloudflare sign-in and permission page in his browser, and **that approval has to be his**. It happens once, at the start of phase 4.
+
+---
+
+## 4. The question bank
+
+### One record per question
+
+Everything Amit listed already exists in the apps.
+
+| Field | Meaning |
+|---|---|
+| `id` | Stable ID, never reused |
+| `exam` | AD0-E608, AD0-E610, AD0-E604 |
+| `section`, `objective` | Exam section and objective number |
+| `topic` | The lesson it belongs to, as text |
+| `stem` | The question |
+| `options` | The answer options |
+| `correct` | Index or indexes of the right answers |
+| `choose` | How many to pick (1 for single answer) |
+| `explanation` | Why the correct answer is correct |
+| `whyWrong` | One line per wrong option |
+| `checked` | Date it was last checked against Adobe's documentation |
+| `status` | `active` or `retired` |
+
+Exam settings (count, minutes, pass mark, section weights) sit in one small file per exam, checked against Adobe's published exam guide.
+
+### Preparing the bank
+
+1. **Extract** each app's questions into the record above. The source flags, update tags and personal notes are dropped.
+2. **Transcribe** the 200 practice-test screenshots into a private list. They are images with no text, so this is done by reading each one.
+3. **Screen** every mock-test question and every lesson "Check yourself" question against that list. An automatic word-overlap score flags anything close, and each flag is judged by hand. **A question fails if it shares the scenario or the option set with a practice-test question.** Testing the same fact through a new scenario and new wrong options passes.
+4. **Replace** the 30 E610 questions modeled on the practice test, and anything else that fails, with new questions on the same objectives.
+5. **Rewrite for the public.** "Priya asks" style scenarios stay. Anything addressed to Amit goes.
+6. **Check balance.** Every section must have enough questions for its share of a 50-question exam, with room to spare, so two attempts do not repeat most of the paper.
+7. **Separate from the lessons.** No mock-test question may also appear in a lesson's "Check yourself".
+
+---
+
+## 5. Order of work
+
+Each phase ends at a point where Amit reads or judges something. Nothing launches without his word.
+
+| Phase | Work | Ends when |
+|---|---|---|
+| **0. Names and rules** | `certifications-map.html` (titles, seotitles, slugs, descriptions for every page); the rules table above written into CLAUDE.md and `site-architecture.md`. Drafted 3 December 2026 | Amit approves the names |
+| **1. Template, on AD0-E608** | The section's registry entries in `hugo.toml`, the capture-and-clean tooling, `world-cert.css`, the layouts (section front, exam front, lesson, glossary, numbers, pairs, exam day, credits), screenshot pipeline. First the exam front page and three lessons. | **Amit judges the design.** Then the remaining E608 pages are carried over, and Amit reads E608 |
+| **2. AD0-E610 and AD0-E604** | The same pipeline. E610 gains its objectives page and an exam-wording check | Amit reads both |
+| **3. The question bank** | Section 4 above, all three exams | Amit reviews the replaced questions and the screening results |
+| **4. Mock Tests** | Private repository, Worker, development and production deployments (Amit approves the Cloudflare connection), the six `/mock-tests/` pages, the report, the scorecard | Amit sits one full mock test per exam |
+| **5. Launch** | Home-page tiles for both sections, final build checks, then a launch decision | Amit says so, in that session |
+
+Phase 3 depends on nothing in phases 1 and 2 and could run alongside them.
+
+**Launch is tied to the rest of `develop`.** Website Basics, the Mobile SDK rail rebuild, the Why? panel fix and Basics search are already waiting on `develop`. A normal launch ships all of them together. Shipping Certifications alone would mean the hotfix route CLAUDE.md describes. That choice belongs to phase 5.

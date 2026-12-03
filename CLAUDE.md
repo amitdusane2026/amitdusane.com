@@ -90,6 +90,8 @@ So whenever something written here is made wrong, narrower, or redundant by a la
 |---|---|---|
 | `structure-map.html` | Titles, seotitles, slugs, module and section numbering, the curriculum arc | Creating any page, or naming anything |
 | `aep-mobile-sdk-map.html` | **Section 3 only.** Every step and KB title, seotitle, slug and `kbids` bridge for the Adobe Experience Platform Mobile SDK world | Creating or naming any page under `/aep-mobile-sdk/` |
+| `certifications-plan.md` | The decisions, page set, mock-test server and order of work for Certifications and Mock Tests | Any work on either section |
+| `certifications-map.html` | **Certifications and Mock Tests only.** Every title, seotitle, slug and description, lesson by lesson | Creating or naming any page under `/certifications/` or `/mock-tests/` |
 | `diagram-spec.html` | Every figure: the reader's test, when to draw at all, type, colour, the canvas, the per-figure pass | Drawing, redrawing or removing any diagram |
 | `diagram-check.js` | The measurable half of the per-figure pass, so it is not retyped fifteen times a session | Verifying any redrawn or inherited figure |
 | `design-plan.html` | Why a shipped design decision was made, and what was rejected. **Closed 21 Aug 2026 -- not a work queue** | Understanding an existing design choice. Never for finding work |
@@ -114,7 +116,7 @@ These documents were produced during earlier plain chat sessions. They are close
 
 **New content files are `.html`, never `.md`.** `hugo.toml` has no `[markup.goldmark.renderer]` block, so `unsafe` defaults to false and Goldmark silently strips raw HTML from Markdown. This shipped as a live bug on five category pages until August 2026.
 
-**The site is reusable containers, not one-off sections.** Three exist: a heavy-content container that teaches a whole platform (Adobe Analytics, then CJA, RTCDP, AJO), a step-by-step task container (Web SDK migration, then mobile SDK, then Analytics to CJA), and a Basics container that teaches the vocabulary of a whole field (Mobile App Basics, then Website Basics), added 11 Sep 2026. A certification-prep container is undesigned. **A new section should cost content and nothing else**, which is the whole reason the shared layer below exists. Stated by Amit 2 Sep 2026.
+**The site is reusable containers, not one-off sections.** Three exist: a heavy-content container that teaches a whole platform (Adobe Analytics, then CJA, RTCDP, AJO), a step-by-step task container (Web SDK migration, then mobile SDK, then Analytics to CJA), and a Basics container that teaches the vocabulary of a whole field (Mobile App Basics, then Website Basics), added 11 Sep 2026. A certification container was planned on 3 December 2026 and is described below. **A new section should cost content and nothing else**, which is the whole reason the shared layer below exists. Stated by Amit 2 Sep 2026.
 
 **The global layer, shared by every world and living in `chrome.css` plus four scripts.** The header (`partials/siteheader.html` + `siteheader.js`), the print document (`partials/printdoc.html` + `printdoc.js`), the byline, the search shell (`search.js`), figure zoom and the overlay (`figures.js`), the Ask Amit bar (`askbar.js`), and the About mark with its overlay. `--header-h` is owned by `chrome.css` and read by both worlds' layouts. **Anything genuinely identical in two worlds belongs here, not copied.**
 
@@ -415,7 +417,7 @@ It is measurable. Paragraph median, by when the content was written: **Web SDK M
 | **Learning** (curriculum) | Knows Adobe Analytics | Keep scenario openers, why-before-what, argument. The scenario works because it is a *recognition* device. |
 | **Step-by-step guide** (procedure) | Working, wants the next instruction | **No why before what.** Say what the thing is, then what to do. The WHY moves to the knowledge base and is reached through the existing `Why?` row. |
 | **Basics** | New to a whole field, not to analytics | Vocabulary, not a course. Its own section below. |
-| **Certification prep** | Not designed | — |
+| **Certification** | Preparing for one Adobe exam | A book per exam, read in order. Its own section below. |
 
 Amit's words on the second one: *"it explains technology, concept, technical thing in simplest form. No why before what. That is for learning thing which needs time. Step-by-step guides are supposed to be used for quick work."*
 
@@ -474,6 +476,25 @@ Front matter also feeds other places: `oneline` is the answer on the topic's fro
 **The glossary is generated, never written.** `glossary.html` is front matter only (`type: wordlist`), and the page gathers every topic's `words` A to Z, each term linking to the topic that explains it. It sits at the top of the rail with a counted total, the way the Adobe Analytics glossary does.
 
 **Removed on Amit's review, 11 September 2026, and not to be brought back:** "Where this shows up", an "On this page" list, and an "Overview" row in the rail. The section name in the header already goes to the front page.
+
+### Certification is a section type of its own
+
+Decided by Amit on 3 December 2026. Certifications at `/certifications/` holds one study guide per Adobe exam. Mock Tests at `/mock-tests/` is a separate section that runs timed mock exams for every exam. Both are built from the preparation apps Amit used to pass the three CJA exams (AD0-E608, AD0-E610, AD0-E604). **`certifications-plan.md` holds the decisions and the order of work, and `certifications-map.html` holds every name.** Nothing is built yet.
+
+**Each exam is a book, read in order.** A lesson carries no links in its body, no "see Lesson 1.3", and no path to another exam. Concepts, screenshots and figures that two lessons or two exams share are repeated, never linked. Amit's reason: jumping elsewhere breaks the learning flow. Navigation is the exam's contents page and Previous / Next, and official Adobe pages are listed only at the end of a lesson.
+
+**Four site rules are different here**, and only here:
+
+| Elsewhere on the site | In Certifications |
+|---|---|
+| Never cite Adobe as the authority | "Adobe recommends" and official links are correct for exam preparation |
+| Link a concept to the section that teaches it | No links inside a lesson; repeat the content |
+| Screenshots are ours, two per section | Adobe's documentation screenshots, as many as a step needs, copied onto the site, credited under every image, with one page carrying their MIT license and a statement that the site is independent of Adobe |
+| Why before what, or what before why, by section type | The lesson's fixed order: the problem (a meeting at the invented company Indigo Loom), the idea, step by step, unlearn from Adobe Analytics, exact details, check yourself, takeaway |
+
+Everything else holds unchanged, including plain language for the non-native reader, second person, and no personal notes. The apps were written for Amit alone, so anything addressed to him goes.
+
+**The mock-test question bank never enters this repository.** The repository is public, so anything committed here can be downloaded. The bank lives in a private repository and is served one exam at a time by a Cloudflare Worker, so no question can be read from the site's source. No question may come from Adobe's practice tests: Amit's transcribed copies of them stay in his local preparation folder as an exclusion list and never enter any repository.
 
 ---
 

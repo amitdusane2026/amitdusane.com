@@ -13,12 +13,12 @@ Ten planned sections, but far fewer designs. A section's shape is decided by wha
 | **Curriculum** | Learning a subject in order | Adobe Analytics Learning, CJA Learning, RTCDP, AJO, AEP Fundamentals | Built: `world-learning.css` |
 | **Procedure** | Executing a task with a correct sequence | Web SDK Migration, Adobe Experience Platform Mobile SDK, Web SDK Implementation, Mobile Analytics (legacy), Setting up CJA reports | Built: `world-shell.css` |
 | **Basics** | New to a field, learning its vocabulary | Mobile App Basics, Website Basics | Built: `world-basics.css`, 11 September 2026 |
-| **Certification** | Testing recall and finding gaps | Cert prep per product | Not designed |
+| **Certification** | Preparing for one Adobe exam | CJA Business Practitioner, Developer Professional, Developer Expert; later AJO and RTCDP. Mock Tests beside it, one section for every exam | Planned 3 December 2026: `certifications-plan.md`, `certifications-map.html` |
 | **Playbook** | Producing an artifact | Delivery documents, long-term project management | Not designed |
 
 **The three built shapes are templates, not one-offs.** The Adobe Experience Platform Mobile SDK guide was the procedure shape almost unchanged: `step`, `kb`, `ref` types, the `actionblock` and `astep` walkthrough, the `Why?` bridge to knowledge-base articles, a references page listing every source, with no inline citation markers (removed 11 September 2026). Three future sections fit it.
 
-Certification and Playbook are genuinely new and need design before content.
+Playbook is genuinely new and needs design before content. Certification is being designed from Amit's own exam preparation apps, on the AD0-E608 guide first.
 
 ---
 
@@ -144,7 +144,7 @@ It needs nothing in `phases`, no template of its own and no change to `baseof.ht
 
 ## Bringing in an externally designed section
 
-Certification and Playbook will likely be designed outside this project. A design drops straight in if it arrives with:
+Playbook will likely be designed outside this project. Certification arrived that way too, as Amit's own preparation apps, and its design is being rebuilt here on the site's tokens rather than taken as it came. A design drops straight in if it arrives with:
 
 - The **component inventory**: every block type, what it is for, and when it is *correctly absent*
 - The **states**: hover, active, answered, correct, wrong, revealed, and dark mode for each
@@ -166,7 +166,7 @@ Order as planned. The first two are live; the third is written and on `develop` 
 5. RTCDP — curriculum
 6. AJO — curriculum
 7. AEP Fundamentals — curriculum
-8. Certification preparation, per product — new shape
+8. Certification preparation, per exam, with Mock Tests beside it — new shape, planned 3 December 2026 and brought forward ahead of 4 to 7. The three CJA exams come first.
 9. Delivery documents, and managing a long-term project — new shape
 10. A RAG chatbot over the whole site
 

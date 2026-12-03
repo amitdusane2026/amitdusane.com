@@ -3146,3 +3146,16 @@ Basics is accepted. Neither section is launched.
 
 After that, the parked Web SDK Implementation and the Web SDK Migration rewrite,
 in that order, and only when he says so.
+
+---
+
+## 3 December 2026: Certifications and Mock Tests, planned
+
+Amit handed over his nine CJA certification preparation apps (Lessons,
+Practice and Summary for AD0-E608, AD0-E610 and AD0-E604) and asked for two
+new sections: Certifications, built on a new `certification` section type,
+and Mock Tests, one section for every exam. The decisions and the order of
+work are in `certifications-plan.md`, which waits for his approval. Nothing is
+built.
+
+Website Basics is still waiting for his reading.
