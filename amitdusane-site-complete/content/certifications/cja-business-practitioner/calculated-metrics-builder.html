@@ -1,0 +1,204 @@
+---
+title: "Calculated metrics: the builder, segmented metrics, metric types"
+seotitle: "CJA Calculated Metrics and the Builder: AD0-E608"
+slug: "calculated-metrics-builder"
+description: "How to build a calculated metric, add a segment inside it, and choose its type and format, so the number shows what the business question asks for."
+published: 2026-12-03
+lastmod: 2026-12-03
+type: certlesson
+exam: "AD0-E608"
+lessonnum: "1.6"
+examsection: 1
+objective: 3
+weight: 6
+official:
+  - t: "Build calculated metrics"
+    u: "https://experienceleague.adobe.com/en/docs/analytics-platform/using/cja-components/cja-calcmetrics/cm-workflow/cm-build-metrics"
+  - t: "Segmented metrics"
+    u: "https://experienceleague.adobe.com/en/docs/analytics-platform/using/cja-components/cja-calcmetrics/cm-workflow/metrics-with-segments"
+  - t: "Metric type and attribution"
+    u: "https://experienceleague.adobe.com/en/docs/analytics-platform/using/cja-components/cja-calcmetrics/cm-workflow/m-metric-type-alloc"
+  - t: "Calculated metric templates"
+    u: "https://experienceleague.adobe.com/en/docs/analytics-platform/using/cja-components/cja-calcmetrics/default-calcmetrics"
+---
+<h2 id="the-problem"><span class="c-n">1</span>The problem</h2>
+  <div class="c-story">
+    <p style="margin-top:0">The data view gives Indigo Loom counts: Orders, Revenue, Sessions, People. Business questions ask for rates, shares and averages. Nobody wants to change the implementation for that.</p>
+  </div>
+  <div class="c-say"><span class="c-who">Dan, Finance</span>"I want net revenue per order: revenue minus refunds, divided by orders. In rupees, and green when it goes up."</div>
+  <div class="c-say"><span class="c-who">Meera, Mobile app</span>"What percentage of our app users are logged in?"</div>
+  <div class="c-say"><span class="c-who">Priya, Marketing</span>"Show each city's share of total revenue, in one column."</div>
+  <div class="c-say"><span class="c-who">Ravi, BI</span>"Our session share report shows 45.67%. Leadership wants whole numbers. What do I change?"</div>
+  <p>All four need a <b>calculated metric</b>: a new metric made from existing metrics, static numbers, segments and functions. It needs no change to the implementation.</p>
+
+  <h2 id="the-idea"><span class="c-n">2</span>The idea</h2>
+  <p>Remember this sentence: <b>the header decides how the number looks; the definition decides what the number is.</b></p>
+  <figure class="c-viz"><div class="c-hv"><div class="c-two"><div class="c-card"><div class="c-k">Containers first</div><p><code>[ Revenue − Refunds ] ÷ Orders</code></p><p>(₹9,00,000 − ₹60,000) ÷ 300 = <b>₹2,800</b> net revenue per order</p></div><div class="c-card c-bad"><div class="c-k">Without the container</div><p><code>Revenue − [ Refunds ÷ Orders ]</code></p><p>₹9,00,000 − (₹60,000 ÷ 300) = <b>₹8,99,800</b>, meaningless</p></div></div><p class="c-note">Anything inside a container is calculated before the next component. Operators: Divide (the default), Multiply, Subtract, Add. A static number can be added from Add &gt; Static number, for example × 100.</p></div><figcaption>Containers in a calculated metric work like brackets in arithmetic.</figcaption></figure>
+  <div class="c-rule"><b class="c-lbl">Fact 1:</b> <b>Format</b> and <b>Decimal places</b> change only the display. 0.4567 in Percent with 2 decimal places shows 45.67%; with 0 it shows 46%.</div>
+  <div class="c-rule"><b class="c-lbl">Fact 2:</b> anything inside a <b>container</b> is calculated before the next component. The default operator is <b>Divide</b>.</div>
+  <div class="c-rule"><b class="c-lbl">Fact 3:</b> a <b>segment container</b> limits only the metrics inside it. A <b>Grand total</b> metric ignores the row and uses the total for the reporting period.</div>
+
+  <h2 id="step-by-step"><span class="c-n">3</span>Step by step</h2>
+  <div class="c-step">
+    <div class="c-sh"><b class="c-k">1</b><h3>Open the Calculated metric builder</h3></div>
+    <span class="c-where">Components &gt; Calculated metrics &gt; Add; or, in a project, the + next to Metrics, Components &gt; Create metric, or shift+ctrl+c</span>
+    <figure class="c-shotfig c-full" data-full="/img/cert/cja-create-metric.webp" data-w="1437" data-h="816" data-boxes="[[36,15.4,9.6,3.4],[17.4,60.6,3,3.6],[68,48.4,19.4,3.4],[13.4,19.4,7,2.8],[22.4,19.4,7.4,2.8]]" data-title="Five ways to start a calculated metric"><button type="button" class="c-shotbtn" aria-label="Open full screen: Five ways to start a calculated metric"><span class="c-frame" style="aspect-ratio:1.7610"><img loading="lazy" src="/img/cert/cja-create-metric.webp" width="1437" height="816" alt="Five ways to start a calculated metric"><span class="c-bx c-glow" style="left:36%;top:15.4%;width:9.6%;height:3.4000000000000004%"></span><span class="c-bx c-glow" style="left:17.4%;top:60.6%;width:3%;height:3.6000000000000005%"></span><span class="c-bx c-glow" style="left:68%;top:48.4%;width:19.4%;height:3.4000000000000004%"></span><span class="c-bx c-glow" style="left:13.4%;top:19.4%;width:7.000000000000001%;height:2.8%"></span><span class="c-bx c-glow" style="left:22.4%;top:19.4%;width:7.400000000000001%;height:2.8%"></span></span></button><figcaption><b>Look at:</b> A: top menu Components &gt; Calculated metrics (the manager, then Add). B: the + next to Metrics in the left rail. C: Create metric from selection in a metric column's context menu. D: Components &gt; Create metric in the project menu. E: the shortcut shift+cmd+c (Mac) or shift+ctrl+c (Windows).<span class="c-src">Adobe screenshot: Workspace project. Adobe Experience League documentation, MIT License, &copy; Adobe.</span></figcaption></figure>
+    <p>Adobe lists five ways in:</p>
+    <ul>
+      <li><b>A</b>: top menu <b>Components &gt; Calculated metrics</b>, the Calculated metrics manager, then <b>Add</b>.</li>
+      <li><b>B</b>: in a project, the <b>+</b> next to <b>Metrics</b> in the left rail.</li>
+      <li><b>C</b>: in a table, right-click a metric column header, <b>Create metric from selection</b>. Choosing a function there (Mean, Divide and so on) makes a <b>project-only metric</b>. Choosing <b>Open in calculated metric builder</b> opens the builder.</li>
+      <li><b>D</b>: in a project, <b>Components &gt; Create metric</b>.</li>
+      <li><b>E</b>: the shortcut <b>shift+cmd+c</b> (Mac) or <b>shift+ctrl+c</b> (Windows).</li>
+    </ul>
+    <p>By default only administrators can create calculated metrics. An administrator gives other users the <b>Calculated Metric Creation</b> permission (Reporting Tools) in the Admin Console. Everyone can <b>use</b> the calculated metrics they can see.</p>
+    <p>When you edit a project-only metric, the builder shows an info box with the option <b>Make this metric available to all your projects and add it to your component list</b>, the same choice a project-only segment offers.</p>
+  </div>
+
+  <div class="c-step">
+    <div class="c-sh"><b class="c-k">2</b><h3>Fill in the header: name, format, decimals, trend</h3></div>
+    <span class="c-where">Top of the builder, above Summary and Definition</span>
+    <figure class="c-shotfig c-crop" data-full="/img/cert/cja-calculated-metric-builder.webp" data-w="2864" data-h="1918" data-boxes="[[21,13,49,12.4],[21,36.2,49,7.6]]" data-title="Builder header"><button type="button" class="c-shotbtn" aria-label="Open full screen: Builder header"><span class="c-frame c-crop" style="aspect-ratio:2.0951;max-width:1048px"><img loading="lazy" src="/img/cert/cja-calculated-metric-builder.webp" width="2864" height="1918" alt="Builder header" style="width:181.818%;height:255.102%;left:-32.727%;top:-22.449%"><span class="c-bx c-glow" style="left:5.454545454545454%;top:10.714285714285712%;width:89.0909090909091%;height:31.632653061224485%"></span><span class="c-bx c-glow" style="left:5.454545454545454%;top:69.89795918367348%;width:89.0909090909091%;height:19.387755102040813%"></span></span></button><figcaption><b>Look at:</b> Title (required), External ID (required, for BI tools), Description. Format (Percent here), Decimal places (1), Show upward trend as (Good (Green)), Currency (only for the Currency format).<span class="c-src">Part of the Calculated metric builder. Adobe Experience League documentation, MIT License, &copy; Adobe.</span></figcaption></figure>
+    <ul>
+      <li><b>Data view</b>: the metric is available in projects on that data view.</li>
+      <li><b>Title</b> (required) and <b>External ID</b> (required, the name BI tools see through the BI extension; filled in automatically).</li>
+      <li><b>Description</b>: what the metric is for. You do not need to write the formula; the Summary shows it.</li>
+      <li><b>Format</b>: <b>Decimal</b>, <b>Time</b>, <b>Percent</b> or <b>Currency</b>.</li>
+      <li><b>Decimal places</b>: for Decimal, Percent and Currency.</li>
+      <li><b>Show upward trend as</b>: ▲ <b>Good (Green)</b> or ▼ <b>Bad (Red)</b>.</li>
+      <li><b>Currency</b>: only when the format is Currency.</li>
+      <li><b>Tags</b>: to organize and find the metric.</li>
+    </ul>
+    <figure class="c-viz"><div class="c-hv"><table class="c-mt"><tr><th>Format</th><th>Decimal places</th><th>Calculated value</th><th>What the table shows</th></tr><tr><td><b>Decimal</b></td><td>2</td><td>0.4567</td><td><b>0.46</b></td></tr><tr><td><b>Percent</b></td><td>0</td><td>0.4567</td><td><b>46%</b></td></tr><tr><td><b>Percent</b></td><td>2</td><td>0.4567</td><td><b>45.67%</b></td></tr><tr><td><b>Currency (INR)</b></td><td>2</td><td>2666.6667</td><td><b>₹2,666.67</b></td></tr></table><div class="c-cards" style="--n:2;margin-top:10px"><div class="c-card"><div class="c-k">Show upward trend as</div><p>▲ <b>Good (Green)</b> for conversion rate; ▼ <b>Bad (Red)</b> for cancellation rate, so a rise shows in red.</p></div><div class="c-card"><div class="c-k">Time</div><p>For metrics measured in seconds, such as time spent. Decimal places do not apply to Time.</p></div></div></div><figcaption>Format and decimal places change only how the number looks, never the number itself.</figcaption></figure>
+    <p>That answers Ravi. A metric that shows 45.67% has <b>Format Percent</b> with <b>Decimal places 2</b>. Set Decimal places to <b>0</b> and the same metric shows 46%. Nothing in the definition changes. Dan's metric gets <b>Currency</b> and <b>Good (Green)</b>; a cancellation rate would get <b>Bad (Red)</b>, so a rise shows in red.</p>
+    <details class="c-predict">
+      <summary>A metric must show whole-number percentages, but it shows 12.50%. Which header settings does it have now?</summary>
+      <div class="c-ans"><b>Format Percent, Decimal places 2.</b> Decimal places set to 0 shows 13%. Format Decimal would show 0.13, not a percentage.</div>
+      <span class="c-reveal">Think first, then click.</span>
+    </details>
+  </div>
+
+  <div class="c-step">
+    <div class="c-sh"><b class="c-k">3</b><h3>Build the definition: metrics, operators, containers, static numbers</h3></div>
+    <span class="c-where">Definition: "Drag and drop metrics, dimensions, dimension items, segments, and/or functions here"</span>
+    <figure class="c-shotfig c-crop" data-full="/img/cert/cja-calculated-metric-builder.webp" data-w="2864" data-h="1918" data-boxes="[[21,66,78,18.6],[91.6,63.6,5.6,3.6]]" data-title="Definition"><button type="button" class="c-shotbtn" aria-label="Open full screen: Definition"><span class="c-frame c-crop" style="aspect-ratio:4.2663;max-width:2133px"><img loading="lazy" src="/img/cert/cja-calculated-metric-builder.webp" width="2864" height="1918" alt="Definition" style="width:119.048%;height:340.136%;left:-19.048%;top:-202.041%"><span class="c-bx c-glow" style="left:5.952380952380952%;top:22.44897959183672%;width:92.85714285714286%;height:63.265306122449005%"></span><span class="c-bx c-glow" style="left:89.99999999999999%;top:14.285714285714276%;width:6.666666666666667%;height:12.244897959183678%"></span></span></button><figcaption><b>Look at:</b> Total Orders (Last Touch | Session) divided by Sessions. Each metric has a gear (metric type and attribution) and an X. Add (top right) adds a container, a static number, a segment or a function.<span class="c-src">Part of the Calculated metric builder. Adobe Experience League documentation, MIT License, &copy; Adobe.</span></figcaption></figure>
+    <ul>
+      <li><b>Metrics</b> are the only single components. Drag them in from the components panel. If you drag in another calculated metric, it is <b>expanded</b> into its own definition.</li>
+      <li><b>Operators</b> appear automatically between components: <b>Divide</b> (default), <b>Multiply</b>, <b>Subtract</b>, <b>Add</b>.</li>
+      <li><b>Add</b> inside a container gives you a <b>Container</b> (a generic container for brackets and nesting), a <b>Static number</b>, a <b>Segment</b> or a <b>Function</b>.</li>
+      <li>Everything that is not a metric (dimensions, segments, functions) is added as a <b>container</b> wrapping metrics.</li>
+    </ul>
+    <p>Dan's metric: a generic container with <b>Revenue − Refunds</b>, then <b>÷ Orders</b>. Without the container, the builder would divide Refunds by Orders first and subtract that from Revenue.</p>
+    <p>Static numbers are for fixed values. Indigo Loom counts any interaction on web, app or call center as an engagement, and has three channels. Average engagements per channel is <b>Engagements ÷ static number 3</b>. If the number of channels can change, a function such as Approximate Count Distinct of the Channel dimension counts them for you.</p>
+  </div>
+
+  <div class="c-step">
+    <div class="c-sh"><b class="c-k">4</b><h3>Add a segment container: segmented metrics</h3></div>
+    <span class="c-where">Drag a segment or a dimension into the definition, or Add &gt; Segment</span>
+    <figure class="c-viz"><div class="c-hv"><div class="c-cap2">Meera's question: what share of app users are logged in? A segment container limits only the part of the formula it wraps.</div><div class="c-chain" style="justify-content:center"><div class="c-c" style="--tc:#2680eb;--ts:var(--card)"><b>[ Segment: Customer ID exists ]</b>People · 3,200</div><span class="c-ar">÷</span><div class="c-c" style="--tc:var(--ok);--ts:var(--card)"><b>People</b>8,000</div><span class="c-ar">=</span><div class="c-c" style="--tc:var(--c1);--ts:var(--c1s)"><b>40%</b>Percent, 0 decimals</div></div><div class="c-cards" style="--n:3;margin-top:12px"><div class="c-card"><div class="c-k">From a saved segment</div><p>Drag a segment into the definition, or onto a generic container.</p></div><div class="c-card"><div class="c-k">From a dimension</div><p>Drag a dimension in; the <b>Create Segment from Dimension</b> popup asks for one condition, such as Customer ID exists. It becomes part of this metric.</p></div><div class="c-card"><div class="c-k">Always current</div><p>Edit a saved segment and every calculated metric that uses it changes too.</p></div></div></div><figcaption>A segmented metric: the numerator counts only the logged-in people, the denominator counts everyone. In a panel segmented to app users, both count app users only.</figcaption></figure>
+    <p>Meera's question is a share of people, so she needs two parts: logged-in people on top, all people below. A <b>segment container</b> limits the metric inside it:</p>
+    <ul>
+      <li><b>From a saved segment</b>: drag it into the definition (it becomes a container named after the segment), drag it onto a generic container, or use <b>Add &gt; Segment</b> and pick it from the list.</li>
+      <li><b>From a dimension</b>: drag a dimension in. The <b>Create Segment from Dimension</b> popup asks for an operator and a value, for example <b>Customer ID exists</b>. Select <b>Done</b>. The segment becomes part of this metric's definition.</li>
+      <li>A container can hold more than one segment. Drop a new segment <b>next to</b> an existing one to stack them; drop it <b>on top</b> to replace it.</li>
+    </ul>
+    <p>Meera's metric is <b>[ Customer ID exists ] ( People ) ÷ People</b>, Format Percent. The segment is only around the first People, so the denominator still counts everyone. She uses the metric in a panel segmented to app users, so both parts count app users only.</p>
+    <figure class="c-shotfig c-full" data-full="/img/cert/cja-calculated-metric-germany-total-percentage.webp" data-w="2253" data-h="1826" data-boxes="[[0.6,50.8,98.4,5.6],[1,61.6,97,15.6],[1,81.6,97,16],[0.4,33.6,63,6.4]]" data-title="Segmented metric with a Grand total"><button type="button" class="c-shotbtn" aria-label="Open full screen: Segmented metric with a Grand total"><span class="c-frame" style="aspect-ratio:1.2338"><img loading="lazy" src="/img/cert/cja-calculated-metric-germany-total-percentage.webp" width="2253" height="1826" alt="Segmented metric with a Grand total"><span class="c-bx c-glow" style="left:0.6%;top:50.8%;width:98.4%;height:5.6%"></span><span class="c-bx c-glow" style="left:1%;top:61.6%;width:97%;height:15.6%"></span><span class="c-bx c-glow" style="left:1%;top:81.6%;width:97%;height:16%"></span><span class="c-bx c-glow" style="left:0.4%;top:33.6%;width:63%;height:6.4%"></span></span></button><figcaption><b>Look at:</b> Adobe's % of total German people: a Germany segment container around People, divided by a Germany segment container around Total People. Total People is People with the Grand total metric type. Format Percent with 2 decimal places.<span class="c-src">Adobe screenshot: Calculated metric builder. Adobe Experience League documentation, MIT License, &copy; Adobe.</span></figcaption></figure>
+    <p>Segment definitions are edited only in the Segment builder. When a segment changes, every calculated metric that uses it changes too.</p>
+    <div class="c-was"><span class="c-wl">June 2023 documentation</span>The overview split <b>Calculated metrics</b> from <b>Advanced calculated (derived) metrics</b>: applying filters, basic functions and advanced functions were listed for advanced calculated metrics only. A filter built from a dimension inside the builder was an <b>adhoc</b> filter, not visible in the left rail's Filters list until you made it public with the info icon.</div>
+  </div>
+
+  <div class="c-step">
+    <div class="c-sh"><b class="c-k">5</b><h3>Set the metric type: Standard or Grand total</h3></div>
+    <span class="c-where">The gear on a metric in the definition</span>
+    <figure class="c-shotfig c-full" data-full="/img/cert/cja-cm-type-alloc.webp" data-w="1432" data-h="715" data-boxes="[[76,48.6,23.4,10],[76,63.6,23.4,11.6],[39,15,21,55.6]]" data-title="Metric type and attribution"><button type="button" class="c-shotbtn" aria-label="Open full screen: Metric type and attribution"><span class="c-frame" style="aspect-ratio:2.0028"><img loading="lazy" src="/img/cert/cja-cm-type-alloc.webp" width="1432" height="715" alt="Metric type and attribution"><span class="c-bx c-glow" style="left:76%;top:48.6%;width:23.4%;height:10%"></span><span class="c-bx c-glow" style="left:76%;top:63.6%;width:23.4%;height:11.6%"></span><span class="c-bx c-glow" style="left:39%;top:15%;width:21%;height:55.60000000000001%"></span></span></button><figcaption><b>Look at:</b> The gear on a metric opens Metric type (Standard or Grand total) and Attribution: Use non-default attribution model opens Column attribution model with Model (Last Touch), Container (Person) and Lookback window (30 Days).<span class="c-src">Adobe screenshot: Calculated metric builder. Adobe Experience League documentation, MIT License, &copy; Adobe.</span></figcaption></figure>
+    <p>The gear on each metric opens two settings:</p>
+    <ul>
+      <li><b>Metric type</b>: <b>Standard</b> uses the value of each line item. <b>Grand total</b> uses the total for the reporting period on every line item. A formula with a single Grand total metric shows the same number on every row.</li>
+      <li><b>Attribution</b>: <b>Use non-default attribution model</b> opens <b>Column attribution model</b> with a Model, a Container and a Lookback window. Left off, the metric uses the default, Last Touch with a 30-day lookback window. For now remember that each metric in a formula can have its own model, for example <b>Orders (Participation | Session)</b>.</li>
+    </ul>
+    <figure class="c-viz"><div class="c-hv"><table class="c-mt"><tr><th style="text-transform:none;font-size:11px">Store City</th><th style="text-transform:none;font-size:11px">Revenue, ₹ lakh</th><th style="text-transform:none;font-size:11px">Grand total revenue, ₹ lakh</th><th style="text-transform:none;font-size:11px">Revenue ÷ Revenue, Standard</th><th style="text-transform:none;font-size:11px">Revenue ÷ Grand total revenue</th></tr><tr><td><b>Pune</b></td><td>40</td><td>100</td><td>100%</td><td><b>40%</b></td></tr><tr><td><b>Mumbai</b></td><td>35</td><td>100</td><td>100%</td><td><b>35%</b></td></tr><tr><td><b>Delhi</b></td><td>25</td><td>100</td><td>100%</td><td><b>25%</b></td></tr></table></div><figcaption>With <b>Standard</b>, each row divides its own numbers, so a metric divided by itself is always 100%. With <b>Grand total</b> on the denominator, every row is divided by the total for the reporting period: each city's share of all revenue.</figcaption></figure>
+    <p>Priya's share of revenue is <b>Revenue ÷ Revenue</b> with the second Revenue set to <b>Grand total</b>, Format Percent. Adobe's own example does the same with segments: <b>Germany ( People ) ÷ Germany ( Total People )</b> gives each page's share of all German people.</p>
+    <details class="c-predict">
+      <summary>Priya builds Revenue ÷ Revenue, both left as Standard. What does every row show?</summary>
+      <div class="c-ans"><b>100%.</b> Each row divides its own revenue by its own revenue. The denominator needs the Grand total metric type.</div>
+      <span class="c-reveal">Think first, then click.</span>
+    </details>
+  </div>
+
+  <div class="c-step">
+    <div class="c-sh"><b class="c-k">6</b><h3>Check the preview, then save</h3></div>
+    <span class="c-where">Right side of the builder; Save, Save As, Cancel at the top</span>
+    <figure class="c-shotfig c-crop" data-full="/img/cert/cja-calculated-metric-builder.webp" data-w="2864" data-h="1918" data-boxes="[[71,18,28,27],[71,45.6,28,5],[21,51.6,78,5.8]]" data-title="Preview, product compatibility, summary"><button type="button" class="c-shotbtn" aria-label="Open full screen: Preview, product compatibility, summary"><span class="c-frame c-crop" style="aspect-ratio:2.6241;max-width:1312px"><img loading="lazy" src="/img/cert/cja-calculated-metric-builder.webp" width="2864" height="1918" alt="Preview, product compatibility, summary" style="width:119.048%;height:209.205%;left:-19.048%;top:-28.870%"><span class="c-bx c-glow" style="left:65.47619047619048%;top:8.786610878661087%;width:33.33333333333333%;height:56.485355648535574%"></span><span class="c-bx c-glow" style="left:65.47619047619048%;top:66.52719665271967%;width:33.33333333333333%;height:10.460251046025105%"></span><span class="c-bx c-glow" style="left:5.952380952380952%;top:79.07949790794979%;width:92.85714285714286%;height:12.133891213389122%"></span></span></button><figcaption><b>Look at:</b> Right: Preview of Conversion Rate (9.3%) over the last 90 days, and Product compatibility, which this screenshot shows as Everywhere in Customer Journey Analytics (excluding experimentation). Below: the Summary, Total Orders ÷ Sessions.<span class="c-src">Part of the Calculated metric builder. Adobe Experience League documentation, MIT License, &copy; Adobe.</span></figcaption></figure>
+    <ul>
+      <li><b>Preview</b>: the metric's value and trend over the <b>last 90 days</b>, updated as you build. An unexpected number means a wrong definition.</li>
+      <li><b>Product compatibility</b>: <b>Everywhere in Customer Journey Analytics</b>, or <b>Not compatible in</b> Experimentation or Full table export (some functions are not supported in full table exports).</li>
+      <li><b>Summary</b>: the formula in one line, for example Total Orders ÷ Sessions.</li>
+      <li><b>Save</b>, <b>Save As</b> (a copy under a new name) or <b>Cancel</b>.</li>
+    </ul>
+    <p>Adobe also ships <b>calculated metric templates</b>, marked with the Adobe logo: Sessions per person, Time spent per session, Session start rate, Multi-channel person rate and others. Some are added automatically when the data view includes their standard components. Use them as they are, or open one and use <b>Save As</b> to customize a copy. The <b>Adobe Template</b> filter in the component list finds them.</p>
+    <div class="c-was"><span class="c-wl">June 2023 documentation</span>Product compatibility was always listed as <b>Fully Processed Data</b> for calculated metrics created in Customer Journey Analytics, and "calculated metrics can only include data from event datasets".</div>
+  </div>
+
+  <h3>The result</h3>
+  <table class="c-t">
+    <tr><th>Who</th><th>Calculated metric</th><th>Header</th></tr>
+    <tr><td>Dan</td><td>[ Revenue − Refunds ] ÷ Orders</td><td>Currency, 0 or 2 decimals, Good (Green)</td></tr>
+    <tr><td>Meera</td><td>[ Customer ID exists ] ( People ) ÷ People</td><td>Percent</td></tr>
+    <tr><td>Priya</td><td>Revenue ÷ Revenue (Grand total)</td><td>Percent</td></tr>
+    <tr><td>Ravi</td><td>No change to the definition</td><td>Decimal places from 2 to 0</td></tr>
+  </table>
+
+  <h2 id="unlearn-from-aa"><span class="c-n">4</span>Unlearn from AA</h2>
+  <div class="c-unlearn">
+    <div class="c-h c-aa">AA habit</div><div class="c-h c-cja">CJA reality</div>
+    <div class="c-aa">Segments and functions in a metric are "advanced calculated metrics", depending on your package.</div>
+    <div class="c-cja">The CJA builder takes metrics, dimensions, dimension items, segments and functions.</div>
+    <div class="c-aa">A calculated metric belongs to a report suite, and a segment inside it sees web data only.</div>
+    <div class="c-cja">A calculated metric is saved for a data view, and its segments can use any dataset in the connection: Adobe's example segments People by a CRM Country field.</div>
+    <div class="c-aa">Visitors means devices or cookies.</div>
+    <div class="c-cja">People counts distinct person IDs, as defined in the connection. A logged-in share like Meera's depends on that choice.</div>
+  </div>
+  <div class="c-trap"><b class="c-lbl">Exam warning:</b> decimals in a percent metric come from <b>Decimal places</b>, not from the definition. A share of total needs <b>Grand total</b> on the denominator. A segment container changes only the metrics inside it. <b>Show upward trend as</b> sets green or red, not the format.</div>
+
+  <h2 id="exact-details"><span class="c-n">5</span>Exact details</h2>
+  <table class="c-t">
+    <tr><th>Item</th><th>Detail</th></tr>
+    <tr><td>Required fields</td><td>Title, External ID, Definition</td></tr>
+    <tr><td>Format</td><td>Decimal, Time, Percent, Currency. Decimal places for Decimal, Percent and Currency (the June 2023 page gave a maximum of 10)</td></tr>
+    <tr><td>Show upward trend as</td><td>▲ Good (Green) or ▼ Bad (Red)</td></tr>
+    <tr><td>Operators</td><td>Divide (default), Multiply, Subtract, Add</td></tr>
+    <tr><td>Add menu</td><td>Container, Static number, Segment, Function</td></tr>
+    <tr><td>Calculated metric dropped in</td><td>Expanded into its definition</td></tr>
+    <tr><td>Segment from a dimension</td><td>Create Segment from Dimension popup; becomes part of the metric's definition</td></tr>
+    <tr><td>Gear on a metric</td><td>Metric type (Standard or Grand total) and Attribution (non-default model, container, lookback window)</td></tr>
+    <tr><td>Preview</td><td>Last 90 days</td></tr>
+    <tr><td>Product compatibility</td><td>Everywhere, or not compatible in Experimentation or Full table export</td></tr>
+    <tr><td>Who can create</td><td>Administrators, and users with the Calculated Metric Creation permission</td></tr>
+    <tr><td>Templates</td><td>Adobe logo; use as is, or Save As to customize; Adobe Template filter</td></tr>
+  </table>
+  
+
+  <h2 id="check-yourself"><span class="c-n">6</span>Check yourself</h2>
+  <p>Answer in your head first. Then open the answer.</p>
+  <details class="c-qa"><summary>1. A percent metric must show whole numbers but shows two decimals. What is set now?</summary>
+    <div class="c-ans"><b class="c-r">Format Percent with Decimal places 2.</b> Change Decimal places to 0.</div></details>
+  <details class="c-qa"><summary>2. What percentage of people are known (logged in)? Which definition?</summary>
+    <div class="c-ans"><b class="c-r">[ Customer ID exists ] ( People ) ÷ People</b>, Format Percent. Only the numerator is segmented. For web visitors only, use it in a panel segmented to web data.</div></details>
+  <details class="c-qa"><summary>3. Each product's share of all revenue, in one column. Which setting makes it work?</summary>
+    <div class="c-ans"><b class="c-r">Revenue ÷ Revenue with the denominator set to the Grand total metric type.</b></div></details>
+  <details class="c-qa"><summary>4. Revenue − Refunds ÷ Orders gives a huge, wrong number. What fixes it?</summary>
+    <div class="c-ans"><b class="c-r">Put Revenue − Refunds in a container.</b> Containers are calculated first.</div></details>
+  <details class="c-qa"><summary>5. Three channels, and you need average engagements per channel. Simplest definition?</summary>
+    <div class="c-ans"><b class="c-r">Engagements ÷ a static number 3</b> (Add &gt; Static number).</div></details>
+  <details class="c-qa"><summary>6. A cancellation rate goes up and the trend shows green. Which setting is wrong?</summary>
+    <div class="c-ans"><b class="c-r">Show upward trend as</b> should be ▼ Bad (Red).</div></details>
+  <details class="c-qa"><summary>7. You drag an existing calculated metric into a new definition. What happens?</summary>
+    <div class="c-ans"><b class="c-r">It is expanded into its own definition.</b></div></details>
+  <details class="c-qa"><summary>8. Over what period does the builder's preview run?</summary>
+    <div class="c-ans"><b class="c-r">The last 90 days.</b></div></details>
+  <details class="c-qa"><summary>9. A segment used in five calculated metrics is edited. What happens to the metrics?</summary>
+    <div class="c-ans"><b class="c-r">They all use the new definition automatically.</b></div></details>
+
+  <h2 id="takeaway"><span class="c-n">7</span>Takeaway</h2>
+  <div class="c-take">A calculated metric is a formula built in the <b>Calculated metric builder</b>. The <b>header</b> sets how it looks: Title, External ID, Description, <b>Format</b> (Decimal, Time, Percent, Currency), <b>Decimal places</b>, <b>Show upward trend as</b> green or red. The <b>definition</b> sets what it is: metrics, operators (Divide by default), containers calculated first, static numbers, <b>segment containers</b> that limit only the metrics inside them, and functions. The gear on each metric sets <b>Standard</b> or <b>Grand total</b> and the attribution model; a share of total needs Grand total on the denominator. Check the 90-day <b>Preview</b>, then Save or Save As.</div>

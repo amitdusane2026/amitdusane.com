@@ -3181,3 +3181,22 @@ Next, in order: the remaining 25 AD0-E608 lessons and its glossary, numbers,
 pairs and exam-day pages, for Amit to read; then AD0-E610 and AD0-E604; the
 question bank; Mock Tests (private repository and Cloudflare Worker); launch.
 A Documentation section is planned and deferred.
+
+## 3 December 2026: AD0-E608 book complete, waiting for Amit to read it
+
+The remaining 25 AD0-E608 lessons were captured from the Lessons app with
+`cert-tools/capture.js`, so all 28 are on `develop`, plus the four reference
+pages that close the book: Glossary (120 terms), Numbers to know (73),
+Commonly confused (19 sets) and Exam day, carried from the Summary app by the
+new `cert-tools/support.js`. 70 more Adobe screenshots were fetched by the new
+`cert-tools/fetchshots.js`: 86 in all, 4.3MB, originals kept in
+`screenshot-originals/cert/`. Page count 280 to 309.
+
+Every "Lesson 2.3" pointer in a lesson body (18 of them) was rewritten so the
+lesson stands alone, as phase 1 did by hand. Reference pages are not lessons,
+so they link each term, number and pair to the lesson that teaches it, as a
+small pill. capture.js missed a lesson's link when the app wrote "Official
+page" in the singular (lesson 3.4); the tool now takes both.
+
+Next: Amit reads AD0-E608 end to end. Then AD0-E610 and AD0-E604 through the
+same pipeline, the question bank, Mock Tests, launch.

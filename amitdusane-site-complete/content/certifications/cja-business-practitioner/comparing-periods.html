@@ -1,0 +1,141 @@
+---
+title: "Comparing periods: time comparison and time dimensions"
+seotitle: "Comparing Time Periods in CJA: AD0-E608"
+slug: "comparing-periods"
+description: "Time dimensions put periods in rows, time comparison puts them in columns. When to use each, and how to compare this month with last month or last year."
+published: 2026-12-03
+lastmod: 2026-12-03
+type: certlesson
+exam: "AD0-E608"
+lessonnum: "2.8"
+examsection: 2
+objective: 6
+weight: 16
+official:
+  - t: "Date comparison"
+    u: "https://experienceleague.adobe.com/en/docs/analytics-platform/using/cja-components/cja-date-ranges/time-comparison"
+  - t: "Time-parting dimensions"
+    u: "https://experienceleague.adobe.com/en/docs/analytics-platform/using/cja-components/dimensions/time-parting-dimensions"
+---
+<h2 id="the-problem"><span class="c-n">1</span>The problem</h2>
+  <div class="c-story">
+    <p style="margin-top:0">A number on its own says little. Indigo Loom's managers keep asking "compared with what?"</p>
+  </div>
+  <div class="c-say"><span class="c-who">Dan, Finance</span>"Revenue by product category this month, next to the same month last year, with the percent change."</div>
+  <div class="c-say"><span class="c-who">Priya, Marketing</span>"Each of the last 7 days next to the same weekday a week earlier, on the same row."</div>
+  <div class="c-say"><span class="c-who">Meera, Mobile app</span>"At what hour do app users order? And do weekends differ from weekdays?"</div>
+  <div class="c-say"><span class="c-who">Ravi, BI</span>"A month-by-month trend of orders for the year."</div>
+  <p>Two tools answer these: <b>time comparison</b> in the freeform table, and <b>time dimensions</b>.</p>
+
+  <h2 id="the-idea"><span class="c-n">2</span>The idea</h2>
+  <p>Remember this sentence: <b>time dimensions put periods in rows; time comparison puts periods in columns.</b></p>
+  <figure class="c-viz"><div class="c-hv"><div class="c-two"><div class="c-card"><div class="c-k">Day (time dimension)</div><p>One row per calendar day in the date range: 1 Nov 2026, 2 Nov 2026 ... 30 Nov 2026. It shows a trend.</p></div><div class="c-card c-ok"><div class="c-k">Day of Week (time parting)</div><p>Seven rows, Monday to Sunday, each adding up every matching day in the date range. It shows a pattern.</p></div></div><table class="c-mt" style="margin-top:10px"><tr><th>Time dimensions</th><th>Time-parting dimensions</th></tr><tr><td>Second, Minute, Hour, Day, Week, Month, Quarter, Year</td><td>Hour of Day, AM/PM, Day of Week, Weekday/Weekend, Day of Month, Month of Year, Day of Year, Quarter of Year</td></tr></table><p class="c-note">Both follow the data view's time zone; Week and the start of the year also follow its calendar settings.</p></div><figcaption>A time dimension lists periods in order; a time-parting dimension groups events by a part of the timestamp.</figcaption></figure>
+  <div class="c-rule"><b class="c-lbl">Fact 1:</b> <b>Compare time periods</b> (row context menu) adds a comparison date range column and a <b>Percent change</b> column.</div>
+  <div class="c-rule"><b class="c-lbl">Fact 2:</b> <b>Add time period column</b> (column context menu) adds a column for another period; add as many as you like.</div>
+  <div class="c-rule"><b class="c-lbl">Fact 3:</b> a <b>rolling</b> panel or column date range gives a rolling comparison; a <b>fixed</b> custom one gives a fixed comparison.</div>
+
+  <h2 id="step-by-step"><span class="c-n">3</span>Step by step</h2>
+  <div class="c-step">
+    <div class="c-sh"><b class="c-k">1</b><h3>Trend with time dimensions</h3></div>
+    <span class="c-where">Left rail &gt; Dimensions: Day, Week, Month, Quarter, Year, Hour, Minute</span>
+    <p>Ravi drags <b>Month</b> into the rows of a freeform table with Orders: one row per month of the date range, in order. The first item is the first month in the date range, the last item the last. A Line visualization on that table gives his trend, and its <b>Granularity</b> setting switches between day, week and month.</p>
+    <p>Week and Year follow the data view's calendar: a data view whose week starts on Monday, or a 4-5-4 retail calendar, gives different weeks from a Gregorian one with Sunday.</p>
+  </div>
+
+  <div class="c-step">
+    <div class="c-sh"><b class="c-k">2</b><h3>Find patterns with time-parting dimensions</h3></div>
+    <span class="c-where">Left rail &gt; Dimensions: Hour of Day, Day of Week, Weekday/Weekend and others</span>
+    <p>Time parting breaks the event timestamp into parts: <b>Hour of Day</b> (0 to 23), <b>AM/PM</b>, <b>Day of Week</b>, <b>Weekday/Weekend</b>, <b>Day of Month</b>, <b>Month of Year</b>, <b>Day of Year</b>, <b>Quarter of Year</b>. They are based on the <b>time zone of the data view</b>.</p>
+    <p>Meera's answers: Orders by <b>Hour of Day</b> for the busiest hours, and by <b>Weekday/Weekend</b> for the weekend question. Ravi's store-hours report uses a segment on Hour of Day 10 to 20, because a date range cannot limit the hours of every day.</p>
+    <details class="c-predict">
+      <summary>An IST data view shows the order peak in Hour of Day 21. A colleague's data view in US Pacific time shows it in the morning hours. Which is right?</summary>
+      <div class="c-ans"><b>Both.</b> Time-parting dimensions follow each data view's time zone. 21:00 to 22:00 IST is 07:30 to 08:30 Pacific in winter, so those orders split across Hour of Day 7 and 8 (whole hours, rounded down).</div>
+      <span class="c-reveal">Think first, then click.</span>
+    </details>
+  </div>
+
+  <div class="c-step">
+    <div class="c-sh"><b class="c-k">3</b><h3>Compare time periods</h3></div>
+    <span class="c-where">Freeform table: right-click a dimension row &gt; Compare time periods</span>
+    <figure class="c-shotfig c-crop" data-full="/img/cert/cja-compare-time.webp" data-w="2864" data-h="1529" data-boxes="[[68,24.4,19.4,10.4],[24,55.8,65.6,5],[86.4,19.6,11,4]]" data-title="Compare time periods"><button type="button" class="c-shotbtn" aria-label="Open full screen: Compare time periods"><span class="c-frame c-crop" style="aspect-ratio:2.9985;max-width:1499px"><img loading="lazy" src="/img/cert/cja-compare-time.webp" width="2864" height="1529" alt="Compare time periods" style="width:125.945%;height:201.613%;left:-25.945%;top:-31.048%"><span class="c-bx c-glow" style="left:59.69773299748111%;top:18.145161290322577%;width:24.433249370277075%;height:20.967741935483875%"></span><span class="c-bx c-glow" style="left:4.282115869017639%;top:81.4516129032258%;width:82.61964735516372%;height:10.080645161290324%"></span><span class="c-bx c-glow" style="left:82.87153652392948%;top:8.46774193548387%;width:13.853904282115867%;height:8.06451612903226%"></span></span></button><figcaption><b>Look at:</b> The panel date range is Jul 1, 2024 to Aug 31, 2024. A Store Country row (Serbia) is right-clicked; the context menu shows Add time period column and Compare time periods, each with options to the right.<span class="c-src">Part of the Freeform table, row context menu. Adobe Experience League documentation, MIT License, &copy; Adobe.</span></figcaption></figure>
+    <ol>
+      <li>Set the date range on the panel or the column: <b>rolling</b> (This month, Last 7 days) for a rolling comparison, a <b>custom</b> range for a fixed one.</li>
+      <li>Right-click a table row and select <b>Compare time periods</b>. The option is disabled on metric rows, date range rows and time dimension rows.</li>
+      <li>Pick an option: <b>Prior x weeks / months / quarters / years to this date range</b>, <b>These x weeks / months / quarters / years last year to this date range</b>, or <b>Custom date range to this date range</b>.</li>
+    </ol>
+    <figure class="c-viz"><div class="c-hv"><table class="c-mt"><tr><th>Panel or column date range</th><th>Option offered</th><th>Compared with</th></tr><tr><td><b>This month (1 to 30 Nov 2026)</b></td><td>Prior x months to this date range (x = 1)</td><td>1 to 31 Oct 2026</td></tr><tr><td><b></b></td><td>These x months last year to this date range (x = 1)</td><td>1 to 30 Nov 2025</td></tr><tr><td><b></b></td><td>Custom date range to this date range</td><td>You choose</td></tr><tr><td><b>A custom 14 days (7 to 20 Oct)</b></td><td>Prior 14 days before this date range</td><td>23 Sep to 6 Oct</td></tr><tr><td><b></b></td><td>Custom date range to this date range</td><td>You choose</td></tr></table><p class="c-note">A rolling date range (Last 7 days, This month) gives a rolling comparison; a custom fixed date range gives a fixed one. A custom number of days offers only two options.</p></div><figcaption>What Compare time periods and Add time period column offer. Option names follow the pattern "Prior x weeks, months, quarters or years" and "These x ... last year".</figcaption></figure>
+    <figure class="c-shotfig c-crop" data-full="/img/cert/cja-compare-time-result.webp" data-w="2864" data-h="1529" data-boxes="[[42,33.4,11.6,5],[77.2,36.8,18.8,35.6],[86.4,19.6,11,4]]" data-title="The result"><button type="button" class="c-shotbtn" aria-label="Open full screen: The result"><span class="c-frame c-crop" style="aspect-ratio:1.8792;max-width:940px"><img loading="lazy" src="/img/cert/cja-compare-time-result.webp" width="2864" height="1529" alt="The result" style="width:162.866%;height:163.399%;left:-62.866%;top:-25.163%"><span class="c-bx c-glow" style="left:5.537459283387631%;top:29.411764705882348%;width:18.892508143322473%;height:8.169934640522875%"></span><span class="c-bx c-glow" style="left:62.86644951140066%;top:34.9673202614379%;width:30.61889250814332%;height:58.16993464052288%"></span><span class="c-bx c-glow" style="left:77.85016286644952%;top:6.862745098039215%;width:17.91530944625407%;height:6.535947712418301%"></span></span></button><figcaption><b>Look at:</b> A May 1 to Jun 30, 2024 column of People added next to the panel's Jul 1 to Aug 31 column, and a Percent change column: negative values in red.<span class="c-src">Part of the Freeform table. Adobe Experience League documentation, MIT License, &copy; Adobe.</span></figcaption></figure>
+    <p>The result: a column for the comparison period and a <b>Percent change</b> column, green for positive and red for negative values. Dan's table: panel set to This month, a Product Category row, <b>These x months last year</b>.</p>
+  </div>
+
+  <div class="c-step">
+    <div class="c-sh"><b class="c-k">4</b><h3>Add time period columns</h3></div>
+    <span class="c-where">Freeform table: right-click a column &gt; Add time period column</span>
+    <ul>
+      <li>The same options as above; the new period is inserted on top of the column you selected.</li>
+      <li>Add as many time columns as you want and mix date ranges.</li>
+      <li>Sort on any column; the order of the rows follows that column.</li>
+    </ul>
+    <p>Priya's table: Day in the rows, the panel at Last 7 days, and <b>Add time period column</b> with the prior-period option (for a custom 14 days the label reads Prior 14 days before this date range). Compare time periods is the option that adds the Percent change column.</p>
+  </div>
+
+  <div class="c-step">
+    <div class="c-sh"><b class="c-k">5</b><h3>Align the dates on the same row</h3></div>
+    <span class="c-where">Freeform table settings: Align dates from each column to all start on the same row</span>
+    <figure class="c-shotfig c-crop" data-full="/img/cert/cja-align-dates.webp" data-w="2428" data-h="1234" data-boxes="[[60.6,20.4,18.8,7.8],[87.4,48,8,4.4],[3.6,47.6,92.6,46]]" data-title="Align dates"><button type="button" class="c-shotbtn" aria-label="Open full screen: Align dates"><span class="c-frame c-crop" style="aspect-ratio:2.3775;max-width:1189px"><img loading="lazy" src="/img/cert/cja-align-dates.webp" width="2428" height="1234" alt="Align dates" style="width:101.420%;height:122.549%;left:-0.609%;top:-19.853%"><span class="c-bx c-glow" style="left:60.85192697768763%;top:5.147058823529411%;width:19.06693711967546%;height:9.558823529411766%"></span><span class="c-bx c-glow" style="left:88.03245436105477%;top:38.97058823529412%;width:8.113590263691684%;height:5.392156862745099%"></span><span class="c-bx c-glow" style="left:3.0425963488843815%;top:38.480392156862756%;width:93.91480730223124%;height:56.372549019607845%"></span></span></button><figcaption><b>Look at:</b> Table settings: Align dates from each column to all start on the same row. Rows of Day for this week; the second column shows the previous week, with small date labels (Jul 19, 2026 and so on) in each cell.<span class="c-src">Part of the Freeform table settings. Adobe Experience League documentation, MIT License, &copy; Adobe.</span></figcaption></figure>
+    <p>With Day in the rows, each column would otherwise start on its own first date, so this Monday and last Monday sit on different rows. <b>Align dates from each column to all start on the same row</b> puts them side by side, with small date labels in each cell. It is on by default for new projects, and it applies to the whole table.</p>
+    <div class="c-was"><span class="c-wl">June 2023 documentation</span>The option names read <b>Prior week/month/quarter/year to this date range</b>, <b>This week/month/quarter/year last year</b> and <b>Select range</b> (today: Custom date range to this date range). The align dates setting already existed, on by default for new projects.</div>
+  </div>
+
+  <h3>The result</h3>
+  <table class="c-t">
+    <tr><th>Who</th><th>How</th></tr>
+    <tr><td>Dan</td><td>Compare time periods on a category row, These x months last year; Percent change column</td></tr>
+    <tr><td>Priya</td><td>Day rows, Add time period column (Prior 7 days), dates aligned</td></tr>
+    <tr><td>Meera</td><td>Hour of Day and Weekday/Weekend</td></tr>
+    <tr><td>Ravi</td><td>Month in the rows, then a Line visualization</td></tr>
+  </table>
+
+  <h2 id="unlearn-from-aa"><span class="c-n">4</span>Unlearn from AA</h2>
+  <div class="c-unlearn">
+    <div class="c-h c-aa">AA habit</div><div class="c-h c-cja">CJA reality</div>
+    <div class="c-aa">Time-parting dimensions follow the report suite's time zone.</div>
+    <div class="c-cja">They follow each data view's time zone, so two data views on the same data can put an event in different hours.</div>
+    <div class="c-aa">Year-over-year is limited by the report suite's data retention.</div>
+    <div class="c-cja">It is limited by the connection's rolling data window: no data, no comparison.</div>
+  </div>
+  <div class="c-trap"><b class="c-lbl">Exam warning:</b> Compare time periods works from a <b>dimension row</b>, not from a metric, date range or time dimension row, and it adds <b>Percent change</b>. Rolling panel dates give a rolling comparison. Day lists dates; Day of Week groups them.</div>
+
+  <h2 id="exact-details"><span class="c-n">5</span>Exact details</h2>
+  <table class="c-t">
+    <tr><th>Item</th><th>Detail</th></tr>
+    <tr><td>Compare time periods</td><td>Row context menu; disabled on metric, date range and time dimension rows; adds a period column and Percent change (green positive, red negative)</td></tr>
+    <tr><td>Add time period column</td><td>Column context menu; inserted on top of the selected column; any number of columns</td></tr>
+    <tr><td>Options</td><td>Prior x weeks, months, quarters or years; These x ... last year; Custom date range to this date range</td></tr>
+    <tr><td>Custom number of days</td><td>Only Prior n days before this date range, and Custom date range</td></tr>
+    <tr><td>Align dates</td><td>Table setting; on by default in new projects; applies to the whole table; adds date labels</td></tr>
+    <tr><td>Time-parting dimensions</td><td>Hour of Day, AM/PM, Day of Week, Weekday/Weekend, Day of Month, Month of Year, Day of Year, Quarter of Year; data view time zone</td></tr>
+  </table>
+  
+
+  <h2 id="check-yourself"><span class="c-n">6</span>Check yourself</h2>
+  <p>Answer in your head first. Then open the answer.</p>
+  <details class="c-qa"><summary>1. Which context menu option adds a Percent change column?</summary>
+    <div class="c-ans"><b class="c-r">Compare time periods</b>, on a dimension row.</div></details>
+  <details class="c-qa"><summary>2. Compare time periods is grayed out. You right-clicked a Day row. Why?</summary>
+    <div class="c-ans"><b class="c-r">It is disabled on time dimension rows</b> (also on metric and date range rows).</div></details>
+  <details class="c-qa"><summary>3. Panel at Last 30 days. Is the comparison rolling or fixed?</summary>
+    <div class="c-ans"><b class="c-r">Rolling.</b> A custom date range would make it fixed.</div></details>
+  <details class="c-qa"><summary>4. A custom 10-day range. Which options does the comparison offer?</summary>
+    <div class="c-ans"><b class="c-r">Prior 10 days before this date range, and Custom date range.</b></div></details>
+  <details class="c-qa"><summary>5. Weekend versus weekday sales. Which dimension?</summary>
+    <div class="c-ans"><b class="c-r">Weekday/Weekend.</b></div></details>
+  <details class="c-qa"><summary>6. Which time zone do time-parting dimensions use?</summary>
+    <div class="c-ans"><b class="c-r">The data view's.</b></div></details>
+  <details class="c-qa"><summary>7. Two date columns start on different rows. Which setting lines them up?</summary>
+    <div class="c-ans"><b class="c-r">Align dates from each column to all start on the same row.</b></div></details>
+  <details class="c-qa"><summary>8. Three periods next to each other in one table. Which option, three times?</summary>
+    <div class="c-ans"><b class="c-r">Add time period column.</b></div></details>
+
+  <h2 id="takeaway"><span class="c-n">7</span>Takeaway</h2>
+  <div class="c-take"><b>Time dimensions</b> (Day, Week, Month, Quarter, Year, Hour, Minute) list periods in rows for trends; <b>time-parting dimensions</b> (Hour of Day, Day of Week, Weekday/Weekend and others) group events by a part of the timestamp, in the data view's time zone. <b>Compare time periods</b> on a dimension row adds a comparison column and <b>Percent change</b>; <b>Add time period column</b> adds any number of period columns. Rolling panel dates make rolling comparisons, custom dates fixed ones. <b>Align dates</b> keeps the same day on the same row.</div>

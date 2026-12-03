@@ -52,7 +52,7 @@
      `page-about` narrows that to About alone, because About is pinned to the
      light palette and the 404 is not. Two classes rather than one so the
      shared shell rules stay shared. */}}
-<body class="{{ if $bodyclass }}{{ $bodyclass }}{{ else if .IsHome }}page-home{{ else }}page-plain{{ if eq .Type "about" }} page-about{{ end }}{{ end }}{{ if eq .Type "lesson" }} has-rail{{ end }}{{ if $basics }} world-basics{{ end }}{{ if $book }} k-inbook{{ end }}{{ if and $cert (eq .Type "certlesson") }} k-spine{{ end }}{{ if $asks }} asks{{ end }}"{{ with .Params.pfpage }} data-pf-page="{{ . }}"{{ end }}>
+<body class="{{ if $bodyclass }}{{ $bodyclass }}{{ else if .IsHome }}page-home{{ else }}page-plain{{ if eq .Type "about" }} page-about{{ end }}{{ end }}{{ if eq .Type "lesson" }} has-rail{{ end }}{{ if $basics }} world-basics{{ end }}{{ if $book }} k-inbook{{ end }}{{ if and $cert (or (eq .Type "certlesson") (eq .Type "certref")) }} k-spine{{ end }}{{ if $asks }} asks{{ end }}"{{ with .Params.pfpage }} data-pf-page="{{ . }}"{{ end }}>
 {{ if $proc }}
   {{ $steps := (where (where .Site.RegularPages "Type" "step") "Section" .Section).ByWeight }}
   {{ $curnum := 0 }}{{ if eq .Type "step" }}{{ $curnum = .Params.stepnum }}{{ end }}

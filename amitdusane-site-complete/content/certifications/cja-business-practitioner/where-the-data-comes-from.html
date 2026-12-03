@@ -1,0 +1,172 @@
+---
+title: "Where the data comes from: sandboxes, connections, dataset types, identities"
+seotitle: "Where CJA Data Comes From: AD0-E608"
+slug: "where-the-data-comes-from"
+description: "Sandboxes, connections, dataset types and the Person ID, explained for analysts: what the connection decides before you ever open a Workspace project."
+published: 2026-12-03
+lastmod: 2026-12-03
+type: certlesson
+exam: "AD0-E608"
+lessonnum: "2.1"
+examsection: 2
+objective: 5
+weight: 9
+official:
+  - t: "Connections overview"
+    u: "https://experienceleague.adobe.com/en/docs/analytics-platform/using/cja-connections/overview"
+  - t: "Create a connection"
+    u: "https://experienceleague.adobe.com/en/docs/analytics-platform/using/cja-connections/create-connection"
+  - t: "Stitching overview"
+    u: "https://experienceleague.adobe.com/en/docs/analytics-platform/using/stitching/overview"
+---
+<h2 id="the-problem"><span class="c-n">1</span>The problem</h2>
+  <div class="c-story">
+    <p style="margin-top:0">Indigo Loom's administrator has built three connections and five data views. Every panel in Workspace starts with a data view drop-down, and the team keeps getting different answers to the same question.</p>
+  </div>
+  <div class="c-say"><span class="c-who">Priya, Marketing</span>"People says 12 lakh. We have 3 lakh customers. Which is right?"</div>
+  <div class="c-say"><span class="c-who">Dan, Finance</span>"I want store purchases next to online orders, per customer."</div>
+  <div class="c-say"><span class="c-who">Meera, Mobile app</span>"Everything an app user does before logging in looks like a stranger."</div>
+  <div class="c-say"><span class="c-who">Ravi, BI</span>"I need the last 12 months compared with the year before, and one data view only goes back 13 months."</div>
+  <p>You do not build connections as a business practitioner. But the exam objective asks you to <b>choose the data view</b> by its data sources, identities and date ranges, and those are decided in the connection underneath it.</p>
+
+  <h2 id="the-idea"><span class="c-n">2</span>The idea</h2>
+  <p>Remember this sentence: <b>the connection decides which data exists and who a "person" is; the data view decides how you see it.</b></p>
+  <figure class="c-viz"><div class="c-hv"><div class="c-chain" style="justify-content:center;flex-wrap:wrap"><div class="c-c" style="--tc:var(--muted);--ts:var(--card)"><b>Sandbox</b>Experience Platform, for example Prod</div><span class="c-ar">→</span><div class="c-c" style="--tc:var(--c2);--ts:var(--card)"><b>Datasets</b>web, app, store POS, call center, CRM, product catalog</div><span class="c-ar">→</span><div class="c-c" style="--tc:var(--c1);--ts:var(--c1s)"><b>Connection</b>which datasets, which Person ID, how many months</div><span class="c-ar">→</span><div class="c-c" style="--tc:var(--ok);--ts:var(--card)"><b>Data view</b>which components, sessions, time zone</div><span class="c-ar">→</span><div class="c-c" style="--tc:#2680eb;--ts:var(--card)"><b>Workspace panel</b>what you report on</div></div><p class="c-note">Administrators build connections and data views. As a business practitioner you pick the data view in each panel, so you need to know what sits behind it.</p></div><figcaption>Where the data in a Workspace panel comes from.</figcaption></figure>
+  <div class="c-rule"><b class="c-lbl">Fact 1:</b> a <b>connection</b> combines Experience Platform datasets from one <b>sandbox</b>. Product administrators create it.</div>
+  <div class="c-rule"><b class="c-lbl">Fact 2:</b> four dataset types: <b>Event</b>, <b>Profile</b>, <b>Lookup</b> and <b>Summary</b>. A connection needs at least one event or summary dataset.</div>
+  <div class="c-rule"><b class="c-lbl">Fact 3:</b> event and profile datasets have a <b>Person ID</b> (lookups have a key, summaries neither). Datasets with the same Person ID line up as the same people; People counts distinct Person IDs.</div>
+
+  <h2 id="step-by-step"><span class="c-n">3</span>Step by step</h2>
+  <div class="c-step">
+    <div class="c-sh"><b class="c-k">1</b><h3>Start from the sandbox</h3></div>
+    <span class="c-where">Experience Platform; chosen in the connection's Data settings</span>
+    <p>Experience Platform splits one instance into <b>sandboxes</b>, separate virtual environments. Adobe calls them "data silos" that contain datasets, and they control access to those datasets. Indigo Loom has a production sandbox and a development sandbox for tests.</p>
+    <p>A connection uses the datasets of the sandbox chosen in it. So a data view built on a development connection shows test data, however good its name sounds.</p>
+  </div>
+
+  <div class="c-step">
+    <div class="c-sh"><b class="c-k">2</b><h3>Know what a connection holds</h3></div>
+    <span class="c-where">Data management &gt; Connections (administrators)</span>
+    <figure class="c-shotfig c-full" data-full="/img/cert/cja-create-conn1.webp" data-w="3252" data-h="1730" data-boxes="[[3,9.4,44,26],[52.8,16.6,18,8],[71.4,16.6,23,8],[3,44.4,93,5],[32.4,69.4,34,11]]" data-title="A new connection"><button type="button" class="c-shotbtn" aria-label="Open full screen: A new connection"><span class="c-frame" style="aspect-ratio:1.8798"><img loading="lazy" src="/img/cert/cja-create-conn1.webp" width="3252" height="1730" alt="A new connection"><span class="c-bx c-glow" style="left:3%;top:9.4%;width:44%;height:26%"></span><span class="c-bx c-glow" style="left:52.800000000000004%;top:16.6%;width:18%;height:8%"></span><span class="c-bx c-glow" style="left:71.4%;top:16.6%;width:23%;height:8%"></span><span class="c-bx c-glow" style="left:3%;top:44.4%;width:93%;height:5%"></span><span class="c-bx c-glow" style="left:32.4%;top:69.4%;width:34%;height:11%"></span></span></button><figcaption><b>Look at:</b> Connection settings: name, tags, description. Data settings: Enable rolling data window with Select number of months, and the Sandbox. The datasets table has columns for Dataset type and Person ID. This older screenshot says you must have at least one event dataset; today's page says event or summary.<span class="c-src">Adobe screenshot: Connections, create a connection. Adobe Experience League documentation, MIT License, &copy; Adobe.</span></figcaption></figure>
+    <ul>
+      <li><b>Datasets</b>: you can combine many Experience Platform datasets in one connection: web, app, store, call center, CRM.</li>
+      <li><b>Sandbox</b>: where the datasets come from.</li>
+      <li><b>Rolling data window</b>: optional. Keeps a set number of months (1, 3, 6 and so on) counted on event timestamps; profile and lookup data is kept for the same period. Unchecked, Experience Platform's own retention decides.</li>
+      <li>For each dataset: its <b>type</b>; its <b>Person ID</b> (event and profile) or key (lookup); a timestamp for event data; import and backfill settings.</li>
+    </ul>
+    <p>Access to connections is kept to a core group, because connection settings affect the data volume in the contract.</p>
+  </div>
+
+  <div class="c-step">
+    <div class="c-sh"><b class="c-k">3</b><h3>Tell the four dataset types apart</h3></div>
+    <span class="c-where">Set automatically from the dataset's schema</span>
+    <figure class="c-viz"><div class="c-hv"><div class="c-cards" style="--n:2"><div class="c-card c-ok"><div class="c-k">Event dataset</div><p style="margin:4px 0">Things that happened, each with a timestamp: web and app interactions, store purchases, calls, ad impressions.</p><p style="margin:4px 0"><b>Has a Person ID</b></p><p style="margin:4px 0;font-size:13px;color:var(--muted)">Indigo Loom: Web and app data, POS, call center</p></div><div class="c-card"><div class="c-k">Profile dataset</div><p style="margin:4px 0">Facts about a person, no timestamp: CRM attributes such as loyalty tier or city.</p><p style="margin:4px 0"><b>Has a Person ID (must match the event data to join)</b></p><p style="margin:4px 0;font-size:13px;color:var(--muted)">Indigo Loom: Indigo Loom CRM</p></div><div class="c-card"><div class="c-k">Lookup dataset</div><p style="margin:4px 0">Extra fields for a key value, no timestamp: product names for SKUs. Lookups can look up other lookups, up to 3 levels.</p><p style="margin:4px 0"><b>Has a key, not a Person ID</b></p><p style="margin:4px 0;font-size:13px;color:var(--muted)">Indigo Loom: Product catalog</p></div><div class="c-card"><div class="c-k">Summary dataset</div><p style="margin:4px 0">Already aggregated numbers by hour or day, not tied to a person: campaign spend, impressions.</p><p style="margin:4px 0"><b>No Person ID</b></p><p style="margin:4px 0;font-size:13px;color:var(--muted)">Indigo Loom: Ad spend per campaign per day</p></div></div><p class="c-note">A connection needs at least one event or summary dataset.</p></div><figcaption>The four dataset types. Customer Journey Analytics sets the type from the dataset's schema.</figcaption></figure>
+    <ul>
+      <li><b>Event</b>: time-series schemas such as XDM Experience Event. Any identity in the schema can be the Person ID.</li>
+      <li><b>Profile</b>: the XDM Individual Profile class. Joins to event data only through the same Person ID.</li>
+      <li><b>Lookup</b>: record schemas other than Individual Profile. Matched on a key, such as a SKU. Up to three levels of lookups.</li>
+      <li><b>Summary</b>: the XDM Summary Metrics class, hourly or daily granularity, no Person ID.</li>
+    </ul>
+    <p>For Dan: store purchases are an <b>event</b> dataset (each sale has a time). Loyalty tier from the CRM is a <b>profile</b> dataset. Product names come from a <b>lookup</b> dataset on SKU. Ad spend per campaign per day is <b>summary</b> data.</p>
+    <div class="c-was"><span class="c-wl">June 2023 documentation</span>There were <b>three</b> dataset types, Event, Profile and Lookup; Summary did not exist. Lookups went up to <b>two</b> levels, and a connection needed at least one <b>event</b> dataset.</div>
+  </div>
+
+  <div class="c-step">
+    <div class="c-sh"><b class="c-k">4</b><h3>Check the Person ID</h3></div>
+    <span class="c-where">Dataset settings in the connection: Person ID</span>
+    <figure class="c-shotfig c-full" data-full="/img/cert/cja-event-dataset-settings-b2c.webp" data-w="2340" data-h="1552" data-boxes="[[1.4,14,33.4,8.4],[1.4,23,33.4,11.6],[1.4,35.6,20,4.6],[1.4,41,33.4,16],[1.4,58.6,33.4,30]]" data-title="Settings of an event dataset"><button type="button" class="c-shotbtn" aria-label="Open full screen: Settings of an event dataset"><span class="c-frame" style="aspect-ratio:1.5077"><img loading="lazy" src="/img/cert/cja-event-dataset-settings-b2c.webp" width="2340" height="1552" alt="Settings of an event dataset"><span class="c-bx c-glow" style="left:1.4%;top:14.000000000000002%;width:33.4%;height:8.4%"></span><span class="c-bx c-glow" style="left:1.4%;top:23%;width:33.4%;height:11.6%"></span><span class="c-bx c-glow" style="left:1.4%;top:35.6%;width:20%;height:4.6%"></span><span class="c-bx c-glow" style="left:1.4%;top:41%;width:33.4%;height:16%"></span><span class="c-bx c-glow" style="left:1.4%;top:58.599999999999994%;width:33.4%;height:30%"></span></span></button><figcaption><b>Look at:</b> Person ID (required), here Identity Map with Use primary identity namespace. Enable identity stitching. Timestamp and Data source type (required). Import all new data, and Backfill all existing data.<span class="c-src">Adobe screenshot: Connections, dataset settings. Adobe Experience League documentation, MIT License, &copy; Adobe.</span></figcaption></figure>
+    <p>The <b>Person ID</b> is picked per dataset from the identities defined in its schema: a cookie or ECID, a CRM ID, a loyalty ID, an email address. It decides two things:</p>
+    <ul>
+      <li>What <b>People</b> counts: the distinct Person IDs.</li>
+      <li>Which datasets <b>line up</b>: to merge datasets, they must use the same Person ID. With different IDs, the reporting reflects that, and one customer shows up as several people.</li>
+    </ul>
+    <figure class="c-viz"><div class="c-hv"><table class="c-mt"><tr><th>Person ID in the connection</th><th>"People" then means</th><th>Good for</th></tr><tr><td><b>ECID (device or browser ID)</b></td><td>Devices and browsers</td><td>Anonymous behavior; one person with a phone and a laptop counts twice</td></tr><tr><td><b>Loyalty or CRM ID</b></td><td>Known customers</td><td>Joining web, app, store and call center data for logged-in customers</td></tr><tr><td><b>Personal email (hashed)</b></td><td>Consumers</td><td>Consumer (D2C) analysis</td></tr><tr><td><b>Work email (hashed)</b></td><td>Business contacts</td><td>Business (B2B) analysis</td></tr></table><p class="c-note">Datasets join on the Person ID. If the web dataset uses ECID and the store dataset uses Loyalty ID, the same customer is two different people.</p></div><figcaption>The Person ID decides what a "person" is, and so what People counts and which datasets line up. The right-hand columns are reasoning from each identity, not an Adobe list.</figcaption></figure>
+    <p>The table above is reasoning from what each identity means, not an Adobe list. For business accounts, Adobe also offers account-based connections in the B2B Edition.</p>
+    <p>That answers Priya: the panel used a data view whose web data is keyed on ECID, so People counts devices and browsers. A data view on a connection keyed on the loyalty ID counts customers. And Dan's per-customer view needs a connection where the online and store datasets share the loyalty ID.</p>
+    <details class="c-predict">
+      <summary>Indigo Loom sells to consumers and, since 2026, to hotels. You need the effect of a social campaign on consumer sales. Three data views sit on connections keyed on social handle, work email and personal email. Which one?</summary>
+      <div class="c-ans">The one keyed on <b>personal email</b>: consumers buy as themselves. Work email identifies business buyers; a social handle does not appear on orders. This is reasoning from the identities, the kind of question the exam asks, not an Adobe rule.</div>
+      <span class="c-reveal">Think first, then click.</span>
+    </details>
+  </div>
+
+  <div class="c-step">
+    <div class="c-sh"><b class="c-k">5</b><h3>Understand stitching</h3></div>
+    <span class="c-where">Dataset settings: Enable identity stitching (administrators, package dependent)</span>
+    <figure class="c-viz"><div class="c-hv"><table class="c-mt"><tr><th style="text-transform:none;font-size:11px">Time</th><th style="text-transform:none;font-size:11px">Channel</th><th style="text-transform:none;font-size:11px">IDs on the row</th><th style="text-transform:none;font-size:11px">Person, no stitching</th><th style="text-transform:none;font-size:11px">Person, stitched</th></tr><tr><td>09:58</td><td>Web</td><td>ecid-77</td><td style="white-space:nowrap">ecid-77</td><td style="white-space:nowrap;background:var(--oksoft)"><b>LY-1042</b></td></tr><tr><td>10:02</td><td>Web</td><td>ecid-77</td><td style="white-space:nowrap">ecid-77</td><td style="white-space:nowrap;background:var(--oksoft)"><b>LY-1042</b></td></tr><tr><td>10:05</td><td>Web, login</td><td>ecid-77 and LY-1042</td><td style="white-space:nowrap">ecid-77</td><td style="white-space:nowrap;background:var(--oksoft)"><b>LY-1042</b></td></tr><tr><td>10:40</td><td>Call</td><td>LY-1042</td><td style="white-space:nowrap">LY-1042</td><td style="white-space:nowrap;background:var(--oksoft)"><b>LY-1042</b></td></tr></table><p class="c-note">The web dataset's Person ID is ECID; the call center dataset's is the loyalty ID. Stitching rekeys rows <b>inside the web dataset</b>, so all its rows get LY-1042. Then the web and call rows share one Person ID and line up as one person.</p></div><figcaption>Neha browses as ecid-77, logs in, then calls. Without stitching she is two people: ecid-77 on the web, LY-1042 on the phone.</figcaption></figure>
+    <p>Web and app data often has a person ID only after login. <b>Identity stitching</b> rekeys the rows of one event dataset so that the person ID is on as many rows as possible, including the anonymous rows before the login. That is Meera's problem solved.</p>
+    <ul>
+      <li><b>Field-based stitching</b> (Select package or higher) uses a persistent ID and a person ID field in the dataset.</li>
+      <li><b>Graph-based stitching</b> (Prime or higher) uses the Experience Platform identity graph.</li>
+      <li>Only <b>event</b> datasets can be stitched. Stitching is case-sensitive: Bob and BOB are two people.</li>
+      <li>Stitching works inside <b>one</b> dataset. Datasets are merged by the connection, through the same Person ID.</li>
+    </ul>
+    <p>Why it matters for you: in a stitched data view, the campaign that brought Neha to the site at 09:58 can get credit for the call that followed, because all four rows belong to one person.</p>
+    <div class="c-was"><span class="c-wl">June 2023 documentation</span>Stitching was requested from Adobe Customer Support and worked on a <b>persistent ID</b> (on every row) and a <b>transient ID</b> (on some rows, after login). The older name of the feature, <b>Cross-Channel Analytics</b>, still had its own page, by then hidden from the menu.</div>
+  </div>
+
+  <div class="c-step">
+    <div class="c-sh"><b class="c-k">6</b><h3>Check how far back the data goes</h3></div>
+    <span class="c-where">Connection: Enable rolling data window, Select number of months</span>
+    <figure class="c-viz"><div class="c-hv"><div class="c-cap2">Kept data, counted back from today. Ravi wants the last 12 months, each compared with the same month a year earlier.</div><div style="display:grid;grid-template-columns:minmax(90px,150px) minmax(0,1fr);gap:8px;align-items:center;margin:6px 0;font-size:13px"><b>13-month window</b><div style="height:22px;background:var(--soft);border:1px solid var(--line);border-radius:6px;position:relative"><span style="position:absolute;right:0;top:2px;bottom:2px;width:36.11111111111111%;background:var(--bad);border-radius:4px;opacity:.85"></span></div></div><div style="display:grid;grid-template-columns:minmax(90px,150px) minmax(0,1fr);gap:8px;align-items:center;margin:6px 0;font-size:13px"><b>24-month window</b><div style="height:22px;background:var(--soft);border:1px solid var(--line);border-radius:6px;position:relative"><span style="position:absolute;right:0;top:2px;bottom:2px;width:66.66666666666666%;background:var(--ok);border-radius:4px;opacity:.85"></span></div></div><div style="display:grid;grid-template-columns:minmax(90px,150px) minmax(0,1fr);gap:8px;align-items:center;margin:6px 0;font-size:13px"><b>36-month window</b><div style="height:22px;background:var(--soft);border:1px solid var(--line);border-radius:6px;position:relative"><span style="position:absolute;right:0;top:2px;bottom:2px;width:100%;background:var(--c1);border-radius:4px;opacity:.85"></span></div></div><p class="c-note">A year-over-year view of 12 months needs 24 months of data. A 13-month window shows only one month of the previous year. Extra months leave room for longer comparisons.</p></div><figcaption>The connection's rolling data window decides how far back any data view on it can report.</figcaption></figure>
+    <p>Every data view on a connection can only report on the months the connection keeps. Ravi's 12 months compared with the previous 12 need <b>24 months</b>. The 13-month data view cannot do it, whatever date range he picks.</p>
+  </div>
+
+  <h3>The result</h3>
+  <table class="c-t">
+    <tr><th>Who</th><th>What decides the answer</th></tr>
+    <tr><td>Priya</td><td>Person ID: ECID counts devices; the loyalty ID counts customers</td></tr>
+    <tr><td>Dan</td><td>A connection with web and store event datasets on the same Person ID, plus CRM profile data</td></tr>
+    <tr><td>Meera</td><td>A data view on a stitched app dataset</td></tr>
+    <tr><td>Ravi</td><td>A connection that keeps at least 24 months</td></tr>
+  </table>
+
+  <h2 id="unlearn-from-aa"><span class="c-n">4</span>Unlearn from AA</h2>
+  <div class="c-unlearn">
+    <div class="c-h c-aa">AA habit</div><div class="c-h c-cja">CJA reality</div>
+    <div class="c-aa">A report suite holds one site's or app's hits.</div>
+    <div class="c-cja">A connection combines any Experience Platform datasets from one sandbox: online, offline, CRM, lookups, summaries.</div>
+    <div class="c-aa">Unique Visitors are cookies or device IDs.</div>
+    <div class="c-cja">People counts the Person ID chosen in the connection: devices, customers or business contacts.</div>
+    <div class="c-aa">Classifications add product names.</div>
+    <div class="c-cja">Lookup datasets add fields on a key, up to three levels deep.</div>
+  </div>
+  <div class="c-trap"><b class="c-lbl">Exam warning:</b> datasets merge only on the <b>same Person ID</b>. Stitching rekeys rows <b>within one event dataset</b> at a time; several datasets can each be stitched (5, 15 or 50, by package), but stitching does not merge datasets. Lookup datasets have a key, not a Person ID; summary datasets have neither. A data view cannot report further back than its connection keeps data.</div>
+
+  <h2 id="exact-details"><span class="c-n">5</span>Exact details</h2>
+  <table class="c-t">
+    <tr><th>Item</th><th>Detail</th></tr>
+    <tr><td>Who creates connections</td><td>Product administrators (Experience Platform permissions also needed)</td></tr>
+    <tr><td>Sandbox</td><td>Separate virtual environment in Experience Platform; "data silos" that control access to datasets</td></tr>
+    <tr><td>Minimum datasets</td><td>At least one event or summary dataset</td></tr>
+    <tr><td>Event</td><td>Time Series schema (for example XDM Experience Event); timestamp; Person ID</td></tr>
+    <tr><td>Profile</td><td>XDM Individual Profile; Person ID; no timestamp</td></tr>
+    <tr><td>Lookup</td><td>Record schema (not Individual Profile); key; up to 3 levels</td></tr>
+    <tr><td>Summary</td><td>XDM Summary Metrics; hourly or daily; no Person ID</td></tr>
+    <tr><td>Rolling data window</td><td>Months kept, on event timestamps; profile and lookup data follow; unchecked: Experience Platform retention</td></tr>
+    <tr><td>Stitching</td><td>Field-based (Select+), graph-based (Prime+); event datasets only; one dataset; case-sensitive</td></tr>
+    <tr><td>Stitching backfill</td><td>13 months (Select, Prime), 25 months (Ultimate)</td></tr>
+  </table>
+  
+
+  <h2 id="check-yourself"><span class="c-n">6</span>Check yourself</h2>
+  <p>Answer in your head first. Then open the answer.</p>
+  <details class="c-qa"><summary>1. Web data is keyed on ECID, store data on the loyalty ID. Will one customer appear as one person?</summary>
+    <div class="c-ans"><b class="c-r">No.</b> Datasets merge only on the same Person ID.</div></details>
+  <details class="c-qa"><summary>2. Which dataset type holds product names for SKUs in the event data?</summary>
+    <div class="c-ans"><b class="c-r">Lookup</b>, matched on the SKU key.</div></details>
+  <details class="c-qa"><summary>3. Which dataset type has no Person ID and is aggregated by hour or day?</summary>
+    <div class="c-ans"><b class="c-r">Summary.</b></div></details>
+  <details class="c-qa"><summary>4. CRM attributes such as loyalty tier, with no timestamp. Which type?</summary>
+    <div class="c-ans"><b class="c-r">Profile.</b></div></details>
+  <details class="c-qa"><summary>5. What does stitching do?</summary>
+    <div class="c-ans"><b class="c-r">It rekeys the rows of one event dataset</b> so the person ID is on as many rows as possible, including anonymous rows before login.</div></details>
+  <details class="c-qa"><summary>6. A dashboard needs year-over-year for the last 12 months. Three data views sit on connections that keep 13, 18 and 36 months. Which works?</summary>
+    <div class="c-ans"><b class="c-r">36 months.</b> 12 months plus the 12 before needs at least 24.</div></details>
+  <details class="c-qa"><summary>7. A data view looks right but shows test orders. What should you check?</summary>
+    <div class="c-ans"><b class="c-r">The sandbox of its connection</b> (a development sandbox holds test data).</div></details>
+  <details class="c-qa"><summary>8. Analyzing B2B buyers: Person ID personal email or work email?</summary>
+    <div class="c-ans"><b class="c-r">Work email</b>, by the same reasoning. Adobe's B2B Edition goes further, with account-based connections.</div></details>
+
+  <h2 id="takeaway"><span class="c-n">7</span>Takeaway</h2>
+  <div class="c-take">A <b>connection</b> combines datasets from one <b>sandbox</b>: <b>Event</b> (timestamp, Person ID), <b>Profile</b> (Person ID, no timestamp), <b>Lookup</b> (key, up to 3 levels) and <b>Summary</b> (aggregated, no Person ID). The <b>Person ID</b> decides what People counts and which datasets join: only the same Person ID merges. <b>Stitching</b> rekeys one event dataset so anonymous rows get the person ID. The <b>rolling data window</b> decides how many months exist. Choose a data view whose connection has the sources, the identity and the months your question needs.</div>

@@ -48,5 +48,18 @@
       </ol>
     </div>
     {{- end }}
+    {{- /* The reference pages that close the book: Glossary, Numbers to know,
+         Commonly confused, Exam day. A flat list, always open, because four
+         rows need no toggle. */ -}}
+    {{- with (where $exam.RegularPages "Type" "certref").ByWeight }}
+    <div class="k-rail-sec k-rail-ref">
+      <p class="k-rail-refh">Reference</p>
+      <ol class="k-rail-list open">
+        {{- range . }}
+        <li><a href="{{ .RelPermalink }}"{{ if eq .RelPermalink $cur }} class="active" aria-current="page"{{ end }}><span>{{ .Title }}</span></a></li>
+        {{- end }}
+      </ol>
+    </div>
+    {{- end }}
   </div>
 </nav>

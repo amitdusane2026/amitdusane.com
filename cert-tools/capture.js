@@ -184,7 +184,8 @@ function clean(body, notes) {
   });
   // 3. official pages: lift the links out of "Official pages ..." paragraphs
   const official = [];
-  body = body.replace(/<p>\s*Official pages[\s\S]*?<\/p>/g, p => {
+  // "Official page" as well: a lesson with one link says it in the singular (E608 3.4).
+  body = body.replace(/<p>\s*Official pages?\b[\s\S]*?<\/p>/g, p => {
     for (const m of p.matchAll(/<a href="([^"]+)"[^>]*>([\s\S]*?)<\/a>/g)) official.push({ t: m[2].replace(/<[^>]+>/g, '').trim(), u: m[1] });
     return '';
   });

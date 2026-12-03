@@ -1,0 +1,192 @@
+---
+title: "Sequential segments"
+seotitle: "Sequential Segments in CJA: AD0-E608"
+slug: "sequential-segments"
+description: "How Then turns a segment into a sequence, what After and Within control, and how Include Everyone, Only Before and Only After change the result."
+published: 2026-12-03
+lastmod: 2026-12-03
+type: certlesson
+exam: "AD0-E608"
+lessonnum: "1.4"
+examsection: 1
+objective: 2
+weight: 4
+official:
+  - t: "Sequential segments"
+    u: "https://experienceleague.adobe.com/en/docs/analytics-platform/using/cja-components/segments/seg-sequential-build"
+  - t: "Segmentation overview"
+    u: "https://experienceleague.adobe.com/en/docs/analytics-platform/using/cja-components/segments/seg-overview"
+---
+<h2 id="the-problem"><span class="c-n">1</span>The problem</h2>
+  <div class="c-story">
+    <p style="margin-top:0">An ordinary segment answers "who did this". This week's questions are about "who did this, <b>and then</b> that", and the order matters.</p>
+  </div>
+  <div class="c-say"><span class="c-who">Priya, Marketing</span>"How much did people spend after they saw the monsoon banner? Only what came after the banner, please, not their earlier orders."</div>
+  <div class="c-say"><span class="c-who">Dan, Finance</span>"Who added a rug to the web cart and then bought it in a store within 7 days?"</div>
+  <div class="c-say"><span class="c-who">Meera, Mobile app</span>"In the app, who went from a product screen straight to the cart, in the same session?"</div>
+  <div class="c-say"><span class="c-who">Ravi, BI</span>"And who ordered without ever passing through the home page first?"</div>
+  <p>A normal segment joins rules with And, which ignores order: "viewed the banner And ordered" includes people who ordered first and saw the banner later. These four questions need <b>order</b>, sometimes a <b>time limit</b>, sometimes a <b>place</b> (the same session), and sometimes a cut of the data <b>before or after</b> the sequence. All of that lives in one operator and the options around it.</p>
+
+  <h2 id="the-idea"><span class="c-n">2</span>The idea</h2>
+  <p>Remember this sentence: <b>Then turns a segment into a sequence. The container decides where the sequence must happen, After and Within decide how far apart the steps may be, and Include Everyone, Only Before or Only After decides which data the report keeps.</b></p>
+  <figure class="c-viz"><div class="c-hv"><div class="c-cap2">Segment: Include <b>Person</b>, Product Category equals Rugs on a page view <b>Then</b> an order containing a rug.</div><div style="display:grid;grid-template-columns:minmax(0,1fr) 92px;gap:8px;align-items:center;margin:6px 0"><div class="c-chain"><div class="c-c" style="--tc:var(--c1);--ts:var(--card)"><b>Rugs page</b>Mon 10:04 · web</div><span class="c-ar">&#8594;</span><div class="c-c" style="--tc:var(--line);--ts:var(--card)"><b>Cart</b>Mon 10:06 · web</div><span class="c-ar">&#8594;</span><div class="c-c" style="--tc:var(--c2);--ts:var(--card)"><b>Order: rug</b>Mon 10:11 · web</div></div><div class="c-win" style="">Matches<small>same session</small></div></div><div style="display:grid;grid-template-columns:minmax(0,1fr) 92px;gap:8px;align-items:center;margin:6px 0"><div class="c-chain"><div class="c-c" style="--tc:var(--c1);--ts:var(--card)"><b>Rugs page</b>Mon 10:04 · web</div><span class="c-ar">&#8594;</span><div class="c-c" style="--tc:var(--line);--ts:var(--card)"><b>Home page</b>Wed 19:30 · app</div><span class="c-ar">&#8594;</span><div class="c-c" style="--tc:var(--c2);--ts:var(--card)"><b>Store order: rug</b>Sat 11:15 · store</div></div><div class="c-win" style="">Matches<small>other events in between, other sessions, other channel</small></div></div><div style="display:grid;grid-template-columns:minmax(0,1fr) 92px;gap:8px;align-items:center;margin:6px 0"><div class="c-chain"><div class="c-c" style="--tc:var(--c2);--ts:var(--card)"><b>Store order: rug</b>Sat 11:15 · store</div><span class="c-ar">&#8594;</span><div class="c-c" style="--tc:var(--c1);--ts:var(--card)"><b>Rugs page</b>Sun 09:40 · web</div></div><div class="c-cell c-out" style="text-decoration:none">No match<small>wrong order</small></div></div></div><figcaption>Then only cares about order. With a Person scope and no limits, any events can sit between the checkpoints, across sessions and datasets. Matching across datasets (web, then store) is a cross-channel sequence, which needs the Select package or higher.</figcaption></figure>
+  <div class="c-rule"><b class="c-lbl">Fact 1:</b> a regular segment becomes sequential as soon as you choose <b>Then</b> between two rules or containers, at the top level or inside any container.</div>
+  <div class="c-rule"><b class="c-lbl">Fact 2:</b> with a Person scope and no constraints, <b>anything can happen between the checkpoints</b>: other events, other sessions, days or months.</div>
+  <div class="c-rule"><b class="c-lbl">Fact 3:</b> a sequence across channels (web, then store) is a <b>cross-channel sequential segment</b> and needs the <b>Select</b> package or higher.</div>
+
+  <h2 id="step-by-step"><span class="c-n">3</span>Step by step</h2>
+  <div class="c-step">
+    <div class="c-sh"><b class="c-k">1</b><h3>Add the checkpoints and choose Then</h3></div>
+    <span class="c-where">Segment builder: the logic menu between two rules or containers</span>
+    <p>Build the steps like any rules, then open the logic menu between them and pick <b>Then</b>. The menu now shows a clock icon: that is where time and count limits go (steps 3 and 4).</p>
+    <figure class="c-shotfig c-full" data-full="/img/cert/cja-then-within-operators.webp" data-w="1000" data-h="82" data-boxes="[[13,6,35,70],[60,6,37.5,70]]" data-title="Then with After and Within"><button type="button" class="c-shotbtn" aria-label="Open full screen: Then with After and Within"><span class="c-frame" style="aspect-ratio:12.1951"><img loading="lazy" src="/img/cert/cja-then-within-operators.webp" width="1000" height="82" alt="Then with After and Within"><span class="c-bx c-glow" style="left:13%;top:6%;width:35%;height:70%"></span><span class="c-bx c-glow" style="left:60%;top:6%;width:37.5%;height:70%"></span></span></button><figcaption><b>Look at:</b> The Then operator with two constraints: After 1 Week(s) but Within 3 Week(s). The next checkpoint must happen between one and three weeks after the previous one.<span class="c-src">Adobe screenshot: Segment builder. Adobe Experience League documentation, MIT License, &copy; Adobe.</span></figcaption></figure>
+    <p>Each step of a sequence is called a <b>checkpoint</b>. A checkpoint can be one rule or a whole container of rules. Dan's sequence has two: a web cart addition of a rug, then a store order of a rug.</p>
+  </div>
+
+  <div class="c-step">
+    <div class="c-sh"><b class="c-k">2</b><h3>Decide where the sequence must happen</h3></div>
+    <span class="c-where">The top-level scope, and the containers around the checkpoints</span>
+    <figure class="c-viz"><div class="c-hv"><div class="c-cards" style="--n:3"><div class="c-card c-bar2" style="--tc:var(--c1)"><div class="c-k">Sequence anywhere in the person's history</div><p><code>Include Person: A Then B</code></p><p style="font-size:13px">A and B can be in the same session or months apart. Adobe's "simple sequence".</p></div><div class="c-card c-bar2" style="--tc:var(--c4)"><div class="c-k">Whole sequence inside one session</div><p><code>Include Session: A Then B (or one Session container around both)</code></p><p style="font-size:13px">Both checkpoints must happen in the same session.</p></div><div class="c-card c-bar2" style="--tc:var(--c2)"><div class="c-k">Each step in its own session</div><p><code>Include Person: [Session: A] Then [Session: B]</code></p><p style="font-size:13px">Adobe's "sequence across sessions": a Session container per checkpoint separates the sessions.</p></div></div></div><figcaption>The container around the checkpoints decides where the sequence has to happen.</figcaption></figure>
+    <ul>
+      <li>Dan does not care about sessions: <b>Include Person</b>, cart Then store order.</li>
+      <li>Meera says "in the same session": the sequence goes inside one session, so the scope is <b>Session</b> (or one Session container wraps both checkpoints).</li>
+      <li>"Saw the banner in one visit and came back in a later visit to order" needs <b>a Session container per checkpoint</b>, so the two steps fall in different sessions.</li>
+    </ul>
+    <p>Adobe's examples combine these freely: a <b>mixed-level sequence</b> (two pages across any sessions, then a third page in a separate session) and a <b>nested sequence</b> (sessions in which Home Then a category page happens, followed by other sessions with two more pages).</p>
+    <details class="c-predict">
+      <summary>Include Person: Product screen Then Cart, with no constraints. A person viewed a product on Monday and added to the cart on Friday. Does Meera's segment, as written, include them?</summary>
+      <div class="c-ans">Yes. A Person scope accepts any gap. To keep only same-session paths, put the sequence in a <b>Session</b> scope; to require the very next screen, add a constraint such as <b>Within 1</b> screen (step 4).</div>
+      <span class="c-reveal">Think first, then click.</span>
+    </details>
+  </div>
+
+  <div class="c-step">
+    <div class="c-sh"><b class="c-k">3</b><h3>Limit the time between checkpoints</h3></div>
+    <span class="c-where">The clock icon next to Then &gt; Within or After</span>
+    <figure class="c-viz"><div class="c-hv"><div class="c-cap2">Checkpoint A happens at the left edge of each bar. The colored part is when checkpoint B must happen.</div><div style="display:grid;grid-template-columns:minmax(80px,150px) minmax(0,1fr);gap:8px;align-items:center;margin:6px 0;font-size:13px"><b>Then (no limit)</b><div style="position:relative;height:26px;background:var(--soft);border-radius:6px;border:1px solid var(--line)"><span style="position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--c1)"></span><span style="position:absolute;left:0%;width:100%;top:3px;bottom:3px;background:var(--muted);border-radius:4px;opacity:.85"></span><span style="position:absolute;left:1%;top:4px;font-size:11px;color:#fff;font-weight:700;white-space:nowrap">any time later</span></div></div><div style="display:grid;grid-template-columns:minmax(80px,150px) minmax(0,1fr);gap:8px;align-items:center;margin:6px 0;font-size:13px"><b>Within 1 week</b><div style="position:relative;height:26px;background:var(--soft);border-radius:6px;border:1px solid var(--line)"><span style="position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--c1)"></span><span style="position:absolute;left:0%;width:25%;top:3px;bottom:3px;background:var(--c4);border-radius:4px;opacity:.85"></span><span style="position:absolute;left:1%;top:4px;font-size:11px;color:#fff;font-weight:700;white-space:nowrap">up to 1 week</span></div></div><div style="display:grid;grid-template-columns:minmax(80px,150px) minmax(0,1fr);gap:8px;align-items:center;margin:6px 0;font-size:13px"><b>After 2 weeks</b><div style="position:relative;height:26px;background:var(--soft);border-radius:6px;border:1px solid var(--line)"><span style="position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--c1)"></span><span style="position:absolute;left:50%;width:50%;top:3px;bottom:3px;background:var(--c2);border-radius:4px;opacity:.85"></span><span style="position:absolute;right:5px;top:4px;font-size:11px;color:#fff;font-weight:700;white-space:nowrap">not before 2 weeks</span></div></div><div style="display:grid;grid-template-columns:minmax(80px,150px) minmax(0,1fr);gap:8px;align-items:center;margin:6px 0;font-size:13px"><b>After 2 weeks, within 1 month</b><div style="position:relative;height:26px;background:var(--soft);border-radius:6px;border:1px solid var(--line)"><span style="position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--c1)"></span><span style="position:absolute;left:50%;width:50%;top:3px;bottom:3px;background:var(--c1);border-radius:4px;opacity:.85"></span><span style="position:absolute;right:5px;top:4px;font-size:11px;color:#fff;font-weight:700;white-space:nowrap">2 weeks to 1 month</span></div></div><p style="font-size:12px;color:var(--muted);margin:4px 0 0 158px">Bar = about 1 month</p><div class="c-cards" style="--n:3;margin-top:10px"><div class="c-card"><div class="c-k">After</div><p>A <b>minimum</b> gap between the two checkpoints.</p></div><div class="c-card"><div class="c-k">Within</div><p>A <b>maximum</b> gap between the two checkpoints.</p></div><div class="c-card"><div class="c-k">After but within</div><p>Both run in parallel from the first checkpoint: B must fall between the two limits.</p></div></div></div><figcaption>Time units run from minutes to years. Instead of time, a constraint can count events, sessions or items of a dimension, for example Within 1 Page: B must be the very next page.</figcaption></figure>
+    <ol>
+      <li>Select the clock icon next to Then.</li>
+      <li>Choose <b>Within</b> or <b>After</b>.</li>
+      <li>Pick a unit, from <b>Minute</b> and <b>Hour</b> up to <b>Years</b>, and set the number.</li>
+    </ol>
+    <ul>
+      <li><b>Within</b> is a <b>maximum</b>: B must happen no later than the limit after A. Dan's "within 7 days" is Within 7 Day(s).</li>
+      <li><b>After</b> is a <b>minimum</b>: B counts only once the limit has passed. "Came back to buy only after two weeks" is After 2 Week(s).</li>
+      <li><b>After but Within</b>: both limits start in parallel from the first checkpoint, so B must fall between them.</li>
+    </ul>
+    <figure class="c-shotfig c-full" data-full="/img/cert/cja-sequence-afterbutwithin.webp" data-w="2740" data-h="578" data-boxes="[[1.5,51.6,34,9],[80,15.6,10,7],[1.5,15.6,18,7]]" data-title="Then with After and Within"><button type="button" class="c-shotbtn" aria-label="Open full screen: Then with After and Within"><span class="c-frame" style="aspect-ratio:4.7405"><img loading="lazy" src="/img/cert/cja-sequence-afterbutwithin.webp" width="2740" height="578" alt="Then with After and Within"><span class="c-bx c-glow" style="left:1.5%;top:51.6%;width:34%;height:9%"></span><span class="c-bx c-glow" style="left:80%;top:15.6%;width:10%;height:7.000000000000001%"></span><span class="c-bx c-glow" style="left:1.5%;top:15.6%;width:18%;height:7.000000000000001%"></span></span></button><figcaption><b>Look at:</b> Include Person. Page Name equals Home, Then with two constraints: After 2 Week(s) but Within 1 Month(s), then Page Name equals Women | Shoes. Include Everyone at the top right.<span class="c-src">Adobe screenshot: Segment builder, Definition. Adobe Experience League documentation, MIT License, &copy; Adobe.</span></figcaption></figure>
+  </div>
+
+  <div class="c-step">
+    <div class="c-sh"><b class="c-k">4</b><h3>Or limit by events, sessions or a dimension</h3></div>
+    <span class="c-where">The same Within or After menu: Event(s), Session(s), or Other dimensions</span>
+    <p>A constraint does not have to be time. It can count <b>events</b>, <b>sessions</b> or the items of a <b>dimension</b> (search for the dimension in the menu). Adobe's example uses the Page dimension:</p>
+    <figure class="c-shotfig c-full" data-full="/img/cert/cja-sequence-filter-within.webp" data-w="2740" data-h="582" data-boxes="[[1.5,51.6,19,9]]" data-title="A dimension constraint: Within 1 Page"><button type="button" class="c-shotbtn" aria-label="Open full screen: A dimension constraint: Within 1 Page"><span class="c-frame" style="aspect-ratio:4.7079"><img loading="lazy" src="/img/cert/cja-sequence-filter-within.webp" width="2740" height="582" alt="A dimension constraint: Within 1 Page"><span class="c-bx c-single" style="left:1.5%;top:51.6%;width:19%;height:9%"></span></span></button><figcaption><b>Look at:</b> Women | Shoes, Then Within 1 Page, then Checkout | Thank You: the checkout must be the very next page.<span class="c-src">Adobe screenshot: Segment builder, Definition. Adobe Experience League documentation, MIT License, &copy; Adobe.</span></figcaption></figure>
+    <table class="c-t">
+      <tr><th>Path</th><th>Women | Shoes Then Within 1 Page Checkout | Thank You</th></tr>
+      <tr><td>Women | Shoes, then Checkout | Thank You</td><td>Matches</td></tr>
+      <tr><td>Women | Shoes, then Women | Tops, then Checkout | Thank You</td><td>No match: another page came in between</td></tr>
+    </table>
+    <p>That is Meera's "straight to the cart": product screen Then <b>Within 1</b> screen, cart.</p>
+  </div>
+
+  <div class="c-step">
+    <div class="c-sh"><b class="c-k">5</b><h3>Choose which data the report keeps</h3></div>
+    <span class="c-where">Include Everyone, at the top right of the sequence or of a sequential container</span>
+    <figure class="c-shotfig c-full" data-full="/img/cert/cja-site-section-filters.webp" data-w="2737" data-h="586" data-boxes="[[80,25,13.6,45],[1.5,56,7,7]]" data-title="Include Everyone, Only Before Sequence, Only After Sequence"><button type="button" class="c-shotbtn" aria-label="Open full screen: Include Everyone, Only Before Sequence, Only After Sequence"><span class="c-frame" style="aspect-ratio:4.6706"><img loading="lazy" src="/img/cert/cja-site-section-filters.webp" width="2737" height="586" alt="Include Everyone, Only Before Sequence, Only After Sequence"><span class="c-bx c-glow" style="left:80%;top:25%;width:13.600000000000001%;height:45%"></span><span class="c-bx c-glow" style="left:1.5%;top:56.00000000000001%;width:7.000000000000001%;height:7.000000000000001%"></span></span></button><figcaption><b>Look at:</b> The menu under Include Everyone at the top right offers Include Everyone, Only Before Sequence and Only After Sequence. The sequence: Site Section equals details, Then Site Section equals purchase.<span class="c-src">Adobe screenshot: Segment builder, Definition. Adobe Experience League documentation, MIT License, &copy; Adobe.</span></figcaption></figure>
+    <p>By default a sequential segment is <b>Include Everyone</b>: it finds the people (or sessions) who completed the sequence and keeps <b>all</b> of their data, including what happened before the sequence. Two other options cut the data at the sequence:</p>
+    <figure class="c-viz"><div class="c-hv"><div class="c-cap2">Sequence: <b>B Then D</b>. One person's events in order, A to F.</div><table class="c-mt"><tr><th style="width:34%">Option</th><th style="text-align:center">A</th><th style="text-align:center">B</th><th style="text-align:center">C</th><th style="text-align:center">D</th><th style="text-align:center">E</th><th style="text-align:center">F</th></tr><tr><td><b>Include Everyone (default)</b></td><td style="text-align:center;background:var(--oksoft)"><b style="color:var(--ok)">&#10003;</b></td><td style="text-align:center;background:var(--oksoft)"><b style="color:var(--ok)">&#10003;</b></td><td style="text-align:center;background:var(--oksoft)"><b style="color:var(--ok)">&#10003;</b></td><td style="text-align:center;background:var(--oksoft)"><b style="color:var(--ok)">&#10003;</b></td><td style="text-align:center;background:var(--oksoft)"><b style="color:var(--ok)">&#10003;</b></td><td style="text-align:center;background:var(--oksoft)"><b style="color:var(--ok)">&#10003;</b></td></tr><tr><td><b>Only Before Sequence</b></td><td style="text-align:center;background:var(--oksoft)"><b style="color:var(--ok)">&#10003;</b></td><td style="text-align:center;background:var(--oksoft)"><b style="color:var(--ok)">&#10003;</b></td><td style="text-align:center;"></td><td style="text-align:center;"></td><td style="text-align:center;"></td><td style="text-align:center;"></td></tr><tr><td><b>Only After Sequence</b></td><td style="text-align:center;"></td><td style="text-align:center;"></td><td style="text-align:center;"></td><td style="text-align:center;background:var(--oksoft)"><b style="color:var(--ok)">&#10003;</b></td><td style="text-align:center;background:var(--oksoft)"><b style="color:var(--ok)">&#10003;</b></td><td style="text-align:center;background:var(--oksoft)"><b style="color:var(--ok)">&#10003;</b></td></tr></table><div class="c-cap2" style="margin-top:10px">When the sequence happens twice (B C D B C D), Only Before stops at the first event of the <b>last</b> occurrence; Only After starts at the last event of the <b>first</b> occurrence.</div><table class="c-mt"><tr><th style="width:34%">Option</th><th style="text-align:center">A</th><th style="text-align:center">B</th><th style="text-align:center">C</th><th style="text-align:center">D</th><th style="text-align:center">B</th><th style="text-align:center">C</th><th style="text-align:center">D</th><th style="text-align:center">E</th></tr><tr><td><b>Include Everyone (default)</b></td><td style="text-align:center;background:var(--oksoft)"><b style="color:var(--ok)">&#10003;</b></td><td style="text-align:center;background:var(--oksoft)"><b style="color:var(--ok)">&#10003;</b></td><td style="text-align:center;background:var(--oksoft)"><b style="color:var(--ok)">&#10003;</b></td><td style="text-align:center;background:var(--oksoft)"><b style="color:var(--ok)">&#10003;</b></td><td style="text-align:center;background:var(--oksoft)"><b style="color:var(--ok)">&#10003;</b></td><td style="text-align:center;background:var(--oksoft)"><b style="color:var(--ok)">&#10003;</b></td><td style="text-align:center;background:var(--oksoft)"><b style="color:var(--ok)">&#10003;</b></td><td style="text-align:center;background:var(--oksoft)"><b style="color:var(--ok)">&#10003;</b></td></tr><tr><td><b>Only Before Sequence</b></td><td style="text-align:center;background:var(--oksoft)"><b style="color:var(--ok)">&#10003;</b></td><td style="text-align:center;background:var(--oksoft)"><b style="color:var(--ok)">&#10003;</b></td><td style="text-align:center;background:var(--oksoft)"><b style="color:var(--ok)">&#10003;</b></td><td style="text-align:center;background:var(--oksoft)"><b style="color:var(--ok)">&#10003;</b></td><td style="text-align:center;background:var(--oksoft)"><b style="color:var(--ok)">&#10003;</b></td><td style="text-align:center;"></td><td style="text-align:center;"></td><td style="text-align:center;"></td></tr><tr><td><b>Only After Sequence</b></td><td style="text-align:center;"></td><td style="text-align:center;"></td><td style="text-align:center;"></td><td style="text-align:center;background:var(--oksoft)"><b style="color:var(--ok)">&#10003;</b></td><td style="text-align:center;background:var(--oksoft)"><b style="color:var(--ok)">&#10003;</b></td><td style="text-align:center;background:var(--oksoft)"><b style="color:var(--ok)">&#10003;</b></td><td style="text-align:center;background:var(--oksoft)"><b style="color:var(--ok)">&#10003;</b></td><td style="text-align:center;background:var(--oksoft)"><b style="color:var(--ok)">&#10003;</b></td></tr></table></div><figcaption>Adapted from Adobe's own tables on the Sequential segments page.</figcaption></figure>
+    <ul>
+      <li><b>Only Before Sequence</b>: all data before the sequence, plus the first event of the sequence.</li>
+      <li><b>Only After Sequence</b>: the last event of the sequence, plus all data after it.</li>
+    </ul>
+    <figure class="c-shotfig c-full" data-full="/img/cert/cja-hit-depth.webp" data-w="1072" data-h="496" data-boxes="[[24.6,8.6,74.6,8.6],[49.6,33,24.4,25.4],[74.6,66,24.6,32]]" data-title="The three options side by side"><button type="button" class="c-shotbtn" aria-label="Open full screen: The three options side by side"><span class="c-frame" style="aspect-ratio:2.1613"><img loading="lazy" src="/img/cert/cja-hit-depth.webp" width="1072" height="496" alt="The three options side by side"><span class="c-bx c-glow" style="left:24.6%;top:8.6%;width:74.6%;height:8.6%"></span><span class="c-bx c-glow" style="left:49.6%;top:33%;width:24.4%;height:25.4%"></span><span class="c-bx c-glow" style="left:74.6%;top:66%;width:24.6%;height:32%"></span></span></button><figcaption><b>Look at:</b> Occurrences by Hit Depth for the sequence Hit Depth 3 then 5. Everyone keeps all depths. Before keeps depths 1 to 3. After keeps depth 5 onward.<span class="c-src">Adobe screenshot: Freeform table. Adobe Experience League documentation, MIT License, &copy; Adobe.</span></figcaption></figure>
+    <p>Priya's request is the classic case. A table of Revenue with the segment "Banner seen Then Order" and Include Everyone would also count orders placed <b>before</b> the banner, because the people qualified. With <b>Only After Sequence</b>, the report keeps only what happened from the sequence on.</p>
+    <details class="c-predict">
+      <summary>A table shows Orders by Country with the sequential segment "Page equals promotion page Then Orders exists" and the default setting. Can it include orders placed before the promotion page was viewed?</summary>
+      <div class="c-ans">Yes. Include Everyone keeps all data of the people who completed the sequence, so their earlier orders count too. Only After Sequence would remove them.</div>
+      <span class="c-reveal">Think first, then click.</span>
+    </details>
+  </div>
+
+  <div class="c-step">
+    <div class="c-sh"><b class="c-k">6</b><h3>Exclude a step, or group steps in any order</h3></div>
+    <span class="c-where">A container's gear: Exclude, or the container type Logic Group</span>
+    <figure class="c-viz"><div class="c-hv"><div class="c-two"><div class="c-card"><div class="c-k">Logic Group</div><p>Groups several conditions into <b>one checkpoint</b> of the sequence. The conditions inside can be met in <b>any order</b>, but all after the previous checkpoint and before the next one.</p><p><code>Home Then [Logic Group: Rugs And Curtains And Bedsheets]</code></p><p style="font-size:13px">Without it you would have to write out all six orders of the three pages. Only available in a sequential segment.</p></div><div class="c-card"><div class="c-k">Exclude inside a sequence</div><p>You exclude <b>containers</b>, not single rules.</p><ul><li><b>Within</b>: Home Then [Exclude: Sale page] Then Order: ordered without seeing the sale page in between.</li><li><b>At start</b>: [Exclude: Home] Then Order: ordered without ever visiting Home before.</li><li><b>At end</b>: Home Then [Exclude: Checkout]: visited Home but never checked out after.</li></ul></div></div></div><figcaption>Two tools for sequences that are not a simple chain.</figcaption></figure>
+    <p>Ravi's "ordered without ever passing through the home page first" is <b>exclude at start</b>: an excluded container with Home, Then the order. You can exclude only containers, never a single rule, and an excluded container shows the thin red bar.</p>
+    <figure class="c-shotfig c-full" data-full="/img/cert/cja-sequence-exclude.webp" data-w="2731" data-h="940" data-boxes="[[2,37,95,34]]" data-title="Exclude within a sequence"><button type="button" class="c-shotbtn" aria-label="Open full screen: Exclude within a sequence"><span class="c-frame" style="aspect-ratio:2.9053"><img loading="lazy" src="/img/cert/cja-sequence-exclude.webp" width="2731" height="940" alt="Exclude within a sequence"><span class="c-bx c-single" style="left:2%;top:37%;width:95%;height:34%"></span></span></button><figcaption><b>Look at:</b> Home, Then an excluded container (thin red bar) with Page Name equals Women, Then Checkout | Thank You: people who went from Home to checkout without the Women page in between.<span class="c-src">Adobe screenshot: Segment builder, Definition. Adobe Experience League documentation, MIT License, &copy; Adobe.</span></figcaption></figure>
+    <p>A <b>Logic Group</b> is a container type that exists only inside a sequential segment. It treats several conditions as one checkpoint and lets them be met in any order, between the checkpoint before it and the one after it. Use it to group checkpoints and to keep long sequences readable. Adobe's other examples: <b>first match</b> (the Women page or the Men page, then checkout), <b>exclude and</b> and <b>exclude or</b> (did not visit a set of pages, then visited another).</p>
+    <figure class="c-shotfig c-full" data-full="/img/cert/cja-logicgroup-example-using.webp" data-w="2740" data-h="1140" data-boxes="[[3,37,93,4.6],[87.6,46.6,8.6,16.6]]" data-title="A Logic Group container"><button type="button" class="c-shotbtn" aria-label="Open full screen: A Logic Group container"><span class="c-frame" style="aspect-ratio:2.4035"><img loading="lazy" src="/img/cert/cja-logicgroup-example-using.webp" width="2740" height="1140" alt="A Logic Group container"><span class="c-bx c-glow" style="left:3%;top:37%;width:93%;height:4.6%"></span><span class="c-bx c-glow" style="left:87.6%;top:46.6%;width:8.6%;height:16.6%"></span></span></button><figcaption><b>Look at:</b> Home, Then a container whose type menu shows Logic Group, Session and Event. Inside: Page Name equals Men And Women And Kids, in any order.<span class="c-src">Adobe screenshot: Segment builder, Definition. Adobe Experience League documentation, MIT License, &copy; Adobe.</span></figcaption></figure>
+    <p>Why not just use normal Event or Session containers for "any order"? Adobe warns that non-sequential containers do not have to meet their conditions within the overall sequence, which can give unintuitive results when they are mixed with Then.</p>
+  </div>
+
+  <div class="c-step">
+    <div class="c-sh"><b class="c-k">7</b><h3>Check the package and the preview</h3></div>
+    <span class="c-where">Data Preview on the right; your CJA package</span>
+    <ul>
+      <li>Dan's sequence goes from the web dataset to the store dataset. Cross-channel sequential segments need the <b>Select</b> package or higher; ask an administrator which package you have.</li>
+      <li>Watch the <b>Data Preview</b> as you add constraints. A sequence that drops to zero people usually has a constraint that is too tight, or checkpoints in the wrong order.</li>
+      <li>The dimension attribution models on a rule's gear (Repeating, Instance, Non-repeating instance) work in sequential rules as in any rule.</li>
+    </ul>
+  </div>
+
+  <h3>The result</h3>
+  <table class="c-t">
+    <tr><th>Who</th><th>Definition</th></tr>
+    <tr><td>Priya</td><td>Include Person: Banner viewed Then Order; <b>Only After Sequence</b>; metric Revenue</td></tr>
+    <tr><td>Dan</td><td>Include Person: web cart addition of a rug Then <b>Within 7 Day(s)</b> store order of a rug; Select package</td></tr>
+    <tr><td>Meera</td><td>Include <b>Session</b>: product screen Then <b>Within 1</b> screen, cart</td></tr>
+    <tr><td>Ravi</td><td>Include Person: <b>excluded</b> container with Home, Then Order</td></tr>
+  </table>
+
+  <h2 id="unlearn-from-aa"><span class="c-n">4</span>Unlearn from AA</h2>
+  <div class="c-unlearn">
+    <div class="c-h c-aa">AA habit</div><div class="c-h c-cja">CJA reality</div>
+    <div class="c-aa">Sequences run on one report suite's hits.</div>
+    <div class="c-cja">Sequences can cross datasets (web, app, store, call center); cross-channel sequences need the Select package.</div>
+    <div class="c-aa">Visitor, Visit and Hit containers in a sequence.</div>
+    <div class="c-cja">Person, Session and Event, plus Logic Group, with the same Then, After and Within logic.</div>
+    <div class="c-aa">A sequential segment returns only the matching path.</div>
+    <div class="c-cja">In both products the default (Include Everyone) keeps all data of the qualifying people. Use Only Before or Only After to cut it.</div>
+  </div>
+  <div class="c-trap"><b class="c-lbl">Exam warning:</b> "and then" means <b>Then</b>, not And. "In the same session" means a <b>Session</b> scope. "Only what happened after" means <b>Only After Sequence</b>. Within is a maximum and After is a minimum. You exclude containers, not rules.</div>
+
+  <h2 id="exact-details"><span class="c-n">5</span>Exact details</h2>
+  <table class="c-t">
+    <tr><th>Item</th><th>Detail</th></tr>
+    <tr><td>Operator</td><td>Then, between rules or containers, at any level</td></tr>
+    <tr><td>Constraints</td><td>Within (maximum), After (minimum), After but Within (in parallel from the first checkpoint)</td></tr>
+    <tr><td>Units</td><td>Time from Minute and Hour up to Years; or Event(s), Session(s), or a dimension's items</td></tr>
+    <tr><td>Data kept</td><td>Include Everyone (default); Only Before Sequence (data before plus the first event of the sequence); Only After Sequence (the last event of the sequence plus data after)</td></tr>
+    <tr><td>Repeated sequence</td><td>Only Before: up to the first event of the last occurrence. Only After: from the last event of the first occurrence</td></tr>
+    <tr><td>Exclude</td><td>Containers only; within, at start, at end</td></tr>
+    <tr><td>Logic Group</td><td>Sequential segments only; conditions in any order as one checkpoint</td></tr>
+    <tr><td>Package</td><td>Cross-channel sequential segments need Select or higher</td></tr>
+  </table>
+  
+
+  <h2 id="check-yourself"><span class="c-n">6</span>Check yourself</h2>
+  <p>Answer in your head first. Then open the answer.</p>
+  <details class="c-qa"><summary>1. Which operator makes a segment sequential?</summary>
+    <div class="c-ans"><b class="c-r">Then.</b></div></details>
+  <details class="c-qa"><summary>2. Viewed the Checkout page and afterwards the Cart page, in a single session. How do you build it?</summary>
+    <div class="c-ans"><b class="c-r">Checkout Then Cart, inside a Session scope</b> (Include Session, or one Session container around both).</div></details>
+  <details class="c-qa"><summary>3. Cart on the web, then a store purchase within 7 days. Which constraint, and what else is required?</summary>
+    <div class="c-ans"><b class="c-r">Then with Within 7 Day(s)</b>; a cross-channel sequence needs the Select package.</div></details>
+  <details class="c-qa"><summary>4. People came back to buy, but only after two weeks and no later than a month. Constraints?</summary>
+    <div class="c-ans"><b class="c-r">After 2 Week(s) but Within 1 Month(s).</b> Both run from the first checkpoint.</div></details>
+  <details class="c-qa"><summary>5. The checkout must be the very next page after the product page. How?</summary>
+    <div class="c-ans"><b class="c-r">Then Within 1 Page</b>: a dimension constraint.</div></details>
+  <details class="c-qa"><summary>6. Revenue only from the moment people completed the sequence onward. Which option?</summary>
+    <div class="c-ans"><b class="c-r">Only After Sequence.</b> Include Everyone would also keep earlier revenue.</div></details>
+  <details class="c-qa"><summary>7. What does Only Before Sequence keep?</summary>
+    <div class="c-ans"><b class="c-r">All data before the sequence plus the first event of the sequence.</b></div></details>
+  <details class="c-qa"><summary>8. Can you exclude a single rule inside a sequence?</summary>
+    <div class="c-ans"><b class="c-r">No.</b> You exclude containers.</div></details>
+  <details class="c-qa"><summary>9. Home, then the Men, Women and Kids pages in any order. Which container type?</summary>
+    <div class="c-ans"><b class="c-r">Logic Group.</b> It only exists in sequential segments.</div></details>
+  <details class="c-qa"><summary>10. Each step must be in a different session. How?</summary>
+    <div class="c-ans"><b class="c-r">A Session container per checkpoint</b>, joined by Then, under a Person scope.</div></details>
+
+  <h2 id="takeaway"><span class="c-n">7</span>Takeaway</h2>
+  <div class="c-take"><b>Then</b> makes a sequence. The scope decides where it happens: <b>Person</b> anywhere, <b>Session</b> inside one session, a Session container per checkpoint for separate sessions. <b>Within</b> is a maximum, <b>After</b> a minimum, together they run in parallel; constraints can count time, events, sessions or a dimension (Within 1 Page = next page). <b>Include Everyone</b> keeps all data of qualifying people; <b>Only Before</b> and <b>Only After Sequence</b> cut it. Exclude containers, not rules. <b>Logic Group</b> = one checkpoint, any order. Cross-channel sequences need <b>Select</b>.</div>

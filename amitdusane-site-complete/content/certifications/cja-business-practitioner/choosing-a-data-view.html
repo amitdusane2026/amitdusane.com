@@ -1,0 +1,162 @@
+---
+title: "Data views: what they decide, and which one to pick"
+seotitle: "Choosing the Right CJA Data View: AD0-E608"
+slug: "choosing-a-data-view"
+description: "Same connection, different data view, different numbers. What a data view decides about sessions, components and dates, and how to pick the right one."
+published: 2026-12-03
+lastmod: 2026-12-03
+type: certlesson
+exam: "AD0-E608"
+lessonnum: "2.2"
+examsection: 2
+objective: 5
+weight: 10
+official:
+  - t: "Data views overview"
+    u: "https://experienceleague.adobe.com/en/docs/analytics-platform/using/cja-dataviews/data-views"
+  - t: "Create or edit a data view"
+    u: "https://experienceleague.adobe.com/en/docs/analytics-platform/using/cja-dataviews/create-dataview"
+  - t: "Session settings"
+    u: "https://experienceleague.adobe.com/en/docs/analytics-platform/using/cja-dataviews/session-settings"
+---
+<h2 id="the-problem"><span class="c-n">1</span>The problem</h2>
+  <div class="c-story">
+    <p style="margin-top:0">Indigo Loom has one main connection and four data views on it: "All channels", "App only", "Finance 4-5-4" and "US team". They show different numbers for the same week, and nobody broke anything.</p>
+  </div>
+  <div class="c-say"><span class="c-who">Priya, Marketing</span>"All channels says 9,800 sessions last week, another data view says 6,100. Which is wrong?"</div>
+  <div class="c-say"><span class="c-who">Dan, Finance</span>"My weeks never match the retail calendar we report on."</div>
+  <div class="c-say"><span class="c-who">Meera, Mobile app</span>"Store City is missing from the left rail."</div>
+  <div class="c-say"><span class="c-who">Ravi, BI</span>"The US team's daily totals differ from ours, by the hour."</div>
+  <p>None of these is wrong. Each data view interprets the same connection differently, on purpose. The exam asks you to pick the data view that fits the question.</p>
+
+  <h2 id="the-idea"><span class="c-n">2</span>The idea</h2>
+  <p>Remember this sentence: <b>same connection, different data view, different numbers, and all of them are right for their settings.</b></p>
+  <figure class="c-viz"><div class="c-hv"><div class="c-cards" style="--n:2"><div class="c-card"><div class="c-k">Configure tab</div><p>Connection, Name, External ID, Description; Calendar: time zone, calendar type, first month and first day of week</p></div><div class="c-card"><div class="c-k">Containers tab</div><p>Rename the Person, Session and Event containers (for example Visitor, Visit, Hit)</p></div><div class="c-card"><div class="c-k">Components tab</div><p>Which dimensions and metrics exist, their names, formats, attribution and persistence, included or excluded values</p></div><div class="c-card"><div class="c-k">Settings tab</div><p>Segments applied to every report; session timeout; metrics that start a new session; data preview</p></div></div><p class="c-note">Everything here is retroactive and non-destructive: change it, and all history is reported the new way. The data itself does not change.</p></div><figcaption>The four tabs of a data view, set by administrators.</figcaption></figure>
+  <div class="c-rule"><b class="c-lbl">Fact 1:</b> a data view decides how to interpret a connection: which <b>components</b> exist, the <b>session</b> definition, <b>time zone</b> and <b>calendar</b>, and any <b>segments</b> applied to all data.</div>
+  <div class="c-rule"><b class="c-lbl">Fact 2:</b> data view settings are <b>retroactive and non-destructive</b>. One connection can have many data views.</div>
+  <div class="c-rule"><b class="c-lbl">Fact 3:</b> every <b>panel</b> has its own data view, chosen in the drop-down at the top right of the panel.</div>
+
+  <h2 id="step-by-step"><span class="c-n">3</span>Step by step</h2>
+  <div class="c-step">
+    <div class="c-sh"><b class="c-k">1</b><h3>Find the data view of your panel</h3></div>
+    <span class="c-where">Workspace: the drop-down at the top right of each panel</span>
+    <p>Workspace projects are based on data views, panel by panel. The selected data view decides which dimensions, metrics and segments you can use in that panel. If you switch it, components the new data view does not have stop working, and Workspace warns you.</p>
+    <p>A new blank project starts with the data view you last worked on. A new panel takes the data view of the panel you last worked on.</p>
+  </div>
+
+  <div class="c-step">
+    <div class="c-sh"><b class="c-k">2</b><h3>Read the Configure tab: name and calendar</h3></div>
+    <span class="c-where">Data views &gt; a data view &gt; Configure (administrators)</span>
+    <figure class="c-shotfig c-full" data-full="/img/cert/cja-data-view-configure-containers.webp" data-w="3338" data-h="1824" data-boxes="[[1.4,5.6,19.6,3.4],[1.6,21.6,29.6,33.4],[38,21.6,25,23.6],[1.8,68.2,29,12]]" data-title="Configure tab"><button type="button" class="c-shotbtn" aria-label="Open full screen: Configure tab"><span class="c-frame" style="aspect-ratio:1.8300"><img loading="lazy" src="/img/cert/cja-data-view-configure-containers.webp" width="3338" height="1824" alt="Configure tab"><span class="c-bx c-glow" style="left:1.4%;top:5.6%;width:19.6%;height:3.4000000000000004%"></span><span class="c-bx c-glow" style="left:1.6%;top:21.6%;width:29.600000000000005%;height:33.4%"></span><span class="c-bx c-glow" style="left:38%;top:21.6%;width:25%;height:23.6%"></span><span class="c-bx c-glow" style="left:1.8000000000000003%;top:68.2%;width:28.999999999999996%;height:12%"></span></span></button><figcaption><b>Look at:</b> Tabs: Configure, Containers, Components, Settings. Settings: Connection (Omni-Channel - Luma), Name, External ID, Description. Calendar: Time zone, Calendar type Gregorian, First month of year January, First day of week Sunday, with a preview. A note says containers have moved to their own tab.<span class="c-src">Adobe screenshot: Data views, Configure tab. Adobe Experience League documentation, MIT License, &copy; Adobe.</span></figcaption></figure>
+    <ul>
+      <li><b>Connection</b>, <b>Name</b> (shown in the panel drop-down), <b>External ID</b> (for BI tools), <b>Description</b>. The tab also has Compatibility and AI settings.</li>
+      <li><b>Time zone</b>: the time zone the data is presented in. With daylight saving time, spring has a one-hour gap and autumn repeats one hour.</li>
+      <li><b>Calendar type</b>: <b>Gregorian</b> (quarters grouped by month), <b>4-5-4 Retail</b> (4 weeks in the first and last month of each quarter, 5 in the middle one), and custom retail calendars. For Gregorian you set the first month of the year and the first day of the week.</li>
+    </ul>
+    <p>That answers Dan and Ravi. "Finance 4-5-4" uses the retail calendar, so a week or a month there is not the Gregorian one. "US team" uses a US time zone, so the day boundary sits at a different hour than in the IST data views.</p>
+    <p>The <b>Containers</b> tab (in Limited Testing, so it may not be in your environment yet) renames Person, Session and Event, for example to Visitor, Visit and Hit. Renamed containers appear in every project on that data view, for instance in the Segment builder.</p>
+    <div class="c-was"><span class="c-wl">June 2023 documentation</span>The Configure tab had Connection, Name and Description (no External ID), the <b>container names</b> (Person, Session, Event) and the calendar settings. Containers did not have their own tab.</div>
+  </div>
+
+  <div class="c-step">
+    <div class="c-sh"><b class="c-k">3</b><h3>Know what the Components tab decides</h3></div>
+    <span class="c-where">Data views &gt; a data view &gt; Components</span>
+    <ul>
+      <li>Which schema fields become <b>dimensions</b> and <b>metrics</b>, up to 5,000 of each. One field can become several components, and a text field can become a metric or a number field a dimension.</li>
+      <li>The <b>name</b> users see, metric <b>format</b> (decimal, time, percent, currency), and settings such as <b>attribution</b> and <b>persistence</b>.</li>
+      <li>Values to <b>include or exclude</b>, so a metric can count only some values (Adobe's example: an Errors metric from page names containing "error").</li>
+      <li><b>Hidden</b> components, used only inside the settings of other components.</li>
+    </ul>
+    <p>That answers Meera: "App only" does not include Store City. A missing component is a data view question for the administrator, not a broken report.</p>
+  </div>
+
+  <div class="c-step">
+    <div class="c-sh"><b class="c-k">4</b><h3>Read the Settings tab: segments and sessions</h3></div>
+    <span class="c-where">Data views &gt; a data view &gt; Settings</span>
+    <figure class="c-shotfig c-full" data-full="/img/cert/cja-dataview-settings.webp" data-w="2998" data-h="1546" data-boxes="[[21.6,24.6,14.6,8],[21.6,37.6,19.4,10.6],[21.6,49.6,14.6,7.6],[78.6,14.6,16.4,29]]" data-title="Settings tab"><button type="button" class="c-shotbtn" aria-label="Open full screen: Settings tab"><span class="c-frame" style="aspect-ratio:1.9392"><img loading="lazy" src="/img/cert/cja-dataview-settings.webp" width="2998" height="1546" alt="Settings tab"><span class="c-bx c-glow" style="left:21.6%;top:24.6%;width:14.6%;height:8%"></span><span class="c-bx c-glow" style="left:21.6%;top:37.6%;width:19.4%;height:10.6%"></span><span class="c-bx c-glow" style="left:21.6%;top:49.6%;width:14.6%;height:7.6%"></span><span class="c-bx c-glow" style="left:78.6%;top:14.6%;width:16.4%;height:28.999999999999996%"></span></span></button><figcaption><b>Look at:</b> Add segments (applied to the entire data view). Session settings: Session timeout 30 Minute(s), and Start new Session with a metric. Right: Data preview of People, Sessions and Events, 100% of the connection.<span class="c-src">Adobe screenshot: Data views, Settings tab. Adobe Experience League documentation, MIT License, &copy; Adobe.</span></figcaption></figure>
+    <ul>
+      <li><b>Add segments</b>: a segment here applies to <b>every report</b> on the data view. "App only" has a segment for app data.</li>
+      <li><b>Session timeout</b> (required): how long a person can be idle before a new session starts, in minutes, hours, days or weeks.</li>
+      <li><b>Start new session with a metric</b>: for example a new session every time the app is launched.</li>
+      <li><b>Data preview</b>: People, Sessions and Events of this data view compared with the connection, over the last 90 days.</li>
+    </ul>
+    <figure class="c-viz"><div class="c-hv"><div class="c-cap2">Neha's five events. The data is the same; only the data view's session timeout differs.</div><div style="margin:8px 0"><div style="font-size:13px;font-weight:700;margin-bottom:4px">Session timeout 30 minutes: 4 sessions</div><div style="display:flex;gap:6px;flex-wrap:wrap"><div style="border:2px solid var(--c1);border-radius:8px;padding:4px 6px;background:var(--c1s);font-size:12px">10:00 web · 10:20 web<br><b>Session 1</b></div><div style="border:2px solid var(--c1);border-radius:8px;padding:4px 6px;background:var(--c1s);font-size:12px">11:05 web<br><b>Session 2</b></div><div style="border:2px solid var(--c1);border-radius:8px;padding:4px 6px;background:var(--c1s);font-size:12px">14:00 app<br><b>Session 3</b></div><div style="border:2px solid var(--c1);border-radius:8px;padding:4px 6px;background:var(--c1s);font-size:12px">3 days later: call<br><b>Session 4</b></div></div></div><div style="margin:8px 0"><div style="font-size:13px;font-weight:700;margin-bottom:4px">Session timeout 3 months: 1 session</div><div style="display:flex;gap:6px;flex-wrap:wrap"><div style="border:2px solid var(--c1);border-radius:8px;padding:4px 6px;background:var(--c1s);font-size:12px">10:00 web · 10:20 web · 11:05 web · 14:00 app · 3 days later: call<br><b>Session 1</b></div></div></div><p class="c-note">Adobe's advice: a short timeout such as 30 minutes for online behavior; a long one such as 3 months when you combine online and offline data, for example a purchase followed by a call.</p></div><figcaption>The same data gives different Sessions in two data views.</figcaption></figure>
+    <p>That answers Priya. "All channels" uses a 30-minute timeout. The other data view uses a longer timeout, so the same events form fewer sessions. Both are right for their purpose.</p>
+    <div class="c-was"><span class="c-wl">June 2023 documentation</span>The same Settings tab section was called <b>Settings (filters)</b>: filters added there applied to the whole data view.</div>
+  </div>
+
+  <div class="c-step">
+    <div class="c-sh"><b class="c-k">5</b><h3>Know what you can override in a project</h3></div>
+    <span class="c-where">Column settings in Workspace</span>
+    <figure class="c-viz"><div class="c-hv"><div class="c-two"><div class="c-card c-ok"><div class="c-k">You can override in Workspace</div><p>Lookback window<br>Metric attribution<br>Whether the No Value line item shows</p></div><div class="c-card c-bad"><div class="c-k">You cannot override</div><p>Component type (metric or dimension)<br>Metric formatting<br>Data view name<br>Dimension allocation</p></div></div></div><figcaption>Data view settings that a project can change, and those only an administrator can change.</figcaption></figure>
+    <p>So in Workspace you can change a metric's attribution model and lookback window, and hide or show No Value. You cannot turn a dimension into a metric, change a metric's format, or change how a dimension allocates values. Those are data view changes.</p>
+  </div>
+
+  <div class="c-step">
+    <div class="c-sh"><b class="c-k">6</b><h3>Pick the data view for the question</h3></div>
+    <span class="c-where">Before you build: the panel's data view drop-down</span>
+    <figure class="c-viz"><div class="c-hv"><table class="c-mt"><tr><th>Ask</th><th>Look at</th><th>Indigo Loom example</th></tr><tr><td><b>Does it have the data?</b></td><td>Datasets in the connection; components included in the data view</td><td>Social impressions, sales and product data in one data view</td></tr><tr><td><b>Who is a person?</b></td><td>Person ID; stitched datasets</td><td>Loyalty ID for customers</td></tr><tr><td><b>How far back?</b></td><td>Rolling data window of the connection</td><td>24 months for a 12-month year-over-year</td></tr><tr><td><b>Only part of the data?</b></td><td>Segments in the data view Settings tab</td><td>App data only</td></tr><tr><td><b>What is a session?</b></td><td>Session timeout; start new session with a metric</td><td>30 minutes, or 3 months for online plus offline</td></tr><tr><td><b>Which day is it?</b></td><td>Time zone; calendar type</td><td>IST, Gregorian, or a 4-5-4 retail calendar</td></tr></table></div><figcaption>Six questions that pick the right data view.</figcaption></figure>
+    <p>Exam questions describe several data views by their sources, identity or retention and ask which to use. Work through the list: the data view must contain every source the question needs (an ad test with product categories needs ad impressions, sales and product data, not email data), use the right identity, and keep enough months.</p>
+    <details class="c-predict">
+      <summary>A call center saw a spike in calls. Which data view helps find the part of the website driving calls: web only, call center only, or one combining web and call center data on the same Person ID?</summary>
+      <div class="c-ans">The <b>combined</b> data view. Only a data view with both datasets, joined on the same Person ID, can relate pages viewed to the calls that followed.</div>
+      <span class="c-reveal">Think first, then click.</span>
+    </details>
+  </div>
+
+  <h3>The result</h3>
+  <table class="c-t">
+    <tr><th>Who</th><th>Data view setting behind it</th></tr>
+    <tr><td>Priya</td><td>Session timeout differs between the two data views</td></tr>
+    <tr><td>Dan</td><td>Calendar type 4-5-4 Retail in "Finance 4-5-4"</td></tr>
+    <tr><td>Meera</td><td>"App only" does not include Store City (Components tab)</td></tr>
+    <tr><td>Ravi</td><td>Time zone of "US team"</td></tr>
+  </table>
+
+  <h2 id="unlearn-from-aa"><span class="c-n">4</span>Unlearn from AA</h2>
+  <div class="c-unlearn">
+    <div class="c-h c-aa">AA habit</div><div class="c-h c-cja">CJA reality</div>
+    <div class="c-aa">A visit always ends after 30 minutes of inactivity.</div>
+    <div class="c-cja">Each data view sets its own session timeout and new-session metrics, retroactively.</div>
+    <div class="c-aa">Changing a report suite setting affects new data only.</div>
+    <div class="c-cja">Data view settings are retroactive and non-destructive: history is reported the new way.</div>
+    <div class="c-aa">A virtual report suite filters a report suite.</div>
+    <div class="c-cja">A data view with segments in its Settings tab does that, and can also change components, sessions, time zone and calendar.</div>
+  </div>
+  <div class="c-trap"><b class="c-lbl">Exam warning:</b> different numbers in two data views usually mean different <b>settings</b>, not bad data. A data view segment applies to <b>every</b> report. Attribution, lookback window and No Value can be overridden in Workspace; component type, metric formatting, data view name and dimension allocation cannot.</div>
+
+  <h2 id="exact-details"><span class="c-n">5</span>Exact details</h2>
+  <table class="c-t">
+    <tr><th>Item</th><th>Detail</th></tr>
+    <tr><td>Tabs</td><td>Configure, Containers (Limited Testing), Components, Settings</td></tr>
+    <tr><td>Required on Configure</td><td>Connection, Name, External ID</td></tr>
+    <tr><td>Calendar</td><td>Time zone; Gregorian, 4-5-4 Retail, custom; first month of year and first day of week (Gregorian)</td></tr>
+    <tr><td>Limits</td><td>Up to 5,000 metrics and 5,000 dimensions per data view</td></tr>
+    <tr><td>Settings tab</td><td>Segments for all reports; session timeout (required); start new session with a metric; data preview (last 90 days)</td></tr>
+    <tr><td>Override in Workspace</td><td>Lookback window, metric attribution, No Value line item</td></tr>
+    <tr><td>Not in Workspace</td><td>Component type, metric formatting, data view name, dimension allocation</td></tr>
+    <tr><td>Deleting a data view</td><td>Projects that depend on it stop working</td></tr>
+  </table>
+  
+
+  <h2 id="check-yourself"><span class="c-n">6</span>Check yourself</h2>
+  <p>Answer in your head first. Then open the answer.</p>
+  <details class="c-qa"><summary>1. Two data views on the same connection show different Sessions. Most likely reason?</summary>
+    <div class="c-ans"><b class="c-r">Different session settings</b> (timeout or new-session metrics).</div></details>
+  <details class="c-qa"><summary>2. A segment added in a data view's Settings tab applies to what?</summary>
+    <div class="c-ans"><b class="c-r">Every report on that data view.</b></div></details>
+  <details class="c-qa"><summary>3. Can you change a metric's attribution model in a Workspace project?</summary>
+    <div class="c-ans"><b class="c-r">Yes</b>, together with the lookback window and the No Value line item. Component type, metric formatting, data view name and dimension allocation stay with the data view.</div></details>
+  <details class="c-qa"><summary>4. Online purchases followed by call center calls within three months: short or long session timeout?</summary>
+    <div class="c-ans"><b class="c-r">Long</b>, such as 3 months (Adobe's example).</div></details>
+  <details class="c-qa"><summary>5. Where do you see whether a data view uses a 4-5-4 retail calendar?</summary>
+    <div class="c-ans"><b class="c-r">Configure tab, Calendar type.</b></div></details>
+  <details class="c-qa"><summary>6. A data view setting changes today. Which data is reported the new way?</summary>
+    <div class="c-ans"><b class="c-r">All of it, history included.</b> Settings are retroactive and non-destructive.</div></details>
+  <details class="c-qa"><summary>7. A dimension you need is not in the left rail. What is the most likely reason?</summary>
+    <div class="c-ans"><b class="c-r">The panel's data view does not include it.</b> Switch data views or ask the administrator.</div></details>
+  <details class="c-qa"><summary>8. An A/B test of social ads by product category. Which data view: email, web, sales and product data; or social impressions, web, sales and product data?</summary>
+    <div class="c-ans"><b class="c-r">Social impressions, web, sales and product data.</b> It has every source the question needs.</div></details>
+
+  <h2 id="takeaway"><span class="c-n">7</span>Takeaway</h2>
+  <div class="c-take">A <b>data view</b> interprets a connection: <b>Configure</b> (name, time zone, calendar type), <b>Containers</b> (names), <b>Components</b> (which dimensions and metrics, their format and settings) and <b>Settings</b> (segments for all reports, session timeout, new-session metrics). Settings are retroactive and non-destructive, and one connection can have many data views, so different numbers usually mean different settings. In Workspace you can override attribution, lookback window and No Value, nothing else. Pick the data view that has the sources, the identity, the months and the settings your question needs.</div>

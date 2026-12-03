@@ -1,0 +1,181 @@
+---
+title: "Calculated metric functions"
+seotitle: "Calculated Metric Functions in CJA: AD0-E608"
+slug: "calculated-metric-functions"
+description: "Table functions give one answer for a whole column, row functions give one per row. The functions the exam tests, and how to tell which one a question needs."
+published: 2026-12-03
+lastmod: 2026-12-03
+type: certlesson
+exam: "AD0-E608"
+lessonnum: "1.7"
+examsection: 1
+objective: 3
+weight: 7
+official:
+  - t: "Use functions"
+    u: "https://experienceleague.adobe.com/en/docs/analytics-platform/using/cja-components/cja-calcmetrics/cm-workflow/cm-using-functions"
+  - t: "Basic functions"
+    u: "https://experienceleague.adobe.com/en/docs/analytics-platform/using/cja-components/cja-calcmetrics/cm-functions"
+  - t: "Advanced functions"
+    u: "https://experienceleague.adobe.com/en/docs/analytics-platform/using/cja-components/cja-calcmetrics/cm-adv-functions"
+---
+<h2 id="the-problem"><span class="c-n">1</span>The problem</h2>
+  <div class="c-story">
+    <p style="margin-top:0">Operators add, subtract, multiply and divide. Some questions need more: an average across rows, a running total, a yes or no flag, a distinct count.</p>
+  </div>
+  <div class="c-say"><span class="c-who">Dan, Finance</span>"Mark the products that sell above the average product."</div>
+  <div class="c-say"><span class="c-who">Priya, Marketing</span>"I want a running total of orders through the month, and a two-week rolling sum."</div>
+  <div class="c-say"><span class="c-who">Meera, Mobile app</span>"How many distinct logged-in customers used each device type?"</div>
+  <div class="c-say"><span class="c-who">Ravi, BI</span>"The revenue per order we send to the BI team must be whole rupees in the value itself, not just on screen."</div>
+  <p>Each one is a <b>function</b> inside a calculated metric. Adobe documents more than 70 functions on two pages, <b>Basic functions</b> and <b>Advanced functions</b>. The exam does not ask for the trigonometry. It asks you to pick the right function for a business question and to know how a few behave.</p>
+
+  <h2 id="the-idea"><span class="c-n">2</span>The idea</h2>
+  <p>Remember this sentence: <b>a table function gives one answer for the whole column; a row function gives an answer for each row.</b></p>
+  <figure class="c-viz"><div class="c-hv"><table class="c-mt"><tr><th>Product</th><th>Orders</th><th style="text-transform:none;font-size:11px">MEAN(<wbr>Orders)<br><span style="font-weight:400">table function</span></th><th style="text-transform:none;font-size:11px">Orders − MEAN(<wbr>Orders)<br><span style="font-weight:400">row function</span></th><th style="text-transform:none;font-size:11px">IF(<wbr>Orders &gt; MEAN(<wbr>Orders), 1, 0)</th></tr><tr><td><b>Bedsheets</b></td><td>120</td><td>75</td><td>+45</td><td><b>1</b></td></tr><tr><td><b>Curtains</b></td><td>80</td><td>75</td><td>+5</td><td><b>1</b></td></tr><tr><td><b>Towels</b></td><td>60</td><td>75</td><td>−15</td><td><b>0</b></td></tr><tr><td><b>Cushions</b></td><td>40</td><td>75</td><td>−35</td><td><b>0</b></td></tr></table></div><figcaption>A <b>table function</b> gives the same value on every row (the mean, 75). A <b>row function</b> gives a different value on each row. Combined with IF, they flag Dan's above-average products with 1.</figcaption></figure>
+  <div class="c-rule"><b class="c-lbl">Fact 1:</b> add the <b>function first</b>, then drag metrics, dimensions or segments into its arguments.</div>
+  <div class="c-rule"><b class="c-lbl">Fact 2:</b> <b>table</b> functions (Mean, Median, Count, Percentile, Standard Deviation) give the same output on every row. <b>Row</b> functions (IF, Absolute Value, Square Root, Z-Score) give a different output on each row.</div>
+  <div class="c-rule"><b class="c-lbl">Fact 3:</b> comparison and logic functions (Equal, Greater Than, AND, OR, NOT and the others) return <b>1 for true and 0 for false</b>. <b>IF</b> returns the value you choose for true or for false.</div>
+
+  <h2 id="step-by-step"><span class="c-n">3</span>Step by step</h2>
+  <div class="c-step">
+    <div class="c-sh"><b class="c-k">1</b><h3>Add a function to the definition</h3></div>
+    <span class="c-where">Calculated metric builder: Functions in the components panel, or Add &gt; Function inside a container</span>
+    <ul>
+      <li><b>Drag</b> a function from the <b>Functions</b> list onto the definition. A <b>function container</b> appears, named after the function, for example <b>SQUARE ROOT (metric)</b>.</li>
+      <li>Or select <b>Add &gt; Function</b> inside a container and pick the function from the <b>Select</b> drop-down menu.</li>
+      <li>Each argument is a slot. Drag the metric, dimension or segment into it. Adobe's note: always add the function <b>before</b> you drag in metrics or segments.</li>
+      <li>The info icon on the container shows the function's details and a <b>Learn more</b> link.</li>
+      <li>The <b>Functions</b> list in the components panel shows the basic functions; select <b>Show all</b> and scroll down for the <b>Advanced functions</b>.</li>
+    </ul>
+    <figure class="c-shotfig c-full" data-full="/img/cert/cja-approx-count-distinct.webp" data-w="972" data-h="279" data-boxes="[[1.6,6.4,40,10.4],[2.4,28,94,58]]" data-title="A function container"><button type="button" class="c-shotbtn" aria-label="Open full screen: A function container"><span class="c-frame" style="aspect-ratio:3.4839"><img loading="lazy" src="/img/cert/cja-approx-count-distinct.webp" width="972" height="279" alt="A function container"><span class="c-bx c-glow" style="left:1.6%;top:6.4%;width:40%;height:10.4%"></span><span class="c-bx c-glow" style="left:2.4%;top:28.000000000000004%;width:94%;height:57.99999999999999%"></span></span></button><figcaption><b>Look at:</b> The function APPROXIMATE COUNT DISTINCT (dimension), with an info icon. Its argument, dimension, holds Customer ID. The function is added first, then the component is dragged into it.<span class="c-src">Adobe screenshot: Calculated metric builder. Adobe Experience League documentation, MIT License, &copy; Adobe.</span></figcaption></figure>
+    <p>Where an argument says metric, an expression of metrics also works: COLUMN MAXIMUM(Page Views + Sessions) is allowed.</p>
+    <div class="c-was"><span class="c-wl">June 2023 documentation</span>Functions (with filters) were listed as features of <b>advanced calculated metrics</b> only, not of plain calculated metrics.</div>
+  </div>
+
+  <div class="c-step">
+    <div class="c-sh"><b class="c-k">2</b><h3>Know table functions, row functions, and include zeros</h3></div>
+    <span class="c-where">Function pages mark each function [Table] or [Row]</span>
+    <p>Dan's above-average flag needs both kinds. MEAN(Orders) is a table function: 75 on every row. Orders &gt; MEAN(Orders) compares each row with it. Wrapped in IF, it returns 1 or 0 per product.</p>
+    <p>Several table functions take an <b>include_zeros</b> argument: whether to include zeros in the computation.</p>
+    <p>Watch the wording on Adobe's pages. Both function pages describe this same case (extra zero rows you do not want in the mean) and then say "you would check the include-zeros parameter", which contradicts the argument's own definition. If an exam question quotes that sentence, recognize it; in the product, include_zeros decides whether zeros count.</p>
+    <figure class="c-viz"><div class="c-hv"><div class="c-cap2">Dan adds Page Views next to Revenue. A new product, Rugs, appears with page views but no revenue.</div><div class="c-two"><div class="c-card"><div class="c-k">MEAN(Revenue), include zeros</div><p>₹1,20,000 + ₹80,000 + ₹40,000 + <b>₹0</b> = ₹2,40,000 ÷ 4 = <b>₹60,000</b></p></div><div class="c-card c-ok"><div class="c-k">MEAN(Revenue), zeros not included</div><p>₹2,40,000 ÷ 3 = <b>₹80,000</b>, the average of products that sold</p></div></div><p class="c-note">The include_zeros parameter on functions such as Mean, Median, Column Minimum, Percentile and Quartile decides whether rows with 0 count. Sometimes 0 means "nothing happened"; sometimes it matters.</p></div><figcaption>Adding another metric to a table can add zero rows. Decide whether they belong in the calculation.</figcaption></figure>
+    <details class="c-predict">
+      <summary>Dan adds a second metric to his table and MEAN(Revenue) drops, though no product's revenue changed. Why?</summary>
+      <div class="c-ans">The new metric added rows with <b>zero revenue</b>, and the mean <b>includes zeros</b>. By the argument's definition, leave include_zeros off to average only the rows with revenue.</div>
+      <span class="c-reveal">Think first, then click.</span>
+    </details>
+  </div>
+
+  <div class="c-step">
+    <div class="c-sh"><b class="c-k">3</b><h3>Summarize a column or a row</h3></div>
+    <span class="c-where">Basic functions</span>
+    <figure class="c-viz"><div class="c-hv"><table class="c-mt"><tr><th>The question asks for</th><th>Functions</th></tr><tr><td>Average, middle or spread of a column</td><td><b>Mean, Median, Standard Deviation, Variance</b></td></tr><tr><td>Biggest, smallest, total of a column</td><td><b>Column Maximum, Column Minimum, Column Sum</b></td></tr><tr><td>Top 10% or top quarter</td><td><b>Percentile, Quartile</b></td></tr><tr><td>Across metrics in one row</td><td><b>Row Sum, Row Max, Row Min</b></td></tr><tr><td>How many rows</td><td><b>Count, Row Count (exact)</b></td></tr><tr><td>Distinct items of another dimension</td><td><b>Approximate Count Distinct</b></td></tr><tr><td>Running total or moving average</td><td><b>Cumulative, Cumulative (Average)</b></td></tr><tr><td>Flag rows that meet a condition</td><td><b>IF, with Equal, Greater Than, AND, OR, NOT and others (these return 0 or 1)</b></td></tr><tr><td>Whole numbers in the value</td><td><b>Round, Ceiling, Floor</b></td></tr><tr><td>Outliers and significance</td><td><b>Z-Score, T-Score, T-Test, Z-Test</b></td></tr><tr><td>Trend lines and predictions</td><td><b>Linear, Log, Exponential, Power, Quadratic, Reciprocal regression</b></td></tr><tr><td>Experiments</td><td><b>Lift, Confidence (Experimentation panel)</b></td></tr></table></div><figcaption>Pick the function from the words in the question.</figcaption></figure>
+    <ul>
+      <li><b>Column Sum, Column Maximum, Column Minimum, Mean, Median</b>: the total, largest, smallest, average and middle value of a metric across the rows of the table. These five are also the one-column options of <b>Create metric from selection</b>.</li>
+      <li><b>Percentile(metric, k)</b>: the k-th percentile, k from 0 to 100. For example, look only at products above the 90th percentile. <b>Quartile</b> does the same in quarters: the top 25% of products driving revenue.</li>
+      <li><b>Row Sum, Row Max, Row Min</b>: across several metrics in the same row, for example Row Sum(Revenue, Tax).</li>
+      <li><b>Count</b> counts the non-zero values of a metric in the column; <b>Row Count</b> counts the rows. Both are exact. Column Sum(Revenue) ÷ Row Count() is an average per row.</li>
+      <li><b>Standard Deviation</b> and <b>Variance</b>: how spread out the values are.</li>
+    </ul>
+  </div>
+
+  <div class="c-step">
+    <div class="c-sh"><b class="c-k">4</b><h3>Flag rows with logic: IF and comparisons</h3></div>
+    <span class="c-where">Advanced functions</span>
+    <p><b>IF(logical_test, value_if_true, value_if_false)</b>: a non-zero test means true. If you leave out value_if_true or value_if_false, it defaults to 0.</p>
+    <ul>
+      <li>Comparisons: <b>Equal</b>, <b>Not Equal</b>, <b>Greater Than</b>, <b>Greater Than or Equal</b>, <b>Less Than</b>, <b>Less Than or Equal</b>. Output 0 or 1.</li>
+      <li>Combinations: <b>AND</b>, <b>OR</b>, <b>NOT</b>. Output 0 or 1.</li>
+    </ul>
+    <p>Dan's metric: <b>IF(Orders &gt; MEAN(Orders), 1, 0)</b>. Adobe's own tip uses the same pattern to highlight the top item: IF(Revenue = Column Maximum(Revenue), 1, 0). Because the output is a number, you can also return a metric instead of 1, for example IF(Orders &gt; 100, Revenue, 0) shows revenue only for products with more than 100 orders.</p>
+  </div>
+
+  <div class="c-step">
+    <div class="c-sh"><b class="c-k">5</b><h3>Count distinct items of another dimension</h3></div>
+    <span class="c-where">Advanced functions: Approximate Count Distinct (dimension)</span>
+    <figure class="c-viz"><div class="c-hv"><table class="c-mt"><tr><th>Device Type</th><th>People</th><th style="text-transform:none;font-size:11px">Approximate Count Distinct(<wbr>Customer ID)</th></tr><tr><td><b>Mobile</b></td><td>5,200</td><td><b>2,100</b></td></tr><tr><td><b>Desktop</b></td><td>3,100</td><td><b>1,700</b></td></tr><tr><td><b>Tablet</b></td><td>600</td><td><b>240</b></td></tr></table><div class="c-cards" style="--n:2;margin-top:10px"><div class="c-card"><div class="c-k">Count, Row Count</div><p>Exact. They count the rows of <b>this</b> report: how many device types are listed.</p></div><div class="c-card c-ok"><div class="c-k">Approximate Count Distinct(dimension)</div><p>Counts the distinct items of <b>another</b> dimension on each row: customer IDs per device type. Within 5% of the actual value 95% of the time.</p></div></div></div><figcaption>Meera's question: how many distinct logged-in customers used each device type?</figcaption></figure>
+    <p>Meera's metric is <b>Approximate Count Distinct(Customer ID)</b>, placed in a table broken down by Device Type. The argument is a <b>dimension</b>, not a metric. Adobe's use case is exactly this: an approximate number of customers.</p>
+    <ul>
+      <li>It uses the HyperLogLog method and is configured to be within <b>5%</b> of the actual value <b>95%</b> of the time.</li>
+      <li>It works in <b>any</b> dimension report, counting items of a different dimension. Count and Row Count are exact but only count the rows of the report you are in.</li>
+    </ul>
+    <p>The same function answers a "per channel" question without a hard-coded number of channels: Engagements ÷ Approximate Count Distinct(Channel).</p>
+  </div>
+
+  <div class="c-step">
+    <div class="c-sh"><b class="c-k">6</b><h3>Running totals, rounding, and the rest</h3></div>
+    <span class="c-where">Cumulative and Cumulative (Average); Round, Ceiling, Floor</span>
+    <figure class="c-viz"><div class="c-hv"><div class="c-cap2"><b>A</b> = CUMULATIVE(0, Orders)<br><b>B</b> = CUMULATIVE(2, Orders)<br><b>C</b> = CUMULATIVE AVERAGE(2, Orders)</div><table class="c-mt"><tr><th>Week</th><th>Orders</th><th style="text-align:center">A</th><th style="text-align:center">B</th><th style="text-align:center">C</th></tr><tr><td><b>Week 1</b></td><td>300</td><td style="text-align:center">300</td><td style="text-align:center">300</td><td style="text-align:center">300</td></tr><tr><td><b>Week 2</b></td><td>200</td><td style="text-align:center">500</td><td style="text-align:center">500</td><td style="text-align:center">250</td></tr><tr><td><b>Week 3</b></td><td>400</td><td style="text-align:center">900</td><td style="text-align:center">600</td><td style="text-align:center">300</td></tr><tr><td><b>Week 4</b></td><td>100</td><td style="text-align:center">1,000</td><td style="text-align:center">500</td><td style="text-align:center">250</td></tr></table></div><figcaption>Number 0 (or less) adds all previous rows: a running total. Number 2 adds only the last 2 rows: a rolling sum. Cumulative (Average) averages the last N rows.</figcaption></figure>
+    <p>Priya's running total is <b>CUMULATIVE(0, Orders)</b> in a table of weeks or days; her two-week rolling sum is <b>CUMULATIVE(2, Orders)</b>. A number of 0 or less means all previous rows.</p>
+    <p><b>Cumulative (Average)</b> averages the last N rows, but Adobe warns it does not work for rate metrics such as revenue per person: it averages the rates. Use CUMULATIVE(Revenue) ÷ CUMULATIVE(People) instead.</p>
+    <figure class="c-viz"><div class="c-hv"><table class="c-mt"><tr><th>Function</th><th>Value 2666.6667 becomes</th></tr><tr><td>ROUND(metric)</td><td><b>2667</b></td></tr><tr><td>ROUND(metric, 2)</td><td><b>2666.67</b></td></tr><tr><td>ROUND(metric, −2)</td><td><b>2700</b></td></tr><tr><td>CEILING(metric)</td><td><b>2667</b> (up)</td></tr><tr><td>FLOOR(metric)</td><td><b>2666</b> (down)</td></tr></table><p class="c-note">Round, Ceiling and Floor change the <b>value</b> the metric calculates. Decimal places in the header change only the <b>display</b>.</p></div><figcaption>Rounding functions.</figcaption></figure>
+    <p>Ravi needs <b>ROUND</b>, because the BI team reads the value, not the screen. A negative number of digits rounds to the left of the decimal point.</p>
+    <p>The rest, in one line each:</p>
+    <ul>
+      <li><b>Absolute Value</b>: the size of a change regardless of direction. <b>Exponent</b>, <b>Power Operator</b>, <b>Square Root</b>, <b>Cube Root</b>, <b>Natural Log</b>, <b>Log Base 10</b>, <b>Modulo</b>, <b>Pi</b> and the trigonometric functions: math.</li>
+      <li><b>Z-Score</b> (alias <b>T-Score</b>): how many standard deviations a row is from the mean; <b>T-Test</b> and <b>Z-Test</b> test it. Useful to find outliers.</li>
+      <li><b>Regression</b> functions (Linear, Log, Exponential, Power, Quadratic, Reciprocal): Correlation coefficient, Intercept, Slope, Predicted Y, to fit and project a trend.</li>
+      <li><b>Lift</b> and <b>Confidence</b>: compare a variant with a control in experiments (the Experimentation panel).</li>
+    </ul>
+  </div>
+
+  <h3>The result</h3>
+  <table class="c-t">
+    <tr><th>Who</th><th>Function</th></tr>
+    <tr><td>Dan</td><td>IF(Orders &gt; MEAN(Orders), 1, 0)</td></tr>
+    <tr><td>Priya</td><td>CUMULATIVE(0, Orders) and CUMULATIVE(2, Orders)</td></tr>
+    <tr><td>Meera</td><td>Approximate Count Distinct(Customer ID), by Device Type</td></tr>
+    <tr><td>Ravi</td><td>ROUND(Revenue ÷ Orders)</td></tr>
+  </table>
+
+  <h2 id="unlearn-from-aa"><span class="c-n">4</span>Unlearn from AA</h2>
+  <div class="c-unlearn">
+    <div class="c-h c-aa">AA habit</div><div class="c-h c-cja">CJA reality</div>
+    <div class="c-aa">Approximate Count Distinct counts the values of a report suite variable, such as a customer ID eVar (the example Adobe's page still uses).</div>
+    <div class="c-cja">It counts the items of any dimension in the data view, from any dataset in the connection: customer IDs, store IDs, channels.</div>
+    <div class="c-aa">Functions belong to "advanced calculated metrics".</div>
+    <div class="c-cja">Every calculated metric can use functions. The Functions list shows the basic ones; Show all adds the Advanced functions.</div>
+  </div>
+  <div class="c-trap"><b class="c-lbl">Exam warning:</b> MEAN is a <b>table</b> function, the same on every row. <b>CUMULATIVE(0, metric)</b> is a running total. <b>Approximate Count Distinct</b> takes a <b>dimension</b> and is approximate (within 5%, 95% of the time). <b>ROUND</b> changes the value; <b>Decimal places</b> changes only the display. Comparison and logic functions return 1 or 0; IF returns your chosen values.</div>
+
+  <h2 id="exact-details"><span class="c-n">5</span>Exact details</h2>
+  <table class="c-t">
+    <tr><th>Function</th><th>Detail</th></tr>
+    <tr><td>Table function</td><td>Same output on every row (Mean, Median, Count, Percentile, Quartile, Standard Deviation, Variance)</td></tr>
+    <tr><td>Row function</td><td>Different output per row (IF, OR, Absolute Value, Square Root, Exponent, Z-Score, Ceiling, Floor)</td></tr>
+    <tr><td>include_zeros</td><td>Whether rows with 0 count in the calculation (Adobe's example sentence says "check" it to leave zeros out: a contradiction)</td></tr>
+    <tr><td>Percentile(metric, k)</td><td>k from 0 to 100</td></tr>
+    <tr><td>Count, Row Count</td><td>Exact; Count counts non-zero values, Row Count counts rows</td></tr>
+    <tr><td>Approximate Count Distinct(dimension)</td><td>HyperLogLog; within 5% of actual, 95% of the time; usable in any dimension report</td></tr>
+    <tr><td>Cumulative(number, metric)</td><td>Sum of the last N rows; N of 0 or less: all previous rows</td></tr>
+    <tr><td>Cumulative (Average)</td><td>Average of the last N rows; not for rate metrics</td></tr>
+    <tr><td>IF(test, true, false)</td><td>Non-zero test is true; an omitted true or false value defaults to 0</td></tr>
+    <tr><td>Round(metric, number)</td><td>No number: nearest integer. Negative number: rounds left of the decimal point</td></tr>
+    <tr><td>Ceiling, Floor</td><td>Up, down to an integer</td></tr>
+    <tr><td>T-Score</td><td>Alias for Z-Score</td></tr>
+  </table>
+  
+
+  <h2 id="check-yourself"><span class="c-n">6</span>Check yourself</h2>
+  <p>Answer in your head first. Then open the answer.</p>
+  <details class="c-qa"><summary>1. Which function gives a running total of orders by day?</summary>
+    <div class="c-ans"><b class="c-r">CUMULATIVE(0, Orders)</b> (0 or less: all previous rows).</div></details>
+  <details class="c-qa"><summary>2. A metric must count distinct customer IDs on each row of a Device Type table. Which function?</summary>
+    <div class="c-ans"><b class="c-r">Approximate Count Distinct(Customer ID).</b></div></details>
+  <details class="c-qa"><summary>3. Is MEAN a table function or a row function?</summary>
+    <div class="c-ans"><b class="c-r">A table function:</b> the same value on every row.</div></details>
+  <details class="c-qa"><summary>4. What does IF(Revenue = Column Maximum(Revenue), 1, 0) show?</summary>
+    <div class="c-ans"><b class="c-r">1 on the row with the highest revenue, 0 elsewhere.</b></div></details>
+  <details class="c-qa"><summary>5. How accurate is Approximate Count Distinct?</summary>
+    <div class="c-ans"><b class="c-r">Within 5% of the actual value 95% of the time.</b></div></details>
+  <details class="c-qa"><summary>6. You want only products above the 90th percentile of revenue. Which function sets the threshold?</summary>
+    <div class="c-ans"><b class="c-r">Percentile(Revenue, 90).</b></div></details>
+  <details class="c-qa"><summary>7. ROUND(2666.67, −2) returns what?</summary>
+    <div class="c-ans"><b class="c-r">2700.</b></div></details>
+  <details class="c-qa"><summary>8. Why not use Cumulative (Average) on revenue per person?</summary>
+    <div class="c-ans"><b class="c-r">It averages the rates.</b> Use CUMULATIVE(Revenue) ÷ CUMULATIVE(People).</div></details>
+  <details class="c-qa"><summary>9. In what order do you build a function into a definition?</summary>
+    <div class="c-ans"><b class="c-r">Function first, then drag the metrics or segments into it.</b></div></details>
+
+  <h2 id="takeaway"><span class="c-n">7</span>Takeaway</h2>
+  <div class="c-take">Add the <b>function first</b>, then fill its arguments. <b>Table</b> functions (Mean, Median, Count, Percentile) give one value for the column; <b>row</b> functions (IF, Absolute Value, Z-Score) give one per row; <b>include_zeros</b> decides whether 0 rows count. Pick by the question: column statistics, <b>Percentile</b> and <b>Quartile</b> for top groups, <b>IF</b> and comparisons for 1 or 0 flags, <b>Approximate Count Distinct(dimension)</b> for distinct items of another dimension (within 5%, 95% of the time), <b>Cumulative</b> for running totals, <b>Round</b> to change the value itself, regression for trends, Lift and Confidence for experiments.</div>

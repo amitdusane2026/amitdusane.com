@@ -54,7 +54,10 @@
     {{- end }}
     {{- if lt (add $i 1) (len $lessons) }}{{ with index $lessons (add $i 1) }}
     <a class="k-pn-a k-next" href="{{ .RelPermalink }}"><span>Next &middot; Lesson {{ .Params.lessonnum }}</span><b>{{ .Title }}</b></a>
-    {{- end }}{{ end }}
+    {{- end }}{{ else }}{{ with (where $exam.RegularPages "Type" "certref").ByWeight }}{{ with index . 0 }}
+    {{- /* The last lesson leads into the reference pages, which close the book. */}}
+    <a class="k-pn-a k-next" href="{{ .RelPermalink }}"><span>Next &middot; Reference</span><b>{{ .Title }}</b></a>
+    {{- end }}{{ end }}{{ end }}
   </nav>
 </article>
 {{ partial "certdefs.html" . }}

@@ -1,0 +1,181 @@
+---
+title: "Quick segments, and applying segments to panels, tables and columns"
+seotitle: "Quick Segments and Where to Apply Them: AD0-E608"
+slug: "quick-segments-and-where-to-apply"
+description: "Where you apply a segment decides how much of a report it changes, and where you create it decides who can see it. Panels, tables, columns, quick segments."
+published: 2026-12-03
+lastmod: 2026-12-03
+type: certlesson
+exam: "AD0-E608"
+lessonnum: "1.5"
+examsection: 1
+objective: 2
+weight: 5
+official:
+  - t: "Quick segments"
+    u: "https://experienceleague.adobe.com/en/docs/analytics-platform/using/cja-components/segments/seg-quick"
+  - t: "Panels and the drop zone"
+    u: "https://experienceleague.adobe.com/en/docs/analytics-platform/using/cja-workspace/panels/panels"
+  - t: "Use segments"
+    u: "https://experienceleague.adobe.com/en/docs/analytics-platform/using/cja-components/segments/seg-use"
+---
+<h2 id="the-problem"><span class="c-n">1</span>The problem</h2>
+  <div class="c-story">
+    <p style="margin-top:0">Building a segment is half the job. The other half is putting it in the right place, and sometimes you do not want a saved segment at all, just a quick look.</p>
+  </div>
+  <div class="c-say"><span class="c-who">Priya, Marketing</span>"I want one store dashboard for all 40 store managers. Each manager should pick their own store at the top and see their numbers. I do not want 40 copies of the project."</div>
+  <div class="c-say"><span class="c-who">Dan, Finance</span>"This whole panel should show Gold members only. And somewhere I want a table with Gold and Silver members side by side."</div>
+  <div class="c-say"><span class="c-who">Meera, Mobile app</span>"Can I quickly check app users from Pune, without creating yet another segment for the company list?"</div>
+  <div class="c-say"><span class="c-who">Ravi, BI</span>"A calculated metric uses a segment called Germany, but I cannot find Germany in the left rail. Where is it?"</div>
+  <p>Each request is about <b>where a segment lives and where it applies</b>: a panel, a single column, a drop-down menu, the inside of a metric. CJA gives you several kinds of segments and several places to put them, and the exam likes to test exactly that.</p>
+
+  <h2 id="the-idea"><span class="c-n">2</span>The idea</h2>
+  <p>Remember this sentence: <b>where you apply a segment decides how much of the report it changes, and where you create it decides who can see it.</b></p>
+  <figure class="c-viz"><div class="c-hv"><div class="c-layer" style="--tc:var(--s5)"><h5>Data view (Settings tab)<small>Administrators</small></h5><p style="margin:0">Every report on that data view</p></div><div class="c-layer" style="--tc:var(--c1)"><h5>Panel drop zone<small>Step 1 to 4</small></h5><p style="margin:0">Every visualization in the panel</p></div><div class="c-layer" style="--tc:var(--c4)"><h5>A column header in a table<small>Step 5</small></h5><p style="margin:0">Only that column</p></div><div class="c-layer" style="--tc:var(--c2)"><h5>The row header of a table<small>Step 5</small></h5><p style="margin:0">Replaces the dimension; the segment becomes the row</p></div><div class="c-layer" style="--tc:var(--c3)"><h5>Inside a calculated metric, segment or annotation<small>Step 6</small></h5><p style="margin:0">Only that component's definition</p></div></div><figcaption>The same segment can act at five levels. The higher up you apply it, the more of the report it changes.</figcaption></figure>
+  <figure class="c-viz"><div class="c-hv"><div class="c-cards" style="--n:2"><div class="c-card c-ok"><div class="c-k">Saved segment</div><p style="margin:4px 0">The Segment builder (from a quick segment: with the component list option on)</p><p style="margin:4px 0"><b>In the left rail: yes</b></p><p style="margin:4px 0">Who: anyone you share it with</p><p style="margin:4px 0">Full: containers, sequences</p></div><div class="c-card"><div class="c-k">Project-only segment</div><p style="margin:4px 0">The + in the panel drop zone, or Open builder without the component list option</p><p style="margin:4px 0"><b>In the left rail: no, only in that project</b></p><p style="margin:4px 0">Who: users of the project</p><p style="margin:4px 0">Full</p></div><div class="c-card"><div class="c-k">Quick segment</div><p style="margin:4px 0">The add-segment icon in the panel, or a component dropped in the drop zone</p><p style="margin:4px 0"><b>In the left rail: no, only in that panel</b></p><p style="margin:4px 0">Who: any Workspace user; editable in a shared project</p><p style="margin:4px 0">Up to 3 conditions, all And or all Or; no nesting, no sequence</p></div><div class="c-card"><div class="c-k">Segment inside a calculated metric</div><p style="margin:4px 0">A dimension dropped into the calculated metric builder (Create Segment from Dimension)</p><p style="margin:4px 0"><b>In the left rail: no (June 2023 docs: only once made public)</b></p><p style="margin:4px 0">Who: users of the metric</p><p style="margin:4px 0">One condition from the dimension</p></div></div></div><figcaption>Four kinds of segments, told apart by where they live. Only saved segments appear in the component list for every project.</figcaption></figure>
+  <div class="c-rule"><b class="c-lbl">Fact 1:</b> segments in a panel's drop zone apply to <b>every visualization in the panel</b>, and several segments there are combined with <b>And</b>.</div>
+  <div class="c-rule"><b class="c-lbl">Fact 2:</b> a <b>quick segment</b> lives in one panel of one project: up to <b>3 conditions</b>, no nested containers, no sequences. Any Workspace user can create one.</div>
+  <div class="c-rule"><b class="c-lbl">Fact 3:</b> a segment on a <b>column header</b> limits only that column; a segment on the <b>panel</b> limits everything in the panel.</div>
+
+  <h2 id="step-by-step"><span class="c-n">3</span>Step by step</h2>
+  <div class="c-step">
+    <div class="c-sh"><b class="c-k">1</b><h3>Apply a saved segment to a panel</h3></div>
+    <span class="c-where">Drag a segment from the rail onto the panel drop zone, "Drop a component to filter or break down the data"</span>
+    <p>Dan drags <b>Loyalty: Gold</b> into his panel's drop zone. Every table and chart in that panel now counts Gold members only. If he drops a second segment next to it, for example <b>US business</b>, the two are combined with And: Gold members in the US business.</p>
+    <p>Applying segments to a panel is the everyday way to compare groups: build the panel once, duplicate it, and change only the segment in the copy.</p>
+  </div>
+
+  <div class="c-step">
+    <div class="c-sh"><b class="c-k">2</b><h3>Build a quick segment</h3></div>
+    <span class="c-where">The add-segment icon at the top of the panel, or drag a component into the drop zone and edit it</span>
+    <p>Meera does not want a saved segment, so she builds a <b>quick segment</b>. Two ways:</p>
+    <ul>
+      <li>Select the add-segment icon (a funnel with a plus) at the top of the panel and fill in the <b>Quick segment builder</b>.</li>
+      <li>Drag a component into the drop zone, then hover over it and edit it. CJA writes the first condition for you: a dimension or metric becomes <b>exists</b> (City exists), a dimension item becomes <b>equals</b> (City equals Pune), and "unspecified" or "none" becomes <b>does not exist</b>. Calculated metrics cannot be dropped this way.</li>
+    </ul>
+    <figure class="c-shotfig c-full" data-full="/img/cert/cja-quick-filter-builder.webp" data-w="2168" data-h="2040" data-boxes="[[6,8,40,5.6],[3,16.2,94,4.4],[3,21.6,18.4,3.8],[3,26.4,94,21.6],[3,53.2,29,4.2]]" data-title="The Quick segment builder"><button type="button" class="c-shotbtn" aria-label="Open full screen: The Quick segment builder"><span class="c-frame" style="aspect-ratio:1.0627"><img loading="lazy" src="/img/cert/cja-quick-filter-builder.webp" width="2168" height="2040" alt="The Quick segment builder"><span class="c-bx c-glow" style="left:6%;top:8%;width:40%;height:5.6%"></span><span class="c-bx c-glow" style="left:3%;top:16.2%;width:94%;height:4.4%"></span><span class="c-bx c-glow" style="left:3%;top:21.6%;width:18.4%;height:3.8%"></span><span class="c-bx c-glow" style="left:3%;top:26.400000000000002%;width:94%;height:21.6%"></span><span class="c-bx c-glow" style="left:3%;top:53.2%;width:28.999999999999996%;height:4.2%"></span></span></button><figcaption><b>Look at:</b> Two quick segments at the top of the panel (light blue left bars). The builder: the generated Name and a People preview bar; Include and the scope Person; a Dimension condition (Call Reason equals Order Change), AND, a Metric condition (Online Orders is greater than or equal to 1); Apply, Open builder and Cancel. Both quick segments apply to every visualization in the panel.<span class="c-src">Adobe screenshot: Workspace panel, Quick segment builder. Adobe Experience League documentation, MIT License, &copy; Adobe.</span></figcaption></figure>
+    <ul>
+      <li><b>Header</b>: a name made from the conditions, a <b>People</b> preview bar, <b>Include</b> or <b>Exclude</b>, and the scope <b>Event</b>, <b>Session</b> or <b>Person</b>.</li>
+      <li><b>Conditions</b>: up to <b>three</b>, each a dimension, metric or date range with an operator and a value. Between them choose <b>AND</b> or <b>OR</b>; with three conditions you cannot mix the two.</li>
+      <li><b>Buttons</b>: Apply, Open builder, Cancel.</li>
+    </ul>
+    <p>Quick segments sit at the top of the panel with a thin <b>light blue</b> bar. Several quick segments in a panel combine with And. A component dropped straight into the drop zone becomes an <b>Event</b>-level quick segment until you change its scope.</p>
+    <p>A date range used as a segment in the panel overrides the panel calendar. That was true in June 2023 and still is.</p>
+    <p>The limits matter in exam questions: a quick segment cannot hold a fourth condition, a nested container or a Then. For any of those, open the full Segment builder.</p>
+    <div class="c-was"><span class="c-wl">June 2023 documentation</span>These were <b>quick filters</b>, and a component dropped straight into the drop zone made an <b>ad hoc filter</b>: "a type of quick filter, local to the project", not shown in the left rail unless made public.</div>
+  </div>
+
+  <div class="c-step">
+    <div class="c-sh"><b class="c-k">3</b><h3>Keep it, share it, or leave it in the project</h3></div>
+    <span class="c-where">Hover over a quick segment: the info icon, or Open builder in its editor</span>
+    <p>A quick segment belongs to its project. It cannot be shared on its own, but people who open the shared project can edit it. To turn it into something more permanent:</p>
+    <ul>
+      <li><b>Info icon &gt; Make available to all projects and add to your component list</b>: a Save quick segment dialog asks for a name, and the quick segment becomes a regular segment in the rail. It can no longer be edited in the quick builder.</li>
+      <li><b>Open builder</b>: after an "Are you sure?" prompt, the full Segment builder opens. The panel item is renamed <b>Segment</b> and gets a darker blue bar. In the builder, the option <b>Make this segment available to all your projects and add it to your component list</b> decides whether it joins the rail. Left unchecked, it stays a <b>project-only segment</b>.</li>
+    </ul>
+    <figure class="c-shotfig c-full" data-full="/img/cert/cja-project-only.webp" data-w="1672" data-h="688" data-boxes="[[47.4,74,50.2,24.6],[8.4,46.6,25.8,6.6]]" data-title="A project-only segment"><button type="button" class="c-shotbtn" aria-label="Open full screen: A project-only segment"><span class="c-frame" style="aspect-ratio:2.4302"><img loading="lazy" src="/img/cert/cja-project-only.webp" width="1672" height="688" alt="A project-only segment"><span class="c-bx c-glow" style="left:47.4%;top:74%;width:50.2%;height:24.6%"></span><span class="c-bx c-glow" style="left:8.4%;top:46.6%;width:25.8%;height:6.6000000000000005%"></span></span></button><figcaption><b>Look at:</b> In the panel, a quick segment (labeled Quick filter in this older image) Store Location = AND Payment Type =. Its info popover: an Event definition, the People, Sessions and Events preview, and the note that it is only visible in this project, with the link Make available to all projects and add to your component list.<span class="c-src">Adobe screenshot: Workspace panel. Adobe Experience League documentation, MIT License, &copy; Adobe.</span></figcaption></figure>
+    <p>Meera's "app users from Pune" stays a quick segment. If she uses it every week, she saves it to the component list.</p>
+  </div>
+
+  <div class="c-step">
+    <div class="c-sh"><b class="c-k">4</b><h3>Add a drop-down menu to the panel</h3></div>
+    <span class="c-where">Hold Shift while you drop into the drop zone</span>
+    <figure class="c-viz"><div class="c-hv"><table class="c-mt"><tr><th style="width:40%">You drop</th><th>The drop zone creates</th></tr><tr><td><b>A saved segment</b></td><td>Segments the panel</td></tr><tr><td><b>A dimension, dimension item, metric or date range</b></td><td>A quick segment at Event level: City exists, City equals Pune, Orders exists, or the date range</td></tr><tr><td><b>"unspecified" or "none"</b></td><td>A quick segment with does not exist</td></tr><tr><td><b>With Shift: segments, metrics, date ranges or dimension items</b></td><td>A static drop-down menu; pick one item to segment the panel</td></tr><tr><td><b>With Shift: a dimension</b></td><td>A dynamic drop-down menu; its items follow the panel date range and the other selections</td></tr><tr><td><b>Onto an existing component</b></td><td>Replace it (press Shift to add to its drop-down instead)</td></tr></table><p class="c-note">A drop-down menu made from a dimension can be switched from <b>Segment</b> (filters the panel) to <b>Breakdown</b> (breaks the panel down by the chosen item).</p></div><figcaption>The panel drop zone reads what you drop and whether you hold Shift.</figcaption></figure>
+    <figure class="c-shotfig c-full" data-full="/img/cert/cja-panel-drop-zone.webp" data-w="2018" data-h="1440" data-boxes="[[6.8,68.6,18.4,5.4],[6,10,28,6.6],[6,18,28,26.6],[35,10,28,59],[35,69.6,28,17]]" data-title="What the drop zone creates"><button type="button" class="c-shotbtn" aria-label="Open full screen: What the drop zone creates"><span class="c-frame" style="aspect-ratio:1.4014"><img loading="lazy" src="/img/cert/cja-panel-drop-zone.webp" width="2018" height="1440" alt="What the drop zone creates"><span class="c-bx c-glow" style="left:6.800000000000001%;top:68.6%;width:18.4%;height:5.4%"></span><span class="c-bx c-glow" style="left:6%;top:10%;width:28.000000000000004%;height:6.6000000000000005%"></span><span class="c-bx c-glow" style="left:6%;top:18%;width:28.000000000000004%;height:26.6%"></span><span class="c-bx c-glow" style="left:35%;top:10%;width:28.000000000000004%;height:59%"></span><span class="c-bx c-glow" style="left:35%;top:69.6%;width:28.000000000000004%;height:17%"></span></span></button><figcaption><b>Look at:</b> Adobe numbers the results. 1: the drop zone. 2: a dropped segment. 3: quick segments from a date range, a metric and dimensions. 4 to 6: drop-down menus made with Shift from segments, date ranges and metrics. 7: static drop-down menus from dimension items. 8: dynamic drop-down menus from a dimension. 9: a dimension drop-down set to Segment (filters the panel) or Breakdown (breaks it down).<span class="c-src">Adobe screenshot: Workspace panel drop zone. Adobe Experience League documentation, MIT License, &copy; Adobe.</span></figcaption></figure>
+    <p>This is Priya's store dashboard. She drags the <b>Store</b> dimension into the drop zone while holding <b>Shift</b>, and the panel gets a drop-down menu of stores. A store manager picks a store and every visualization in the panel shows that store. Adobe gives exactly this reason for drop-down menus: you can consolidate many copies of a project, each with a different country segment, into one project with a Country drop-down.</p>
+    <ul>
+      <li><b>Static</b> drop-down menus come from the items you selected: specific dimension items, segments, metrics or date ranges. The list does not change.</li>
+      <li><b>Dynamic</b> drop-down menus come from a whole dimension. Their items follow the panel's date range and the selections in the other drop-down menus: pick a country, and a dynamic City menu shows only that country's cities. Selections in dynamic menus do not narrow the static ones.</li>
+      <li>A drop-down menu from a dimension can either <b>filter</b> the panel (Segment) or <b>break it down</b> (Breakdown).</li>
+      <li>Drop a component onto an existing one to <b>replace</b> it, or hold Shift to <b>add</b> it to that drop-down menu.</li>
+    </ul>
+    <div class="c-was"><span class="c-wl">June 2023 documentation</span>They were called <b>drop-down filters</b> (static and dynamic) and could only filter the panel; the Breakdown choice did not exist.</div>
+  </div>
+
+  <div class="c-step">
+    <div class="c-sh"><b class="c-k">5</b><h3>Apply a segment inside a table</h3></div>
+    <span class="c-where">Drop the segment on a column header, on the row header, or on rows</span>
+    <ul>
+      <li><b>On a column header</b>: the segment stacks on that metric and limits only that column. In Dan's Gold panel, a Silver column would show Gold <b>and</b> Silver, which is nobody. So he builds the comparison table in a second panel with no panel segment: Orders with <b>Loyalty: Gold</b> on one column header, Orders with <b>Loyalty: Silver</b> on the next. His main panel keeps Gold in the drop zone.</li>
+      <li><b>On the row header</b>: the segment replaces the dimension and becomes a row.</li>
+      <li><b>On selected rows</b>: a breakdown of each row by the segment.</li>
+      <li><b>Create segment from selection</b>: select rows or cells, right-click, and the Segment builder opens to build a segment from them.</li>
+    </ul>
+    <details class="c-predict">
+      <summary>Dan's panel has the Gold segment in its drop zone. He drops the Silver segment on one column header. What does that column show?</summary>
+      <div class="c-ans">People who match <b>both</b> Gold and Silver, probably nobody. Panel segments apply to every visualization, and a column segment is added on top with And. To compare groups side by side, put each group on its own column and leave the panel unsegmented.</div>
+      <span class="c-reveal">Think first, then click.</span>
+    </details>
+  </div>
+
+  <div class="c-step">
+    <div class="c-sh"><b class="c-k">6</b><h3>Find segments that live inside other components</h3></div>
+    <span class="c-where">Calculated metric builder, Segment builder, annotations, data view settings</span>
+    <p>Segments can also be part of a component's definition:</p>
+    <ul>
+      <li>In a <b>calculated metric</b>, a segment container limits one part of the formula. You can drop a saved segment, or drop a <b>dimension</b>: a <b>Create Segment from Dimension</b> popup asks for the condition, and the segment becomes part of the metric's definition.</li>
+      <li>In another <b>segment</b>, dropped segments are stacked.</li>
+      <li>In an <b>annotation</b>, a segment limits where the annotation shows.</li>
+      <li>In a <b>data view</b>, an administrator adds a segment to the Settings tab, and it applies to every report on that data view.</li>
+    </ul>
+    <p>That answers Ravi: "Germany" was created from the Country dimension inside the calculated metric builder, so it is part of the metric's definition, not a saved segment. The June 2023 page described exactly this case (gray note below).</p>
+    <div class="c-was"><span class="c-wl">June 2023 documentation</span>A filter created in the calculated metric builder from a dimension was called an <b>adhoc</b> filter: "Adhoc" meant it was not visible in the Filters list in the left rail. You could make it public with the info icon next to it, <b>Make public</b>.</div>
+  </div>
+
+  <h3>The result</h3>
+  <table class="c-t">
+    <tr><th>Who</th><th>Where the segment went</th></tr>
+    <tr><td>Priya</td><td>A <b>dynamic drop-down menu</b> of stores in the panel (Store dimension dropped with Shift)</td></tr>
+    <tr><td>Dan</td><td>Gold in the drop zone of his main panel; a second panel with no panel segment for the comparison table, Gold and Silver on two column headers</td></tr>
+    <tr><td>Meera</td><td>A <b>quick segment</b>: Channel equals App And City equals Pune</td></tr>
+    <tr><td>Ravi</td><td>The segment lives inside the calculated metric, built from a dimension</td></tr>
+  </table>
+
+  <h2 id="unlearn-from-aa"><span class="c-n">4</span>Unlearn from AA</h2>
+  <div class="c-unlearn">
+    <div class="c-h c-aa">AA habit</div><div class="c-h c-cja">CJA reality</div>
+    <div class="c-aa">Quick segments and drop-down filters work in one report suite.</div>
+    <div class="c-cja">They work on the data view of the panel, across every dataset in the connection.</div>
+    <div class="c-aa">Drop-down menus only filter.</div>
+    <div class="c-cja">A drop-down menu from a dimension can filter the panel or break it down.</div>
+    <div class="c-aa">Every analyst creates saved segments for small checks.</div>
+    <div class="c-cja">Creating saved segments may need the Segment Creation permission; quick segments are open to every Workspace user.</div>
+  </div>
+  <div class="c-trap"><b class="c-lbl">Exam warning:</b> a quick segment allows <b>3 conditions</b>, no nesting and no sequence. A panel segment changes <b>all</b> visualizations in the panel; a column segment changes <b>one</b> column. A segment you cannot find in the rail may be a quick segment, a project-only segment, or one built inside a calculated metric.</div>
+
+  <h2 id="exact-details"><span class="c-n">5</span>Exact details</h2>
+  <table class="c-t">
+    <tr><th>Item</th><th>Detail</th></tr>
+    <tr><td>Quick segment</td><td>Panel and project only; up to 3 conditions; AND or OR, not mixed; Include or Exclude; Event, Session or Person; no nesting, no sequences; light blue bar; any Workspace user</td></tr>
+    <tr><td>Auto conditions on drop</td><td>Dimension or metric: exists. Dimension item: equals. Unspecified or none: does not exist. Calculated metrics not supported</td></tr>
+    <tr><td>Make permanent</td><td>Info icon &gt; Make available to all projects and add to your component list; or Open builder (then a darker blue bar)</td></tr>
+    <tr><td>Drop zone</td><td>Segment: segments the panel. Other components: Event-level quick segment. Shift: drop-down menu (static from items, dynamic from a dimension). Dimension menus: Segment or Breakdown</td></tr>
+    <tr><td>Several segments in one panel</td><td>Combined with And</td></tr>
+    <tr><td>In a table</td><td>Column header: that column. Row header: replaces the dimension. Selected rows: breakdown</td></tr>
+    <tr><td>Inside components</td><td>Calculated metrics (Create Segment from Dimension), segments (a copy), annotations, data views (Settings tab)</td></tr>
+  </table>
+  
+
+  <h2 id="check-yourself"><span class="c-n">6</span>Check yourself</h2>
+  <p>Answer in your head first. Then open the answer.</p>
+  <details class="c-qa"><summary>1. A dashboard needs a filter on four values of one dimension, joined in one quick segment. Why does the quick segment builder refuse?</summary>
+    <div class="c-ans"><b class="c-r">A quick segment allows at most 3 conditions.</b> Use "equals any of" in one condition, a drop-down menu, or a full segment.</div></details>
+  <details class="c-qa"><summary>2. One project for 40 store managers, each picking their store. What do you add?</summary>
+    <div class="c-ans"><b class="c-r">A drop-down menu in the panel</b>: drop the Store dimension (or chosen stores) into the drop zone while holding Shift.</div></details>
+  <details class="c-qa"><summary>3. What does a dimension dropped into the drop zone create?</summary>
+    <div class="c-ans"><b class="c-r">An Event-level quick segment "dimension exists".</b> An item creates "equals"; with Shift, a drop-down menu.</div></details>
+  <details class="c-qa"><summary>4. Two segments are in the same panel drop zone. How are they combined?</summary>
+    <div class="c-ans"><b class="c-r">With And.</b></div></details>
+  <details class="c-qa"><summary>5. Only one column should count Silver members. Where does the segment go?</summary>
+    <div class="c-ans"><b class="c-r">On that column's header.</b> In the panel it would change every visualization.</div></details>
+  <details class="c-qa"><summary>6. A segment appears in a calculated metric's definition but not in the left rail. Why?</summary>
+    <div class="c-ans"><b class="c-r">It was built inside the calculated metric</b> from a dimension (an "adhoc" filter in the 2023 wording), so it belongs to that metric.</div></details>
+  <details class="c-qa"><summary>7. Can a quick segment contain a Then?</summary>
+    <div class="c-ans"><b class="c-r">No.</b> No sequences and no nested containers.</div></details>
+  <details class="c-qa"><summary>8. A quick segment proves useful. How do you make it available in all your projects?</summary>
+    <div class="c-ans"><b class="c-r">Info icon &gt; Make available to all projects and add to your component list</b> (or Open builder and tick that option).</div></details>
+  <details class="c-qa"><summary>9. What is the difference between a static and a dynamic drop-down menu?</summary>
+    <div class="c-ans"><b class="c-r">Static: the items you dropped, fixed. Dynamic: from a whole dimension, following the date range and the other selections.</b></div></details>
+
+  <h2 id="takeaway"><span class="c-n">7</span>Takeaway</h2>
+  <div class="c-take">Apply a segment at the right level: <b>data view</b> (everything), <b>panel</b> (every visualization in it, several segments joined by And), <b>column header</b> (one column), <b>row header</b> (replaces the dimension), or <b>inside a component</b>. A <b>quick segment</b> lives in one panel: up to 3 conditions, AND or OR, no nesting, no sequence, any user. Dropping a component makes an Event-level quick segment; holding <b>Shift</b> makes a drop-down menu, static from items or dynamic from a dimension, set to segment or break down. Segments you cannot find in the rail are quick, project-only, or built inside a calculated metric.</div>

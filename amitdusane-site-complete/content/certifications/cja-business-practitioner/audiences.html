@@ -1,0 +1,169 @@
+---
+title: "Audiences: evaluate, publish, use in Experience Platform"
+seotitle: "CJA Audiences in Experience Platform: AD0-E608"
+slug: "audiences"
+description: "A segment narrows data in CJA; an audience is a list of people published to Real-Time Customer Profile. How to evaluate, publish and use one."
+published: 2026-12-03
+lastmod: 2026-12-03
+type: certlesson
+exam: "AD0-E608"
+lessonnum: "4.6"
+examsection: 4
+objective: 11
+weight: 28
+official:
+  - t: "Audience publishing overview"
+    u: "https://experienceleague.adobe.com/en/docs/analytics-platform/using/cja-components/audiences/audiences-overview"
+  - t: "Create and publish audiences"
+    u: "https://experienceleague.adobe.com/en/docs/analytics-platform/using/cja-components/audiences/publish"
+  - t: "Manage audiences"
+    u: "https://experienceleague.adobe.com/en/docs/analytics-platform/using/cja-components/audiences/manage"
+  - t: "Audience analysis"
+    u: "https://experienceleague.adobe.com/en/docs/analytics-platform/using/cja-connections/audience-analysis/audience-analysis-overview"
+---
+<h2 id="the-problem"><span class="c-n">1</span>The problem</h2>
+  <div class="c-story">
+    <p style="margin-top:0">Priya's analysis found a group worth acting on: people who viewed the wedding collection at least three times and did not buy.</p>
+  </div>
+  <div class="c-say"><span class="c-who">Priya, Marketing</span>"I want Journey Optimizer to send them a reminder, and the list should stay current every day."</div>
+  <div class="c-say"><span class="c-who">Dan, Finance</span>"Before we spend on it: how many people, and do they matter for revenue?"</div>
+  <div class="c-say"><span class="c-who">Meera, Mobile app</span>"The other way round: Experience Platform already has a Gold Members audience. Can I see their app behavior in Workspace?"</div>
+  <p>The exam objective is to <b>evaluate audiences to share with other Experience Platform tools</b>: build an audience, check it in the Data preview, publish it, and know what happens in Experience Platform.</p>
+
+  <h2 id="the-idea"><span class="c-n">2</span>The idea</h2>
+  <p>Remember this sentence: <b>a segment narrows data in CJA; an audience is a list of people built from segments and published to Real-Time Customer Profile, where other Experience Platform tools can use it.</b></p>
+  <figure class="c-viz"><div class="c-hv"><div class="c-chain" style="justify-content:center;flex-wrap:wrap"><div class="c-c" style="--tc:var(--c2);--ts:var(--card)"><b>Segments</b>built in CJA, up to 20</div><span class="c-ar">→</span><div class="c-c" style="--tc:var(--c1);--ts:var(--c1s)"><b>Audience builder</b>data view, refresh, date range, preview</div><span class="c-ar">→</span><div class="c-c" style="--tc:var(--ok);--ts:var(--card)"><b>Publish</b>person IDs, one identity per person</div><span class="c-ar">→</span><div class="c-c" style="--tc:#2680eb;--ts:var(--card)"><b>Real-Time Customer Profile</b>Experience Platform, same sandbox</div><span class="c-ar">→</span><div class="c-c" style="--tc:var(--muted);--ts:var(--card)"><b>Activation</b>Journey Optimizer, destinations, profile enrichment</div></div><p class="c-note">A segment alone stays in CJA. An audience is what Experience Platform receives.</p></div><figcaption>From a segment to an audience other Experience Platform tools can use.</figcaption></figure>
+  <div class="c-rule"><b class="c-lbl">Fact 1:</b> you publish an <b>audience</b>, not a segment. The audience uses one or more segments as its rules.</div>
+  <div class="c-rule"><b class="c-lbl">Fact 2:</b> the <b>Data preview</b> is where you evaluate the audience before publishing: size, likely return, share of key metrics, namespaces and sandbox.</div>
+  <div class="c-rule"><b class="c-lbl">Fact 3:</b> the audience arrives in Experience Platform with the <b>Person ID</b> of the connection as its identity, and can be used in Journey Optimizer, in destinations and to enrich profiles. The AA comparison page says audience publishing is supported when CJA is licensed with Adobe's Customer Data Platform or Journey Optimizer.</div>
+  <div class="c-was"><span class="c-wl">June 2023 documentation</span>CJA used "filter" for its rules. The overview explained that a filter narrows data for analysis, while a segment produces a list of identities for activation in Real-Time Customer Profile; filters alone do not produce audiences. Today CJA calls its rules segments, and the audience is the published list.</div>
+
+  <h2 id="step-by-step"><span class="c-n">3</span>Step by step</h2>
+  <div class="c-step">
+    <div class="c-sh"><b class="c-k">1</b><h3>Start an audience</h3></div>
+    <span class="c-where">Three ways in</span>
+    <ul>
+      <li><b>Components &gt; Published audiences &gt; Create audience</b> opens the Audience builder.</li>
+      <li>From a visualization in Workspace: <b>Create audience</b> in the context menu of a freeform table item, a Journey canvas node and many others. Segments on the panel or the column are carried over; you can remove them.</li>
+      <li>From the Segment builder: select <b>Create an audience from this segment</b>.</li>
+    </ul>
+    <p>Priya right-clicks the "Viewed wedding 3+ times, no order" row in her table and selects Create audience.</p>
+    <div class="c-was"><span class="c-wl">June 2023 documentation</span>The menu was <b>Components &gt; Audiences</b>; the freeform table option was <b>Create an audience from selection</b>; the segment option was <b>Create an audience from this filter</b>. Today's Manage page still says Components &gt; Audiences in its first line and Components &gt; Published audiences in its steps.</div>
+  </div>
+
+  <div class="c-step">
+    <div class="c-sh"><b class="c-k">2</b><h3>Build it in the Audience builder</h3></div>
+    <span class="c-where">Create audience</span>
+    <figure class="c-shotfig c-full" data-full="/img/cert/cja-create-audience.webp" data-w="1428" data-h="1029" data-boxes="[[64.5,6,13.8,3.6],[22,31.4,56.4,10],[22,43,28,19.6],[22,65,56.4,34],[80,8.4,16,69],[76.4,0.8,23.2,3.8]]" data-title="Audience builder and Data preview"><button type="button" class="c-shotbtn" aria-label="Open full screen: Audience builder and Data preview"><span class="c-frame" style="aspect-ratio:1.3878"><img loading="lazy" src="/img/cert/cja-create-audience.webp" width="1428" height="1029" alt="Audience builder and Data preview"><span class="c-bx c-glow" style="left:64.5%;top:6%;width:13.8%;height:3.6000000000000005%"></span><span class="c-bx c-glow" style="left:22%;top:31.4%;width:56.39999999999999%;height:10%"></span><span class="c-bx c-glow" style="left:22%;top:43%;width:28.000000000000004%;height:19.6%"></span><span class="c-bx c-glow" style="left:22%;top:65%;width:56.39999999999999%;height:34%"></span><span class="c-bx c-glow" style="left:80%;top:8.4%;width:16%;height:69%"></span><span class="c-bx c-glow" style="left:76.4%;top:0.8%;width:23.2%;height:3.8%"></span></span></button><figcaption><b>Look at:</b> Data view at the top. Refresh frequency One time with a One time date range; the sentence above says who will be published. Segments joined with And. On the right, the Data preview: Total people 381 of the 20M limit, Estimated audience return, Preview metrics (Events 7% of total, People 5%). Publish and View Sample IDs at the top right.<span class="c-src">Adobe screenshot: Create audience. Adobe Experience League documentation, MIT License, &copy; Adobe.</span></figcaption></figure>
+    <ul>
+      <li>Choose the <b>data view</b>, then <b>Name</b>, <b>Tags</b> and <b>Description</b>.</li>
+      <li><b>Segment</b>: drag up to <b>20</b> segments, joined with <b>And</b> or <b>Or</b>.</li>
+      <li><b>Refresh frequency</b>: one time, or refreshing on a schedule.</li>
+    </ul>
+    <figure class="c-viz"><div class="c-hv"><table class="c-mt" style="table-layout:auto"><tr><th></th><th>One time</th><th>Refreshing</th></tr><tr><td style="word-break:normal;overflow-wrap:normal"><b>Options</b></td><td style="word-break:normal;overflow-wrap:normal">One time</td><td>Every 4 hours, Daily, Weekly, Monthly</td></tr><tr><td style="word-break:normal;overflow-wrap:normal"><b>Date range</b></td><td style="word-break:normal;overflow-wrap:normal">One time date range</td><td>Refresh lookback window, up to 90 days back from today</td></tr><tr><td style="word-break:normal;overflow-wrap:normal"><b>Ends</b></td><td style="word-break:normal;overflow-wrap:normal">Not applicable</td><td>Expiration date; default 1 year; the admin gets an email a month before</td></tr><tr><td style="word-break:normal;overflow-wrap:normal"><b>Limit</b></td><td style="word-break:normal;overflow-wrap:normal">Does not count toward the limit</td><td>75 to 150 scheduled audiences, by entitlement</td></tr><tr><td style="word-break:normal;overflow-wrap:normal"><b>Use for</b></td><td style="word-break:normal;overflow-wrap:normal">A one-time campaign</td><td>An audience that must stay current</td></tr></table></div><figcaption>Refresh frequency in the Audience builder.</figcaption></figure>
+    <p>Priya chooses <b>Daily</b> with a 30-day refresh lookback window, so each day the audience holds people who match in the last 30 days.</p>
+    <div class="c-was"><span class="c-wl">June 2023 documentation</span>One time was the default. The 75 to 150 limit was described for the 4-hour refresh frequency, not for all scheduled audiences.</div>
+  </div>
+
+  <div class="c-step">
+    <div class="c-sh"><b class="c-k">3</b><h3>Evaluate it in the Data preview</h3></div>
+    <span class="c-where">Create audience: Data preview panel on the right</span>
+    <figure class="c-viz"><div class="c-hv"><div class="c-cards" style="--n:3"><div class="c-card"><div class="c-k">Total people</div><p>An estimate of the people in the audience; up to 20 million can be published</p></div><div class="c-card"><div class="c-k">Audience size limit</div><p>How far the audience is from the 20 million limit</p></div><div class="c-card"><div class="c-k">Estimated audience return</div><p>People estimated to come back in the next 7 days, 2 weeks or month, from the historical churn rate</p></div><div class="c-card"><div class="c-k">Preview metrics</div><p>Any metric, with the audience total and its share of the data view total</p></div><div class="c-card"><div class="c-k">Namespaces included</div><p>The identity namespaces in the audience, such as ECID, CRM ID or email</p></div><div class="c-card"><div class="c-k">Sandbox</div><p>The Experience Platform sandbox the audience will live in</p></div><div class="c-card"><div class="c-k">View sample IDs</div><p>A searchable sample of the IDs in the audience</p></div></div></div><figcaption>What the Data preview tells you before you publish.</figcaption></figure>
+    <ul>
+      <li><b>Too big:</b> over 20 million people cannot be published; tighten the segments.</li>
+      <li><b>Worth it:</b> Preview metrics show the audience's share of a metric, such as revenue or cart additions, against the data view total.</li>
+      <li><b>Reachable:</b> Estimated audience return says how many may come back, which matters for retargeting on your own site or app.</li>
+      <li><b>Usable:</b> Namespaces included and Sandbox tell you whether the target tool can use these identities in that sandbox.</li>
+    </ul>
+    <p>Dan's answer: 18,400 people, 6% of last month's cart additions, about 4,000 estimated to return in the next 2 weeks. Worth a journey.</p>
+  </div>
+
+  <div class="c-step">
+    <div class="c-sh"><b class="c-k">4</b><h3>Publish it and find it in Experience Platform</h3></div>
+    <span class="c-where">Publish, then View audience in AEP</span>
+    <figure class="c-shotfig c-full" data-full="/img/cert/cja-aep-audiences.webp" data-w="2864" data-h="1632" data-boxes="[[1.4,53.4,12.8,4.4],[21.8,12,4.8,4.2],[17,61.4,14.6,4.2],[59.4,40.2,17,17.4],[37.6,40.2,21,17.4]]" data-title="CJA audiences in Experience Platform"><button type="button" class="c-shotbtn" aria-label="Open full screen: CJA audiences in Experience Platform"><span class="c-frame" style="aspect-ratio:1.7549"><img loading="lazy" src="/img/cert/cja-aep-audiences.webp" width="2864" height="1632" alt="CJA audiences in Experience Platform"><span class="c-bx c-glow" style="left:1.4%;top:53.400000000000006%;width:12.8%;height:4.4%"></span><span class="c-bx c-glow" style="left:21.8%;top:12%;width:4.8%;height:4.2%"></span><span class="c-bx c-glow" style="left:17%;top:61.4%;width:14.6%;height:4.2%"></span><span class="c-bx c-glow" style="left:59.4%;top:40.2%;width:17%;height:17.4%"></span><span class="c-bx c-glow" style="left:37.6%;top:40.2%;width:21%;height:17.4%"></span></span></button><figcaption><b>Look at:</b> Customer > Audiences, Browse tab. The Origin filter is set to Customer Journey Analytics, and the Origin column shows it for each audience. The audience name ends with the CJA audience ID.<span class="c-src">Adobe screenshot: Experience Platform, Audiences. Adobe Experience League documentation, MIT License, &copy; Adobe.</span></figcaption></figure>
+    <ul>
+      <li><b>Publish</b>: a confirmation appears, and the audience shows up in Experience Platform in a minute or two. <b>View audience in AEP</b> opens it there.</li>
+      <li>In Experience Platform: <b>Customer &gt; Audiences &gt; Browse</b>, then sort or filter by <b>Origin = Customer Journey Analytics</b>.</li>
+      <li>The name and description match CJA, with the CJA audience ID added to the name. Later changes to them in CJA carry over.</li>
+      <li>CJA sends <b>one identity per person</b>: the Person ID chosen in the connection. Real-Time Customer Profile adds the membership to a matching profile, or creates a new profile.</li>
+      <li>When someone stops qualifying, CJA sends an exit event.</li>
+      <li>Use it for a <b>Journey Optimizer</b> journey, export it through an Experience Platform <b>destination</b>, or <b>enrich profiles</b> with what CJA learned from event data. The datasets do not have to be enabled for Profile.</li>
+      <li>Data governance labels on the fields used are recorded, so enforcement can be applied when the audience is activated.</li>
+    </ul>
+    <div class="c-was"><span class="c-wl">June 2023 documentation</span>Publishing to Real-Time Customer Profile was listed at around 60 minutes; today's table says a few seconds (the latency diagram on the same page still shows around 60 minutes). CJA audiences were found under Segments &gt; Create segments &gt; Audiences tab &gt; CJA Audiences.</div>
+  </div>
+
+  <div class="c-step">
+    <div class="c-sh"><b class="c-k">5</b><h3>Manage, edit and delete</h3></div>
+    <span class="c-where">Components &gt; Published audiences</span>
+    <ul>
+      <li>The list shows Title and description, Data view, Audience size, Owner, Refresh frequency, Tags, <b>Publishing status</b> (Ready, In progress, Error), Last refreshed and Last modified.</li>
+      <li>Editing any audience requires <b>Republish</b>. Actions: Tag, Rename, Delete, Export to CSV. Renew a refresh schedule before it expires.</li>
+      <li><b>Deleting in CJA does not delete it from Experience Platform.</b> The main text says it stays available until profile membership expires: 420 days for one-time audiences, 16 days for recurring ones. The FAQ on the same Create and publish page says it is no longer shown in the Experience Platform UI. Both agree that profiles are not deleted.</li>
+    </ul>
+    <div class="c-was"><span class="c-wl">June 2023 documentation</span>"If a CJA audience is deleted by a user, the Experience Platform segment is NOT deleted", because the CJA audience may later be undeleted. Its FAQ already said the audience would no longer show in the Experience Platform UI.</div>
+  </div>
+
+  <div class="c-step">
+    <div class="c-sh"><b class="c-k">6</b><h3>The other direction: audience analysis</h3></div>
+    <span class="c-where">Data Management &gt; Audience analysis configuration (system administrators)</span>
+    <figure class="c-viz"><div class="c-hv"><div class="c-two"><div class="c-card"><div class="c-k">Audience publishing: CJA to Experience Platform</div><p>Build an audience from segments in CJA and publish it to Real-Time Customer Profile, for targeting and personalization.</p></div><div class="c-card"><div class="c-k">Audience analysis: Experience Platform to CJA</div><p>Bring audience membership from Experience Platform profile datasets into a CJA connection. Audiences appear as items of new dimensions: Audience Name, Audience Origin, Exited Audience Name and Exited Audience Origin. Data is rebuilt nightly, so it is accurate up to yesterday.</p></div></div></div><figcaption>Two features with similar names, opposite directions.</figcaption></figure>
+    <p>Meera's Gold Members question is audience analysis: an administrator picks the sandbox and merge policy; CJA adds the profile dataset and a new lookup dataset to the connection, and the audiences appear as items of four new dimensions (Audience Name, Audience Origin, Exited Audience Name, Exited Audience Origin) in the chosen data views.</p>
+    <div class="c-was"><span class="c-wl">June 2023 documentation</span>There was no audience analysis feature. A use case described an interim, manual way: export the Experience Platform audience with the Segmentation API, transform it (for example with Query Service), and add the resulting profile dataset to the connection.</div>
+  </div>
+
+  <h3>The result</h3>
+  <table class="c-t">
+    <tr><th>Who</th><th>Answer</th></tr>
+    <tr><td>Priya</td><td>Audience from her segment, Daily refresh, 30-day lookback, published and used in Journey Optimizer</td></tr>
+    <tr><td>Dan</td><td>Data preview: Total people, Preview metrics, Estimated audience return</td></tr>
+    <tr><td>Meera</td><td>Audience analysis, not audience publishing</td></tr>
+  </table>
+
+  <h2 id="unlearn-from-aa"><span class="c-n">4</span>Unlearn from AA</h2>
+  <div class="c-unlearn">
+    <div class="c-h c-aa">AA habit</div><div class="c-h c-cja">CJA reality</div>
+    <div class="c-aa">Select "Publish this segment to the Experience Cloud" in the segment itself.</div>
+    <div class="c-cja">Create an audience from one or more segments, evaluate it, and publish it to Real-Time Customer Profile.</div>
+    <div class="c-aa">Shared segments carry Experience Cloud visitor IDs from Analytics data.</div>
+    <div class="c-cja">Audiences carry the connection's Person ID, from any channel in the connection, for any Experience Platform tool.</div>
+  </div>
+  <div class="c-trap"><b class="c-lbl">Exam warning:</b> to share a segment's people with Experience Platform, <b>create an audience that uses the segment</b>; a segment is not published directly. Deleting an audience in CJA <b>does not delete it or its profiles</b> from Real-Time Customer Data Platform.</div>
+
+  <h2 id="exact-details"><span class="c-n">5</span>Exact details</h2>
+  <table class="c-t">
+    <tr><th>Item</th><th>Detail</th></tr>
+    <tr><td>Segments per audience</td><td>Up to 20, And or Or</td></tr>
+    <tr><td>Audience size</td><td>Up to 20 million people</td></tr>
+    <tr><td>Refresh</td><td>One time; Every 4 hours, Daily, Weekly, Monthly</td></tr>
+    <tr><td>Refresh lookback window</td><td>Up to 90 days</td></tr>
+    <tr><td>Expiration date</td><td>Default 1 year; email to the admin a month before</td></tr>
+    <tr><td>Scheduled audiences</td><td>75 to 150, by entitlement</td></tr>
+    <tr><td>Estimated audience return</td><td>Next 7 days, Next 2 weeks, Next month</td></tr>
+    <tr><td>Membership after deletion</td><td>420 days (one time), 16 days (recurring)</td></tr>
+    <tr><td>Permissions</td><td>June 2023: admins had Audience Publishing and could grant it to users. Today: Audience Publishing: admins automatically. Audience Creation and Audience View: granted to users (Audience Creation also needs Manage Segments in Experience Platform). Admins need Manage Profiles in Experience Platform</td></tr>
+  </table>
+  
+
+  <h2 id="check-yourself"><span class="c-n">6</span>Check yourself</h2>
+  <p>Answer in your head first. Then open the answer.</p>
+  <details class="c-qa"><summary>1. An analyst has a segment of engaged people. How do they share these people with Experience Platform?</summary>
+    <div class="c-ans"><b class="c-r">Create an audience that uses the segment, and publish it.</b></div></details>
+  <details class="c-qa"><summary>2. How many people can a published audience have?</summary>
+    <div class="c-ans"><b class="c-r">Up to 20 million.</b></div></details>
+  <details class="c-qa"><summary>3. Which Data preview item estimates how many people will come back?</summary>
+    <div class="c-ans"><b class="c-r">Estimated audience return</b> (next 7 days, 2 weeks or month).</div></details>
+  <details class="c-qa"><summary>4. What is the longest refresh lookback window?</summary>
+    <div class="c-ans"><b class="c-r">90 days.</b></div></details>
+  <details class="c-qa"><summary>5. An audience is deleted in CJA by mistake. What happens in Real-Time CDP?</summary>
+    <div class="c-ans"><b class="c-r">It is not deleted there, and its profiles are not deleted.</b> Membership expires after 420 days (one time) or 16 days (recurring).</div></details>
+  <details class="c-qa"><summary>6. Which identity does CJA send with each person?</summary>
+    <div class="c-ans"><b class="c-r">The Person ID chosen in the connection</b>, one identity per person.</div></details>
+  <details class="c-qa"><summary>7. Where do you find CJA audiences in Experience Platform?</summary>
+    <div class="c-ans"><b class="c-r">Customer &gt; Audiences &gt; Browse</b>, with Origin = Customer Journey Analytics.</div></details>
+  <details class="c-qa"><summary>8. You want Experience Platform audience membership as a dimension in Workspace. Which feature?</summary>
+    <div class="c-ans"><b class="c-r">Audience analysis.</b></div></details>
+
+  <h2 id="takeaway"><span class="c-n">7</span>Takeaway</h2>
+  <div class="c-take">Create an audience from Published audiences, a visualization's context menu or the Segment builder. Build it: data view, up to <b>20 segments</b>, refresh <b>one time</b> or <b>every 4 hours, daily, weekly, monthly</b> (lookback up to <b>90 days</b>, expiration default <b>1 year</b>). Evaluate it in the <b>Data preview</b>: Total people (max <b>20 million</b>), Estimated audience return, Preview metrics, Namespaces, Sandbox, sample IDs. Publish to <b>Real-Time Customer Profile</b> with the connection's Person ID, then use it in Journey Optimizer, destinations or profiles. Deleting in CJA does not delete it in Experience Platform. <b>Audience analysis</b> goes the other way.</div>

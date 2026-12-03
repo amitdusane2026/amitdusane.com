@@ -1,0 +1,154 @@
+---
+title: "Journey visualizations: Flow, Fallout, Journey canvas, Cohort table"
+seotitle: "Flow, Fallout, Journey Canvas, Cohorts: AD0-E608"
+slug: "journey-visualizations"
+description: "Fallout checks a path you define, Flow finds paths you did not, Journey canvas maps many paths, and the Cohort table checks whether people come back."
+published: 2026-12-03
+lastmod: 2026-12-03
+type: certlesson
+exam: "AD0-E608"
+lessonnum: "2.6"
+examsection: 2
+objective: 4
+weight: 14
+official:
+  - t: "Configure a fallout"
+    u: "https://experienceleague.adobe.com/en/docs/analytics-platform/using/cja-workspace/visualizations/fallout/configuring-fallout"
+  - t: "Configure a flow"
+    u: "https://experienceleague.adobe.com/en/docs/analytics-platform/using/cja-workspace/visualizations/flow/create-flow"
+  - t: "Journey canvas"
+    u: "https://experienceleague.adobe.com/en/docs/analytics-platform/using/cja-workspace/visualizations/journey-canvas/journey-canvas"
+  - t: "Configure a cohort table"
+    u: "https://experienceleague.adobe.com/en/docs/analytics-platform/using/cja-workspace/visualizations/cohort-table/t-cohort"
+---
+<h2 id="the-problem"><span class="c-n">1</span>The problem</h2>
+  <div class="c-story">
+    <p style="margin-top:0">Indigo Loom's questions have moved from "how many" to "in what order" and "do they come back".</p>
+  </div>
+  <div class="c-say"><span class="c-who">Priya, Marketing</span>"Where do people drop off between the product page, the cart and the order? And is it different for app users?"</div>
+  <div class="c-say"><span class="c-who">Meera, Mobile app</span>"What do people do right after they contact the call center?"</div>
+  <div class="c-say"><span class="c-who">Ravi, BI</span>"People reach checkout from an ad, an email or a QR code in the store. I want all three paths on one picture."</div>
+  <div class="c-say"><span class="c-who">Dan, Finance</span>"Do January's first-time buyers order again in February and March?"</div>
+  <p>Four questions, four visualizations: <b>Fallout</b>, <b>Flow</b>, <b>Journey canvas</b> and <b>Cohort table</b>. The exam describes the question and asks which one.</p>
+
+  <h2 id="the-idea"><span class="c-n">2</span>The idea</h2>
+  <p>Remember this sentence: <b>Fallout checks a path you define, Flow discovers paths you did not, Journey canvas maps many paths, Cohort table checks whether people return.</b></p>
+  <figure class="c-viz"><div class="c-hv"><table class="c-mt"><tr><th></th><th>Journey canvas</th><th>Fallout</th><th>Flow</th></tr><tr><td><b>Predefined sequence of steps</b></td><td>Yes</td><td>Yes</td><td>No</td></tr><tr><td><b>Exploratory paths (what came next)</b></td><td>Yes</td><td>Limited</td><td>Yes</td></tr><tr><td><b>Several entry points and paths</b></td><td>Yes</td><td>No</td><td>Yes</td></tr><tr><td><b>Primary metric</b></td><td>Any, calculated too</td><td>Person or Session</td><td>Occurrences (path views)</td></tr><tr><td><b>Components as steps</b></td><td>Metrics, dimension items, segments, date ranges</td><td>Metrics, dimension items, segments, date ranges</td><td>Dimension items (metrics only to start or end)</td></tr><tr><td><b>Compare two segments side by side</b></td><td>No</td><td>Yes</td><td>No</td></tr><tr><td><b>Open Journey Optimizer journeys</b></td><td>Yes</td><td>No</td><td>No</td></tr></table></div><figcaption>Adobe's comparison of the three journey visualizations, shortened.</figcaption></figure>
+  <div class="c-rule"><b class="c-lbl">Fact 1:</b> <b>Fallout</b>: a predefined sequence of touchpoints, counted in <b>Person</b> (default) or <b>Session</b>; it can compare segments side by side.</div>
+  <div class="c-rule"><b class="c-lbl">Fact 2:</b> <b>Flow</b>: exploratory paths around a node you choose with <b>Starts with</b>, <b>Contains</b> or <b>Ends with</b>; it counts path views.</div>
+  <div class="c-rule"><b class="c-lbl">Fact 3:</b> <b>Cohort table</b>: groups people by when they met an inclusion criterion and shows who met a return criterion later, as <b>retention</b> or <b>churn</b>.</div>
+
+  <h2 id="step-by-step"><span class="c-n">3</span>Step by step</h2>
+  <div class="c-step">
+    <div class="c-sh"><b class="c-k">1</b><h3>Build a fallout</h3></div>
+    <span class="c-where">Visualizations &gt; Fallout; drag components to Add touchpoint</span>
+    <figure class="c-viz"><div class="c-hv"><div style="display:grid;grid-template-columns:minmax(90px,130px) minmax(0,1fr) minmax(70px,100px);gap:8px;align-items:center;margin:6px 0;font-size:13px"><b>All people</b><div style="height:20px;background:var(--soft);border:1px solid var(--line);border-radius:5px;position:relative"><span style="position:absolute;left:0;top:2px;bottom:2px;width:100%;background:var(--c1);border-radius:3px;opacity:.85"></span></div><span>10,000 · 100%</span></div><div style="display:grid;grid-template-columns:minmax(90px,130px) minmax(0,1fr) minmax(70px,100px);gap:8px;align-items:center;margin:6px 0;font-size:13px"><b>Product page</b><div style="height:20px;background:var(--soft);border:1px solid var(--line);border-radius:5px;position:relative"><span style="position:absolute;left:0;top:2px;bottom:2px;width:40%;background:var(--c1);border-radius:3px;opacity:.85"></span></div><span>4,000 · 40%</span></div><div style="margin:-2px 0 4px 138px;font-size:12px;color:var(--bad)">↑ 60% fell out from the step before</div><div style="display:grid;grid-template-columns:minmax(90px,130px) minmax(0,1fr) minmax(70px,100px);gap:8px;align-items:center;margin:6px 0;font-size:13px"><b>Add to cart</b><div style="height:20px;background:var(--soft);border:1px solid var(--line);border-radius:5px;position:relative"><span style="position:absolute;left:0;top:2px;bottom:2px;width:12%;background:var(--c1);border-radius:3px;opacity:.85"></span></div><span>1,200 · 12%</span></div><div style="margin:-2px 0 4px 138px;font-size:12px;color:var(--bad)">↑ 70% fell out from the step before</div><div style="display:grid;grid-template-columns:minmax(90px,130px) minmax(0,1fr) minmax(70px,100px);gap:8px;align-items:center;margin:6px 0;font-size:13px"><b>Order</b><div style="height:20px;background:var(--soft);border:1px solid var(--line);border-radius:5px;position:relative"><span style="position:absolute;left:0;top:2px;bottom:2px;width:3%;background:var(--c1);border-radius:3px;opacity:.85"></span></div><span>300 · 3%</span></div><div style="margin:-2px 0 4px 138px;font-size:12px;color:var(--bad)">↑ 75% fell out from the step before</div><div class="c-two" style="margin-top:10px"><div class="c-card"><div class="c-k">Eventual path (default)</div><p>Counted if the person reaches the next step at any later point.</p></div><div class="c-card"><div class="c-k">Next event</div><p>Counted only if the next step is the very next event.</p></div></div></div><figcaption>Priya's checkout fallout, Person container. Percentages are of all people; the red lines show fallout between steps.</figcaption></figure>
+    <ul>
+      <li>Drag a dimension item, metric, segment or date range to <b>Add touchpoint</b>, and keep adding steps. You can reorder steps, or combine two by dropping one on another.</li>
+      <li>Several components in one touchpoint: <b>segments are joined with AND</b>, dimension items and metrics with <b>OR</b>.</li>
+      <li>Under each touchpoint: <b>Eventual path</b> (default) or <b>Next event</b>.</li>
+      <li>Setting: the fallout container <b>Person</b> (default, across sessions) or <b>Session</b> (within one session).</li>
+      <li>Compare groups: drag segments to the top of the fallout. Priya drags an App sessions segment there and sees both funnels side by side.</li>
+    </ul>
+    <figure class="c-shotfig c-full" data-full="/img/cert/cja-fallout-visualization.webp" data-w="2154" data-h="1548" data-boxes="[[20,34,75,6.4],[5.2,45.6,89.6,13.6],[17.4,57.4,13.4,9.6],[50,3.6,24.6,43.4],[8,67.4,22,11.4],[5.2,83.4,22.6,5.6]]" data-title="A fallout"><button type="button" class="c-shotbtn" aria-label="Open full screen: A fallout"><span class="c-frame" style="aspect-ratio:1.3915"><img loading="lazy" src="/img/cert/cja-fallout-visualization.webp" width="2154" height="1548" alt="A fallout"><span class="c-bx c-glow" style="left:20%;top:34%;width:75%;height:6.4%"></span><span class="c-bx c-glow" style="left:5.2%;top:45.6%;width:89.6%;height:13.600000000000001%"></span><span class="c-bx c-glow" style="left:17.4%;top:57.4%;width:13.4%;height:9.6%"></span><span class="c-bx c-glow" style="left:50%;top:3.6000000000000005%;width:24.6%;height:43.4%"></span><span class="c-bx c-glow" style="left:8%;top:67.4%;width:22%;height:11.4%"></span><span class="c-bx c-glow" style="left:5.2%;top:83.4%;width:22.6%;height:5.6%"></span></span></button><figcaption><b>Look at:</b> All People (100%) at the top. A touchpoint that combines two segments (High Value Customers AND Web sessions) with 33,845 people, 5.4%; under it the Eventual path or Next event menu. The tooltip shows People, Total success % and Touchpoint %, and Click to analyze. A touchpoint holding two segments, and Add touchpoint at the bottom.<span class="c-src">Adobe screenshot: Fallout visualization. Adobe Experience League documentation, MIT License, &copy; Adobe.</span></figcaption></figure>
+    <p>Right-click a touchpoint (or hover and select <b>Click to analyze</b>) for <b>Trend touchpoint</b>, <b>Trend touchpoint (%)</b>, <b>Trend all touchpoints (%)</b>, <b>Break down fallthrough at this touchpoint</b> (what people did between this step and the next), <b>Break down fallout at this touchpoint</b> (what those who left did next) and <b>Create segment from touchpoint</b>.</p>
+    <div class="c-was"><span class="c-wl">June 2023 documentation</span>The fallout and flow containers were called <b>Visitor</b> and <b>Visit</b> (Visitor was the fallout default), the Adobe Analytics names for Person and Session.</div>
+  </div>
+
+  <div class="c-step">
+    <div class="c-sh"><b class="c-k">2</b><h3>Build a flow</h3></div>
+    <span class="c-where">Visualizations &gt; Flow; Starts with, Contains or Ends with, then Build</span>
+    <figure class="c-shotfig c-full" data-full="/img/cert/cja-flow-output.webp" data-w="2608" data-h="1128" data-boxes="[[2.4,11.4,46.4,5.6],[44.6,39,10,32.6],[7.6,39,9,51]]" data-title="A flow"><button type="button" class="c-shotbtn" aria-label="Open full screen: A flow"><span class="c-frame" style="aspect-ratio:2.3121"><img loading="lazy" src="/img/cert/cja-flow-output.webp" width="2608" height="1128" alt="A flow"><span class="c-bx c-glow" style="left:2.4%;top:11.4%;width:46.4%;height:5.6%"></span><span class="c-bx c-glow" style="left:44.6%;top:39%;width:10%;height:32.6%"></span><span class="c-bx c-glow" style="left:7.6%;top:39%;width:9%;height:51%"></span></span></button><figcaption><b>Look at:</b> Interaction channel flow. The header shows the settings: Contains callcenter, Flow container People, Repeats off, first or last occurrence limiting off. The callcenter node in the middle (path views), the channels before it on the left and after it on the right; + expands more columns.<span class="c-src">Adobe screenshot: Flow visualization. Adobe Experience League documentation, MIT License, &copy; Adobe.</span></figcaption></figure>
+    <ul>
+      <li><b>Starts with</b> (metric, dimension or item): what happened after. <b>Ends with</b>: what led up to it. <b>Contains</b> (dimension or item): both sides. Calculated metrics cannot be used in Starts with or Ends with.</li>
+      <li>Settings: <b>Wrap labels</b>, <b>Include repeat instances</b>, <b>Limit to first/last occurrence</b>, <b>Number of columns</b> (up to 5), <b>Items expanded per column</b> (up to 10), and the <b>Flow container</b>, Session or Person.</li>
+      <li>Node menu: <b>Focus on this node</b>, <b>Create a segment for this path</b>, <b>Breakdown</b>, <b>Exclude item</b>, <b>Trend</b>, show next or previous column.</li>
+    </ul>
+    <p>Meera's question: a flow on Interaction Channel that <b>contains</b> callcenter, Flow container Person. The right side shows which channel people used next.</p>
+  </div>
+
+  <div class="c-step">
+    <div class="c-sh"><b class="c-k">3</b><h3>Map a journey on Journey canvas</h3></div>
+    <span class="c-where">Visualizations &gt; Journey canvas</span>
+    <figure class="c-shotfig c-full" data-full="/img/cert/cja-journey-canvas.webp" data-w="1327" data-h="882" data-boxes="[[2,21,51,5.6],[2,7.4,27.6,3.8],[3.6,52.6,22.4,17.8],[21.2,71,6.4,11.6],[70.8,49.2,26.6,45]]" data-title="Journey canvas"><button type="button" class="c-shotbtn" aria-label="Open full screen: Journey canvas"><span class="c-frame" style="aspect-ratio:1.5045"><img loading="lazy" src="/img/cert/cja-journey-canvas.webp" width="1327" height="882" alt="Journey canvas"><span class="c-bx c-glow" style="left:2%;top:21%;width:51%;height:5.6%"></span><span class="c-bx c-glow" style="left:2%;top:7.400000000000001%;width:27.6%;height:3.8%"></span><span class="c-bx c-glow" style="left:3.6000000000000005%;top:52.6%;width:22.4%;height:17.8%"></span><span class="c-bx c-glow" style="left:21.2%;top:71%;width:6.4%;height:11.6%"></span><span class="c-bx c-glow" style="left:70.8%;top:49.2%;width:26.6%;height:45%"></span></span></button><figcaption><b>Look at:</b> Primary metric Events, container Session. The caption at the top names the highest conversion rate of any path (51%). The start node View Product A, branches to Add item to wish list and Add item to cart, and end nodes Leave site and Check out. Red bars show fallout.<span class="c-src">Adobe screenshot: Journey canvas. Adobe Experience League documentation, MIT License, &copy; Adobe.</span></figcaption></figure>
+    <ul>
+      <li>Nodes are events (metrics), dimension items, segments or date ranges; connect them with arrows. Several start nodes and several end nodes are allowed.</li>
+      <li>Nodes connect as an <b>eventual path</b>: people are counted if they eventually move from one node to the next.</li>
+      <li>Any metric can be the primary metric, calculated metrics included, plus a secondary metric.</li>
+      <li>A caption at the top names the path with the highest conversion rate. Journeys from Adobe Journey Optimizer can be opened here for deeper analysis.</li>
+    </ul>
+    <p>Ravi's three entry points (ad, email, store QR code) converging on checkout are a Journey canvas: Fallout allows only one entry path.</p>
+    <div class="c-was"><span class="c-wl">June 2023 documentation</span>Journey canvas did not exist. Predefined journeys were Fallout questions, exploratory ones Flow questions.</div>
+  </div>
+
+  <div class="c-step">
+    <div class="c-sh"><b class="c-k">4</b><h3>Build a cohort table</h3></div>
+    <span class="c-where">Visualizations &gt; Cohort table; inclusion and return criteria, then Build</span>
+    <figure class="c-shotfig c-full" data-full="/img/cert/cja-cohort-configure.webp" data-w="1262" data-h="811" data-boxes="[[10.2,12.8,29.6,39.6],[59,12.8,29.6,39.6],[31,54,10,21.6],[46.6,54,21.6,27]]" data-title="Configuring a cohort table"><button type="button" class="c-shotbtn" aria-label="Open full screen: Configuring a cohort table"><span class="c-frame" style="aspect-ratio:1.5561"><img loading="lazy" src="/img/cert/cja-cohort-configure.webp" width="1262" height="811" alt="Configuring a cohort table"><span class="c-bx c-glow" style="left:10.2%;top:12.8%;width:29.600000000000005%;height:39.6%"></span><span class="c-bx c-glow" style="left:59%;top:12.8%;width:29.600000000000005%;height:39.6%"></span><span class="c-bx c-glow" style="left:31%;top:54%;width:10%;height:21.6%"></span><span class="c-bx c-glow" style="left:46.6%;top:54%;width:21.6%;height:27%"></span></span></button><figcaption><b>Look at:</b> Inclusion criteria: Events greater than or equal to 1, segment Call grievance exists. Return criteria: Events greater than or equal to 1, segment Add to cart exists. Granularity Quarter, Type Retention or Churn. Settings: Rolling calculation, Advanced with Latency table or Custom dimension cohort (City Geo).<span class="c-src">Adobe screenshot: Cohort table, configuration. Adobe Experience League documentation, MIT License, &copy; Adobe.</span></figcaption></figure>
+    <ul>
+      <li><b>Inclusion criteria</b>: up to 3 metrics and up to 10 segments that put a person into a cohort. <b>Return criteria</b>: up to 3 metrics and up to 10 segments that count a person as returned.</li>
+      <li><b>Granularity</b>: Day, Week, Month, Quarter or Year.</li>
+      <li><b>Type</b>: <b>Retention</b> (default, green) or <b>Churn</b> (red; churn = 1 − retention).</li>
+      <li><b>Settings</b>: <b>Rolling calculation</b> (a person must have returned in the previous period too), <b>Latency table</b> (periods before and after inclusion, for pre and post analysis), <b>Custom dimension cohort</b> (cohorts by a dimension, such as city, instead of time). Latency table and custom dimension cohort cannot be combined.</li>
+    </ul>
+    <figure class="c-viz"><div class="c-hv"><table class="c-mt"><tr><th>Included in</th><th>People</th><th>Month 1</th><th>Month 2</th><th>Month 3</th></tr><tr><td><b>Jan 2026</b></td><td>800</td><td style="background:var(--oksoft)">40%</td><td style="background:var(--oksoft)">25%</td><td style="background:var(--oksoft)">20%</td></tr><tr><td><b>Feb 2026</b></td><td>650</td><td style="background:var(--oksoft)">38%</td><td style="background:var(--oksoft)">27%</td><td style=""></td></tr><tr><td><b>Mar 2026</b></td><td>720</td><td style="background:var(--oksoft)">42%</td><td style=""></td><td style=""></td></tr></table><div class="c-cards" style="--n:3;margin-top:10px"><div class="c-card"><div class="c-k">Retention (default)</div><p>Who came back and met the return criteria. Green cells.</p></div><div class="c-card"><div class="c-k">Churn</div><p>Who did not: churn = 1 − retention. Red cells.</p></div><div class="c-card"><div class="c-k">Settings</div><p>Rolling calculation (must have returned in the previous period too), Latency table (before and after inclusion), Custom dimension cohort.</p></div></div></div><figcaption>Dan's cohort: people who ordered in a month (inclusion), and the share who ordered again in each later month (return).</figcaption></figure>
+    <p>Dan's cohort: inclusion Orders ≥ 1 with a first-time buyer segment, return Orders ≥ 1, granularity Month, type Retention.</p>
+    <details class="c-predict">
+      <summary>Dan wants only customers who ordered in every month after January, without a gap. Which setting?</summary>
+      <div class="c-ans"><b>Rolling calculation.</b> It counts people who met the return criteria in each period leading up to the selected one, not just in that period.</div>
+      <span class="c-reveal">Think first, then click.</span>
+    </details>
+  </div>
+
+  <h3>The result</h3>
+  <table class="c-t">
+    <tr><th>Who</th><th>Visualization</th></tr>
+    <tr><td>Priya</td><td>Fallout: Product page, Add to cart, Order; App sessions segment at the top to compare</td></tr>
+    <tr><td>Meera</td><td>Flow: Interaction Channel contains callcenter, Person container</td></tr>
+    <tr><td>Ravi</td><td>Journey canvas with three start nodes converging on checkout</td></tr>
+    <tr><td>Dan</td><td>Cohort table: inclusion first order, return a later order, monthly, Retention</td></tr>
+  </table>
+
+  <h2 id="unlearn-from-aa"><span class="c-n">4</span>Unlearn from AA</h2>
+  <div class="c-unlearn">
+    <div class="c-h c-aa">AA habit</div><div class="c-h c-cja">CJA reality</div>
+    <div class="c-aa">Flow and fallout use Visit or Visitor containers on web hits.</div>
+    <div class="c-cja">They use Session or Person, and a person's path can cross web, app, store and call center data.</div>
+    <div class="c-aa">Multi-entry journeys need several fallouts.</div>
+    <div class="c-cja">Journey canvas maps several entry points and paths in one visualization.</div>
+  </div>
+  <div class="c-trap"><b class="c-lbl">Exam warning:</b> predefined steps and segment comparison: <b>Fallout</b>. What happened before or after something: <b>Flow</b>. Many entry points: <b>Journey canvas</b>. Do they come back: <b>Cohort table</b>. In a fallout touchpoint, segments are ANDed, items ORed. Flow counts path views and takes no calculated metrics in Starts with or Ends with.</div>
+
+  <h2 id="exact-details"><span class="c-n">5</span>Exact details</h2>
+  <table class="c-t">
+    <tr><th>Item</th><th>Detail</th></tr>
+    <tr><td>Fallout container</td><td>Person (default) or Session</td></tr>
+    <tr><td>Fallout touchpoint</td><td>Eventual path (default) or Next event; segments AND, items and metrics OR</td></tr>
+    <tr><td>Fallout context menu</td><td>Trend touchpoint, Trend touchpoint (%), Trend all touchpoints (%), Break down fallthrough, Break down fallout, Create segment from touchpoint</td></tr>
+    <tr><td>Flow</td><td>Starts with, Contains, Ends with; up to 5 columns, up to 10 items per column; Session or Person; no calculated metrics in Starts with or Ends with</td></tr>
+    <tr><td>Journey canvas</td><td>Any primary metric (calculated too), secondary metric; eventual path; multiple start and end nodes</td></tr>
+    <tr><td>Cohort table</td><td>Up to 3 metrics and 10 segments each for inclusion and return; Day to Year; Retention or Churn; Rolling calculation, Latency table, Custom dimension cohort</td></tr>
+  </table>
+  
+
+  <h2 id="check-yourself"><span class="c-n">6</span>Check yourself</h2>
+  <p>Answer in your head first. Then open the answer.</p>
+  <details class="c-qa"><summary>1. Compare the checkout funnel of app users and web users side by side. Which visualization?</summary>
+    <div class="c-ans"><b class="c-r">Fallout</b>, with the two segments dragged to the top.</div></details>
+  <details class="c-qa"><summary>2. What did people do right before they reached the returns page?</summary>
+    <div class="c-ans"><b class="c-r">Flow, Ends with</b> the returns page.</div></details>
+  <details class="c-qa"><summary>3. A fallout step holds two segments. How are they combined?</summary>
+    <div class="c-ans"><b class="c-r">AND.</b> Dimension items and metrics in one step are combined with OR.</div></details>
+  <details class="c-qa"><summary>4. Count a step only if it is the very next event. Which option?</summary>
+    <div class="c-ans"><b class="c-r">Next event</b> (instead of Eventual path).</div></details>
+  <details class="c-qa"><summary>5. Which share of customers stopped returning after their first purchase?</summary>
+    <div class="c-ans"><b class="c-r">Cohort table, type Churn.</b></div></details>
+  <details class="c-qa"><summary>6. A journey with three entry points converging on checkout?</summary>
+    <div class="c-ans"><b class="c-r">Journey canvas.</b></div></details>
+  <details class="c-qa"><summary>7. Behavior before and after a product launch, side by side?</summary>
+    <div class="c-ans"><b class="c-r">Cohort table with a Latency table.</b></div></details>
+  <details class="c-qa"><summary>8. What is the default fallout container?</summary>
+    <div class="c-ans"><b class="c-r">Person.</b></div></details>
+
+  <h2 id="takeaway"><span class="c-n">7</span>Takeaway</h2>
+  <div class="c-take"><b>Fallout</b>: predefined touchpoints, Person (default) or Session, Eventual path or Next event, segments ANDed and items ORed in a step, segment comparison at the top, break down fallthrough or fallout. <b>Flow</b>: Starts with, Contains or Ends with; up to 5 columns and 10 items per column; path views; no calculated metrics at the start or end. <b>Journey canvas</b>: many entry points and paths, eventual path, any metric. <b>Cohort table</b>: inclusion and return criteria, Retention or Churn, rolling calculation, latency table, custom dimension cohort.</div>

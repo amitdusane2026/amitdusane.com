@@ -1,0 +1,147 @@
+---
+title: "Attribution models and lookback windows"
+seotitle: "CJA Attribution Models and Lookback Windows: AD0-E608"
+slug: "attribution-models"
+description: "The model splits the credit, while the container and lookback window decide which touch points the model can see. Every model the exam tests, compared."
+published: 2026-12-03
+lastmod: 2026-12-03
+type: certlesson
+exam: "AD0-E608"
+lessonnum: "4.3"
+examsection: 4
+objective: 12
+weight: 25
+official:
+  - t: "Attribution models and lookback windows"
+    u: "https://experienceleague.adobe.com/en/docs/analytics-platform/using/cja-workspace/attribution/models"
+  - t: "Attribution component settings"
+    u: "https://experienceleague.adobe.com/en/docs/analytics-platform/using/cja-dataviews/component-settings/attribution"
+---
+<h2 id="the-problem"><span class="c-n">1</span>The problem</h2>
+  <div class="c-story">
+    <p style="margin-top:0">Indigo Loom's channel managers each claim the same orders. Paid search says it found the customer, email says it closed the sale, display says it was the last click.</p>
+  </div>
+  <div class="c-say"><span class="c-who">Priya, Marketing</span>"Which channel brings in new customers? That is what the awareness budget is for."</div>
+  <div class="c-say"><span class="c-who">Dan, Finance</span>"I need one revenue number per channel that adds up to total revenue."</div>
+  <div class="c-say"><span class="c-who">Meera, Mobile app</span>"Our push notifications nudge people over weeks. Last click never credits them."</div>
+  <div class="c-say"><span class="c-who">Ravi, BI</span>"Why does Orders by channel change when I only switch the lookback window?"</div>
+  <p>The answer to all four is <b>attribution</b>: which dimension items get credit for a metric, how the credit is split, and how far back the model looks.</p>
+
+  <h2 id="the-idea"><span class="c-n">2</span>The idea</h2>
+  <p>Remember this sentence: <b>the model splits the credit; the container and lookback window decide which touch points the model can see.</b></p>
+  <figure class="c-viz"><div class="c-hv"><div class="c-chain" style="justify-content:center;flex-wrap:wrap"><div class="c-c" style="--tc:var(--c2);--ts:var(--card)"><b>Paid search</b>2 Nov 2026<br><span style="font-size:11px">new session</span></div><span class="c-ar">→</span><div class="c-c" style="--tc:var(--c2);--ts:var(--card)"><b>Social</b>5 Nov 2026<br><span style="font-size:11px">new session</span></div><span class="c-ar">→</span><div class="c-c" style="--tc:var(--c2);--ts:var(--card)"><b>Email</b>11 Nov 2026<br><span style="font-size:11px">new session</span></div><span class="c-ar">→</span><div class="c-c" style="--tc:var(--c1);--ts:var(--c1s)"><b>Display</b>11 Nov 2026<br><span style="font-size:11px">same session, then the order of ₹10,000</span></div></div></div><figcaption>Neha's path to one order on 11 Nov 2026: four Marketing Channel touch points. Which channel gets the ₹10,000?</figcaption></figure>
+  <div class="c-rule"><b class="c-lbl">Fact 1:</b> attribution models only matter when <b>several</b> dimension items are seen within the lookback window. With one, that item gets 100% under any model.</div>
+  <div class="c-rule"><b class="c-lbl">Fact 2:</b> <b>Last Touch</b> is typically the default. <b>First Touch</b> is for awareness and acquisition; <b>Participation</b> gives every touch point 100%.</div>
+  <div class="c-rule"><b class="c-lbl">Fact 3:</b> the <b>Session</b> container fixes the lookback window to the reporting window and only sees the conversion's session; the <b>Person</b> container uses the lookback window you pick.</div>
+
+  <h2 id="step-by-step"><span class="c-n">3</span>Step by step</h2>
+  <div class="c-step">
+    <div class="c-sh"><b class="c-k">1</b><h3>Know the rule-based models</h3></div>
+    <span class="c-where">Attribution model: Last Touch, First Touch, Linear, Participation, Same Touch, U Shaped, J Curve, Inverse J, Time Decay, Custom, Algorithmic</span>
+    <figure class="c-viz"><div class="c-hv"><table class="c-mt" style="table-layout:auto;font-size:12px"><tr><th style="text-transform:none;font-size:11px">Model</th><th style="text-transform:none;font-size:11px">Paid</th><th style="text-transform:none;font-size:11px">Social</th><th style="text-transform:none;font-size:11px">Email</th><th style="text-transform:none;font-size:11px">Display</th></tr><tr><td style="white-space:nowrap;padding-right:8px"><b>Last Touch</b></td><td>0</td><td>0</td><td>0</td><td>10,000</td></tr><tr><td style="white-space:nowrap;padding-right:8px"><b>First Touch</b></td><td>10,000</td><td>0</td><td>0</td><td>0</td></tr><tr><td style="white-space:nowrap;padding-right:8px"><b>Linear</b></td><td>2,500</td><td>2,500</td><td>2,500</td><td>2,500</td></tr><tr><td style="white-space:nowrap;padding-right:8px"><b>Participation</b></td><td>10,000</td><td>10,000</td><td>10,000</td><td>10,000</td></tr><tr><td style="white-space:nowrap;padding-right:8px"><b>Same Touch</b></td><td>0</td><td>0</td><td>0</td><td>0</td></tr><tr><td style="white-space:nowrap;padding-right:8px"><b>U Shaped</b></td><td>4,000</td><td>1,000</td><td>1,000</td><td>4,000</td></tr><tr><td style="white-space:nowrap;padding-right:8px"><b>J Curve</b></td><td>2,000</td><td>1,000</td><td>1,000</td><td>6,000</td></tr><tr><td style="white-space:nowrap;padding-right:8px"><b>Inverse J</b></td><td>6,000</td><td>1,000</td><td>1,000</td><td>2,000</td></tr><tr><td style="white-space:nowrap;padding-right:8px"><b>Time Decay</b></td><td>1,385</td><td>1,864</td><td>3,376</td><td>3,376</td></tr></table><p class="c-note">Person container, 30-day lookback, credit in rupees. U Shaped 40/20/40, J Curve 20/20/60, Inverse J 60/20/20 (first, middle, last). Time Decay, half-life 7 days: 2<sup>(−t/7)</sup> with t in days gives 0.41, 0.55, 1 and 1, normalized to 13.8%, 18.6%, 33.8% and 33.8%. Same Touch assumes no channel is set on the order event itself. Custom (your own weights) and Algorithmic (statistical, based on cooperative game theory) are not shown.</p></div><figcaption>The same order, credited by nine models. Time Decay is rounded, so its row adds to 10,001.</figcaption></figure>
+    <ul>
+      <li><b>Last Touch</b>: 100% to the most recent touch point. Typically the default; for short times to conversion, such as internal search.</li>
+      <li><b>First Touch</b>: 100% to the first touch point in the lookback window. Brand awareness and customer acquisition.</li>
+      <li><b>Linear</b>: equal credit to every touch point. Long conversion cycles, app notifications, subscriptions.</li>
+      <li><b>Participation</b>: 100% to every unique touch point, so totals exceed 100%. Which touch points people see most; which parts of the site matter for conversion.</li>
+      <li><b>Same Touch</b>: 100% to the item on the same event as the conversion, otherwise None. Close to no attribution; for judging the page where conversion happens.</li>
+      <li><b>U Shaped</b> (40% first, 40% last, 20% in between; two touches 50/50), <b>J Curve</b> (60% last, 20% first; two touches 75/25 to the last), <b>Inverse J</b> (60% first, 20% last).</li>
+      <li><b>Time Decay</b>: exponential decay with a half-life, 7 days by default: credit 2<sup>(−t/half-life)</sup>, normalized to 100%.</li>
+      <li><b>Custom</b>: your own weights for first, middle and last, normalized to 100%; with two touches the middle weight is ignored.</li>
+      <li><b>Algorithmic</b>: statistical allocation based on the Harsanyi dividend from cooperative game theory, a generalization of the Shapley value.</li>
+    </ul>
+    <p>That answers Priya and Meera: <b>First Touch</b> for acquisition, <b>Linear</b> for nudges spread over weeks. Dan's "adds up to total revenue" rules out Participation; every other model splits one order's credit to 100%.</p>
+  </div>
+
+  <div class="c-step">
+    <div class="c-sh"><b class="c-k">2</b><h3>Choose the container and lookback window</h3></div>
+    <span class="c-where">Next to the model: Container and Lookback window</span>
+    <figure class="c-viz"><div class="c-hv"><table class="c-mt"><tr><th style="text-transform:none;font-size:11px">Container and lookback</th><th style="text-transform:none;font-size:11px">Paid 2 Nov</th><th style="text-transform:none;font-size:11px">Social 5 Nov</th><th style="text-transform:none;font-size:11px">Email 11 Nov</th><th style="text-transform:none;font-size:11px">Display 11 Nov</th></tr><tr><td><b>Session</b></td><td style="text-align:center;color:var(--muted)"><span style="color:var(--muted)">&#183;</span></td><td style="text-align:center;color:var(--muted)"><span style="color:var(--muted)">&#183;</span></td><td style="text-align:center;color:var(--ok)">✓</td><td style="text-align:center;color:var(--ok)">✓</td></tr><tr><td><b>Person, 30 days</b></td><td style="text-align:center;color:var(--ok)">✓</td><td style="text-align:center;color:var(--ok)">✓</td><td style="text-align:center;color:var(--ok)">✓</td><td style="text-align:center;color:var(--ok)">✓</td></tr><tr><td><b>Person, custom 7 days</b></td><td style="text-align:center;color:var(--muted)"><span style="color:var(--muted)">&#183;</span></td><td style="text-align:center;color:var(--ok)">✓</td><td style="text-align:center;color:var(--ok)">✓</td><td style="text-align:center;color:var(--ok)">✓</td></tr><tr><td><b>Person, reporting window from 10 Nov</b></td><td style="text-align:center;color:var(--muted)"><span style="color:var(--muted)">&#183;</span></td><td style="text-align:center;color:var(--muted)"><span style="color:var(--muted)">&#183;</span></td><td style="text-align:center;color:var(--ok)">✓</td><td style="text-align:center;color:var(--ok)">✓</td></tr></table><p class="c-note">Session sees only the order's session, and its lookback is fixed to the reporting window: with Linear, email and display get ₹5,000 each. A 7-day lookback drops paid search (9 days before the order). A report starting 10 Nov with the reporting-window lookback drops paid search and social.</p></div><figcaption>The container and the lookback window decide which touch points the model can see at all.</figcaption></figure>
+    <ul>
+      <li><b>Container</b>: <b>Session</b> looks back to the start of the session of the conversion (it follows the data view's session timeout); the lookback window is then set to Reporting window and cannot change. <b>Person</b> looks across the person's sessions. B2B Edition adds account-level containers.</li>
+      <li><b>Lookback window</b>: <b>Reporting window</b> (back to the start of the report's date range), <b>14</b>, <b>30</b>, <b>60</b> or <b>90 days</b>, or <b>Custom Time</b> in minutes, hours, days, weeks, months or quarters (13 months in B2B Edition).</li>
+      <li>A touch point set outside the lookback window is not in any attribution calculation.</li>
+    </ul>
+    <p>That answers Ravi: a shorter lookback window drops older touch points, so credit moves to the recent channels.</p>
+    <details class="c-predict">
+      <summary>Model First Touch, container Session, on Neha's order. Which channel gets the ₹10,000?</summary>
+      <div class="c-ans"><b>Email.</b> The session holds only email and display, and email came first. With Person and 30 days, paid search would win.</div>
+      <span class="c-reveal">Think first, then click.</span>
+    </details>
+    <div class="c-was"><span class="c-wl">June 2023 documentation</span>There was no separate container setting. The <b>lookback window</b> list was: 14, 30, 60 or 90 Days, <b>Session</b>, <b>Person (Reporting Window)</b> and Custom Time. Person (Reporting Window) looked back to the <b>first of the month</b> of the report's start: a report for 15 to 30 September looked back to 1 September.</div>
+  </div>
+
+  <div class="c-step">
+    <div class="c-sh"><b class="c-k">3</b><h3>Know where the default comes from</h3></div>
+    <span class="c-where">Data views &gt; Components &gt; a metric &gt; Attribution: Set attribution</span>
+    <figure class="c-shotfig c-crop" data-full="/img/cert/cja-attribution-settings.webp" data-w="3354" data-h="1854" data-boxes="[[18.6,37.6,62.6,5.2],[81.6,63,15.6,31]]" data-title="Default attribution in a data view"><button type="button" class="c-shotbtn" aria-label="Open full screen: Default attribution in a data view"><span class="c-frame c-crop" style="aspect-ratio:2.3618;max-width:1181px"><img loading="lazy" src="/img/cert/cja-attribution-settings.webp" width="3354" height="1854" alt="Default attribution in a data view" style="width:118.203%;height:154.321%;left:-18.203%;top:-51.543%"><span class="c-bx c-glow" style="left:3.7825059101654714%;top:6.481481481481476%;width:73.9952718676123%;height:8.024691358024691%"></span><span class="c-bx c-glow" style="left:78.25059101654846%;top:45.679012345679006%;width:18.43971631205674%;height:47.839506172839506%"></span></span></button><figcaption><b>Look at:</b> The metric In Store Purchases is selected; its Attribution column reads Last Touch | Session. On the right, the Attribution section: Set attribution checked, Attribution Model Last Touch, Container Session, and Lookback window fixed to Reporting window.<span class="c-src">Part of the Data views, Components tab. Adobe Experience League documentation, MIT License, &copy; Adobe.</span></figcaption></figure>
+    <ul>
+      <li>An administrator can set a metric's <b>default</b> model, container and lookback window in the data view. Without it, Last Touch is typical.</li>
+      <li>Analysts change it per report with <b>Use non-default attribution model</b> in the column settings; the data view also allows copies of a metric with different attribution, labeled clearly.</li>
+      <li>Metric attribution works with the dimension's own allocation setting (persistence, such as Most recent): in a report with one dimension the metric's model overrides it; with several dimensions it is applied on top. You cannot edit allocation in Workspace, but a non-default attribution model overrides it. Adobe's Persistence page puts it differently: a non-default model ignores the allocation in reports, and the allocation is kept only in a multi-dimension full table export.</li>
+    </ul>
+  </div>
+
+  <div class="c-step">
+    <div class="c-sh"><b class="c-k">4</b><h3>Read fractional credit</h3></div>
+    <span class="c-where">Any attributed metric</span>
+    <p>Models that split credit give fractions of a conversion: with Linear, two channels each get 0.5 of an order. The fractions are summed across all people and rounded for reporting. So a channel can show 1,237 orders that no single customer placed in full.</p>
+  </div>
+
+  <h3>The result</h3>
+  <table class="c-t">
+    <tr><th>Who</th><th>Attribution</th></tr>
+    <tr><td>Priya</td><td>First Touch, Person container, a lookback long enough for the buying cycle</td></tr>
+    <tr><td>Dan</td><td>Any splitting model (not Participation), so channels add up to total revenue</td></tr>
+    <tr><td>Meera</td><td>Linear (or Time Decay), Person container</td></tr>
+    <tr><td>Ravi</td><td>The lookback window decides which touch points exist for the model</td></tr>
+  </table>
+
+  <h2 id="unlearn-from-aa"><span class="c-n">4</span>Unlearn from AA</h2>
+  <div class="c-unlearn">
+    <div class="c-h c-aa">AA habit</div><div class="c-h c-cja">CJA reality</div>
+    <div class="c-aa">Visit and Visitor lookback windows.</div>
+    <div class="c-cja">A Session or Person container, plus a separate lookback window.</div>
+    <div class="c-aa">Attribution IQ is an add-on panel.</div>
+    <div class="c-cja">Every metric has an attribution model: from the data view, the column settings, a calculated metric or the Attribution panel.</div>
+    <div class="c-aa">Touch points come from web hits.</div>
+    <div class="c-cja">Touch points can come from any event dataset in the connection: app, store, call center, email.</div>
+  </div>
+  <div class="c-trap"><b class="c-lbl">Exam warning:</b> awareness or new customers: <b>First Touch</b>. Short path, default: <b>Last Touch</b>. Long cycles: <b>Linear</b>. Exposure, totals over 100%: <b>Participation</b>. Session container means the lookback window is the reporting window. A touch point outside the lookback window gets nothing.</div>
+
+  <h2 id="exact-details"><span class="c-n">5</span>Exact details</h2>
+  <table class="c-t">
+    <tr><th>Item</th><th>Detail</th></tr>
+    <tr><td>U Shaped</td><td>40% first, 40% last, 20% in between; two touches 50/50</td></tr>
+    <tr><td>J Curve</td><td>60% last, 20% first, 20% in between; two touches 75% last, 25% first</td></tr>
+    <tr><td>Inverse J</td><td>60% first, 20% last, 20% in between; two touches 75% first, 25% last</td></tr>
+    <tr><td>Time Decay</td><td>Half-life default 7 days; 2^(−t/half-life); normalized</td></tr>
+    <tr><td>Custom</td><td>Weights normalized to 100%; middle ignored with two touches</td></tr>
+    <tr><td>Algorithmic</td><td>Harsanyi dividend (generalized Shapley value)</td></tr>
+    <tr><td>Container</td><td>Session (lookback fixed to reporting window) or Person; B2B containers</td></tr>
+    <tr><td>Lookback window</td><td>Reporting window, 14, 30, 60, 90 days, Custom Time</td></tr>
+    <tr><td>Fractions</td><td>Summed across people, rounded for reporting</td></tr>
+  </table>
+  
+
+  <h2 id="check-yourself"><span class="c-n">6</span>Check yourself</h2>
+  <p>Answer in your head first. Then open the answer.</p>
+  <details class="c-qa"><summary>1. A campaign should be judged on bringing in new customers. Which model?</summary>
+    <div class="c-ans"><b class="c-r">First Touch.</b></div></details>
+  <details class="c-qa"><summary>2. Which model gives every touch point 100%?</summary>
+    <div class="c-ans"><b class="c-r">Participation</b>; totals exceed 100%.</div></details>
+  <details class="c-qa"><summary>3. Four touch points, U Shaped. What does each middle touch get?</summary>
+    <div class="c-ans"><b class="c-r">10%</b> (the 20% split between two).</div></details>
+  <details class="c-qa"><summary>4. Two touch points, J Curve. How is credit split?</summary>
+    <div class="c-ans"><b class="c-r">75% to the last, 25% to the first.</b></div></details>
+  <details class="c-qa"><summary>5. Container Session. Which lookback windows can you pick?</summary>
+    <div class="c-ans"><b class="c-r">None:</b> it is set to Reporting window.</div></details>
+  <details class="c-qa"><summary>6. Default half-life of Time Decay?</summary>
+    <div class="c-ans"><b class="c-r">7 days.</b></div></details>
+  <details class="c-qa"><summary>7. Only one channel was seen before the order. How much credit does it get under Linear?</summary>
+    <div class="c-ans"><b class="c-r">100%</b>, as under every model.</div></details>
+  <details class="c-qa"><summary>8. Which model gives credit only to the item on the conversion event itself?</summary>
+    <div class="c-ans"><b class="c-r">Same Touch.</b></div></details>
+
+  <h2 id="takeaway"><span class="c-n">7</span>Takeaway</h2>
+  <div class="c-take">Attribution decides which dimension items get credit when several are seen. <b>Last Touch</b> (typical default), <b>First Touch</b> (awareness, acquisition), <b>Linear</b> (equal, long cycles), <b>Participation</b> (100% each), <b>Same Touch</b> (only the conversion event), <b>U Shaped</b> 40/20/40, <b>J Curve</b> 20/20/60, <b>Inverse J</b> 60/20/20, <b>Time Decay</b> (half-life 7 days), <b>Custom</b>, <b>Algorithmic</b>. The <b>container</b> (Session or Person) and the <b>lookback window</b> (reporting window, 14 to 90 days, custom) decide which touch points count; Session fixes the lookback to the reporting window. Defaults come from the data view; reports can override them.</div>

@@ -122,6 +122,13 @@ All on 3 December 2026, on Amit's calls. These supersede anything above that dis
 
 **Mock Tests appear on the home page now, as a placeholder.** The fifth column, step 5 of the journey, shows a dashed "In preparation" card that links nowhere. When the Mock Tests world is registered with `shape = "mocktest"`, it maps to that column and the placeholder disappears by itself. It should then expand one card per exam, as Certifications does.
 
+**The AD0-E608 book is complete on `develop`** (3 December 2026): all 28 lessons and the four reference pages, waiting for Amit to read it end to end. Decided while carrying it over:
+
+- **The reference pages close the book.** Glossary, Numbers to know, Commonly confused and Exam day follow the last lesson in Previous / Next, sit under "Reference" in the rail and in the exam's contents, and lead back to the exam page at the end.
+- **They link to lessons; lessons still link nowhere.** Each glossary term, number and pair carries a small pill naming the lesson that teaches it. The book rule governs lessons, and a reference page is a place to look something up, the way the Basics glossary links each word to its topic.
+- **A lesson's pointers to other lessons are rewritten, not deleted**, so the sentence still says what the other lesson would have told the reader. Eighteen of them in E608.
+- **"The last hour" on Exam day names the pages** ("Read Numbers to know once") instead of the app's tabs.
+
 **A Documentation section is planned and deferred.** Amit named it on 3 December 2026 and asked that nothing be done about it yet.
 
 ---

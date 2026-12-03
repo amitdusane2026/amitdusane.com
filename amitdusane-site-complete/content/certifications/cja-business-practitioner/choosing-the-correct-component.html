@@ -1,0 +1,173 @@
+---
+title: "Choosing the correct component"
+seotitle: "Choosing the Correct CJA Component: AD0-E608"
+slug: "choosing-the-correct-component"
+description: "One schema field can become several components, and the data view settings decide what each one counts. How to read them before you pick one."
+published: 2026-12-03
+lastmod: 2026-12-03
+type: certlesson
+exam: "AD0-E608"
+lessonnum: "4.5"
+examsection: 4
+objective: 12
+weight: 27
+official:
+  - t: "Persistence"
+    u: "https://experienceleague.adobe.com/en/docs/analytics-platform/using/cja-dataviews/component-settings/persistence"
+  - t: "Behavior"
+    u: "https://experienceleague.adobe.com/en/docs/analytics-platform/using/cja-dataviews/component-settings/behavior"
+  - t: "Metric deduplication"
+    u: "https://experienceleague.adobe.com/en/docs/analytics-platform/using/cja-dataviews/component-settings/metric-deduplication"
+  - t: "Value bucketing"
+    u: "https://experienceleague.adobe.com/en/docs/analytics-platform/using/cja-dataviews/component-settings/value-bucketing"
+  - t: "No value options"
+    u: "https://experienceleague.adobe.com/en/docs/analytics-platform/using/cja-dataviews/component-settings/no-value-options"
+---
+<h2 id="the-problem"><span class="c-n">1</span>The problem</h2>
+  <div class="c-story">
+    <p style="margin-top:0">Ravi, the administrator, added new components to the Indigo Loom data view. The left rail now has look-alikes.</p>
+  </div>
+  <div class="c-say"><span class="c-who">Priya, Marketing</span>"There are two Campaign dimensions. Which one shows the campaign that started the journey?"</div>
+  <div class="c-say"><span class="c-who">Dan, Finance</span>"Orders and Revenue both come from the same order field. How can one field give two metrics?"</div>
+  <div class="c-say"><span class="c-who">Meera, Mobile app</span>"My Customer Tier dimension shows a big No value row. Is the data broken?"</div>
+  <p>The exam objective is to <b>choose correct components for analysis</b>. Two components with similar names can count very differently, because of settings in the data view.</p>
+
+  <h2 id="the-idea"><span class="c-n">2</span>The idea</h2>
+  <p>Remember this sentence: <b>one schema field can become several components; the data view settings decide what each one counts, so read them before you choose.</b></p>
+  <figure class="c-viz"><div class="c-hv"><div class="c-cards" style="--n:3"><div class="c-card"><div class="c-k">Page or Entry Page, Exit Page?</div><p>First known or Last known allocation, Session expiration</p></div><div class="c-card"><div class="c-k">Revenue or Orders?</div><p>Count values or Count instances on the same number field</p></div><div class="c-card"><div class="c-k">Order Value or Order Value Range?</div><p>Value bucketing on a copy of the field</p></div><div class="c-card"><div class="c-k">Page or Error Pages?</div><p>Include values containing "error"</p></div><div class="c-card"><div class="c-k">Campaign or Campaign (first in journey)?</div><p>Most recent, Session or Original, Person persistence</p></div></div></div><figcaption>One schema field can become several components. The settings make the difference.</figcaption></figure>
+  <div class="c-rule"><b class="c-lbl">Fact 1:</b> <b>persistence</b> lets a dimension value relate to metrics on later events. Without it, a dimension relates only to metrics on the same event.</div>
+  <div class="c-rule"><b class="c-lbl">Fact 2:</b> component settings are <b>retroactive</b>: changing them changes past reports too. Persistence, Substring and Include exclude values apply <b>before segments</b>.</div>
+  <div class="c-rule"><b class="c-lbl">Fact 3:</b> administrators set these in the data view. Your part is to know what each setting means, so you pick the right component and ask for the right one when it is missing.</div>
+
+  <h2 id="step-by-step"><span class="c-n">3</span>Step by step</h2>
+  <div class="c-step">
+    <div class="c-sh"><b class="c-k">1</b><h3>Persistence: how far a dimension value reaches</h3></div>
+    <span class="c-where">Data views &gt; a data view &gt; Components &gt; a dimension &gt; Persistence</span>
+    <figure class="c-shotfig c-crop" data-full="/img/cert/cja-persistence.webp" data-w="3354" data-h="1844" data-boxes="[[64.8,70.4,8,3.8],[82.6,78.2,12,13.4]]" data-title="Persistence on a dimension"><button type="button" class="c-shotbtn" aria-label="Open full screen: Persistence on a dimension"><span class="c-frame c-crop" style="aspect-ratio:2.1999;max-width:1100px"><img loading="lazy" src="/img/cert/cja-persistence.webp" width="3354" height="1844" alt="Persistence on a dimension" style="width:279.330%;height:337.838%;left:-172.626%;top:-223.649%"><span class="c-bx c-glow" style="left:8.379888268156426%;top:14.189189189189195%;width:22.346368715083802%;height:12.837837837837835%"></span><span class="c-bx c-glow" style="left:58.100558659217874%;top:40.540540540540526%;width:33.519553072625705%;height:45.27027027027026%"></span></span></button><figcaption><b>Look at:</b> The Name dimension has Set persistence selected, Allocation Model Most Recent and Expiration Session. The Persistence column of the component list shows Most recent | Session. Binding dimension is optional.<span class="c-src">Part of the Data view, component settings. Adobe Experience League documentation, MIT License, &copy; Adobe.</span></figcaption></figure>
+    <ul>
+      <li><b>Set persistence</b> is off by default. Persistence combines <b>allocation</b> (which value to keep when several could persist) and <b>expiration</b> (how long it lasts).</li>
+      <li>Allocation: <b>Most recent</b> (overwritten by later values), <b>Original</b> (the first value stays), <b>All</b> (every value gets full credit, like Participation), <b>First known</b> and <b>Last known</b> (the first or last value, applied to every event in the scope, before and after).</li>
+      <li>Expiration: <b>Session</b> (default), <b>Person Reporting Window</b> (to the end of the reporting window), <b>Custom Time</b> (up to 90 days), <b>Metric</b> (expires when a chosen metric occurs, such as an order).</li>
+      <li>Custom Time and Metric work only with Original and Most recent. All works only with Session or Person. The same page also says First known and Last known work with a custom time period, which contradicts the first rule.</li>
+      <li>With Most recent, an empty value does not overwrite the persisted one, unless the dimension treats No value as a value.</li>
+    </ul>
+    <figure class="c-viz"><div class="c-hv"><table class="c-mt" style="table-layout:auto;font-size:13px;word-break:normal;overflow-wrap:normal"><tr><th style="word-break:normal;overflow-wrap:normal;text-transform:none">Event</th><th style="word-break:normal;overflow-wrap:normal;text-transform:none">1</th><th style="word-break:normal;overflow-wrap:normal;text-transform:none">2</th><th style="word-break:normal;overflow-wrap:normal;text-transform:none">3</th><th style="word-break:normal;overflow-wrap:normal;text-transform:none">4: order</th><th style="word-break:normal;overflow-wrap:normal;text-transform:none">5</th></tr><tr style="background:var(--soft)"><td style="word-break:normal;overflow-wrap:normal"><b>Data sent</b></td><td style="word-break:normal;overflow-wrap:normal;white-space:nowrap"><span style="color:var(--muted)">-</span></td><td style="word-break:normal;overflow-wrap:normal;white-space:nowrap">D</td><td style="word-break:normal;overflow-wrap:normal;white-space:nowrap">W</td><td style="word-break:normal;overflow-wrap:normal;white-space:nowrap"><span style="color:var(--muted)">-</span></td><td style="word-break:normal;overflow-wrap:normal;white-space:nowrap">C</td></tr><tr><td style="word-break:normal;overflow-wrap:normal"><b>Most recent</b></td><td style="word-break:normal;overflow-wrap:normal;white-space:nowrap"><span style="color:var(--muted)">-</span></td><td style="word-break:normal;overflow-wrap:normal;white-space:nowrap">D</td><td style="word-break:normal;overflow-wrap:normal;white-space:nowrap">W</td><td style="word-break:normal;overflow-wrap:normal;white-space:nowrap"><b>W</b></td><td style="word-break:normal;overflow-wrap:normal;white-space:nowrap">C</td></tr><tr><td style="word-break:normal;overflow-wrap:normal"><b>Original</b></td><td style="word-break:normal;overflow-wrap:normal;white-space:nowrap"><span style="color:var(--muted)">-</span></td><td style="word-break:normal;overflow-wrap:normal;white-space:nowrap">D</td><td style="word-break:normal;overflow-wrap:normal;white-space:nowrap">D</td><td style="word-break:normal;overflow-wrap:normal;white-space:nowrap"><b>D</b></td><td style="word-break:normal;overflow-wrap:normal;white-space:nowrap">D</td></tr><tr><td style="word-break:normal;overflow-wrap:normal"><b>All</b></td><td style="word-break:normal;overflow-wrap:normal;white-space:nowrap"><span style="color:var(--muted)">-</span></td><td style="word-break:normal;overflow-wrap:normal;white-space:nowrap">D</td><td style="word-break:normal;overflow-wrap:normal;white-space:nowrap">D, W</td><td style="word-break:normal;overflow-wrap:normal;white-space:nowrap"><b>D, W</b></td><td style="word-break:normal;overflow-wrap:normal;white-space:nowrap">D, W, C</td></tr><tr><td style="word-break:normal;overflow-wrap:normal"><b>First known</b></td><td style="word-break:normal;overflow-wrap:normal;white-space:nowrap">D</td><td style="word-break:normal;overflow-wrap:normal;white-space:nowrap">D</td><td style="word-break:normal;overflow-wrap:normal;white-space:nowrap">D</td><td style="word-break:normal;overflow-wrap:normal;white-space:nowrap"><b>D</b></td><td style="word-break:normal;overflow-wrap:normal;white-space:nowrap">D</td></tr><tr><td style="word-break:normal;overflow-wrap:normal"><b>Last known</b></td><td style="word-break:normal;overflow-wrap:normal;white-space:nowrap">C</td><td style="word-break:normal;overflow-wrap:normal;white-space:nowrap">C</td><td style="word-break:normal;overflow-wrap:normal;white-space:nowrap">C</td><td style="word-break:normal;overflow-wrap:normal;white-space:nowrap"><b>C</b></td><td style="word-break:normal;overflow-wrap:normal;white-space:nowrap">C</td></tr></table><p style="font-size:13px;margin:8px 0 0">D = Diwali, W = Wedding, C = Clearance campaign; - = no value.</p></div><figcaption>Campaign values in one session, Session expiration. The order on event 4 goes to the value in bold.</figcaption></figure>
+    <p>Priya's answer: the second Campaign dimension uses <b>Original</b> allocation with <b>Person</b> expiration, so it keeps the first campaign of the person in the reporting window. The other one uses Most recent, Session.</p>
+    <p>A profile value works the same way: a person's education level, set once, persisted to the end of the reporting window, lets you see Page Views by education level on every later event. Because persistence is retroactive, this works on data already collected.</p>
+    <div class="c-was"><span class="c-wl">June 2023 documentation</span>The settings table listed the allocation models as Most recent, Original, Instance and All; First known and Last known were described further down the page.</div>
+  </div>
+
+  <div class="c-step">
+    <div class="c-sh"><b class="c-k">2</b><h3>Entry and exit versions of a dimension</h3></div>
+    <span class="c-where">Persistence: First known or Last known, with Session expiration</span>
+    <ul>
+      <li><b>First known</b> with Session expiration gives an entry version: every event in the session carries the first value, such as the landing page.</li>
+      <li><b>Last known</b> with Session expiration gives an exit version: every event carries the last value.</li>
+      <li>With Person expiration, the same models give the first or last value of the person in the reporting window.</li>
+    </ul>
+    <p>So "orders by landing page" needs the entry version of Page, not Page. Page shows the page each order happened on, usually the confirmation page.</p>
+  </div>
+
+  <div class="c-step">
+    <div class="c-sh"><b class="c-k">3</b><h3>Metric behavior and deduplication</h3></div>
+    <span class="c-where">A metric's Behavior and Metric deduplication settings</span>
+    <ul>
+      <li><b>Count values</b> adds the number in the field (a ₹2,400 order adds 2,400). <b>Count instances</b> adds one whenever there is a value. One order field can become <b>Revenue</b> (values) and <b>Orders</b> (instances).</li>
+      <li>On a true or false field, <b>Values to count</b> counts true, false or both.</li>
+      <li><b>Metric deduplication</b> counts a metric only once in a <b>Session</b> or for a <b>Person</b> (the reporting window). A <b>Deduplication ID</b> such as Purchase ID deduplicates by that dimension; <b>Keep first instance</b> or <b>Keep last instance</b> decides which one counts.</li>
+      <li>Person scope deduplication is evaluated by complete months in UTC, so a partial-month report may miss some first or last instances.</li>
+    </ul>
+    <p>That answers Dan: both metrics read the same field with different behavior. A reloaded confirmation page would double-count orders, so Ravi added deduplication by Purchase ID, keeping the first instance.</p>
+  </div>
+
+  <div class="c-step">
+    <div class="c-sh"><b class="c-k">4</b><h3>Narrowed and grouped dimensions</h3></div>
+    <span class="c-where">Include exclude values, Value bucketing, Substring, Behavior</span>
+    <ul>
+      <li><b>Include exclude values</b> keeps only values that match rules (for example, pages containing "error"). Other values are treated as if they never existed in reports; the data stays in the dataset. It applies before allocation and segments.</li>
+      <li><b>Value bucketing</b> groups a number dimension (Integer or Double) into ranges, up to 20 buckets, shown as items such as "5 to 10". Adobe suggests two copies of the field: one bucketed, one not.</li>
+      <li><b>Substring</b> takes part of a text value, by position, by a delimiter, or with a regular expression.</li>
+      <li><b>Lower case</b> merges values that differ only in case, such as "Pune", "pune" and "PUNE".</li>
+    </ul>
+    <p>An Order Value Range dimension, built with value bucketing, answers "how many orders under ₹1,000, ₹1,000 to ₹5,000, and above".</p>
+  </div>
+
+  <div class="c-step">
+    <div class="c-sh"><b class="c-k">5</b><h3>No value: rename, hide, show or treat as a value</h3></div>
+    <span class="c-where">A dimension's No value options</span>
+    <figure class="c-shotfig c-crop" data-full="/img/cert/cja-no-value-options.webp" data-w="3354" data-h="1844" data-boxes="[[82.4,69.4,14,21.4]]" data-title="No value options"><button type="button" class="c-shotbtn" aria-label="Open full screen: No value options"><span class="c-frame c-crop" style="aspect-ratio:2.0752;max-width:1038px"><img loading="lazy" src="/img/cert/cja-no-value-options.webp" width="3354" height="1844" alt="No value options" style="width:294.118%;height:335.570%;left:-194.118%;top:-218.792%"><span class="c-bx c-glow" style="left:48.23529411764708%;top:14.09395973154363%;width:41.17647058823529%;height:71.81208053691272%"></span></span></button><figcaption><b>Look at:</b> If shown call "No value" renames the item. Then one of three choices: Don't show "No value" by default, Show "No value" by default (selected) or Treat "No value" as a value.<span class="c-src">Part of the Data view, component settings. Adobe Experience League documentation, MIT License, &copy; Adobe.</span></figcaption></figure>
+    <ul>
+      <li><b>No value</b> appears when an event has a metric but the dimension is empty on it.</li>
+      <li><b>If shown, call "No value"</b> renames the item. Then choose one: <b>Don't show "No value" by default</b>, <b>Show "No value" by default</b>, or <b>Treat "No value" as a value</b> (not for number dimensions).</li>
+      <li>Treat as a value turns blanks into a real item, such as "Desktop" for a mobile device type dimension.</li>
+      <li>In a freeform table, the filter option <b>Include "No value"</b> shows or hides the No value row in that table.</li>
+    </ul>
+    <p>Meera's Customer Tier is set only after login, so events before login have no value. That is expected No value, not broken data. Missing values on events that should have them are the ones to investigate.</p>
+  </div>
+
+  <div class="c-step">
+    <div class="c-sh"><b class="c-k">6</b><h3>Choose by the words in the question</h3></div>
+    <span class="c-where">Any analysis</span>
+    <figure class="c-viz"><div class="c-hv"><table class="c-mt" style="table-layout:auto"><tr><th>The question says</th><th>Choose</th><th>Lesson</th></tr><tr><td>How many people, sessions or events</td><td><b>People, Sessions or Events metric</b></td><td style="white-space:nowrap">1.1</td></tr><tr><td>First-time or returning</td><td><b>Session Type dimension</b></td><td style="white-space:nowrap">1.1</td></tr><tr><td>In the same visit</td><td><b>Session container in the segment</b></td><td style="white-space:nowrap">1.3</td></tr><tr><td>Ever, across visits</td><td><b>Person container in the segment</b></td><td style="white-space:nowrap">1.3</td></tr><tr><td>The page they landed on or left from</td><td><b>Entry or Exit version of Page (First known, Last known)</b></td><td style="white-space:nowrap">This lesson</td></tr><tr><td>Count each order once, even after a reload</td><td><b>Metric with deduplication (Purchase ID, keep first instance)</b></td><td style="white-space:nowrap">This lesson</td></tr><tr><td>Order value in ranges</td><td><b>Bucketed dimension (Value bucketing)</b></td><td style="white-space:nowrap">This lesson</td></tr><tr><td>Credit to the first campaign</td><td><b>First Touch metric, or Original persistence</b></td><td style="white-space:nowrap">4.3 and this lesson</td></tr></table></div><figcaption>Words in the question point to the component.</figcaption></figure>
+    <details class="c-predict">
+      <summary>Priya asks which page types helped people convert within one visit. Which segment container fits?</summary>
+      <div class="c-ans"><b>Session.</b> "Within one visit" is the session; Event would look at one event only, and Person would mix visits.</div>
+      <span class="c-reveal">Think first, then click.</span>
+    </details>
+  </div>
+
+  <h3>The result</h3>
+  <table class="c-t">
+    <tr><th>Who</th><th>Component</th></tr>
+    <tr><td>Priya</td><td>Campaign with Original allocation, Person expiration</td></tr>
+    <tr><td>Dan</td><td>Revenue (Count values) and Orders (Count instances), deduplicated by Purchase ID</td></tr>
+    <tr><td>Meera</td><td>Customer Tier as it is: No value is the pre-login traffic</td></tr>
+  </table>
+
+  <h2 id="unlearn-from-aa"><span class="c-n">4</span>Unlearn from AA</h2>
+  <div class="c-unlearn">
+    <div class="c-h c-aa">AA habit</div><div class="c-h c-cja">CJA reality</div>
+    <div class="c-aa">eVar allocation and expiration are set in the report suite and affect data collected from then on.</div>
+    <div class="c-cja">Persistence is a data view setting, retroactive, and one field can have several versions with different persistence.</div>
+    <div class="c-aa">Entry Page and Exit Page are ready-made dimensions.</div>
+    <div class="c-cja">Any dimension can have an entry or exit version: First known or Last known allocation.</div>
+    <div class="c-aa">Orders and Revenue are fixed metrics from the purchase event.</div>
+    <div class="c-cja">Both can come from one field: Count instances and Count values.</div>
+  </div>
+  <div class="c-trap"><b class="c-lbl">Exam warning:</b> persistence relates a dimension to metrics <b>beyond the event it was set on</b>, and it is <b>retroactive</b>. It does not segment the data. The first value that is never overwritten is <b>Original</b>; the value applied to every event in the session is <b>First known</b> or <b>Last known</b>.</div>
+
+  <h2 id="exact-details"><span class="c-n">5</span>Exact details</h2>
+  <table class="c-t">
+    <tr><th>Setting</th><th>Detail</th></tr>
+    <tr><td>Allocation</td><td>Most recent, Original, All, First known, Last known</td></tr>
+    <tr><td>Expiration</td><td>Session (default), Person Reporting Window, Custom Time (up to 90 days), Metric</td></tr>
+    <tr><td>Limits</td><td>Custom Time and Metric: Original and Most recent only. All: Session or Person only</td></tr>
+    <tr><td>Behavior (metric)</td><td>Count values, Count instances (number fields); Values to count (true or false fields)</td></tr>
+    <tr><td>Metric deduplication</td><td>Scope Session or Person; Deduplication ID; Keep first instance or Keep last instance</td></tr>
+    <tr><td>Value bucketing</td><td>Integer or Double dimensions; up to 20 buckets</td></tr>
+    <tr><td>Include exclude values</td><td>Before allocation and segments; Case sensitive on by default for text</td></tr>
+    <tr><td>No value options</td><td>Rename; Don't show; Show; Treat as a value (not for number dimensions)</td></tr>
+  </table>
+  
+
+  <h2 id="check-yourself"><span class="c-n">6</span>Check yourself</h2>
+  <p>Answer in your head first. Then open the answer.</p>
+  <details class="c-qa"><summary>1. Education level is persisted with Most recent and Person Reporting Window. What does that give you?</summary>
+    <div class="c-ans"><b class="c-r">Education level relates to Page Views on later events, not only the event it was set on, and retroactively.</b></div></details>
+  <details class="c-qa"><summary>2. Which allocation keeps the first value and never overwrites it?</summary>
+    <div class="c-ans"><b class="c-r">Original.</b></div></details>
+  <details class="c-qa"><summary>3. You need the landing page on every event of the session. Which allocation and expiration?</summary>
+    <div class="c-ans"><b class="c-r">First known, Session.</b></div></details>
+  <details class="c-qa"><summary>4. One order total field must give both Orders and Revenue. How?</summary>
+    <div class="c-ans"><b class="c-r">Two copies: Count instances for Orders, Count values for Revenue.</b></div></details>
+  <details class="c-qa"><summary>5. A reload of the confirmation page counts an order twice. Which setting fixes it?</summary>
+    <div class="c-ans"><b class="c-r">Metric deduplication</b> with Purchase ID as the Deduplication ID, keeping the first instance.</div></details>
+  <details class="c-qa"><summary>6. Which expiration options work with All allocation?</summary>
+    <div class="c-ans"><b class="c-r">Session or Person only.</b></div></details>
+  <details class="c-qa"><summary>7. How many buckets can value bucketing have?</summary>
+    <div class="c-ans"><b class="c-r">Up to 20</b>, on Integer or Double dimensions.</div></details>
+  <details class="c-qa"><summary>8. Which No value option turns blanks into a named item, such as "Desktop"?</summary>
+    <div class="c-ans"><b class="c-r">Treat "No value" as a value</b>, with the name set in If shown, call "No value".</div></details>
+
+  <h2 id="takeaway"><span class="c-n">7</span>Takeaway</h2>
+  <div class="c-take">Look-alike components differ by data view settings, all retroactive; persistence applies before segments. <b>Persistence</b>: allocation Most recent, Original, All, First known, Last known; expiration Session, Person Reporting Window, Custom Time (90 days), Metric. <b>Behavior</b>: Count values or Count instances. <b>Deduplication</b>: Session or Person, by an ID, first or last instance. <b>Include exclude values</b>, <b>Value bucketing</b> (20 buckets), <b>Substring</b>, <b>Lower case</b>, <b>No value options</b>. Then pick by the words in the question.</div>

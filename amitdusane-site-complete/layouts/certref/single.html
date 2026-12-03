@@ -1,0 +1,46 @@
+{{ define "main" }}
+{{- /* ===========================================================================
+     AN EXAM'S REFERENCE PAGE. 3 December 2026.
+
+     The four pages that close every exam's book, after its last lesson:
+     Glossary, Numbers to know, Commonly confused and Exam day. Their bodies
+     come from the preparation apps through cert-tools/support.js, never
+     written by hand.
+
+     They are not lessons, so the book rule does not bind them: each term,
+     number and pair carries a pill linking the lesson that teaches it, the
+     way the Basics glossary links each word to its topic. Previous / Next
+     continues the book: the first reference page follows the last lesson,
+     and the last one leads back to the exam's front page.
+     =========================================================================== */ -}}
+{{ $w := index .Site.Params.worlds .Section }}
+{{ $exam := .CurrentSection }}
+{{ $refs := (where $exam.RegularPages "Type" "certref").ByWeight }}
+{{ $lessons := (where $exam.RegularPages "Type" "certlesson").ByWeight }}
+{{ $i := 0 }}{{ range $k, $p := $refs }}{{ if eq $p.RelPermalink $.RelPermalink }}{{ $i = $k }}{{ end }}{{ end }}
+<article class="view active k-lesson k-ref">
+  <header class="k-head">
+    <div class="k-crumbrow">
+      <p class="crumb"><a href="{{ (printf "%s/" $w.root) | relURL }}">{{ $w.name }}</a> &rsaquo; <a href="{{ $exam.RelPermalink }}">{{ $exam.Params.exam }}</a> &rsaquo; Reference</p>
+    </div>
+    <p class="k-eyebrow">Reference &middot; {{ $exam.Params.exam }}</p>
+    <h1>{{ .Title }}</h1>
+    <p class="k-lead">{{ .Description }}</p>
+    {{ partial "byline.html" (dict "page" . "full" true) }}
+  </header>
+  <div class="cert-body">{{ .Content }}</div>
+  <nav class="k-pn" aria-label="Book">
+    {{- if gt $i 0 }}{{ with index $refs (sub $i 1) }}
+    <a class="k-pn-a k-prev" href="{{ .RelPermalink }}"><span>Previous &middot; Reference</span><b>{{ .Title }}</b></a>
+    {{- end }}{{ else }}{{ with last 1 $lessons }}{{ with index . 0 }}
+    <a class="k-pn-a k-prev" href="{{ .RelPermalink }}"><span>Previous &middot; Lesson {{ .Params.lessonnum }}</span><b>{{ .Title }}</b></a>
+    {{- end }}{{ end }}{{ end }}
+    {{- if lt (add $i 1) (len $refs) }}{{ with index $refs (add $i 1) }}
+    <a class="k-pn-a k-next" href="{{ .RelPermalink }}"><span>Next &middot; Reference</span><b>{{ .Title }}</b></a>
+    {{- end }}{{ else }}
+    <a class="k-pn-a k-next" href="{{ $exam.RelPermalink }}"><span>Back to</span><b>The {{ $exam.Params.exam }} front page</b></a>
+    {{- end }}
+  </nav>
+</article>
+{{ partial "certdefs.html" . }}
+{{ end }}
