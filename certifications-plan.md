@@ -1,8 +1,11 @@
 # Certifications and Mock Tests — plan
 
 Drafted 3 December 2026 from the discussion with Amit that day. Two new
-sections, built from his nine CJA preparation apps (three per exam). Nothing is
-built yet. This plan waits for his approval.
+sections, built from his nine CJA preparation apps (three per exam). Approved,
+and **phase 1 is built on `develop`** (3 December 2026): the section front page,
+the AD0-E608 exam page, lessons 1.1, 1.3 and 2.4, and the credits page. Amit
+judged the design and froze the UI. Unlaunched. See "Decided while building
+phase 1" below.
 
 | Exam | Code | Lessons in the app | Mock-test questions | Screenshots |
 |---|---|---|---|---|
@@ -105,6 +108,21 @@ The figures and screenshots in the apps are built by JavaScript when a lesson op
 - no personal notes left (a search for the known phrases).
 
 Screenshots are downloaded once, converted to webp, named for what they show, and stored on the site. The originals and their source paths are kept outside the site folder, as `screenshot-originals/` already does.
+
+### Decided while building phase 1
+
+All on 3 December 2026, on Amit's calls. These supersede anything above that disagrees.
+
+- **The section is "Certification Guides", not "Adobe Certifications".** Tomorrow it may hold Google Analytics or AI exams. Name, fullname, title and the home tile all say "Certification Guides". The URL stays `/certifications/`.
+- **Exams group by vendor.** Each exam page carries front matter `vendor: "Adobe"`; the front page prints one heading per vendor ("Adobe certification guides", with a count pill), in the order each vendor's first exam appears. A second vendor costs content only.
+- **The front page is a hero and cards.** An indigo hero panel (name, the description, totals for exams, lessons and vendors), the byline, then per vendor a grid of `.k-card` links: exam code, level, official name, lessons / questions / minutes, and a filled "Start the guide" bar. A first version with feature cards, a facts grid and a weights bar on every exam was too cluttered; a second, black on white, did not show what could be clicked. The lessons total sums each exam's `book`, so it counts the whole book, not the lessons written.
+- **The home page links each exam directly, one card per exam**, never the section front page. Amit's reason: every other home card opens content, and the returning reader he builds for should not pass an extra page. An exam shows on the home page **only once it has at least one published lesson**. The section front page stays, for search and for a reader browsing vendors.
+- **Ask Amit appears on lessons**, not on the exam page or the front page. The overlay's opening line is per section type (`$lede` in `baseof.html`); here it reads "…this lesson, the exam it prepares you for, or how to plan your preparation."
+- **A screenshot carries an expand mark** (`.c-frame::after`, ⤢, top right), because on a phone the image is small and nothing else says it opens. HTML-built figures carry none: they reflow to the column. A fixed-width SVG figure would earn one.
+
+**Mock Tests appear on the home page now, as a placeholder.** The fifth column, step 5 of the journey, shows a dashed "In preparation" card that links nowhere. When the Mock Tests world is registered with `shape = "mocktest"`, it maps to that column and the placeholder disappears by itself. It should then expand one card per exam, as Certifications does.
+
+**A Documentation section is planned and deferred.** Amit named it on 3 December 2026 and asked that nothing be done about it yet.
 
 ---
 

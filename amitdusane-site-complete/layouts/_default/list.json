@@ -62,6 +62,8 @@
     {{- $badge = cond (eq .Type "step") "Step" (cond (eq .Type "kb") "KB" "Reference") -}}
   {{- else if eq $wcfg.shape "basics" -}}
     {{- $badge = cond (eq .Type "topic") "Topic" (cond (eq .Type "wordlist") "Glossary" "Page") -}}
+  {{- else if eq $wcfg.shape "certification" -}}
+    {{- $badge = cond (eq .Type "certlesson") "Lesson" (cond (eq .Type "certexam") "Exam" "Page") -}}
   {{- else -}}
     {{- $badge = cond (eq .Type "lesson") "Section" (cond (eq .Type "module") "Module" (cond (eq .Type "category") "Phase" (cond (eq .Type "glossary") "Glossary" "Page"))) -}}
   {{- end -}}
@@ -82,8 +84,13 @@
          ids: they are injected at render time. Indexing .Content directly
          produced entries whose #anchor did not exist on the page. */ -}}
   {{- $c := partial "anchored-content.html" . -}}
-  {{- $splitOn := cond $isTopic `<h2` `<h3 class="subsec-title"` -}}
-  {{- $close := cond $isTopic `</h2>` `</h3>` -}}
+  {{- /* A certification lesson splits on its <h2> parts too, and drops the
+         part number its heading carries in a span, so a result reads "The
+         idea" rather than "2The idea". c-n exists only in that world. */ -}}
+  {{- $h2page := or $isTopic (eq .Type "certlesson") (eq .Type "certexam") -}}
+  {{- if ne $h2page $isTopic -}}{{- $c = replaceRE `<span class="c-n">[^<]*</span>` "" $c -}}{{- end -}}
+  {{- $splitOn := cond $h2page `<h2` `<h3 class="subsec-title"` -}}
+  {{- $close := cond $h2page `</h2>` `</h3>` -}}
   {{- $parts := split $c $splitOn -}}
 
   {{- /* Part 0 is whatever precedes the first h3: the untitled opener on a

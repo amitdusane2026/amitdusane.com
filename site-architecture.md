@@ -13,12 +13,12 @@ Ten planned sections, but far fewer designs. A section's shape is decided by wha
 | **Curriculum** | Learning a subject in order | Adobe Analytics Learning, CJA Learning, RTCDP, AJO, AEP Fundamentals | Built: `world-learning.css` |
 | **Procedure** | Executing a task with a correct sequence | Web SDK Migration, Adobe Experience Platform Mobile SDK, Web SDK Implementation, Mobile Analytics (legacy), Setting up CJA reports | Built: `world-shell.css` |
 | **Basics** | New to a field, learning its vocabulary | Mobile App Basics, Website Basics | Built: `world-basics.css`, 11 September 2026 |
-| **Certification** | Preparing for one Adobe exam | CJA Business Practitioner, Developer Professional, Developer Expert; later AJO and RTCDP. Mock Tests beside it, one section for every exam | Planned 3 December 2026: `certifications-plan.md`, `certifications-map.html` |
+| **Certification** | Preparing for one Adobe exam | CJA Business Practitioner, Developer Professional, Developer Expert; later AJO and RTCDP. Mock Tests beside it, one section for every exam | Built 3 December 2026, phase 1 (AD0-E608 template): `world-cert.css`. Plan in `certifications-plan.md`, names in `certifications-map.html` |
 | **Playbook** | Producing an artifact | Delivery documents, long-term project management | Not designed |
 
 **The three built shapes are templates, not one-offs.** The Adobe Experience Platform Mobile SDK guide was the procedure shape almost unchanged: `step`, `kb`, `ref` types, the `actionblock` and `astep` walkthrough, the `Why?` bridge to knowledge-base articles, a references page listing every source, with no inline citation markers (removed 11 September 2026). Three future sections fit it.
 
-Playbook is genuinely new and needs design before content. Certification is being designed from Amit's own exam preparation apps, on the AD0-E608 guide first.
+Playbook is genuinely new and needs design before content. Certification was built from Amit's own exam preparation apps, on the AD0-E608 guide first; see "The Certification shape" below.
 
 ---
 
@@ -60,8 +60,8 @@ per-world at `params.worlds.<world>.phases` (INF-05), and the switch keys off
 6 September 2026.
 
 **The shell is chosen by `shape`, never by world name.** `baseof.html` reads
-`shape` from the registry into three booleans, `$proc`, `$learn` and `$basics`,
-and each one renders its own shell. The old `$mig` flag was generalised to
+`shape` from the registry into four booleans, `$proc`, `$learn`, `$basics` and
+`$cert`, and each one renders its own shell. The old `$mig` flag was generalised to
 `$proc` on 6 September 2026, when the Mobile SDK guide became the second
 procedure world, and it held: that guide needed no branch of its own. `$basics`
 was added on 11 September 2026 for a shape that genuinely differs, not as a
@@ -93,7 +93,7 @@ A Basics instance is one block in `[params.worlds]`, keyed on its section:
 | `root`, `shape` | The URL prefix, and `"basics"` |
 | `bodyclass` | The instance's own body class, such as `world-mab`. The accent hangs off it |
 | `name`, `fullname` | The header and breadcrumb label |
-| `order`, `tilesub` | Its sort order, and the line under its tile, in the home page's "Start here" row |
+| `order`, `tilesub` | Its sort order, and the line under its chip, in the home page's Fundamentals strip |
 | `og` | The social card. Mobile App Basics borrows the Mobile SDK card until one is made |
 | `premise` | What the section is and what it will not teach. Shown once on the front page; every topic links back to it |
 | `remind` | The one line under every topic headline, such as "Not a course in building websites." Added with Website Basics, because the template had "apps" written into it |
@@ -131,7 +131,7 @@ This is the whole list, and Website Basics is the test of it:
 
 1. A `[params.worlds.<key>]` block with its `groups`, `premise` and `remind`.
 2. An accent rule for its body class in `world-basics.css`, light and dark. **Without one the section renders in the neutral grey default and nothing reports it.**
-3. A tile colour for its body class in `chrome.css` (`.tile-<class without "world-">`), for the home page's "Start here" row.
+3. A tile colour for its body class in `chrome.css` (`.tile-<class without "world-">`), for the home page's Fundamentals strip.
 4. `layouts/<key>/list.html`, one line.
 5. `content/<key>/_index.html` with the three outputs, and `content/<key>/glossary.html`.
 6. The topics, at most six words each.
@@ -139,6 +139,49 @@ This is the whole list, and Website Basics is the test of it:
 8. Links from any guide that leans on it: in step prose to the section, in Why? rows to the exact topic.
 
 It needs nothing in `phases`, no template of its own and no change to `baseof.html`. **Website Basics was the test, on 11 September 2026, and it passed with one fix**: the template had the word "apps" in the line under every headline, which became `remind`. The tile colour was always needed and was missing from this list.
+
+---
+
+## The home page
+
+*Rebuilt 3 December 2026 on Amit's calls, and frozen by him the same day.*
+
+**The home page is a numbered journey, and every section finds its place from its shape.** In reading order: a one-line hero ("Learn, implement and get certified in digital analytics"), then a **Fundamentals strip** (step 1, low and wide, the Basics sections as chips), then four columns: **2 Product Courses** (wider, larger tiles), **3 Implementation**, **4 Certification Guides**, **5 Mock Tests**. The numbers say the order Amit wants a visitor to follow: basics, the product, implementing it, the exam, the mock test.
+
+**Mechanics, all in `layouts/index.html`:**
+
+| What | How |
+|---|---|
+| Which column | A `$col` dict maps shape to column: curriculum to courses, procedure to impl, basics to fundamentals, certification to cert, mocktest to mock. A world can override with `homegroup` in its registry block |
+| Card name | `tilename`, falling back to `fullname`. Exists because the home card wants "AEP Mobile SDK" while the header and Google's breadcrumb keep the full product name |
+| Card link | An `href` per entry: a world's `root` normally |
+| Certification | **Expands to one card per exam** that has at least one published lesson, linking the exam page directly, named from the exam's `short` or its title without the bracketed code, sub-line "AD0-E608 · 28 lessons". The returning reader should not pass through the section front page |
+| Empty column | A column with no world can carry `soon`/`soonsub`: a dashed "In preparation" card linking nowhere. Mock Tests uses it; registering a `mocktest` world removes it by itself |
+
+**Each category has its own colour**, set as `--tc`/`--tc-ink` on the column (amber Fundamentals, rose Courses, teal Implementation, violet Certification, sky Mock Tests): a light radial wash, and a glow on hover. Tiles inherit it. **Columns align on a subgrid** (`.hm-col{grid-row:span 3;grid-template-rows:subgrid}`) so headings, descriptions and first cards line up across columns, and **cards in one column are equal height** (`grid-auto-rows:1fr`, with `align-self:start` so a one-card column does not stretch). Four columns from 1101px, three below with Courses spanning the row, one below 621px.
+
+**The rule about scrolling, stated by Amit:** nothing decorative may push the categories below the first screen. Content growth may, and that is a natural limit rather than a design failure. On 1366x768 the page ended at 654px when it was frozen.
+
+---
+
+## The Certification shape
+
+*Built 3 December 2026. The plan, the decisions and the order of work are in `certifications-plan.md`; every name is in `certifications-map.html`.*
+
+A book per exam, read in order. `shape = "certification"` sets `$cert` in `baseof.html`; `world-cert.css` and `world-cert.js` serve it.
+
+| Page | Front matter `type` | Layout |
+|---|---|---|
+| Section front page | (section list) | `layouts/certifications/list.html`: indigo hero, then per `vendor` a heading and a grid of exam cards |
+| Exam page | `certexam` | `layouts/certexam/`: facts, objectives against lessons, the contents. Its front matter `book` lists every lesson, written or not, and `sections` the exam sections and weights |
+| Lesson | `certlesson` | `layouts/certlesson/`: the fixed lesson order, with a left rail (`partials/certrail.html`, the whole book, unwritten lessons dimmed) and a right spine built by `world-cert.js` |
+| Credits and licence | (single) | `layouts/certifications/single.html` |
+
+**Lessons are captured, not written.** `cert-tools/` opens each lesson of Amit's app in a browser, takes the rendered markup and cleans it into the `c-` component vocabulary (`capture.js`); `names.js` holds the names and `genmap.js` regenerates `certifications-map.html` (run from `cert-tools`, output path as its argument, with `examdata.json` copied in from outside the repo and deleted after). Screenshots live in `static/img/cert/` as webp.
+
+**Shared furniture it takes:** the header, search, print, byline, the pocket map, figure zoom, and Ask Amit on lessons only. The Ask overlay's opening line is per shape (`$lede` in `baseof.html`), so each world's overlay talks about its own kind of page.
+
+**Two traps met building it.** World-cert class names collided twice with names already in use on another of its own pages (`.k-exam`, `.k-book`), and the symptom was a layout rule from elsewhere, not an error; grep `world-cert.css` for a class before coining it. And the dev server missed template edits written by script five times in one session even with `--poll`; restart it before debugging a template that seems ignored.
 
 ---
 

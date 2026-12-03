@@ -1,0 +1,52 @@
+{{- /* ===========================================================================
+     THE BOOK'S CONTENTS, as the left rail. 3 December 2026, on Amit's call
+     the same day: a centred column alone left the desktop empty at both
+     sides, and the preparation apps always showed every lesson on the left.
+
+     The same shape as the learning world's rail, its own classes:
+       the exam's front page at the top
+       one row per exam section, which toggles its lessons (it does not
+         navigate), the current section open
+       every lesson of the book, from front matter `book` on the exam page,
+         so the whole exam shows from the first lesson written. A lesson not
+         yet written is listed and dimmed, never linked.
+
+     Below 880px it is a drawer on the header's menu button, as in the
+     learning world. world-cert.js opens and closes it.
+     =========================================================================== */ -}}
+{{- $exam := .CurrentSection -}}
+{{- $cur := .RelPermalink -}}
+{{- $lessons := where $exam.RegularPages "Type" "certlesson" -}}
+{{- $curSec := 0 -}}{{- with .Params.examsection }}{{ $curSec = int . }}{{ end -}}
+<nav class="k-rail" id="kRail" aria-label="{{ $exam.Params.exam }} lessons">
+  <div class="k-rail-in" data-nosnippet>
+    <a class="k-rail-front{{ if eq $cur $exam.RelPermalink }} current{{ end }}" href="{{ $exam.RelPermalink }}">
+      <span class="k-rail-code">{{ $exam.Params.exam }}</span>
+      <span class="k-rail-name">Exam overview</span>
+    </a>
+    {{- range $exam.Params.sections }}
+    {{- $s := . -}}
+    {{- $open := or (eq (int $s.num) $curSec) (and (eq $curSec 0) (eq (int $s.num) 1)) -}}
+    <div class="k-rail-sec">
+      <button class="k-rail-head{{ if $open }} open{{ end }}" type="button" aria-expanded="{{ if $open }}true{{ else }}false{{ end }}" aria-controls="kSec{{ $s.num }}">
+        <span class="k-rail-sn">{{ $s.num }}</span>
+        <span class="k-rail-st">{{ $s.name }}<small>{{ $s.weight }}% of the exam</small></span>
+        <span class="k-rail-chev" aria-hidden="true">&#9660;</span>
+      </button>
+      <ol class="k-rail-list{{ if $open }} open{{ end }}" id="kSec{{ $s.num }}">
+        {{- range $exam.Params.book }}
+        {{- if eq (int .sec) (int $s.num) }}
+        {{- $b := . -}}
+        {{- $pg := false -}}{{- range $lessons }}{{ if eq (string .Params.lessonnum) (string $b.num) }}{{ $pg = . }}{{ end }}{{ end -}}
+        {{- with $pg }}
+        <li><a href="{{ .RelPermalink }}"{{ if eq .RelPermalink $cur }} class="active" aria-current="page"{{ end }}><span class="k-no">{{ $b.num }}</span><span>{{ .Title }}</span></a></li>
+        {{- else }}
+        <li><span class="k-rail-soon" title="Not written yet"><span class="k-no">{{ $b.num }}</span><span>{{ $b.title }}</span></span></li>
+        {{- end }}
+        {{- end }}
+        {{- end }}
+      </ol>
+    </div>
+    {{- end }}
+  </div>
+</nav>

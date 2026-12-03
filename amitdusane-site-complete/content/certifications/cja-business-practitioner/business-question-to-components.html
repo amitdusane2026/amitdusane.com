@@ -1,0 +1,206 @@
+---
+title: "From business question to components"
+seotitle: "Business Questions to CJA Components: AD0-E608"
+slug: "business-question-to-components"
+description: "Split any business question into a metric, a dimension, a segment and a date range, then read the small words that call for a calculated metric."
+published: 2026-12-03
+lastmod: 2026-12-03
+type: certlesson
+exam: "AD0-E608"
+lessonnum: "1.1"
+examsection: 1
+objective: 1
+weight: 1
+official:
+  - t: "Components overview"
+    u: "https://experienceleague.adobe.com/en/docs/analytics-platform/using/cja-components/overview"
+  - t: "Metrics"
+    u: "https://experienceleague.adobe.com/en/docs/analytics-platform/using/cja-components/apply-create-metrics"
+  - t: "Standard component reference"
+    u: "https://experienceleague.adobe.com/en/docs/analytics-platform/using/cja-dataviews/component-reference"
+---
+<h2 id="the-problem"><span class="c-n">1</span>The problem</h2>
+  <div class="c-story">
+    <p style="margin-top:0">It is your first week as Indigo Loom's analyst. CJA is set up: the data flows in, the data view exists, and Workspace is open in front of you. Then the questions start arriving, all of them in plain business language.</p>
+  </div>
+  <div class="c-say"><span class="c-who">Priya, Marketing</span>"How many customers did the monsoon campaign bring us last month, and how much did they spend?"</div>
+  <div class="c-say"><span class="c-who">Dan, Finance</span>"What is the average order value by store city this quarter, for the US business only?"</div>
+  <div class="c-say"><span class="c-who">Meera, Mobile app</span>"Are first-time app users converting, or only the returning ones?"</div>
+  <div class="c-say"><span class="c-who">Ravi, BI</span>"We are building an executive dashboard for the online store. Which metrics should be the KPIs?"</div>
+  <p>Nobody here says "dimension" or "metric". Nobody tells you which container, which denominator or which date range. That translation is your job, and it is the first objective of the exam. Many questions in this section give you a business question and four sets of components, where two of them measure something close but different: sessions instead of people, events instead of page views, a total instead of a rate.</p>
+  <p>By the end of this lesson you will split any question like these into the components that answer it, and you will spot the near-miss options.</p>
+
+  <h2 id="the-idea"><span class="c-n">2</span>The idea</h2>
+  <p>Remember this sentence: <b>every business question splits into four parts: how many or how much (a metric), by what (a dimension), for whom (a segment) and when (a date range). Then the small words, such as "per", "rate" or "share", tell you whether you need a calculated metric.</b></p>
+  <figure class="c-viz"><div class="c-hv"><div class="c-chain" style="justify-content:center;gap:6px"><div class="c-c" style="--tc:var(--c1);--ts:var(--c1s)"><b>How many / how much</b>metric</div><div class="c-c" style="--tc:var(--c4);--ts:var(--c4s)"><b>by what</b>dimension</div><div class="c-c" style="--tc:var(--c3);--ts:var(--c3s)"><b>for whom</b>segment</div><div class="c-c" style="--tc:var(--c2);--ts:var(--c2s)"><b>when / in what order</b>date range, visualization</div></div><p style="text-align:center;margin:10px 0 0;font-size:14px">"What is the <b style="color:var(--c1)">conversion rate</b> by <b style="color:var(--c4)">marketing channel</b> for <b style="color:var(--c3)">loyalty Gold members</b> <b style="color:var(--c2)">last quarter</b>?"</p><p style="text-align:center;margin:4px 0 0;font-size:13px;color:var(--muted)">Orders ÷ Sessions · Marketing Channel · segment Tier = Gold · panel date range · freeform table</p></div><figcaption>Split every business question into four parts before you look at the answer options.</figcaption></figure>
+  <p>Before you can split questions, you need to know the building blocks. Everything you drag into Workspace is a <b>component</b>, and there are four types:</p>
+  <figure class="c-viz"><div class="c-hv"><div class="c-cards" style="--n:2"><div class="c-card c-bar2" style="--tc:var(--c2)"><div class="c-k">Dimension · orange</div><p>Describes: what, where, which, by what. Usually text values.</p><p style="font-size:13px"><b>Examples:</b> Page Name, Product Category, Day, Session Type</p><p style="font-size:12.5px;color:var(--muted)">Built by an administrator in the data view</p></div><div class="c-card c-bar2" style="--tc:var(--ok)"><div class="c-k">Metric · green</div><p>Counts or sums: how many, how much. Numbers tied to dimension items.</p><p style="font-size:13px"><b>Examples:</b> People, Sessions, Events, Orders, Revenue</p><p style="font-size:12.5px;color:var(--muted)">Built by an administrator in the data view</p></div><div class="c-card c-bar2" style="--tc:#2680eb"><div class="c-k">Segment · blue</div><p>Keeps a subset: for whom, only which data.</p><p style="font-size:13px"><b>Examples:</b> Gold members, App sessions</p><p style="font-size:12.5px;color:var(--muted)">Built by users with the Segment Creation permission</p></div><div class="c-card c-bar2" style="--tc:#8b5cf6"><div class="c-k">Date range · purple</div><p>Sets the time: when, which period.</p><p style="font-size:13px"><b>Examples:</b> Last month, This quarter</p><p style="font-size:12.5px;color:var(--muted)">Adobe presets, or built by any user</p></div></div><div class="c-cards" style="--n:2;margin-top:10px"><div class="c-card c-hl"><div class="c-k">Calculated metric</div><p>A metric you build from other metrics, segments, numbers and functions: a rate, an average, a share. Green like any metric, with a calculator icon. Built by users.</p></div><div class="c-card"><div class="c-k">Admin and non-admin components</div><p>Dimensions and metrics come from the data view, so only administrators create them. Segments, calculated metrics, date ranges and annotations are the components that business users build themselves.</p></div></div></div><figcaption>The four component types in the left rail, with the colors Adobe uses for them. Every answer to a business question is made of these.</figcaption></figure>
+  <div class="c-rule"><b class="c-lbl">Fact 1:</b> a basic report shows <b>dimension items in rows</b> against <b>metrics in columns</b>. Dimensions typically hold text values; metrics hold numbers that tie to the dimension items.</div>
+  <div class="c-rule"><b class="c-lbl">Fact 2:</b> dimensions and metrics come from the <b>data view</b>, which an administrator builds. Segments, calculated metrics, date ranges and annotations are <b>non-admin components</b> (objective 3 of this section): anyone can create date ranges; segments, calculated metrics and annotations need the matching creation permission, which administrators give to users.</div>
+  <div class="c-rule"><b class="c-lbl">Fact 3:</b> a "rate", "average", "per" or "share of" in the question means a <b>calculated metric</b>. A plain "how many" or "how much" is usually one metric.</div>
+
+  <h2 id="step-by-step"><span class="c-n">3</span>Step by step</h2>
+  <p>Here is where the components live in a Workspace project. Adobe's screenshot marks the four areas:</p>
+  <figure class="c-shotfig c-full" data-full="/img/cert/cja-analysis-workspace-overview.webp" data-w="2864" data-h="1534" data-boxes="[[0.4,0.4,99,8.8],[0.2,9.6,3.4,33.6],[3.8,9.6,17.4,87.6],[21.4,9.6,78.2,87.6]]" data-title="A Workspace project"><button type="button" class="c-shotbtn" aria-label="Open full screen: A Workspace project"><span class="c-frame" style="aspect-ratio:1.8670"><img loading="lazy" src="/img/cert/cja-analysis-workspace-overview.webp" width="2864" height="1534" alt="A Workspace project"><span class="c-bx c-glow" style="left:0.4%;top:0.4%;width:99%;height:8.8%"></span><span class="c-bx c-glow" style="left:0.2%;top:9.6%;width:3.4000000000000004%;height:33.6%"></span><span class="c-bx c-glow" style="left:3.8%;top:9.6%;width:17.4%;height:87.6%"></span><span class="c-bx c-glow" style="left:21.4%;top:9.6%;width:78.2%;height:87.6%"></span></span></button><figcaption><b>Look at:</b> Adobe marks four areas. A: the project menu (Project, Edit, Insert, Components, Share, Help). B: the button panel on the far left. C: the left rail with the data view, search, filter and sort, then Dimensions and Metrics. D: a Freeform panel with its segment drop zone, date range and an empty freeform table.<span class="c-src">Adobe screenshot: Workspace project. Adobe Experience League documentation, MIT License, &copy; Adobe.</span></figcaption></figure>
+  <p>The left rail (area C) lists the components of the data view selected at its top. You drag them into the panel (area D). The steps below are the order in which to read a question.</p>
+
+  <div class="c-step">
+    <div class="c-sh"><b class="c-k">1</b><h3>Find the metric: how many, how much</h3></div>
+    <span class="c-where">The noun after "how many" or "how much"</span>
+    <p>Start with the thing being counted or summed. Three of the standard metrics that every data view has count very different things:</p>
+    <figure class="c-viz"><div class="c-hv"><div class="c-cap2">Ananya, one loyalty member, logged in everywhere: six rows of data from three event datasets.</div><div class="c-ev"><div class="c-e" style="border:2px solid var(--c1)"><b>Mon 10:02</b>Home page<span class="c-none">session 1 · web</span></div><div class="c-e" style="border:2px solid var(--c1)"><b>Mon 10:04</b>Rugs page<span class="c-none">session 1 · web</span></div><div class="c-e" style="border:2px solid var(--c1)"><b>Mon 10:09</b>Cart<span class="c-none">session 1 · web</span></div><div class="c-e" style="border:2px solid var(--c4)"><b>Wed 19:30</b>Curtains screen<span class="c-none">session 2 · app</span></div><div class="c-e" style="border:2px solid var(--c4)"><b>Wed 19:36</b>Order<span class="c-none">session 2 · app</span></div><div class="c-e" style="border:2px solid var(--c3)"><b>Fri 12:10</b>Call: delivery<span class="c-none">session 3 · call</span></div></div><div class="c-cards" style="--n:3;margin-top:10px"><div class="c-card"><div class="c-k">People</div><p class="c-big">1</p><p style="font-size:13px">Distinct Person IDs from the connection. One customer on web, app and phone is one person.</p></div><div class="c-card"><div class="c-k">Sessions</div><p class="c-big">3</p><p style="font-size:13px">As the data view's session settings define them. Here a 30-minute timeout makes three sessions.</p></div><div class="c-card"><div class="c-k">Events</div><p class="c-big">6</p><p style="font-size:13px">Rows from every event dataset in the connection: web, app and call center together.</p></div></div></div><figcaption>The three standard metrics count different things in the same data. A page views metric would count only the page rows, which is why Events is not a page view count.</figcaption></figure>
+    <ul>
+      <li><b>People</b> is the distinct count of Person IDs. What a "person" is depends on the Person ID chosen in the connection.</li>
+      <li><b>Sessions</b> follows the data view's session settings: the timeout, and any metric that starts a new session.</li>
+      <li><b>Events</b> counts the rows of all event datasets in the connection, not only web page views.</li>
+    </ul>
+    <p>Then translate the business word:</p>
+    <table class="c-t">
+      <tr><th>The question says</th><th>The metric</th></tr>
+      <tr><td>customers, visitors, users, unique people</td><td><b>People</b></td></tr>
+      <tr><td>visits</td><td><b>Sessions</b></td></tr>
+      <tr><td>all interactions, all rows, across every channel</td><td><b>Events</b></td></tr>
+      <tr><td>page views</td><td>A page views metric built from the web data, not Events</td></tr>
+      <tr><td>orders, revenue, units, cart additions</td><td>Metrics the administrator built from order fields in the data</td></tr>
+      <tr><td>first visits, new versus returning</td><td><b>First-time Sessions</b> and <b>Return Sessions</b> metrics, or the <b>Session Type</b> dimension</td></tr>
+      <tr><td>time on site</td><td><b>Time Spent (seconds)</b>, or the templates built on it</td></tr>
+    </table>
+    <p>Priya says "customers", so her metric is <b>People</b>, not Sessions. "How much they spent" is a second metric, <b>Revenue</b>.</p>
+  </div>
+
+  <div class="c-step">
+    <div class="c-sh"><b class="c-k">2</b><h3>Find the dimension: by what</h3></div>
+    <span class="c-where">The words after "by", "per each", "for every", "which"</span>
+    <p>The dimension decides the rows. Some dimensions exist in every data view, and the rest come from the data:</p>
+    <ul>
+      <li><b>Time dimensions</b> are standard: Day, Week, Month, Quarter, Year, Hour, Minute, Day of Week, Hour of Day and others. An administrator can add more time-parting dimensions, such as AM/PM, Day of Year or Weekend/Weekday. "By day" or "by month" points here.</li>
+      <li><b>Session Type</b> (an optional standard dimension) has two values, <b>First-Time</b> and <b>Returning</b>. A First-Time session is the person's first session ever, as far as CJA can see: it checks the reporting window plus a 13-month lookback before it, so a person with a session in those 13 months counts as Returning. This is Meera's dimension.</li>
+      <li><b>Dataset ID</b> (also optional) tells you which dataset an event came from: "by data source" or "by channel" when the channels are separate datasets.</li>
+      <li><b>Everything else</b> comes from fields in the data: Page Name, Marketing Channel, Store City, Product Category (from the product catalog), Loyalty Tier (from the loyalty profiles).</li>
+    </ul>
+    <p>Dan says "by store city", so the rows are <b>Store City</b>. A CJA dimension can hold text, numbers or lists; the type is not limited the way it was in Adobe Analytics.</p>
+    <details class="c-predict">
+      <summary>Meera wants to know whether a campaign converts first-time users or returning users, where "first-time" means the person's first session. Which component splits the two?</summary>
+      <div class="c-ans">The <b>Session Type</b> dimension, with its items First-Time and Returning. The metrics <b>First-time Sessions</b> and <b>Return Sessions</b> count the two kinds of session if you want them as columns instead of rows.</div>
+      <span class="c-reveal">Think first, then click.</span>
+    </details>
+  </div>
+
+  <div class="c-step">
+    <div class="c-sh"><b class="c-k">3</b><h3>Find the segment: for whom, only</h3></div>
+    <span class="c-where">The group or the limit in the question</span>
+    <p>Any group or restriction becomes a segment, and its container follows the scope words:</p>
+    <ul>
+      <li>"US business only": a segment on the market or country, applied to Dan's panel or table.</li>
+      <li>"Customers the campaign brought": a <b>Person</b> segment on the campaign, so all of their later spending comes along.</li>
+      <li>"App users": a <b>Session</b> or <b>Person</b> segment on the app data, depending on whether the question is about app visits or app people.</li>
+    </ul>
+    <p>The time ("last month", "this quarter") is <b>not</b> a segment you must build. It is the panel's date range.</p>
+  </div>
+
+  <div class="c-step">
+    <div class="c-sh"><b class="c-k">4</b><h3>Find the time: when</h3></div>
+    <span class="c-where">The panel calendar, or a date range component</span>
+    <p>Every panel has a date range, set in its calendar at the top right. You can also drop a date range component from the rail onto the panel calendar, onto a column of a table, or into a segment. "Last month" and "this quarter" are Adobe's preset date ranges, and "same period last year" means a second date range as a column.</p>
+  </div>
+
+  <div class="c-step">
+    <div class="c-sh"><b class="c-k">5</b><h3>Build the ratio when the question has one</h3></div>
+    <span class="c-where">Components &gt; Create metric, or select columns &gt; Create metric from selection</span>
+    <p>Look for "average", "rate", "per", "share". They always mean dividing one thing by another, and the word after "per" picks the denominator. Here is the same data giving six different answers:</p>
+    <figure class="c-viz"><div class="c-hv"><div class="c-cap2">Four people, one week. <span style="color:var(--c1);font-weight:700">●</span> = one session.</div><div class="c-cards" style="grid-template-columns:repeat(auto-fit,minmax(140px,1fr))"><div class="c-card"><h5>Asha</h5><div><span style="display:inline-block;width:13px;height:13px;border-radius:50%;background:var(--c1);margin:0 3px 0 0"></span><span style="display:inline-block;width:13px;height:13px;border-radius:50%;background:var(--c1);margin:0 3px 0 0"></span><span style="display:inline-block;width:13px;height:13px;border-radius:50%;background:var(--c1);margin:0 3px 0 0"></span></div><div style="margin-top:6px"><span class="c-tag" style="border-color:var(--c2);background:var(--c2s)">order ₹3,000</span><span class="c-tag" style="border-color:var(--c2);background:var(--c2s)">order ₹1,000</span></div></div><div class="c-card"><h5>Kabir</h5><div><span style="display:inline-block;width:13px;height:13px;border-radius:50%;background:var(--c1);margin:0 3px 0 0"></span><span style="display:inline-block;width:13px;height:13px;border-radius:50%;background:var(--c1);margin:0 3px 0 0"></span></div><div style="margin-top:6px"><span class="c-tag">no order</span></div></div><div class="c-card"><h5>Neha</h5><div><span style="display:inline-block;width:13px;height:13px;border-radius:50%;background:var(--c1);margin:0 3px 0 0"></span><span style="display:inline-block;width:13px;height:13px;border-radius:50%;background:var(--c1);margin:0 3px 0 0"></span><span style="display:inline-block;width:13px;height:13px;border-radius:50%;background:var(--c1);margin:0 3px 0 0"></span><span style="display:inline-block;width:13px;height:13px;border-radius:50%;background:var(--c1);margin:0 3px 0 0"></span></div><div style="margin-top:6px"><span class="c-tag" style="border-color:var(--c2);background:var(--c2s)">order ₹4,000</span></div></div><div class="c-card"><h5>John</h5><div><span style="display:inline-block;width:13px;height:13px;border-radius:50%;background:var(--c1);margin:0 3px 0 0"></span></div><div style="margin-top:6px"><span class="c-tag">no order</span></div></div></div><p style="margin:8px 0;font-size:13.5px;text-align:center">Totals: <b>People 4</b> · <b>Sessions 10</b> · <b>Orders 3</b> · <b>Revenue ₹8,000</b></p><div class="c-cards c-f3"><div class="c-card c-bar2" style="--tc:var(--c4)"><div class="c-k">Conversion rate per session</div><p style="font-size:13px">Orders ÷ Sessions</p><p><span style="color:var(--muted);font-size:13px">3 ÷ 10 = </span><span class="c-big">30%</span></p></div><div class="c-card c-bar2" style="--tc:var(--c4)"><div class="c-k">Buyer rate per person</div><p style="font-size:13px">People [segment Person: Orders exists] ÷ People</p><p><span style="color:var(--muted);font-size:13px">2 ÷ 4 = </span><span class="c-big">50%</span></p></div><div class="c-card c-bar2" style="--tc:var(--c4)"><div class="c-k">Average order value</div><p style="font-size:13px">Revenue ÷ Orders</p><p><span style="color:var(--muted);font-size:13px">₹8,000 ÷ 3 = </span><span class="c-big">₹2,667</span></p></div><div class="c-card c-bar2" style="--tc:var(--c4)"><div class="c-k">Revenue per person</div><p style="font-size:13px">Revenue ÷ People</p><p><span style="color:var(--muted);font-size:13px">₹8,000 ÷ 4 = </span><span class="c-big">₹2,000</span></p></div><div class="c-card c-bar2" style="--tc:var(--c4)"><div class="c-k">Sessions per person</div><p style="font-size:13px">Sessions ÷ People (Adobe template)</p><p><span style="color:var(--muted);font-size:13px">10 ÷ 4 = </span><span class="c-big">2.5</span></p></div><div class="c-card c-bar2" style="--tc:var(--c4)"><div class="c-k">Orders per person</div><p style="font-size:13px">Orders ÷ People</p><p><span style="color:var(--muted);font-size:13px">3 ÷ 4 = </span><span class="c-big">0.75</span></p></div></div></div><figcaption>Same data, six different answers. The words "per session", "per person", "per order" in the question pick the denominator.</figcaption></figure>
+    <table class="c-t">
+      <tr><th>The question asks for</th><th>Formula</th></tr>
+      <tr><td>Conversion rate (per visit)</td><td>Orders ÷ Sessions</td></tr>
+      <tr><td>Share of customers who bought</td><td>People with a Person segment "Orders exists" ÷ People</td></tr>
+      <tr><td>Average order value</td><td>Revenue ÷ Orders</td></tr>
+      <tr><td>Revenue per customer</td><td>Revenue ÷ People</td></tr>
+      <tr><td>Visits per customer</td><td>Sessions ÷ People</td></tr>
+      <tr><td>Each item's share of all revenue</td><td>Revenue ÷ Revenue with the Grand total metric type</td></tr>
+    </table>
+    <p>Dan's "average order value" is <b>Revenue ÷ Orders</b>. Two ways to build it:</p>
+    <ul>
+      <li>For all projects: the <b>calculated metric builder</b>. The metric appears in the component list.</li>
+      <li>For this project only: select the Revenue and Orders columns in a table, right-click, <b>Create metric from selection</b>, then <b>Divide</b>. With two columns selected you get Divide, Subtract, Add, Multiply and Percent change; with one column, Mean, Median, Column max, Column min and Column sum.</li>
+    </ul>
+  </div>
+
+  <div class="c-step">
+    <div class="c-sh"><b class="c-k">6</b><h3>Pick the KPIs for a business goal</h3></div>
+    <span class="c-where">Start from what the business earns or wants people to do</span>
+    <p>Ravi's question is different: not "what is the number" but "which numbers matter". A <b>key performance indicator</b> is a metric tied directly to a business goal. For an online store, the goal is selling, so the KPIs are about buying:</p>
+    <figure class="c-viz"><div class="c-hv"><table class="c-mt"><tr><th style="width:34%">Business</th><th>Typical KPIs</th></tr><tr><td><b>Online retailer</b></td><td>Orders, Revenue, Cart Additions, conversion rate, average order value</td></tr><tr><td><b>Content or media site</b></td><td>Page views, Time Spent, Return Sessions, sessions per person</td></tr><tr><td><b>Lead generation</b></td><td>Form starts, form submissions, completion rate</td></tr><tr><td><b>Customer service</b></td><td>Calls, call reasons, average call duration, repeat calls</td></tr><tr><td><b>Mobile app</b></td><td>App launches, Sessions per person, First-time Sessions</td></tr></table><p class="c-note">General analytics practice, not an Adobe list. A KPI is a metric tied to a business goal; activity counts such as page views are rarely a retailer's top KPI.</p></div><figcaption>When a question asks which metrics are KPIs, start from what the business earns or wants people to do.</figcaption></figure>
+    <p>For Indigo Loom's online store that means <b>Orders</b>, <b>Revenue</b> and <b>Cart Additions</b>, plus the rates built from them. Bounce rate or time on site describe browsing; they can support an analysis, but they are not what a retailer is judged on.</p>
+  </div>
+
+  <div class="c-step">
+    <div class="c-sh"><b class="c-k">7</b><h3>Check that the components exist in your data view</h3></div>
+    <span class="c-where">The data view at the top of the left rail</span>
+    <p>The left rail only lists components from the data view selected in the panel. If "Store City" is missing, it is either in a different data view or not added yet. Standard components that an administrator can add to any data view include Session Type, First-time Sessions, Return Sessions, Dataset ID, Person ID and the time-parting dimensions:</p>
+    <figure class="c-shotfig c-crop" data-full="/img/cert/cja-dataview-standard-components.webp" data-w="3360" data-h="1842" data-boxes="[[10.1,18.6,7.6,4.8],[4.2,50,13,49],[19.1,29.1,61.8,10.6]]" data-title="Components tab: Standard components"><button type="button" class="c-shotbtn" aria-label="Open full screen: Components tab: Standard components"><span class="c-frame c-crop" style="aspect-ratio:1.7168;max-width:858px"><img loading="lazy" src="/img/cert/cja-dataview-standard-components.webp" width="3360" height="1842" alt="Components tab: Standard components" style="width:125.000%;height:117.647%;left:-2.500%;top:-17.647%"><span class="c-bx c-glow" style="left:10.125%;top:4.235294117647061%;width:9.5%;height:5.647058823529411%"></span><span class="c-bx c-glow" style="left:2.7500000000000004%;top:41.17647058823529%;width:16.25%;height:57.647058823529406%"></span><span class="c-bx c-glow" style="left:21.375000000000004%;top:16.58823529411765%;width:77.25%;height:12.470588235294116%"></span></span></button><figcaption><b>Look at:</b> Left rail: the Standard components tab lists system components such as First-time Sessions, Return Sessions, Session Starts and AM/PM. Middle: First-time Sessions and Return Sessions are added as metrics. They have no dataset or schema path (n/a).<span class="c-src">Part of the Components tab. Adobe Experience League documentation, MIT License, &copy; Adobe.</span></figcaption></figure>
+    <p>Asking an administrator for a missing dimension or metric is normal: those are admin components. The other common cause is the wrong data view. Each panel reads one data view, chosen at the top of the panel, and a component missing from one data view may exist in another.</p>
+  </div>
+
+  <h3>The result</h3>
+  <table class="c-t">
+    <tr><th>Question</th><th>Components</th></tr>
+    <tr><td>Priya: customers from the monsoon campaign last month, and their spend</td><td>Metrics <b>People</b> and <b>Revenue</b>; Person segment on the campaign; panel date range Last month</td></tr>
+    <tr><td>Dan: average order value by store city, US only, this quarter</td><td>Calculated metric <b>Revenue ÷ Orders</b>; dimension <b>Store City</b>; segment US business; date range This quarter</td></tr>
+    <tr><td>Meera: first-time versus returning app users</td><td>Dimension <b>Session Type</b> (or First-time Sessions and Return Sessions); conversion rate Orders ÷ Sessions; app segment</td></tr>
+    <tr><td>Ravi: KPIs for the online store</td><td><b>Orders</b>, <b>Revenue</b>, <b>Cart Additions</b>, with conversion rate and average order value</td></tr>
+  </table>
+
+  <h2 id="unlearn-from-aa"><span class="c-n">4</span>Unlearn from AA</h2>
+  <div class="c-unlearn">
+    <div class="c-h c-aa">AA habit</div><div class="c-h c-cja">CJA reality</div>
+    <div class="c-aa">Unique Visitors, Visits and Page Views.</div>
+    <div class="c-cja">People, Sessions and Events. Page views are a metric the administrator builds; Events counts every row, from every channel.</div>
+    <div class="c-aa">Unique Visitors are counted per report suite, often per device.</div>
+    <div class="c-cja">People are counted by the connection's Person ID across all datasets, so one customer on web, app and phone is one person.</div>
+    <div class="c-aa">Orders, Revenue and Cart Additions exist in every report suite.</div>
+    <div class="c-cja">They are components the administrator creates in the data view from the order fields in the data.</div>
+    <div class="c-aa">Bounce Rate is a built-in metric.</div>
+    <div class="c-cja">It is not standard; it is built as a calculated metric or a derived field.</div>
+  </div>
+  <div class="c-trap"><b class="c-lbl">Exam warning:</b> check the noun. An option that uses <b>Events</b> for "page views", <b>Sessions</b> for "customers" or a plain total for "rate" measures something else. And "first-time versus returning" points to <b>Session Type</b>, not to a segment you have to invent.</div>
+
+  <h2 id="exact-details"><span class="c-n">5</span>Exact details</h2>
+  <table class="c-t">
+    <tr><th>Item</th><th>Detail</th></tr>
+    <tr><td>Component types</td><td>Dimensions (orange), metrics (green), segments (blue), date ranges (purple); calculated metrics are metrics with a calculator icon; Adobe templates show the Adobe logo</td></tr>
+    <tr><td>Standard metrics in every data view</td><td>People, Sessions, Events, Session Starts, Session Ends, Time Spent (seconds)</td></tr>
+    <tr><td>Standard dimensions in every data view</td><td>Time dimensions: 5, 15 and 30 Minute, Minute, Hour, Day, Week, Month, Quarter, Year, Second, Day of Week, Day of Month, Hour of Day, Minute of Hour, Month of Year, Quarter of Year, Week of Year, Event Depth</td></tr>
+    <tr><td>Optional standard components</td><td>Time-parting (AM/PM, Day of Week, Day of Month, Day of Year, Hour of Day, Month of Year, Quarter of Year, Weekend/Weekday), Dataset ID, Batch ID, First-time Sessions, Return Sessions, Repeat session, Session Type, Person ID, Person ID namespace, Time Spent per Event, per Session, per Person</td></tr>
+    <tr><td>Session Type</td><td>First-Time (the person's first session, judged from the reporting window plus a 13-month lookback) or Returning</td></tr>
+    <tr><td>Adobe overlap</td><td>The reference page lists Day of Week, Day of Month, Hour of Day, Month of Year and Quarter of Year both as standard dimensions added by default and as optional time-parting dimensions. Either way, they are available.</td></tr>
+    <tr><td>People</td><td>Distinct count of Person IDs from the connection</td></tr>
+    <tr><td>Events</td><td>Rows from all event datasets in the connection</td></tr>
+    <tr><td>Create metric from selection</td><td>One column: Mean, Median, Column max, Column min, Column sum. Two columns: Divide, Subtract, Add, Multiply, Percent change. Project only</td></tr>
+  </table>
+  
+
+  <h2 id="check-yourself"><span class="c-n">6</span>Check yourself</h2>
+  <p>Answer in your head first. Then open the answer.</p>
+  <details class="c-qa"><summary>1. "How many visitors came to the site?" The options are Events, Sessions, People and Unique Visitors. Which one?</summary>
+    <div class="c-ans"><b class="c-r">People.</b> Unique Visitors is the Adobe Analytics name; Sessions counts visits; Events counts rows.</div></details>
+  <details class="c-qa"><summary>2. "What is the average order value by marketing channel?"</summary>
+    <div class="c-ans"><b class="c-r">Calculated metric Revenue ÷ Orders, dimension Marketing Channel.</b></div></details>
+  <details class="c-qa"><summary>3. "What share of our customers bought at least once?"</summary>
+    <div class="c-ans"><b class="c-r">People with a Person segment "Orders exists" ÷ People.</b> Orders ÷ Sessions answers a different question (per visit).</div></details>
+  <details class="c-qa"><summary>4. Which component separates first-time users from returning users?</summary>
+    <div class="c-ans"><b class="c-r">The Session Type dimension</b> (First-Time, Returning). The First-time Sessions and Return Sessions metrics count them.</div></details>
+  <details class="c-qa"><summary>5. Which metrics are the KPIs for an online retailer's website?</summary>
+    <div class="c-ans"><b class="c-r">Orders, Revenue and Cart Additions</b>, with the rates built from them. Bounce rate and time on site are supporting metrics.</div></details>
+  <details class="c-qa"><summary>6. A report must count web rows, call center rows and store rows together. Which standard metric?</summary>
+    <div class="c-ans"><b class="c-r">Events.</b> It counts rows from all event datasets of the connection.</div></details>
+  <details class="c-qa"><summary>7. Who creates dimensions and metrics, and who creates segments and calculated metrics?</summary>
+    <div class="c-ans"><b class="c-r">Administrators create dimensions and metrics in the data view.</b> Users create segments, calculated metrics, date ranges and annotations (for all but date ranges, with the creation permission an administrator gives).</div></details>
+  <details class="c-qa"><summary>8. You need revenue per customer for this one project only, fast. How?</summary>
+    <div class="c-ans"><b class="c-r">Select the Revenue and People columns, Create metric from selection, Divide.</b> It exists only in this project.</div></details>
+  <details class="c-qa"><summary>9. "Last quarter" appears in the question. Do you build a segment for it?</summary>
+    <div class="c-ans"><b class="c-r">No.</b> It is the panel date range (or a date range component).</div></details>
+  <details class="c-qa"><summary>10. What does the People metric count?</summary>
+    <div class="c-ans"><b class="c-r">The distinct Person IDs</b> defined in the connection, across all its datasets.</div></details>
+
+  <h2 id="takeaway"><span class="c-n">7</span>Takeaway</h2>
+  <div class="c-take">Split every question into <b>metric</b> (how many, how much), <b>dimension</b> (by what), <b>segment</b> (for whom) and <b>date range</b> (when). Customers are <b>People</b>, visits are <b>Sessions</b>, every row is <b>Events</b>; page views and orders are separate metrics. "Rate", "average", "per" and "share" mean a <b>calculated metric</b>, and the word after "per" is the denominator. First-time versus returning is <b>Session Type</b>. KPIs follow the business goal: for a retailer, Orders, Revenue, Cart Additions. Dimensions and metrics are admin components from the data view; segments, calculated metrics, date ranges and annotations are yours to build (with the creation permissions).</div>

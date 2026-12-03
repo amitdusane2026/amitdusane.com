@@ -696,6 +696,12 @@ body.wf-lock{overflow:hidden}
    theme tokens, so a fixed white ground gives washed-out shapes in dark mode. */
 .shot-ov-svg{margin:0 auto;width:max-content;border-radius:4px;padding:14px;background:var(--hdr-bg);border:1px solid var(--hdr-line)}
 .shot-ov-svg[hidden]{display:none}
+/* A certification screenshot in the overlay: the capture with its highlight
+   boxes over it, so no diagram panel behind it. figures.js openShot(). */
+.shot-ov-svg.shot-ov-plain{padding:0;background:none;border:none;width:auto}
+.shot-ov-boxed{position:relative;margin:0 auto;line-height:0}
+.shot-ov-boxed img{display:block;width:100%;height:auto;max-width:none;border-radius:4px;background:#fff}
+.shot-ov-bx{position:absolute;border:3px solid #f59e0b;border-radius:6px;pointer-events:none;box-shadow:0 0 0 2px rgba(255,255,255,.9) inset,0 0 14px 2px rgba(245,158,11,.75)}
 .shot-ov-close{position:fixed;top:12px;right:14px;z-index:2;width:38px;height:38px;padding:0;border:1px solid rgba(255,255,255,.28);border-radius:8px;background:rgba(15,23,42,.85);color:#fff;font-size:20px;line-height:1;cursor:pointer}
 .shot-ov-hint{position:fixed;top:20px;left:16px;z-index:2;color:rgba(255,255,255,.72);font-size:12px;font-weight:600}
 body.shot-ov-open{overflow:hidden}
@@ -1139,6 +1145,134 @@ body.page-home .hm-tag{margin:0 0 12px;max-width:64ch;font-size:var(--h-fs-tag);
    world-basics.css, as an RGB triple for the same reason as the teal above. */
 .tile-mab{--tc:163,64,28; --tc-ink:#f08a5d}
 .tile-wsb{--tc:138,44,110; --tc-ink:#e896cf}
+/* Certification Guides, 3 December 2026. Its indigo accent from world-cert.css. */
+.tile-cert{--tc:79,70,229; --tc-ink:#a5b4fc}
+/* THE SECTIONS IN THE ORDER A READER USES THEM, 3 December 2026. Each group
+   carries its step number, 1 to 5. Fundamentals is a slim strip of compact
+   links ABOVE the columns, first in the journey but supporting the rest;
+   then four columns, the first wider with larger tiles because Product
+   Courses are the centre of the site. Mock Tests is a placeholder tile until
+   its section exists. Every section is inside the first screen of a desktop.
+   Three columns on a tablet with Product Courses across the top, one on a
+   phone, always in step order. */
+.hm-n{display:inline-flex;align-items:center;justify-content:center;flex:none;width:20px;height:20px;border-radius:50%;
+  font-size:11px;letter-spacing:0;color:var(--h-ink);background:rgba(var(--h-key),.35);border:1px solid rgba(var(--h-key),.7)}
+.hm-h2 .hm-n{margin-right:-4px}
+.hm-cols{max-width:var(--h-col);margin:0 auto;padding:0 26px 44px;display:grid;
+  grid-template-columns:minmax(0,1.35fr) repeat(3,minmax(0,1fr));gap:24px}
+.hm-col{display:flex;flex-direction:column;min-width:0}
+.hm-col .hm-h2{margin-bottom:6px}
+.hm-col-d{margin:0 0 14px;font-size:var(--h-fs-meta);line-height:1.45;color:var(--h-ink2)}
+.hm-col-tiles{display:flex;flex-direction:column;gap:10px}
+.hm-col .tile{padding:14px 14px 14px 16px;gap:12px}
+/* The centre of the site gets the room: a taller tile, a larger name. */
+.hm-col-courses .tile{padding:24px 20px 24px 22px;min-height:104px}
+.hm-col-courses .tile-title{font-size:21px}
+.hm-col-courses .tile-sub{font-size:14px}
+/* A section not built yet. Not a link, so none of a tile's invitations: no
+   arrow, no lift, no glow, a dashed edge, and a label saying so. */
+.tile.tile-soon{border-style:dashed;background:rgba(29,37,49,.55);box-shadow:none;cursor:default}
+.tile.tile-soon::before,.tile.tile-soon:hover::before{opacity:.45}
+.tile.tile-soon:hover{transform:none;border-color:#5d6a86;box-shadow:none}
+.tile-soon .tile-title{color:var(--h-ink2)}
+.tile.tile-soon{flex-wrap:wrap;align-items:flex-start;gap:8px}
+.tile-soon .tile-badge{order:-1}
+.tile-soon .tile-body{flex-basis:100%}
+.tile-badge{flex:none;align-self:flex-start;font-size:11.5px;font-weight:700;letter-spacing:.02em;color:var(--tc-ink);
+  padding:3px 9px;border-radius:999px;border:1px solid rgba(var(--tc),.55);background:rgba(var(--tc),.14);white-space:nowrap}
+/* Fundamentals: step 1, one line of compact links, a quieter surface than a tile. */
+.hm-support{max-width:var(--h-col);margin:0 auto;padding:0 26px 28px;display:flex;align-items:center;gap:12px 26px;flex-wrap:wrap}
+.hm-support-head{flex:0 1 360px;min-width:0}
+.hm-support-head .hm-h2{margin:0 0 3px}
+.hm-support-head p{margin:0;font-size:var(--h-fs-meta);line-height:1.45;color:var(--h-ink3)}
+.hm-support-links{flex:1 1 400px;display:flex;flex-wrap:wrap;gap:10px}
+.hm-chip{display:inline-flex;align-items:baseline;gap:8px;padding:9px 14px;border-radius:999px;text-decoration:none;
+  border:1px solid rgba(var(--tc),.55);background:rgba(var(--tc),.12);transition:background-color .18s,border-color .18s}
+.hm-chip b{font-size:14px;font-weight:700;color:var(--h-ink)}
+.hm-chip span{font-size:12.5px;color:var(--h-ink3)}
+.hm-chip:hover{background:rgba(var(--tc),.26);border-color:var(--tc-ink)}
+.hm-chip:focus-visible{outline:2px solid var(--tc-ink);outline-offset:3px}
+@media(max-width:1100px){
+  .hm-cols{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:30px}
+  .hm-col-courses{grid-column:1 / -1}
+}
+@media(max-width:620px){
+  .hm-cols{grid-template-columns:1fr;row-gap:26px;padding:0 18px 36px}
+  .hm-support{padding:0 18px 26px}
+  .hm-col-courses .tile{min-height:0;padding:20px 18px}
+  .hm-col-courses .tile-title{font-size:19px}
+}
+/* ALIGNMENT, 3 December 2026. Each column is three rows -- heading,
+   description, tiles -- and the columns SHARE those rows through subgrid, so
+   a description that wraps to two lines pushes every column's tiles down
+   together and the tile tops always line up. Rewording a description can
+   never misalign them again. Row gap is zero because the spacing lives in
+   the margins; stacked groups on a tablet and phone take theirs from the
+   tiles row. */
+.hm-cols{row-gap:0}
+.hm-col{display:grid;grid-row:span 3;grid-template-rows:subgrid;align-content:start}
+@media(max-width:1100px){ .hm-cols{row-gap:0} .hm-col-tiles{margin-bottom:30px} }
+@media(max-width:620px){ .hm-cols{row-gap:0} .hm-col-tiles{margin-bottom:26px} }
+
+/* A COLOUR PER CATEGORY, 3 December 2026, on Amit's call. The colour used to
+   belong to each section (crimson for Analytics, teal for Mobile SDK), so one
+   column could carry two hues and two columns could share one. It now belongs
+   to the category, so the five groups read apart at a glance. The scope sets
+   --tc, which every tile and chip rule already reads, so this one block
+   recolours the arrow, the edge light and the hover glow too.
+
+   Shaded, never flat: the panel underneath stays the same dark surface on
+   every tile, and the hue arrives as a wash of light from the top-left
+   corner, a thin border, the step number, the rule beside the heading and
+   the heading itself. Text on the tiles stays white, so contrast does not
+   move. The -ink values are lightened for use as text on the dark ground. */
+.hm-support    {--tc:245,158,11; --tc-ink:#fcd34d}
+.hm-col-courses{--tc:244,63,94;  --tc-ink:#fda4af}
+.hm-col-impl   {--tc:20,184,166; --tc-ink:#5eead4}
+.hm-col-cert   {--tc:139,92,246; --tc-ink:#c4b5fd}
+.hm-col-mock   {--tc:14,165,233; --tc-ink:#7dd3fc}
+/* Re-assert on the tile itself, over its world class (.tile-learning and the
+   rest set --tc on the same element and would otherwise win). */
+.hm-col .tile,.hm-support .hm-chip{--tc:inherit;--tc-ink:inherit}
+.hm-support .hm-h2,.hm-col .hm-h2{color:var(--tc-ink)}
+.hm-support .hm-h2::after,.hm-col .hm-h2::after{background:linear-gradient(90deg,rgba(var(--tc),.65),rgba(var(--tc),0) 70%)}
+.hm-support .hm-n,.hm-col .hm-n{background:rgba(var(--tc),.22);border-color:rgba(var(--tc),.8);color:var(--tc-ink)}
+.hm-cols .tile{
+  border-color:rgba(var(--tc),.42);
+  background:
+    radial-gradient(130% 150% at 0% 0%, rgba(var(--tc),.24) 0%, rgba(var(--tc),.08) 42%, rgba(var(--tc),0) 72%),
+    linear-gradient(150deg,#222b3d 0%,#1a2132 55%,#151b28 100%);
+  box-shadow:0 1px 2px rgba(0,0,0,.45), inset 0 1px 0 rgba(255,255,255,.08)}
+.hm-cols .tile:hover{
+  border-color:var(--tc-ink);
+  background:
+    radial-gradient(130% 150% at 0% 0%, rgba(var(--tc),.36) 0%, rgba(var(--tc),.13) 45%, rgba(var(--tc),0) 75%),
+    linear-gradient(150deg,#243046 0%,#1c2436 55%,#161c2a 100%);
+  box-shadow:0 12px 30px rgba(0,0,0,.5), 0 0 28px rgba(var(--tc),.32), inset 0 1px 0 rgba(255,255,255,.12)}
+.hm-cols .tile:hover .tile-go{background-color:rgba(var(--tc),.55);border-color:var(--tc-ink)}
+.hm-cols .tile:hover .tile-go::before{background:#fff}
+/* The placeholder keeps none of that invitation: dashed, faint, still. */
+.hm-cols .tile.tile-soon,.hm-cols .tile.tile-soon:hover{
+  border-color:rgba(var(--tc),.5);border-style:dashed;transform:none;box-shadow:none;
+  background:radial-gradient(130% 150% at 0% 0%, rgba(var(--tc),.10), rgba(var(--tc),0) 65%), rgba(21,27,40,.6)}
+/* EQUAL CARDS WITHIN A CATEGORY, 3 December 2026. Every card in a column is
+   as tall as the tallest, whatever its title wraps to. The text sits at the
+   top so titles line up across cards; the arrow stays centred. */
+.hm-col-tiles{display:grid;grid-auto-rows:1fr;align-self:start}
+.hm-cols .tile.tile-soon{align-content:flex-start}
+.hm-cols .tile{align-items:flex-start}
+.hm-cols .tile .tile-go{align-self:center}
+
+/* A desktop hero half the height it was, so the columns are on the first
+   screen: the mark at 84px, the title on one line. Phones keep their own
+   sizes from the 560px block below. */
+@media(min-width:900px){
+  body.page-home{--h-col:1240px}
+  .hm-hero{padding:34px 26px 26px}
+  .hm-lockup{margin-bottom:14px}
+  .hm-mark svg{width:84px;height:84px}
+  .hm-title{max-width:none}
+}
 .tile:hover{
   border-color:var(--tc-ink);
   transform:translateY(-2px);

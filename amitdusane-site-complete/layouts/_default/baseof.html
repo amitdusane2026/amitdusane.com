@@ -16,6 +16,12 @@
 {{ $proc := eq $shape "procedure" }}
 {{ $learn := eq $shape "curriculum" }}
 {{- $basics := eq $shape "basics" }}
+{{- $cert := eq $shape "certification" }}
+{{- /* A page inside one exam's book: the exam front page and its lessons. They
+     get the left rail and the map. A lesson also gets the in-page spine on the
+     right, as a learning section does. Decided here so the grid never reflows
+     after JS runs. */ -}}
+{{- $book := and $cert .CurrentSection.Params.exam }}
 {{/* A section page gets `has-rail`, which turns on the three-column shell and
      tells world-learning.js to build the in-page spine. Landing pages and the
      glossary have no h3 stack worth indexing, so they stay two-column. Decided
@@ -35,7 +41,10 @@
 
      .IsPage is what excludes the KB index, which carries `type: kb` on its own
      _index.md and would otherwise qualify. */}}
-{{ $asks := or (and $proc .IsPage (or (eq .Type "step") (eq .Type "kb"))) (and $basics (eq .Type "topic")) }}
+{{/* Certification Guides, 3 December 2026: a LESSON only. The section front
+     page and an exam's front page are routers, and the credits page is a
+     license. */}}
+{{ $asks := or (and $proc .IsPage (or (eq .Type "step") (eq .Type "kb"))) (and $basics (eq .Type "topic")) (and $cert (eq .Type "certlesson")) }}
 {{/* `page-plain` is About and 404: no world, no sidebar, no section. It exists
      so chrome.css can strip the header down to identity plus the theme toggle
      without those rules leaking into a world.
@@ -43,7 +52,7 @@
      `page-about` narrows that to About alone, because About is pinned to the
      light palette and the 404 is not. Two classes rather than one so the
      shared shell rules stay shared. */}}
-<body class="{{ if $bodyclass }}{{ $bodyclass }}{{ else if .IsHome }}page-home{{ else }}page-plain{{ if eq .Type "about" }} page-about{{ end }}{{ end }}{{ if eq .Type "lesson" }} has-rail{{ end }}{{ if $basics }} world-basics{{ end }}{{ if $asks }} asks{{ end }}"{{ with .Params.pfpage }} data-pf-page="{{ . }}"{{ end }}>
+<body class="{{ if $bodyclass }}{{ $bodyclass }}{{ else if .IsHome }}page-home{{ else }}page-plain{{ if eq .Type "about" }} page-about{{ end }}{{ end }}{{ if eq .Type "lesson" }} has-rail{{ end }}{{ if $basics }} world-basics{{ end }}{{ if $book }} k-inbook{{ end }}{{ if and $cert (eq .Type "certlesson") }} k-spine{{ end }}{{ if $asks }} asks{{ end }}"{{ with .Params.pfpage }} data-pf-page="{{ . }}"{{ end }}>
 {{ if $proc }}
   {{ $steps := (where (where .Site.RegularPages "Type" "step") "Section" .Section).ByWeight }}
   {{ $curnum := 0 }}{{ if eq .Type "step" }}{{ $curnum = .Params.stepnum }}{{ end }}
@@ -137,6 +146,17 @@
        call, 12 September 2026. */ -}}
   {{ partial "siteheader.html" . }}
   <main class="main b-main">{{ block "main" . }}{{ end }}</main>
+  {{ partial "printdoc.html" . }}
+{{ else if $cert }}
+  {{- /* A CERTIFICATION BOOK, 3 December 2026. One exam is read in order, so
+       the shell is the header and one centred reading column, like Basics.
+       There is no rail: the contents are a switcher in the crumb row, and a
+       lesson ends on Previous / Next. A lesson carries no links in its body,
+       which is the book rule in certifications-plan.md. */ -}}
+  {{ partial "siteheader.html" . }}
+  {{ if $book }}<div class="k-overlay" id="kOverlay"></div>{{ partial "certrail.html" . }}{{ end }}
+  <main class="main k-main">{{ block "main" . }}{{ end }}</main>
+  {{ if $book }}{{ partial "wherefits.html" . }}{{ end }}
   {{ partial "printdoc.html" . }}
 {{ else if $learn }}
   {{ $modules := (where .Site.Pages "Type" "module").ByParam "modulenum" }}
@@ -324,7 +344,21 @@
       <span class="ask-logo" aria-hidden="true">{{ partial "logo.html" (dict "size" 58 "hidden" true) }}</span>
       <p class="ask-kicker">Ask Amit</p>
       <h2 class="ask-h" id="askHeading">How to reach me</h2>
-      <p class="ask-lede">Questions about this section, the wider curriculum, or an Adobe Analytics or Experience Platform implementation. Whichever route suits you.</p>
+      {{- /* THE LINE UNDER THE HEADING SAYS WHAT KIND OF PAGE THIS IS, per
+           section shape, 3 December 2026 on Amit's call. It said "this
+           section ... an Adobe Analytics or Experience Platform
+           implementation" everywhere, which is wrong on a certification
+           lesson, a Basics topic and a step. Pages with no world (home,
+           About, 404) get the site-wide line. */ -}}
+      {{- $lede := "Questions about these guides, or an Adobe Experience Cloud implementation." -}}
+      {{- with $world -}}
+        {{- if eq .shape "curriculum" -}}{{- $lede = "Questions about this section, the wider course, or how it applies to your own implementation." -}}
+        {{- else if eq .shape "procedure" -}}{{- $lede = printf "Questions about this step, the %s guide, or your own implementation." .fullname -}}
+        {{- else if eq .shape "basics" -}}{{- $lede = printf "Questions about this topic, or a word you met that %s does not explain yet." .fullname -}}
+        {{- else if eq .shape "certification" -}}{{- $lede = "Questions about this lesson, the exam it prepares you for, or how to plan your preparation." -}}
+        {{- end -}}
+      {{- end }}
+      <p class="ask-lede">{{ $lede }} Whichever route suits you.</p>
 
       {{- /* Three peers, not a primary and two fallbacks. The old panel put a
            filled crimson button on the mail app, a small outlined control on
@@ -368,10 +402,10 @@
        markup and search.js used to sit inside the procedure-world block, which is why
        the learning world shipped a search button that did nothing for months.
        The only per-world part is which index it reads. */}}
-  {{ if or $proc $learn $basics }}
+  {{ if or $proc $learn $basics $cert }}
   <div class="search-overlay" id="searchOverlay" hidden data-nosnippet>
     <div class="search-box" role="dialog" aria-modal="true" aria-label="Search this section">
-      <div class="search-in"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg><input id="searchInput" type="text" placeholder="{{ if $learn }}Search sections, concepts, and terms&hellip;{{ else if $basics }}Search topics and words&hellip;{{ else }}Search steps, topics, and references&hellip;{{ end }}" autocomplete="off" spellcheck="false" aria-label="Search"><kbd>Esc</kbd></div>
+      <div class="search-in"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg><input id="searchInput" type="text" placeholder="{{ if $learn }}Search sections, concepts, and terms&hellip;{{ else if $basics }}Search topics and words&hellip;{{ else if $cert }}Search lessons&hellip;{{ else }}Search steps, topics, and references&hellip;{{ end }}" autocomplete="off" spellcheck="false" aria-label="Search"><kbd>Esc</kbd></div>
       <div class="search-results" id="searchResults"><div class="search-hint">Type to search.</div></div>
     </div>
   </div>
@@ -380,14 +414,14 @@
   <script>window.SEARCH_INDEX="{{ (printf "%s/index.json" $world.root) | relURL }}";window.SEARCH_HINTS="{{ "index.json" | relURL }}";window.SEARCH_WORLD="{{ .Section }}";window.WORLD_ROOT="{{ $world.root | relURL }}";</script>
   <script src="{{ "search.js" | relURL }}?v={{ substr (sha256 (readFile "static/search.js")) 0 10 }}"></script>
   {{ end }}
-  {{ if or $proc $basics }}
+  {{ if or $proc $basics $cert }}
   <script src="{{ $world.js | relURL }}?v={{ substr (sha256 (readFile (printf "static/%s" $world.js))) 0 10 }}"></script>
   {{ end }}
   {{ if $learn }}
   <script src="{{ "world-learning.js" | relURL }}?v={{ substr (sha256 (readFile "static/world-learning.js")) 0 10 }}"></script>
   {{ end }}
   {{- /* The pocket map, shared by the two worlds that render wherefits.html. */ -}}
-  {{ if or $learn $basics }}
+  {{ if or $learn $basics $book }}
   <script src="{{ "wherefits.js" | relURL }}?v={{ substr (sha256 (readFile "static/wherefits.js")) 0 10 }}"></script>
   {{ end }}
   {{- /* The content hash is not optional here, and this file proved why on

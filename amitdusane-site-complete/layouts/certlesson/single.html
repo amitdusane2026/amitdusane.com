@@ -1,0 +1,61 @@
+{{ define "main" }}
+{{- /* ===========================================================================
+     A CERTIFICATION LESSON. 3 December 2026.
+
+     One lesson of one exam's book. The body comes from the preparation app
+     through cert-tools/capture.js and always has the same parts, in order:
+     the problem, the idea, step by step, unlearn from Adobe Analytics, exact
+     details, check yourself, takeaway. The template adds only what is around
+     them:
+
+       crumb + Contents   where this lesson sits in the book
+       objective          the exam objective the lesson answers, from the
+                          exam's own list, so a reader can match it to the
+                          official exam guide
+       Official pages     front matter `official`. The ONLY links on the page
+                          that leave the book, and they sit after the lesson,
+                          never inside it
+       Previous / Next    the book order, by weight
+
+     No links inside the body, and no "see Lesson 2.3": content two lessons
+     share is repeated in both. That is the book rule, Amit's, 3 December 2026.
+     =========================================================================== */ -}}
+{{ $w := index .Site.Params.worlds .Section }}
+{{ $exam := .CurrentSection }}
+{{ $lessons := (where $exam.RegularPages "Type" "certlesson").ByWeight }}
+{{- /* An explicit loop, not where: YAML numbers reach the template as
+     different integer types on the two sides, and where compares them
+     unequal without a word. */ -}}
+{{ $sec := false }}{{ range $exam.Params.sections }}{{ if eq (int .num) (int $.Params.examsection) }}{{ $sec = . }}{{ end }}{{ end }}
+{{ $obj := false }}{{ range $exam.Params.objectives }}{{ if eq (int .num) (int $.Params.objective) }}{{ $obj = . }}{{ end }}{{ end }}
+{{ $i := 0 }}{{ range $k, $p := $lessons }}{{ if eq $p.RelPermalink $.RelPermalink }}{{ $i = $k }}{{ end }}{{ end }}
+<article class="view active k-lesson">
+  <header class="k-head">
+    <div class="k-crumbrow">
+      <p class="crumb"><a href="{{ (printf "%s/" $w.root) | relURL }}">{{ $w.name }}</a> &rsaquo; <a href="{{ $exam.RelPermalink }}">{{ $exam.Params.exam }}</a>{{ with $sec }} &rsaquo; {{ .name }}{{ end }}</p>
+    </div>
+    <p class="k-eyebrow">Lesson {{ .Params.lessonnum }}{{ with $sec }} &middot; Section {{ .num }} of {{ len $exam.Params.sections }}{{ end }}</p>
+    <h1>{{ .Title }}</h1>
+    {{ partial "byline.html" (dict "page" . "full" true) }}
+    {{ with $obj }}<div class="k-obj"><span class="k-obj-l">Exam objective</span><p>{{ .t }}</p></div>{{ end }}
+  </header>
+  <div class="cert-body">{{ .Content }}</div>
+  {{ with .Params.official }}
+  <section class="k-official" aria-labelledby="k-official-h">
+    <h2 id="k-official-h">Official Adobe pages</h2>
+    <ul>{{ range . }}<li><a href="{{ .u }}" target="_blank" rel="noopener">{{ .t }}</a></li>{{ end }}</ul>
+  </section>
+  {{ end }}
+  <nav class="k-pn" aria-label="Lessons">
+    {{- if gt $i 0 }}{{ with index $lessons (sub $i 1) }}
+    <a class="k-pn-a k-prev" href="{{ .RelPermalink }}"><span>Previous &middot; Lesson {{ .Params.lessonnum }}</span><b>{{ .Title }}</b></a>
+    {{- end }}{{ else }}
+    <a class="k-pn-a k-prev" href="{{ $exam.RelPermalink }}"><span>Back to</span><b>The {{ $exam.Params.exam }} front page</b></a>
+    {{- end }}
+    {{- if lt (add $i 1) (len $lessons) }}{{ with index $lessons (add $i 1) }}
+    <a class="k-pn-a k-next" href="{{ .RelPermalink }}"><span>Next &middot; Lesson {{ .Params.lessonnum }}</span><b>{{ .Title }}</b></a>
+    {{- end }}{{ end }}
+  </nav>
+</article>
+{{ partial "certdefs.html" . }}
+{{ end }}

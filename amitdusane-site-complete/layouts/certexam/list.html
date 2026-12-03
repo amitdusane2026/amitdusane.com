@@ -1,0 +1,86 @@
+{{ define "main" }}
+{{- /* ===========================================================================
+     AN EXAM'S FRONT PAGE: the cover and contents of one book. 3 December 2026.
+
+     In reading order:
+       the exam in one card   front matter `facts`: what Adobe sets, so a
+                              reader knows the size of the task before starting
+       Start reading          the first lesson, the one place this page pushes
+       What the exam covers   the exam's sections and their weights, from
+                              front matter `sections`
+       Contents               every lesson, grouped by section, each with its
+                              one-line description
+       Before you start       the page body: how a lesson is built, the
+                              exam-wording notes, and the company every lesson
+                              uses
+
+     The facts and the sections are the exam guide's, recorded in
+     cert-tools/exam-meta.json and names.js, and checked against Adobe's guide
+     before launch.
+     =========================================================================== */ -}}
+{{ $w := index .Site.Params.worlds .Section }}
+{{ $lessons := (where .RegularPages "Type" "certlesson").ByWeight }}
+{{ $f := .Params.facts }}
+<section class="view active k-exam">
+  <header class="k-head">
+    <div class="k-crumbrow">
+      <p class="crumb"><a href="{{ (printf "%s/" $w.root) | relURL }}">{{ $w.name }}</a> &rsaquo; {{ .Params.exam }}</p>
+    </div>
+    <p class="k-eyebrow">Study guide &middot; {{ .Params.exam }}</p>
+    <h1>{{ .Params.official }}</h1>
+    <p class="k-lead">{{ .Description }}</p>
+    {{ partial "byline.html" (dict "page" . "full" false) }}
+  </header>
+
+  {{ with $f }}
+  <div class="k-facts">
+    <dl>
+      <div><dt>Questions</dt><dd>{{ .questions }}</dd></div>
+      <div><dt>Time</dt><dd>{{ .minutes }} minutes</dd></div>
+      <div><dt>To pass</dt><dd>{{ .pass }}</dd></div>
+      <div><dt>Level</dt><dd>{{ .level }}</dd></div>
+      <div><dt>Delivery</dt><dd>{{ .delivery }}</dd></div>
+      <div><dt>Cost</dt><dd>{{ .cost }}</dd></div>
+    </dl>
+    <p class="k-facts-who"><b>Written for</b> {{ .audience }}.</p>
+  </div>
+  {{ end }}
+
+  {{ with index $lessons 0 }}
+  <a class="k-start" href="{{ .RelPermalink }}"><span>Start reading</span><b>Lesson {{ .Params.lessonnum }}: {{ .Title }}</b></a>
+  {{ end }}
+
+  {{ with .Params.sections }}
+  <section class="k-covers" aria-labelledby="k-covers-h">
+    <h2 id="k-covers-h">What the exam covers</h2>
+    <ol class="k-weights">
+      {{- range . }}
+      <li><span class="k-wn">Section {{ .num }}</span><span class="k-wname">{{ .name }}</span><span class="k-wbar"><i style="width:{{ .weight }}%"></i></span><span class="k-wpc">{{ .weight }}%</span></li>
+      {{- end }}
+    </ol>
+  </section>
+  {{ end }}
+
+  <section class="k-toc" aria-labelledby="k-toc-h">
+    <h2 id="k-toc-h">Contents</h2>
+    {{- range .Params.sections }}
+    {{- $s := . -}}
+    {{- $in := slice -}}{{- range $lessons }}{{ if eq (int .Params.examsection) (int $s.num) }}{{ $in = $in | append . }}{{ end }}{{ end -}}
+    {{- with $in }}
+    <h3 class="k-toc-sh"><span>Section {{ $s.num }}</span>{{ $s.name }}</h3>
+    <ol class="k-toc-list">
+      {{- range . }}
+      <li><a href="{{ .RelPermalink }}"><span class="k-no">{{ .Params.lessonnum }}</span><span class="k-tt"><b>{{ .Title }}</b><span>{{ .Description }}</span></span></a></li>
+      {{- end }}
+    </ol>
+    {{- end }}
+    {{- end }}
+  </section>
+
+  <section class="k-before" aria-labelledby="k-before-h">
+    <h2 id="k-before-h" class="k-before-h">Before you start</h2>
+    <div class="cert-body">{{ .Content }}</div>
+  </section>
+</section>
+{{ partial "certdefs.html" . }}
+{{ end }}

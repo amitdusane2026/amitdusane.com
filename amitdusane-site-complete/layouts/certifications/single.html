@@ -1,0 +1,13 @@
+{{ define "main" }}
+{{- /* A plain page inside Certifications: the credits and license page today.
+     Title, byline and body, in the section's reading column. */ -}}
+{{ $w := index .Site.Params.worlds .Section }}
+<article class="view active k-page">
+  <header class="k-head">
+    <p class="crumb"><a href="{{ (printf "%s/" $w.root) | relURL }}">{{ $w.name }}</a></p>
+    <h1>{{ .Title }}</h1>
+    {{ partial "byline.html" (dict "page" . "full" false) }}
+  </header>
+  <div class="cert-body k-prose">{{ .Content }}</div>
+</article>
+{{ end }}

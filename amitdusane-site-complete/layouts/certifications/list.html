@@ -1,0 +1,70 @@
+{{ define "main" }}
+{{- /* ===========================================================================
+     THE CERTIFICATION GUIDES FRONT PAGE. 3 December 2026, reworked twice the
+     same day on Amit's calls: first too cluttered (feature cards, a facts
+     grid and a weights bar on every exam), then too plain (black on white,
+     with nothing to say what could be clicked).
+
+     In reading order:
+       the hero     an indigo panel: the name, one line, and the totals
+       the byline
+       per vendor   a heading, then one CARD per exam. The card is the whole
+                    link, lifts on hover, and ends in a filled "Start the
+                    guide" bar, so it reads as something to press rather
+                    than as text in a box.
+       the intro    one paragraph, then the credits line
+
+     The section is not Adobe's. Exams group under their front matter
+     `vendor`, in the order each vendor's first exam appears, so a second
+     vendor is content only. Everything on a card comes from the exam page.
+     =========================================================================== */ -}}
+{{ $exams := (where .Sections "Type" "certexam").ByWeight }}
+{{ $vendors := slice }}
+{{ $lessons := 0 }}
+{{ range $exams }}{{ $v := .Params.vendor | default "Other" }}{{ if not (in $vendors $v) }}{{ $vendors = $vendors | append $v }}{{ end }}{{ $lessons = add $lessons (len (.Params.book | default slice)) }}{{ end }}
+<section class="view active k-shelf">
+  <header class="k-hero">
+    <svg class="k-hero-art" viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="52" r="34" fill="none" stroke="currentColor" stroke-width="6"/><path d="M44 80l-8 32 24-12 24 12-8-32" fill="none" stroke="currentColor" stroke-width="6" stroke-linejoin="round"/><path d="m46 52 10 10 19-20" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <h1>{{ .Title }}</h1>
+    <p class="k-hero-lead">{{ .Description }}</p>
+    <ul class="k-hero-stats">
+      <li><b>{{ len $exams }}</b> exam{{ if ne (len $exams) 1 }}s{{ end }}</li>
+      <li><b>{{ $lessons }}</b> lessons</li>
+      <li><b>{{ len $vendors }}</b> vendor{{ if ne (len $vendors) 1 }}s{{ end }}</li>
+    </ul>
+  </header>
+  {{ partial "byline.html" (dict "page" . "full" false) }}
+
+  {{ range $vendors }}
+  {{ $v := . }}
+  {{ $mine := slice }}{{ range $exams }}{{ if eq (.Params.vendor | default "Other") $v }}{{ $mine = $mine | append . }}{{ end }}{{ end }}
+  <div class="k-vendor">
+    <h2 class="k-shelf-h">{{ $v }} certification guides</h2>
+    <span class="k-vendor-n">{{ len $mine }} guide{{ if ne (len $mine) 1 }}s{{ end }}</span>
+  </div>
+  <ul class="k-cards">
+    {{- range $mine }}
+    <li>
+      <a class="k-card" href="{{ .RelPermalink }}">
+        <span class="k-card-top">
+          <span class="k-book-code">{{ .Params.exam }}</span>
+          {{ with .Params.facts }}<span class="k-card-level">{{ index (split .level ",") 0 }}</span>{{ end }}
+        </span>
+        <span class="k-card-name">{{ .Params.official }}</span>
+        <span class="k-card-stats">
+          <span><b>{{ len (.Params.book | default slice) }}</b> lessons</span>
+          {{ with .Params.facts }}<span><b>{{ .questions }}</b> questions</span><span><b>{{ .minutes }}</b> minutes</span>{{ end }}
+        </span>
+        <span class="k-card-go">Start the guide <i aria-hidden="true">&rarr;</i></span>
+      </a>
+    </li>
+    {{- end }}
+  </ul>
+  {{ end }}
+
+  {{ with .Content }}<div class="k-intro">{{ . }}</div>{{ end }}
+  {{ with .Site.GetPage (printf "%s/credits" .Section) }}
+  <p class="k-credit-line">Screenshots in these guides belong to their vendors and are used under their licenses. <a href="{{ .RelPermalink }}">{{ .Title }}</a></p>
+  {{ end }}
+</section>
+{{ end }}

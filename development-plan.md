@@ -3159,3 +3159,25 @@ work are in `certifications-plan.md`, which waits for his approval. Nothing is
 built.
 
 Website Basics is still waiting for his reading.
+
+---
+
+## 3 December 2026: Certification Guides phase 1 built, home page rebuilt
+
+Phase 1 of `certifications-plan.md` is built on `develop`, uncommitted until
+this close-out and unlaunched: the section front page, the AD0-E608 exam page,
+lessons 1.1, 1.3 and 2.4, and the credits page. Amit judged the design and
+froze the UI. Along the way, on his calls: the section became "Certification
+Guides" (other vendors may follow), its front page a hero plus exam cards
+grouped by vendor, Ask Amit appears on lessons, and screenshots carry an
+expand mark.
+
+The home page was rebuilt as a numbered journey: Fundamentals, Product
+Courses, Implementation, Certification Guides, Mock Tests (a placeholder), each
+category in its own colour, cards equal height, one card per exam linking the
+exam directly. Page count 273 to 280.
+
+Next, in order: the remaining 25 AD0-E608 lessons and its glossary, numbers,
+pairs and exam-day pages, for Amit to read; then AD0-E610 and AD0-E604; the
+question bank; Mock Tests (private repository and Cloudflare Worker); launch.
+A Documentation section is planned and deferred.

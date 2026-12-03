@@ -36,7 +36,9 @@
      ending now opens with "Ask a developer", which is the same kind of marker
      as the Adobe links: the reader has finished and is about to act. .b-can
      and .b-more follow it for a topic that carries no questions. */
-  var stop = document.querySelector('.path-box, .ref-box, .lpn, .stepnav, .b-ask, .b-can, .b-more');
+  /* A certification lesson ends on its official Adobe pages, then
+     previous/next: .k-official, .k-pn. Added 3 December 2026. */
+  var stop = document.querySelector('.path-box, .ref-box, .lpn, .stepnav, .b-ask, .b-can, .b-more, .k-official, .k-pn');
   var addrEl = document.getElementById('askAddr');
   if (!main || !addrEl) return;
 
@@ -108,7 +110,7 @@
   bar.className = 'ask-bar';
   bar.innerHTML =
     '<a href="mailto:' + addrEl.textContent.trim() + '" data-ask>' +
-    '<span>Questions about this section?</span><b>Ask Amit</b></a>' +
+    '<span>Questions about this ' + (document.body.classList.contains('world-cert') ? 'lesson' : 'section') + '?</span><b>Ask Amit</b></a>' +
     '<button type="button" class="ask-bar-x" aria-label="Dismiss">&times;</button>';
   document.body.appendChild(bar);
   bar.querySelector('.ask-bar-x').addEventListener('click', function () {

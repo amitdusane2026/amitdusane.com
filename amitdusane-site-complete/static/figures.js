@@ -13,7 +13,11 @@
      alone: a section carrying figures and no capture would silently get no
      control at all. */
   var zoomDias = document.querySelectorAll('.diagram-box, figure.fig-svg');
-  if (!frames.length && !zoomDias.length) return;
+  /* Certification screenshots, 3 December 2026. Adobe's own captures, shown
+     cropped or whole with highlight boxes, and opened here at full size WITH
+     their boxes, because a crop's whole point is the part it marks. */
+  var certShots = document.querySelectorAll('figure.c-shotfig');
+  if (!frames.length && !zoomDias.length && !certShots.length) return;
 
   /* The hint names the input the reader actually has. A phone has no Esc key,
      so advertising it sends them after a control that does not exist while
@@ -178,12 +182,67 @@
     closeBtn.focus();
   }
 
+  /* A certification screenshot opens whole, with every highlight box drawn
+     over it. data-boxes holds them as [left, top, width, height] in percent
+     of the full image, so they scale with whatever width the overlay picks.
+     Built from data attributes the figure already carries; nothing is fetched. */
+  function openShot(fig, btn) {
+    var w = parseInt(fig.getAttribute('data-w'), 10) || 0,
+        h = parseInt(fig.getAttribute('data-h'), 10) || 0;
+    /* Most Adobe captures are 2x retina files, so their true width is half
+       the file's; a few are 1x. Anything wider than a desktop screen is the
+       2x kind. */
+    var showW = expandWidth(w > 1800 ? Math.round(w / 2) : w);
+    var boxes = [];
+    try { boxes = JSON.parse(fig.getAttribute('data-boxes') || '[]'); } catch (e) {}
+    var wrap = document.createElement('div');
+    wrap.className = 'shot-ov-boxed';
+    wrap.style.width = showW + 'px';
+    var img = document.createElement('img');
+    img.src = fig.getAttribute('data-full');
+    img.alt = fig.getAttribute('data-title') || '';
+    wrap.appendChild(img);
+    boxes.forEach(function (b) {
+      var s = document.createElement('span');
+      s.className = 'shot-ov-bx';
+      s.style.left = b[0] + '%'; s.style.top = b[1] + '%';
+      s.style.width = b[2] + '%'; s.style.height = b[3] + '%';
+      wrap.appendChild(s);
+    });
+    ovSvg.innerHTML = '';
+    ovSvg.appendChild(wrap);
+    ovSvg.classList.add('shot-ov-plain');
+    ovImg.removeAttribute('src');
+    ovImg.setAttribute('alt', '');
+    ovImg.style.width = '';
+    ovImg.hidden = true;
+    ovSvg.hidden = false;
+    var showH = w ? Math.round(h * showW / w) : 0;
+    var pans = (showW > window.innerWidth - 32) || (showH > window.innerHeight - 82);
+    var touch = isTouchView();
+    hint.innerHTML = pans
+      ? (touch ? 'Drag to pan &middot; Tap &#215; to close' : 'Scroll to pan &middot; Esc to close')
+      : (touch ? 'Tap &#215; to close' : 'Esc to close');
+    ov.classList.add('open');
+    document.body.classList.add('shot-ov-open');
+    scroller.scrollTop = 0;
+    scroller.scrollLeft = 0;
+    opener = btn || null;
+    closeBtn.focus();
+  }
+  Array.prototype.forEach.call(certShots, function (fig) {
+    var btn = fig.querySelector('.c-shotbtn');
+    if (!btn) return;
+    btn.addEventListener('click', function (ev) { ev.preventDefault(); openShot(fig, btn); });
+  });
+
   function close() {
     if (!ov.classList.contains('open')) return;
     ov.classList.remove('open');
     document.body.classList.remove('shot-ov-open');
     ovImg.removeAttribute('src');
     ovSvg.innerHTML = '';
+    ovSvg.classList.remove('shot-ov-plain');
     ovSvg.hidden = true;
     ovImg.hidden = false;
     if (opener) { opener.focus(); opener = null; }

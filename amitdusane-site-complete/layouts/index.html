@@ -40,86 +40,130 @@
       <span class="hm-mark" aria-hidden="true">{{ partial "logo.html" (dict "size" 118 "hidden" true) }}</span>
       <span class="hm-word">amitdusane.com</span>
     </div>
-    <h1 class="hm-title">Adobe Analytics and Experience Platform guides</h1>
-    <p class="hm-tag">Written from implementation work, to read alongside the official documentation.</p>
+    <h1 class="hm-title">Learn, implement and get certified in digital analytics</h1>
+    <p class="hm-tag">Courses, exam guides and implementation steps for Adobe Experience Cloud, written from real project work to read alongside the official documentation.</p>
     <p class="hm-by">{{ .Site.Params.author }} &middot; {{ partial "years.html" . }} years in digital analytics, {{ .Site.Params.adobeYears }} of them at Adobe &middot; <a href="{{ "/about/" | relURL }}">About</a></p>
   </section>
 
-  {{- /* The tiles. Ordered deliberately: the learning guide first, because it
-       is the larger body of work and the broader entry point, and somebody who
-       came for the migration guide already knows they want it.
-
-       EACH CARRIES ITS WORLD'S MODIFIER CLASS, and that drives the arrow and
+  {{- /* The tiles. EACH CARRIES ITS WORLD'S MODIFIER CLASS, and that drives the arrow and
        the edge light only. The panel itself is identical on every tile.
        Colouring a whole tile per world is what this page did in its first
        version and it is what stops working at ten tiles; confining the colour
        keeps it as wayfinding -- the crimson tile opens the crimson world --
        without turning the section into a paint chart. */ -}}
-  {{- /* START HERE, 11 September 2026. Basics sections get their own row above
-       the guides, because they are where a newcomer begins rather than one
-       guide chosen among several. Same tile component, same generation from
-       the registry; only the count differs, since a Basics section has topics
-       rather than steps or modules. */ -}}
-  {{- $bw := slice -}}
-  {{- range $k, $v := .Site.Params.worlds -}}{{- if eq $v.shape "basics" -}}{{- $bw = $bw | append (merge $v (dict "key" $k)) -}}{{- end -}}{{- end -}}
-  {{- with $bw }}
-  <section class="hm-topics" aria-labelledby="hm-start-h">
-    <h2 class="hm-h2" id="hm-start-h">Start here</h2>
-    <div class="hm-tiles">
+  {{- /* THE SECTIONS, IN THE ORDER A READER USES THEM. 3 December 2026, the
+       fourth shape of the day, on Amit's call: the page should show the
+       sequence, so each group carries its step number.
+
+         1  Fundamentals          a slim strip of compact links ABOVE the
+                                  columns: it comes first in the journey but
+                                  supports the rest, so it is not a column
+         2  Product Courses       the widest column, larger tiles
+         3  Implementation        how engineers implement these products
+         4  Certification Guides
+         5  Mock Tests            a PLACEHOLDER until /mock-tests/ exists: a
+                                  tile that is not a link, saying it is in
+                                  preparation. When the section is built its
+                                  registry entry takes shape "mocktest", $col
+                                  maps it here, and the placeholder stops
+                                  rendering on its own, because it only shows
+                                  for a column with no section in it.
+
+       Which group a section lands in comes from its registry `shape` through
+       $col, and a world may override that with `homegroup` in
+       [params.worlds]. A new section in an existing group needs nothing
+       here. Inside a group, `order` from the registry decides.
+
+       Every section still shows inside the first screen on a desktop. */ -}}
+  {{- $cols := slice
+      (dict "id" "courses" "n" 2 "name" "Product Courses"      "line" "One product, taught in depth, from why it exists to how teams run it.")
+      (dict "id" "impl"    "n" 3 "name" "Implementation"       "line" "For engineers: implement a product, step by step.")
+      (dict "id" "cert"    "n" 4 "name" "Certification Guides" "line" "Prepare for one exam, lesson by lesson.")
+      (dict "id" "mock"    "n" 5 "name" "Mock Tests"           "line" "Timed practice exams, then a full answer review."
+            "soon" "Mock Tests" "soonsub" "Timed practice exams for each certification") -}}
+  {{- $col := dict "curriculum" "courses" "certification" "cert" "procedure" "impl" "basics" "fundamentals" "mocktest" "mock" -}}
+  {{- $worlds := slice -}}
+  {{- range $k, $v := .Site.Params.worlds -}}
+    {{- $g := $v.homegroup | default (index $col $v.shape) -}}
+    {{- $sub := "" -}}
+    {{- if eq $v.shape "curriculum" -}}
+      {{- $m := len (where (where $.Site.Pages "Type" "module") "Section" $k) -}}
+      {{- $s := len (where (where $.Site.RegularPages "Type" "lesson") "Section" $k) -}}
+      {{- $sub = printf "%d modules &middot; %d sections" $m $s -}}
+    {{- else if eq $v.shape "basics" -}}
+      {{- $sub = printf "%d topics" (len (where (where $.Site.RegularPages "Type" "topic") "Section" $k)) -}}
+    {{- else -}}
+      {{- $t := len (where (where $.Site.RegularPages "Type" "step") "Section" $k) -}}
+      {{- $kb := len (where (where $.Site.RegularPages "Type" "kb") "Section" $k) -}}
+      {{- $sub = printf "%d steps &middot; %d knowledge-base entries" $t $kb -}}
+    {{- end -}}
+    {{- if eq $v.shape "certification" -}}
+      {{- /* ONE CARD PER EXAM, linking straight to that exam's guide, 3 December
+           2026 on Amit's call: one card that opens a front page holding one
+           card is a gate that teaches nothing, and a returning learner comes
+           back for "my exam". The section front page stays, reached from the
+           header and the breadcrumb, as an index rather than a gate.
+           An exam gets a card only once its guide has a published lesson.
+           The card's name is the exam title without the code in brackets, or
+           front matter "short" where an exam sets one. */ -}}
+      {{- range (where (where $.Site.Pages "Type" "certexam") "Section" $k).ByWeight -}}
+        {{- $n := len (where .RegularPages "Type" "certlesson") -}}
+        {{- if gt $n 0 -}}
+          {{- $name := .Params.short | default (replaceRE ` *\(.*\)$` "" .Title) -}}
+          {{- $s := printf "%s &middot; %d lessons" .Params.exam (len (.Params.book | default slice)) -}}
+          {{- $worlds = $worlds | append (merge $v (dict "key" $k "homecol" $g "sub" $s "fullname" $name "tilename" $name "href" .RelPermalink "order" (add (mul $v.order 100) .Weight))) -}}
+        {{- end -}}
+      {{- end -}}
+    {{- else -}}
+      {{- $worlds = $worlds | append (merge $v (dict "key" $k "homecol" $g "sub" $sub "href" (printf "%s/" $v.root | relURL))) -}}
+    {{- end -}}
+  {{- end }}
+
+  {{- with where $worlds "homecol" "fundamentals" }}
+  <section class="hm-support" aria-labelledby="hm-c-fundamentals">
+    <div class="hm-support-head">
+      <h2 class="hm-h2" id="hm-c-fundamentals"><span class="hm-n">1</span> Fundamentals</h2>
+      <p>Start here if a field is new to you: the words its developers use, explained plainly.</p>
+    </div>
+    <div class="hm-support-links">
       {{- range sort . "order" }}
-      {{- $w := . -}}
-      {{- $n := len (where (where $.Site.RegularPages "Type" "topic") "Section" $w.key) }}
-      <a class="tile tile-{{ strings.TrimPrefix "world-" $w.bodyclass }}" href="{{ (printf "%s/" $w.root) | relURL }}">
-        <span class="tile-body">
-          <span class="tile-title">{{ $w.fullname }}</span>
-          <span class="tile-sub">{{ $n }} topics{{ with $w.tilesub }} &middot; {{ . }}{{ end }}</span>
-        </span>
-        <span class="tile-go" aria-hidden="true"></span>
-      </a>
+      <a class="hm-chip tile-{{ strings.TrimPrefix "world-" .bodyclass }}" href="{{ .href }}"><b>{{ .fullname }}</b><span>{{ .sub | safeHTML }}</span></a>
       {{- end }}
     </div>
   </section>
   {{- end }}
 
-  <section class="hm-topics" aria-labelledby="hm-topics-h">
-    <h2 class="hm-h2" id="hm-topics-h">Guides</h2>
-    <div class="hm-tiles">
-{{- /* THE GUIDE TILES, generated from [params.worlds] since 6 September 2026.
-
-     They were three hand-written blocks carrying hand-typed counts: "21
-     modules &middot; 116 sections" and "13 steps &middot; 24 knowledge-base
-     entries". Both were correct when written and neither had any way of
-     staying correct, which is the same fault the migration front page carried
-     with the word "Thirteen".
-
-     Counts are now measured. Order comes from the registry rather than from
-     the order somebody happened to paste them in, and the tile class is the
-     bodyclass with its world- prefix removed, so a fourth world needs a colour
-     pair in chrome.css and nothing here. */ -}}
-      {{- $worlds := slice -}}
-      {{- range $k, $v := .Site.Params.worlds -}}{{- $worlds = $worlds | append (merge $v (dict "key" $k)) -}}{{- end -}}
-      {{- range sort (where $worlds "shape" "!=" "basics") "order" -}}
-      {{- $w := . -}}
-      {{- $sub := "" -}}
-      {{- if eq $w.shape "curriculum" -}}
-        {{- $m := len (where (where $.Site.Pages "Type" "module") "Section" $w.key) -}}
-        {{- $s := len (where (where $.Site.RegularPages "Type" "lesson") "Section" $w.key) -}}
-        {{- $sub = printf "%d modules &middot; %d sections" $m $s -}}
-      {{- else -}}
-        {{- $t := len (where (where $.Site.RegularPages "Type" "step") "Section" $w.key) -}}
-        {{- $k := len (where (where $.Site.RegularPages "Type" "kb") "Section" $w.key) -}}
-        {{- $sub = printf "%d steps &middot; %d knowledge-base entries" $t $k -}}
-      {{- end }}
-      <a class="tile tile-{{ strings.TrimPrefix "world-" $w.bodyclass }}" href="{{ (printf "%s/" $w.root) | relURL }}">
-        <span class="tile-body">
-          <span class="tile-title">{{ $w.fullname }}</span>
-          <span class="tile-sub">{{ $sub | safeHTML }}</span>
-        </span>
-        <span class="tile-go" aria-hidden="true"></span>
-      </a>
-      {{ end }}
-    </div>
-  </section>
+  <div class="hm-cols">
+    {{- range $cols }}
+    {{- $c := . -}}
+    {{- $mine := where $worlds "homecol" $c.id -}}
+    {{- if or $mine $c.soon }}
+    <section class="hm-col hm-col-{{ $c.id }}" aria-labelledby="hm-c-{{ $c.id }}">
+      <h2 class="hm-h2" id="hm-c-{{ $c.id }}"><span class="hm-n">{{ $c.n }}</span> {{ $c.name }}</h2>
+      <p class="hm-col-d">{{ $c.line }}</p>
+      <div class="hm-col-tiles">
+        {{- range sort $mine "order" }}
+        <a class="tile tile-{{ strings.TrimPrefix "world-" .bodyclass }}" href="{{ .href }}">
+          <span class="tile-body">
+            <span class="tile-title">{{ .tilename | default .fullname }}</span>
+            <span class="tile-sub">{{ .sub | safeHTML }}</span>
+          </span>
+          <span class="tile-go" aria-hidden="true"></span>
+        </a>
+        {{- else }}
+        <div class="tile tile-soon tile-cert" aria-disabled="true">
+          <span class="tile-body">
+            <span class="tile-title">{{ $c.soon }}</span>
+            <span class="tile-sub">{{ $c.soonsub }}</span>
+          </span>
+          <span class="tile-badge">In preparation</span>
+        </div>
+        {{- end }}
+      </div>
+    </section>
+    {{- end }}
+    {{- end }}
+  </div>
 
   {{- /* Three short answers to "what is this". Kept to a sentence each: the
        page is a router, and a reader who wants more has two doors above. */ -}}
