@@ -3200,3 +3200,21 @@ page" in the singular (lesson 3.4); the tool now takes both.
 
 Next: Amit reads AD0-E608 end to end. Then AD0-E610 and AD0-E604 through the
 same pipeline, the question bank, Mock Tests, launch.
+
+## 4 December 2026: per-exam search, a global search overlay, reference pages first
+
+Amit found the reference pages buried at the foot of the rail and search not
+working in Certification Guides. Search did work: its panel had no styling in
+that world, because the overlay rules lived in three world stylesheets and
+not in the fourth. They now live once in `chrome.css`, and the other five
+worlds' search indexes were proved byte-identical against a build of the
+previous commit.
+
+On his approval, search inside a certification book now covers that exam
+only, from the exam's own index; the front page still searches every exam,
+glossary terms are results of their own, and other exams appear in the
+"Also covered in" line. The four reference pages moved to the top of the
+rail and onto the exam page as Quick reference cards. Page count 309 to 310:
+the exam's own index.
+
+Next is unchanged: Amit reads AD0-E608, then AD0-E610 and AD0-E604.

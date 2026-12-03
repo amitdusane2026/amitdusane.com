@@ -24,6 +24,17 @@
       <span class="k-rail-code">{{ $exam.Params.exam }}</span>
       <span class="k-rail-name">Exam overview</span>
     </a>
+    {{- /* THE REFERENCE PAGES, at the top. 4 December 2026, on Amit's call: at
+         the foot of the rail they sat below 28 lessons, yet they are the pages
+         a reader returns to most, above all in the last week. Two by two, so
+         they cost about 80px before the lessons start. */ -}}
+    {{- with (where $exam.RegularPages "Type" "certref").ByWeight }}
+    <nav class="k-rail-refs" aria-label="Reference pages">
+      {{- range . }}
+      <a href="{{ .RelPermalink }}"{{ if eq .RelPermalink $cur }} class="active" aria-current="page"{{ end }}>{{ .Title }}</a>
+      {{- end }}
+    </nav>
+    {{- end }}
     {{- range $exam.Params.sections }}
     {{- $s := . -}}
     {{- $open := or (eq (int $s.num) $curSec) (and (eq $curSec 0) (eq (int $s.num) 1)) -}}
@@ -44,19 +55,6 @@
         <li><span class="k-rail-soon" title="Not written yet"><span class="k-no">{{ $b.num }}</span><span>{{ $b.title }}</span></span></li>
         {{- end }}
         {{- end }}
-        {{- end }}
-      </ol>
-    </div>
-    {{- end }}
-    {{- /* The reference pages that close the book: Glossary, Numbers to know,
-         Commonly confused, Exam day. A flat list, always open, because four
-         rows need no toggle. */ -}}
-    {{- with (where $exam.RegularPages "Type" "certref").ByWeight }}
-    <div class="k-rail-sec k-rail-ref">
-      <p class="k-rail-refh">Reference</p>
-      <ol class="k-rail-list open">
-        {{- range . }}
-        <li><a href="{{ .RelPermalink }}"{{ if eq .RelPermalink $cur }} class="active" aria-current="page"{{ end }}><span>{{ .Title }}</span></a></li>
         {{- end }}
       </ol>
     </div>

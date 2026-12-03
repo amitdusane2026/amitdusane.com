@@ -51,10 +51,12 @@ function check(name, body) {
   for (const re of personal) for (const m of body.matchAll(re)) report.push(`${name}: PERSONAL? ${m[0]}`);
 }
 const q = s => '"' + String(s).replace(/"/g, '\\"') + '"';
-function write(key, slug, weight, body) {
+// hook: the few words on the page's card on the exam page and in the rail,
+// counted from the data so they can never disagree with the page.
+function write(key, slug, weight, body, hook) {
   const [title, seotitle, desc] = exam.support[key];
   const fm = ['---', `title: ${q(title)}`, `seotitle: ${q(seotitle)}`, `slug: "${slug}"`, `description: ${q(desc)}`,
-    `published: ${lastmod}`, `lastmod: ${lastmod}`, 'type: certref', `exam: "${code}"`, `weight: ${weight}`, '---', ''].join('\n');
+    `published: ${lastmod}`, `lastmod: ${lastmod}`, 'type: certref', `exam: "${code}"`, `weight: ${weight}`, `hook: ${q(hook)}`, '---', ''].join('\n');
   check(slug, body);
   fs.writeFileSync(path.join(outDir, slug + '.html'), fm + body.trim() + '\n');
   report.push(`${slug}: ${body.length} chars`);
@@ -71,10 +73,14 @@ fs.mkdirSync(outDir, { recursive: true });
   // the other order strips the pills it has just made.
   const body = dl.replace(/<div class="gll">([^<]*)<\/div>/g, (m, L) => `<div class="c-gll" id="letter-${L.toLowerCase()}">${L}</div>`)
     .replace(/<a\b(?![^>]*class="glink")[^>]*>([\s\S]*?)<\/a>/g, '$1')
-    .replace(/<a class="glink" href="#(l\d+-\d+)">[^<]*<\/a>/g, (m, lid) => { terms++; return pill(lid, false).trim(); });
+    .replace(/<a class="glink" href="#(l\d+-\d+)">[^<]*<\/a>/g, (m, lid) => { terms++; return pill(lid, false).trim(); })
+    // An anchor on every term, so search can land on the definition itself.
+    .replace(/<dt>([\s\S]*?)<\/dt>/g, (m, t) => `<dt id="t-${slugify(t)}">${t}</dt>`);
+  const ids = [...body.matchAll(/<dt id="([^"]+)"/g)].map(m => m[1]);
+  if (new Set(ids).size !== ids.length) report.push('glossary: two terms share an anchor');
   const count = (dl.match(/<dt>/g) || []).length;
   write('glossary', 'glossary', 101,
-    `<p>${count} terms, A to Z, each explained in one or two lines. The number after a term is the lesson that teaches it.</p>\n<dl class="c-gl">${body}</dl>`);
+    `<p>${count} terms, A to Z, each explained in one or two lines. The number after a term is the lesson that teaches it.</p>\n<dl class="c-gl">${body}</dl>`, `${count} terms, A to Z`);
   if (terms !== count) report.push(`glossary: ${count} terms but ${terms} lesson pills`);
 }
 
@@ -91,7 +97,7 @@ fs.mkdirSync(outDir, { recursive: true });
     body += `<h2 id="${slugify(g.g)}">${g.g}</h2>\n<table class="c-t c-nums"><tbody>\n` +
       g.rows.map(r => `<tr><td>${r[1]}</td><td class="c-nv">${r[2]}${pill(r[3], false)}</td></tr>`).join('\n') + '\n</tbody></table>\n';
   }
-  write('numbers', 'numbers-to-know', 102, body);
+  write('numbers', 'numbers-to-know', 102, body, `${NUMS.length} limits and defaults`);
 }
 
 // ---- 3. Commonly confused ---------------------------------------------------------------
@@ -112,7 +118,7 @@ fs.mkdirSync(outDir, { recursive: true });
   }
   const placed = M.sections.reduce((a, s) => a + PAIRS.filter(p => p.s === s.n).length, 0);
   if (placed !== PAIRS.length) report.push(`commonly-confused: ${PAIRS.length - placed} pairs in no exam section`);
-  write('pairs', 'commonly-confused', 103, body);
+  write('pairs', 'commonly-confused', 103, body, `${PAIRS.length} look-alikes, told apart`);
 }
 
 // ---- 4. Exam day --------------------------------------------------------------------------
@@ -133,7 +139,7 @@ fs.mkdirSync(outDir, { recursive: true });
     `<h2 id="traps">${EVE.traps.length} traps to read the night before</h2>\n<ol>\n${EVE.traps.map(x => `<li>${x}</li>`).join('\n')}\n</ol>\n` +
     `<h2 id="the-last-hour">The last hour</h2>\n<ul>\n<li>Read ${support.numbers[0]} once, top to bottom.</li>\n` +
     `<li>Read ${support.pairs[0]}, only the "Tell them apart" lines.</li>\n<li>Do not start new material.</li>\n</ul>\n`;
-  write('eve', 'exam-day', 104, body);
+  write('eve', 'exam-day', 104, body, 'Read it the night before');
 }
 
 // class prefix check: every class must already be c- or k-

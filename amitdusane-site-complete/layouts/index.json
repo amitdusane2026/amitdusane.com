@@ -22,6 +22,9 @@
   {{- if and (ne $sec "") (ne .Kind "home") -}}
     {{- $world := "" -}}
     {{- with $.Site.GetPage (printf "/%s" $sec) -}}{{- $world = .Title -}}{{- end -}}
+    {{- /* A certification page is labelled by its exam, so the hint reads
+           "Also covered in AD0-E610" rather than naming the whole section. */ -}}
+    {{- with .Params.exam -}}{{- $world = printf "%s, Certification Guides" . -}}{{- end -}}
     {{- $d := .Description | default "" -}}
     {{- $idx = $idx | append (dict "t" .Title "u" .RelPermalink "w" $world "d" $d) -}}
   {{- end -}}

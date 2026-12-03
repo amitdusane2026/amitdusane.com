@@ -86,7 +86,9 @@
      than this one, so it can never repeat what the local results already show. */
   function hintHtml(tokens) {
     if (!hints || !window.SEARCH_WORLD) return '';
-    var here = '/' + window.SEARCH_WORLD + '/';
+    /* Inside one certification exam, the scope is that exam rather than the
+       whole world, so another exam's lessons may be named here. */
+    var here = window.SEARCH_SCOPE || ('/' + window.SEARCH_WORLD + '/');
     var hit = [];
     hints.forEach(function (e) {
       if (e.u.indexOf(here) === 0) return;
@@ -95,10 +97,21 @@
       hit.push(e);
     });
     if (!hit.length) return '';
-    return '<div class="shint"><span class="shint-lead">Also covered in ' + esc(hit[0].w) + '</span>' +
-      hit.slice(0, 3).map(function (e) {
-        return '<a class="shint-a" href="' + e.u + '">' + esc(e.t) + '</a>';
-      }).join('') + '</div>';
+    /* Grouped by where each page lives, so every link sits under its own
+       section's name. One label over all of them used to name only the first
+       hit's section, which put an Adobe Analytics page under an exam's name.
+       At most three links in all, as before. */
+    var groups = [], by = {};
+    hit.slice(0, 3).forEach(function (e) {
+      if (!by[e.w]) { by[e.w] = []; groups.push(e.w); }
+      by[e.w].push(e);
+    });
+    return groups.map(function (w) {
+      return '<div class="shint"><span class="shint-lead">Also covered in ' + esc(w) + '</span>' +
+        by[w].map(function (e) {
+          return '<a class="shint-a" href="' + e.u + '">' + esc(e.t) + '</a>';
+        }).join('') + '</div>';
+    }).join('');
   }
 
   function run(q) {

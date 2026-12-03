@@ -51,6 +51,15 @@
 {{- $wcfg := index .Site.Params.worlds $world -}}
 {{- $idx := slice -}}
 {{- $pages := where (where .Site.Pages "Section" $world) "Kind" "!=" "home" -}}
+{{- /* A CERTIFICATION EXAM has an index of its own (4 December 2026), so a
+       reader inside one exam's book searches that exam only: three exams
+       share most of their vocabulary, and a combined index answered "data
+       view" with three near-identical lessons. The section's own index, at
+       /certifications/, still covers every exam, for the front page where no
+       exam has been chosen yet. Other exams reach an in-book reader through
+       the hint line instead. */ -}}
+{{- $examScope := eq .Type "certexam" -}}
+{{- if $examScope -}}{{- $pages = (slice .) | append .RegularPages -}}{{- end -}}
 {{- range $pages -}}
   {{- $pg := . -}}
   {{- $u := .RelPermalink -}}
@@ -79,6 +88,18 @@
          something instead. */ -}}
   {{- if $isTopic -}}
     {{- with index $wcfg.groups $pg.Params.group -}}{{- $group = .label -}}{{- end -}}
+  {{- end -}}
+  {{- /* A certification result says where in the book it sits: "Lesson 1.4",
+         or "Reference". The exam code goes in front only in the all-exams
+         index, where it is what tells two exams' lessons apart. */ -}}
+  {{- if eq $wcfg.shape "certification" -}}
+    {{- $where := "" -}}
+    {{- if eq .Type "certlesson" -}}{{- $where = printf "Lesson %v" .Params.lessonnum -}}
+    {{- else if eq .Type "certref" -}}{{- $where = "Reference" -}}
+    {{- else if eq .Type "certexam" -}}{{- $where = "Exam overview" -}}{{- end -}}
+    {{- if $where -}}
+      {{- $group = cond $examScope $where (printf "%s · %s" (.Params.exam | default "") $where) -}}
+    {{- end -}}
   {{- end -}}
   {{- /* Anchored through the shared partial, because .Content itself carries no
          ids: they are injected at render time. Indexing .Content directly
@@ -111,6 +132,11 @@
   {{- if eq .Type "wordlist" -}}
     {{- $otext = trim (printf "%s Every word in this section, A to Z, each linked to the topic that explains it." ($pg.Description | default "")) " " -}}
   {{- end -}}
+  {{- /* A certification glossary is one long list with no headings, so its
+         page entry would carry every definition and match nearly any search.
+         Its description stands in, and each term gets an entry below. */ -}}
+  {{- $certGloss := and (eq .Type "certref") (eq .Params.slug "glossary") -}}
+  {{- if $certGloss -}}{{- $otext = $pg.Description | default "" -}}{{- end -}}
   {{- if gt (len $otext) 40 -}}
     {{- $idx = $idx | append (dict "t" $ptitle "u" $u "p" $ptitle "g" $group "b" $badge "x" $otext) -}}
   {{- end -}}
@@ -131,6 +157,24 @@
       {{- if and (ne $head "") (ne $id "") -}}
         {{- $idx = $idx | append (dict "t" $head "u" (printf "%s#%s" $u $id) "p" $ptitle "g" $group "b" $badge "x" $btext) -}}
       {{- end -}}
+    {{- end -}}
+  {{- end -}}
+
+  {{- /* Each certification glossary term is its own entry, titled by the term
+         and landing on its #t- anchor, so "time decay" ranks the definition
+         above the lessons that use the words. The lesson pill is dropped from
+         the text; the entry's group names the lesson instead. */ -}}
+  {{- if $certGloss -}}
+    {{- range findRE `(?s)<dt id="[^"]+">.*?</dt>\s*<dd>.*?</dd>` $pg.Content -}}
+      {{- $id := replaceRE `(?s)^<dt id="([^"]+)".*$` "$1" . -}}
+      {{- $term := trim (plainify (replaceRE `(?s)^<dt[^>]*>(.*?)</dt>.*$` "$1" .)) " " -}}
+      {{- $dd := replaceRE `(?s)^.*<dd>(.*?)</dd>$` "$1" . -}}
+      {{- $les := "" -}}{{- with findRE `title="Open lesson ([0-9.]+)"` $dd 1 -}}{{- $les = replaceRE `^.*lesson ([0-9.]+)"$` "$1" (index . 0) -}}{{- end -}}
+      {{- $def := trim (replaceRE `\s+` " " (plainify (replaceRE `(?s)<a class="c-glink".*?</a>` "" $dd))) " " -}}
+      {{- /* The result row prints group, then page: "Lesson 4.3 · Glossary". */ -}}
+      {{- $g := cond (eq $les "") "" (printf "Lesson %s" $les) -}}
+      {{- if not $examScope -}}{{- $g = trim (printf "%s · %s" ($pg.Params.exam | default "") $g) " ·" -}}{{- end -}}
+      {{- $idx = $idx | append (dict "t" $term "u" (printf "%s#%s" $u $id) "p" $ptitle "g" $g "b" "Term" "x" $def) -}}
     {{- end -}}
   {{- end -}}
 

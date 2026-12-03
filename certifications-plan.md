@@ -124,7 +124,8 @@ All on 3 December 2026, on Amit's calls. These supersede anything above that dis
 
 **The AD0-E608 book is complete on `develop`** (3 December 2026): all 28 lessons and the four reference pages, waiting for Amit to read it end to end. Decided while carrying it over:
 
-- **The reference pages close the book.** Glossary, Numbers to know, Commonly confused and Exam day follow the last lesson in Previous / Next, sit under "Reference" in the rail and in the exam's contents, and lead back to the exam page at the end.
+- **The reference pages close the book, and are shown first.** Glossary, Numbers to know, Commonly confused and Exam day follow the last lesson in Previous / Next and lead back to the exam page at the end. They are placed at the top, on Amit's call of 4 December 2026, because a reader returns to them far more often than to any lesson: two by two under Exam overview in the rail, and as Quick reference cards after Start reading on the exam page.
+- **Search covers one exam at a time** (4 December 2026). Inside a book, search reads that exam's own index and says so ("Search AD0-E608"); other exams appear only in the "Also covered in" line. The section front page searches every exam. Glossary terms are results of their own and rank first for their name.
 - **They link to lessons; lessons still link nowhere.** Each glossary term, number and pair carries a small pill naming the lesson that teaches it. The book rule governs lessons, and a reference page is a place to look something up, the way the Basics glossary links each word to its topic.
 - **A lesson's pointers to other lessons are rewritten, not deleted**, so the sentence still says what the other lesson would have told the reader. Eighteen of them in E608.
 - **"The last hour" on Exam day names the pages** ("Read Numbers to know once") instead of the app's tabs.

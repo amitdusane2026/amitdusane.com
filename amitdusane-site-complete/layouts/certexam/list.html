@@ -50,6 +50,21 @@
   <a class="k-start" href="{{ .RelPermalink }}"><span>Start reading</span><b>Lesson {{ .Params.lessonnum }}: {{ .Title }}</b></a>
   {{ end }}
 
+  {{- /* QUICK REFERENCE, straight after Start reading. 4 December 2026: these
+         four pages are read again and again, while a lesson is read once, so
+         they sit before the contents rather than after it. The hook on each
+         card is counted from the data by cert-tools/support.js. */}}
+  {{ with (where .RegularPages "Type" "certref").ByWeight }}
+  <section class="k-refs" aria-labelledby="k-refs-h">
+    <h2 id="k-refs-h">Quick reference</h2>
+    <div class="k-refs-grid">
+      {{- range . }}
+      <a class="k-ref-card" href="{{ .RelPermalink }}"><b>{{ .Title }}</b><span>{{ .Params.hook }}</span></a>
+      {{- end }}
+    </div>
+  </section>
+  {{ end }}
+
   {{ with .Params.sections }}
   <section class="k-covers" aria-labelledby="k-covers-h">
     <h2 id="k-covers-h">What the exam covers</h2>
@@ -74,14 +89,6 @@
       {{- end }}
     </ol>
     {{- end }}
-    {{- end }}
-    {{- with (where .RegularPages "Type" "certref").ByWeight }}
-    <h3 class="k-toc-sh"><span>Reference</span>To read after the lessons</h3>
-    <ol class="k-toc-list k-toc-ref">
-      {{- range . }}
-      <li><a href="{{ .RelPermalink }}"><span class="k-no" aria-hidden="true">&#9670;</span><span class="k-tt"><b>{{ .Title }}</b><span>{{ .Description }}</span></span></a></li>
-      {{- end }}
-    </ol>
     {{- end }}
   </section>
 

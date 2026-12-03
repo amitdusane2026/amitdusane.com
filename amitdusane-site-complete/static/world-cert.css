@@ -122,10 +122,13 @@ body.world-cert.k-inbook .site-menu-btn{display:none}
 .k-rail-st small{display:block;font-size:12px;font-weight:500;color:var(--muted)}
 .k-rail-chev{flex:none;font-size:9px;color:var(--muted);margin-top:6px;transition:transform .15s}
 .k-rail-head.open .k-rail-chev{transform:rotate(180deg)}
-/* The reference pages under the sections: a label, then a flat list, always open. */
-.k-rail-ref{margin-top:12px;padding-top:10px;border-top:1px solid var(--line)}
-.k-rail-refh{margin:0 0 4px;padding:0 8px;font-size:12.5px;font-weight:700;color:var(--muted)}
-.k-rail-ref .k-rail-list{padding-left:0}
+/* The reference pages, two by two under Exam overview (4 December 2026):
+   the pages a reader returns to most, so they sit above the 28 lessons. */
+.k-rail-refs{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:0 0 12px}
+.k-rail-refs a,.k-main .k-rail-refs a{display:flex;align-items:center;min-height:38px;padding:6px 9px;border:1px solid var(--line);border-radius:8px;
+  background:var(--bg);font-size:13px;font-weight:650;line-height:1.25;color:var(--ink);text-decoration:none}
+.k-rail-refs a:hover{border-color:var(--accent);color:var(--accent)}
+.k-rail-refs a.active{border-color:var(--accent);background:var(--accent-soft);color:var(--accent)}
 .k-rail-list{list-style:none;margin:0 0 6px;padding:0 0 0 14px;display:none}
 .k-rail-list.open{display:block}
 .k-rail-list a,.k-rail-soon{display:flex;gap:8px;align-items:baseline;padding:5px 8px;border-radius:7px;font-size:13.5px;line-height:1.4;
@@ -249,7 +252,18 @@ body.k-spine .k-lesson{margin:0;min-width:0;max-width:min(var(--measure),100%)}
 .k-start b{display:block;font-size:17px;line-height:1.4}
 .k-start:hover{filter:brightness(1.08)}
 .k-covers,.k-toc,.k-before{margin:46px 0 0}
-.k-covers h2,.k-toc h2,.k-before-h{font-size:var(--k-fs-h2);line-height:1.3;margin:0 0 14px;letter-spacing:-.01em}
+/* Quick reference: four cards after Start reading, each the page's name and a
+   hook counted from its data. A whole card is the link. 4 December 2026. */
+.k-refs{margin:34px 0 0}
+.k-refs-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.k-ref-card,.k-main .k-ref-card{display:flex;flex-direction:column;gap:4px;padding:13px 14px;border:1px solid var(--line);border-radius:12px;
+  background:var(--card);text-decoration:none;color:var(--ink)}
+.k-ref-card b{font-size:15.5px;line-height:1.3;color:var(--ink)}
+.k-ref-card span{font-size:13px;line-height:1.4;color:var(--muted)}
+.k-ref-card:hover{border-color:var(--accent)}
+.k-ref-card:hover b{color:var(--accent)}
+@media (max-width: 700px){.k-refs-grid{grid-template-columns:1fr 1fr}}
+.k-covers h2,.k-toc h2,.k-refs h2,.k-before-h{font-size:var(--k-fs-h2);line-height:1.3;margin:0 0 14px;letter-spacing:-.01em}
 .k-weights{list-style:none;margin:0;padding:0}
 .k-weights li{display:grid;grid-template-columns:84px minmax(0,1fr) 120px 44px;gap:12px;align-items:center;padding:9px 0;border-top:1px solid var(--line);font-size:15px}
 .k-weights li:last-child{border-bottom:1px solid var(--line)}
@@ -266,7 +280,6 @@ body.k-spine .k-lesson{margin:0;min-width:0;max-width:min(var(--measure),100%)}
 .k-toc-list .k-no{padding-top:1px}
 .k-tt b{display:block;color:var(--ink);font-size:16px;line-height:1.4}
 .k-tt span{display:block;color:var(--ink-soft);font-size:var(--k-fs-sm);line-height:1.5;margin-top:2px}
-.k-toc-ref .k-no{color:var(--accent);font-size:12px;padding-top:4px}
 /* Numbers to know: the item, then its value with the lesson pill. */
 .cert-body table.c-nums td:first-child{width:46%;color:var(--ink-soft)}
 .cert-body table.c-nums td.c-nv{font-weight:650}
@@ -371,7 +384,7 @@ body.k-spine .k-lesson{margin:0;min-width:0;max-width:min(var(--measure),100%)}
   body.world-cert .print-doc thead td{border-bottom-color:var(--accent)}
   body.world-cert .print-doc tfoot td{border-top-color:var(--accent)}
   /* Screen navigation inside the copied article. */
-  .print-doc .k-pn,.print-doc .k-start,.print-doc .k-defs{display:none !important}
+  .print-doc .k-pn,.print-doc .k-start,.print-doc .k-refs,.print-doc .k-defs{display:none !important}
   .print-doc .cert-body,.print-doc .k-head{max-width:none}
   .print-doc .c-viz,.print-doc .c-shotfig,.print-doc .c-step,.print-doc .c-qa,.print-doc .c-take,
   .print-doc .c-unlearn,.print-doc .c-rule,.print-doc .c-trap,.print-doc .k-obj{break-inside:avoid;page-break-inside:avoid}
@@ -631,6 +644,9 @@ body.k-spine .k-lesson{margin:0;min-width:0;max-width:min(var(--measure),100%)}
 .cert-body dl.c-gl .c-gll{font-size:20px;font-weight:800;color:var(--s5);border-bottom:1px solid var(--line);margin:18px 0 6px;padding-bottom:2px}
 .cert-body dl.c-gl dt{font-weight:700;margin-top:8px}
 .cert-body dl.c-gl dd{margin:2px 0 0 0;color:var(--ink)}
+/* A search for a term lands on its #t- anchor; mark the term so the eye finds it. */
+.cert-body dl.c-gl dt:target{background:var(--accent-soft);border-radius:6px;margin-left:-8px;padding:2px 8px;width:fit-content}
+.cert-body dl.c-gl dt:target + dd{border-left:3px solid var(--accent);padding-left:8px}
 .cert-body a.c-glink{display:inline-block;font-size:12px;font-weight:700;text-decoration:none;border:1px solid var(--line);border-radius:12px;padding:0 7px;margin-left:4px;background:var(--soft)}
 .cert-body details.c-qa summary,.cert-body details.c-qa .c-ans,.cert-body .c-take{overflow-wrap:anywhere}
 .cert-body .c-hv .c-cards.c-f3{grid-template-columns:repeat(3,minmax(0,1fr))}

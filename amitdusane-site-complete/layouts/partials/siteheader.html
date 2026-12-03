@@ -43,7 +43,11 @@
   </div>
   <button class="site-search" id="siteSearchBtn" type="button" aria-label="Search">
     <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
-    <span>Search topics&hellip;</span><span class="site-key">/</span>
+    {{- /* Inside a certification book, search covers that exam only, so the
+         button says which one. */ -}}
+    {{- $hwc := index .Site.Params.worlds .Section -}}
+    {{- $hexam := "" -}}{{- if and $hwc (eq $hwc.shape "certification") -}}{{- with .CurrentSection.Params.exam -}}{{- $hexam = . -}}{{- end -}}{{- end }}
+    <span>{{ with $hexam }}Search {{ . }}{{ else }}Search topics{{ end }}&hellip;</span><span class="site-key">/</span>
   </button>
   <div class="site-head-right">
     <button class="site-icon-btn" id="sitePrintBtn" type="button" aria-label="Print or save as PDF" title="Print / Save as PDF"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg></button>

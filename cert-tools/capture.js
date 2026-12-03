@@ -147,6 +147,8 @@ if (!only.length || only.includes('front')) {
       .replace(/<span class="c-n">(\d+)<\/span>/g, (m, n) => `<span class="c-n">${n - 1}</span>`);
     const q = s => '"' + String(s).replace(/"/g, '\\"') + '"';
     const fm = ['---',
+      // Its own search index: inside a book, search covers this exam only.
+      'outputs: ["HTML","JSON"]',
       `title: ${q(exam.title)}`, `seotitle: ${q(exam.seotitle)}`, `slug: "${exam.slug}"`,
       `description: ${q(exam.desc)}`, `published: ${lastmod}`, `lastmod: ${lastmod}`, 'type: certexam', `weight: ${N.exams.indexOf(exam) + 1}`,
       `exam: "${code}"`, 'vendor: "Adobe"', `official: ${q(exam.official)}`,
