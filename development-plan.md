@@ -3229,4 +3229,10 @@ retold a practice-test question or its marked answer was removed (see
 line, and screening every Check yourself question in both books against the
 exclusion list, which belongs with Phase 3.
 
+The same day, on Amit's word, E610 was brought in line with the corrections he
+made while preparing for E604, which was built after it. Lesson 1.3 now teaches
+latency as two hops added up, as E604 does, and about thirty shared facts across
+fourteen lessons and three reference pages now match E604. The list is in
+`certifications-plan.md`. Page count unchanged.
+
 Next: Amit reads AD0-E610, then AD0-E604.

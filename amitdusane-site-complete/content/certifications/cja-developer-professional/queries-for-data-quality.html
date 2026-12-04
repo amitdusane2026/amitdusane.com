@@ -109,6 +109,7 @@ SELECT to_utc_timestamp('2026-10-13', 'Asia/Kolkata');              -- Pune midn
       <li><code>_ACP_BATCHID</code> is the <b>physical</b> batch in the data lake. Input and output batch counts need not match.</li>
       <li>Copy a Batch ID from the dataset's activity screen and filter with <code>WHERE _acp_batchid='…'</code>.</li>
     </ul>
+    <p>To count records, Adobe's comparison guide uses <code>COUNT(_id)</code>. Every XDM record has an <code>_id</code>, so <code>COUNT(*)</code> gives the same number; when <code>COUNT(_id)</code> is an option, it is the one Adobe writes.</p>
   </div>
 
   <div class="c-step">
@@ -137,7 +138,7 @@ SELECT to_utc_timestamp('2026-10-13', 'Asia/Kolkata');              -- Pune midn
   <table class="c-t">
     <tr><th>Item</th><th>Detail</th></tr>
     <tr><td>Where</td><td>Experience Platform &gt; Queries &gt; Create query (Query Editor). Also SQL clients and the API.</td></tr>
-    <tr><td>Interactive limits</td><td>Timeout 10 minutes. Max 50,000 rows returned (LIMIT 0 overrides the row limit). 5 concurrent queries.</td></tr>
+    <tr><td>Interactive limits</td><td>Timeout 10 minutes. Max 50,000 rows returned (LIMIT 0 overrides the row limit). 5 concurrent queries (best practices); CJA packaging: 5 concurrent users, 1 running query.</td></tr>
     <tr><td>UI console</td><td>Result count 50, 100, 150, 300, 500 or 1,000 rows. LIMIT above 1,000 ignored in the UI.</td></tr>
     <tr><td>Keep results</td><td>CREATE TABLE … AS SELECT (CTAS), or Run as CTAS in the editor.</td></tr>
     <tr><td>Names</td><td>SHOW TABLES. Preview dataset shows flattened column names. Dot or bracket notation.</td></tr>

@@ -27,10 +27,11 @@ official:
 
   <h2 id="the-idea"><span class="c-n">2</span>The idea</h2>
   <p>Remember this: <b>a derived field is a chain of rules. Each rule is one function. The last rule is the answer.</b></p>
-  <figure class="c-viz"><div class="c-hv"><div class="c-fl"><div class="c-rl c-"><b>Collected in Page URL</b>…/rugs.html?cid=SUMMER_Sale%20</div><div class="c-arrow">↓</div><div class="c-rl c-"><b>Rule 1 · URL PARSE</b>Get query string value, key cid → "SUMMER_Sale "</div><div class="c-arrow">↓</div><div class="c-rl c-"><b>Rule 2 · LOWERCASE</b>→ "summer_sale "</div><div class="c-arrow">↓</div><div class="c-rl c-"><b>Rule 3 · TRIM</b>Trim whitespace → "summer_sale"</div><div class="c-arrow">↓</div><div class="c-rl c-fin"><b>Rule 4 · LOOKUP · FINAL OUTPUT</b>Campaigns lookup dataset, key summer_sale → "Summer Sale 2026"</div></div></div><figcaption>Rules run top to bottom. Each rule can use the output of the rule before it. Clean the key first, then look it up.</figcaption></figure>
+  <figure class="c-viz"><div class="c-hv"><div class="c-fl"><div class="c-rl c-"><b>Collected in Page URL</b>…/rugs.html?cid=SUMMER_Sale%20</div><div class="c-arrow">↓</div><div class="c-rl c-"><b>Rule 1 · URL PARSE</b>Get query string value, key cid → "SUMMER_Sale%20"</div><div class="c-arrow">↓</div><div class="c-rl c-"><b>Rule 2 · LOWERCASE</b>→ "summer_sale%20"</div><div class="c-arrow">↓</div><div class="c-rl c-"><b>Rule 3 · FIND AND REPLACE</b>Find "%20", replace with nothing → "summer_sale"</div><div class="c-arrow">↓</div><div class="c-rl c-fin"><b>Rule 4 · LOOKUP · FINAL OUTPUT</b>Campaigns lookup dataset, key summer_sale → "Summer Sale 2026"</div></div></div><figcaption>Rules run top to bottom. Each rule can use the output of the rule before it. Clean the key first, then look it up.</figcaption></figure>
   <div class="c-rule"><b class="c-lbl">Fact 1:</b> it is built at <b>report time</b>, on the fly. Nothing changes in AEP, and it works on past data too.</div>
   <div class="c-rule"><b class="c-lbl">Fact 2:</b> you create it in a data view, but it is <b>managed at the connection level</b>. Edit it in one data view and the change applies in every data view of that connection.</div>
   <div class="c-rule"><b class="c-lbl">Fact 3:</b> a derived field is a <b>field</b>, like a schema field. To report on it, you drag it into Metrics or Dimensions and give it component settings.</div>
+  <div class="c-rule"><b class="c-lbl">Fact 4:</b> one field, one simple transformation (case, trim, cut, value list, ranges): use a <b>component setting</b>. Several fields, conditions or several steps: use a <b>derived field</b>. Adobe's guidelines warn against derived fields that copy what a component setting already does.</div>
 
   <h2 id="step-by-step"><span class="c-n">3</span>Step by step</h2>
 
@@ -116,7 +117,7 @@ official:
     <p>Templates are ready-made rule sets. Know their names, because a scenario may describe one:</p>
     <p><b>Marketing channels</b>, Bounces, Multi-Dimension Combine, Friendly Dataset Name, Page Name from URL, Holiday Season, Monthly Goals, Get All Values in Delimited List, Get First Value in Delimited List, Get Last Value in Delimited List, Domain Name, <b>Get Query String Parameter</b>, Transition Field, Simple Bot Detection, Exit Link, Download Link, State Latitude, State Longitude, UTM Parameters Parse.</p>
     <p>Two that carry exam facts: <b>Get Query String Parameter</b> is case sensitive about the parameter, so Adobe suggests adding a Lowercase function. <b>Transition Field</b> moves reporting from an old field to a new one, for example after an implementation change.</p>
-    <div class="c-rule"><b class="c-lbl">Exam rule:</b> when a function template does exactly what the scenario asks, it is the "best" answer, even if a plain function such as Split or Regex Replace could also do it. Customer ID as the first value of "ID, SKU, price, date": <b>Get First Value in Delimited List</b>. These templates need the Select package or higher; in a Foundation scenario, Split is the answer.</div>
+    <div class="c-rule"><b class="c-lbl">Study tip (not Adobe documentation):</b> when a function template does exactly what the scenario asks, it is the "best" answer, even if a plain function such as Split or Regex Replace could also do it. Customer ID as the first value of "ID, SKU, price, date": <b>Get First Value in Delimited List</b>. </div>
   </div>
 
   <div class="c-step">
@@ -124,7 +125,7 @@ official:
     <span class="c-where">Limits per derived field</span>
     <ul>
       <li>At most <b>10 different schema fields</b> per derived field (standard fields do not count). Of these, at most <b>3</b> from lookup or profile schemas.</li>
-      <li>The number of derived fields per connection depends on your <b>package</b>. Functions and templates need the <b>Select</b> package or higher.</li>
+      <li>The number of derived fields per connection depends on your <b>package</b>. All functions, and all function templates except Marketing channels, need the <b>Select</b> package or higher.</li>
       <li><b>Case When</b> and <b>Classify</b>: 5 functions and <b>200 operators</b> per derived field. In Case When, one criterion with one value is one operator; each extra value adds one. In Classify, each "when value equals, replace with" line is one operator.</li>
       <li><b>Regex Replace</b> and <b>Trim</b>: only 1 per derived field. <b>Concatenate</b>: 2, with up to 3 values each. <b>Split</b>: returns at most 10 values. <b>Math</b>: 5 functions, 25 operations.</li>
       <li><b>Standard components</b> in a derived field only work on <b>event dataset</b> data.</li>
@@ -147,7 +148,7 @@ official:
   <table class="c-t">
     <tr><th>Derived field</th><th>Rules</th></tr>
     <tr><td>Marketing Channel</td><td>Template Marketing channels, adjusted: URL Parse for cid, URL Parse for referring domain, Case When with Indigo Loom's rules</td></tr>
-    <tr><td>Campaign Name</td><td>URL Parse (cid) → Lowercase → Trim → Lookup in the campaigns lookup dataset</td></tr>
+    <tr><td>Campaign Name</td><td>URL Parse (cid) → Lowercase → Find and Replace (%20) → Lookup in the campaigns lookup dataset</td></tr>
     <tr><td>Page or Screen</td><td>Merge Fields: page name, then screen name</td></tr>
   </table>
 
@@ -173,7 +174,7 @@ official:
     <tr><td>Interface</td><td>1 Selector (Functions, Function templates, Schema fields, Standard fields), 2 Rule builder, 3 Field settings, 4 Final output (last 30 days).</td></tr>
     <tr><td>Rules</td><td>One function per rule. Default name Rule X. Last rule = FINAL OUTPUT. Inputs: Rules, Standard fields, Fields. Dragging a lookup field inserts a Lookup function.</td></tr>
     <tr><td>Functions (18)</td><td>Case When, Classify, Concatenate, Date Math, Deduplicate, Depth, Find and Replace, Lookup, Lowercase, Math, Merge Fields, Next or Previous, Regex Replace, Split, Summarize, Trim, Typecast, URL Parse.</td></tr>
-    <tr><td>Field limits</td><td>Max 10 schema fields, max 3 of them lookup or profile. Derived field count per connection by package. Select package or higher.</td></tr>
+    <tr><td>Field limits</td><td>Max 10 schema fields, max 3 of them lookup or profile. Derived field count per connection by package. Functions and templates (except Marketing channels): Select package or higher.</td></tr>
     <tr><td>Function limits</td><td>Case When and Classify 5 each, 200 operators. Regex Replace 1. Trim 1. Concatenate 2 (3 values each). Split max 10 values. Math 5 functions, 25 operations. Next or Previous 3. Date Math 2.</td></tr>
     <tr><td>Standard fields</td><td>Only work against event dataset data.</td></tr>
   </table>
@@ -199,7 +200,7 @@ official:
     <div class="c-ans"><b class="c-r">Yes.</b> Derived fields are managed at the connection level, so the change applies in every data view of that connection.</div></details>
 
     <details class="c-qa"><summary>9. "Order Info" holds Customer ID, SKU, price and date, separated by commas. You need a dimension with only the Customer ID. What is the best choice?</summary>
-    <div class="c-ans"><b class="c-r">The template Get First Value in Delimited List.</b> Split would work too, but the template does exactly this job, so it is the best answer.</div></details>
+    <div class="c-ans"><b class="c-r">The template Get First Value in Delimited List.</b> Split, From the left, index 1 gives the same result; the template is the ready-made version.</div></details>
 
   <h2 id="takeaway"><span class="c-n">7</span>Takeaway</h2>
   <div class="c-take">A derived field is a <b>chain of rules</b>, one function per rule, and the <b>last rule is the final output</b>. Create it in the Components tab with <b>Create derived field</b>. It works at report time on all data and is <b>managed at the connection level</b>. Four areas: Selector, Rule builder, Field settings, Final output (last 30 days). Pick the function by the verb: <b>clean</b> (Lowercase, Trim, Find and Replace, Regex Replace), <b>extract</b> (URL Parse, Split), <b>join</b> (Concatenate, Merge Fields), <b>label</b> (Case When, Classify, Lookup), <b>calculate</b> (Math, Date Math, Typecast, Summarize), <b>sequence</b> (Next or Previous, Depth, Deduplicate). Max 10 schema fields, 3 from lookup or profile.</div>

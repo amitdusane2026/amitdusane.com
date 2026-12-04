@@ -107,8 +107,11 @@ fs.mkdirSync(outDir, { recursive: true });
     groups[groups.length - 1].rows.push(n);
   }
   let body = `<p>${NUMS.length} limits, defaults and exam facts, in ${groups.length} groups, in the order the lessons teach them. Questions often turn on one of these numbers. The pill after a number is the lesson that explains it.</p>\n`;
+  // E610's Summary app names two groups Ingestion: the second gets "-2" so anchors stay unique.
+  const seen = {};
   for (const g of groups) {
-    body += `<h2 id="${slugify(g.g)}">${g.g}</h2>\n<table class="c-t c-nums"><tbody>\n` +
+    const id = slugify(g.g), k = (seen[id] = (seen[id] || 0) + 1);
+    body += `<h2 id="${id}${k > 1 ? '-' + k : ''}">${g.g}</h2>\n<table class="c-t c-nums"><tbody>\n` +
       g.rows.map(r => `<tr><td>${r[1]}</td><td class="c-nv">${r[2]}${pill(r[3], false)}</td></tr>`).join('\n') + '\n</tbody></table>\n';
   }
   write('numbers', 'numbers-to-know', 102, body, `${NUMS.length} limits and defaults`);

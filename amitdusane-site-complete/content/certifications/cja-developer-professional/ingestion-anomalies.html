@@ -57,8 +57,9 @@ official:
     
     <figure class="c-shotfig c-crop" data-full="/img/cert/cja-conn-details.webp" data-w="3262" data-h="1836" data-boxes="[[38.5,22,12,10.5],[29.5,37,26,26]]" data-title="Connection details: metrics"><button type="button" class="c-shotbtn" aria-label="Open full screen: Connection details: metrics"><span class="c-frame c-crop" style="aspect-ratio:1.0250;max-width:513px"><img loading="lazy" src="/img/cert/cja-conn-details.webp" width="3262" height="1836" alt="Connection details: metrics" style="width:333.333%;height:192.308%;left:-93.333%;top:-25.000%"><span class="c-bx c-glow" style="left:35%;top:17.307692307692307%;width:40%;height:20.192307692307693%"></span><span class="c-bx c-glow" style="left:5%;top:46.15384615384615%;width:86.66666666666667%;height:50%"></span></span></button><figcaption><b>Look at:</b> Metrics: Records added, Records skipped (with Check details), and below the Records skipped chart per day. A spike in this chart is the anomaly to explain.<span class="c-src">Part of the Connection details screen. Adobe Experience League documentation, MIT License, &copy; Adobe.</span></figcaption></figure>
     <ul>
-      <li><b>Records skipped</b>: reasons include missing timestamps and missing or invalid Person IDs. Invalid IDs include <code>undefined</code>, <code>00000000</code> and any ID on more than <b>1 million events in a month</b>.</li>
-      <li><b>Records deleted</b>: for example, someone deleted a dataset in Experience Platform. It can also include replaced records.</li>
+      <li><b>Records skipped</b>: reasons include missing timestamps, missing or invalid Person IDs, a lookup row with no key, and an Identity Map with no usable ID. Invalid IDs include <code>undefined</code>, <code>00000000</code> and any ID on more than <b>1 million events in a month</b>.</li>
+      <li><b>Records deleted</b>: deletions in Experience Platform. When a dataset is deleted in AEP, its data flow stops and its data is deleted from every connection that includes it. Records deleted also counts replaced records: a profile loaded twice with the same record shows 2 added and 1 deleted.</li>
+      <li>Deleting or resetting a <b>sandbox</b> deletes its connections and data views, with their components.</li>
       <li>The charts update every <b>10 minutes</b>. Select one dataset in the table to see only its numbers.</li>
     </ul>
   </div>
@@ -68,7 +69,7 @@ official:
     <span class="c-where">Query Service, stitching preview, Connection details</span>
     <ul>
       <li><b>One giant person</b>: a placeholder value used as person ID (person collapse). Fix the source so unknown IDs are empty, not "Undefined".</li>
-      <li><b>Bad IDs</b> in stitched datasets: an ID value on more than 1 million events in a month. Future events with it are discarded.</li>
+      <li><b>Bad IDs</b> in stitched datasets: an ID value on more than 1 million events in a month. Future events with it are discarded. Fix invalid IDs with stitching, by blanking the value (those rows are then skipped), or in the source.</li>
       <li><b>Too many people</b>: IDs are case sensitive (<code>ABC123</code> and <code>abc123</code> are two people), or stitching is off, or datasets use different ID values.</li>
       <li><b>Rows dropped</b>: no persistent ID and no person ID on a stitched dataset; or no value in the Person ID on any dataset.</li>
     </ul>
@@ -133,7 +134,12 @@ official:
     <tr><td>Validation</td><td>Schema, data type, constraints (required, enum, format).</td></tr>
     <tr><td>Partial ingestion</td><td>Error threshold, default 5%. Error diagnostics. Rows with errors kept unless invalid XDM.</td></tr>
     <tr><td>Where to look</td><td>AEP: Monitoring, Dataset activity, batch overview (error code). CJA: Connection details. Values: Query Service.</td></tr>
-    <tr><td>Skipped records</td><td>Missing timestamp, missing or invalid Person ID. Invalid: placeholders, IDs on more than 1 million events per month.</td></tr>
+    <tr><td>Skipped records</td><td>Missing timestamp, missing or invalid Person ID, no lookup key, Identity Map with no usable ID. Invalid: placeholders, IDs on more than 1 million events per month.</td></tr>
+    <tr><td>Fixes for invalid IDs</td><td>Stitching; blank out (skipped); fix in the source.</td></tr>
+    <tr><td>Records deleted</td><td>Deletions in AEP; includes replaced records (profile loaded twice: 2 added, 1 deleted).</td></tr>
+    <tr><td>Dataset deleted in AEP</td><td>Data flow stops; its data is deleted from all connections.</td></tr>
+    <tr><td>Sandbox deleted or reset</td><td>Its connections, data views and their components are deleted.</td></tr>
+    <tr><td>Twice the rows</td><td>Break down by Platform Dataset ID: usually the same data in two datasets of the connection.</td></tr>
     <tr><td>Timestamps</td><td>UTC storage. Up to 10 years past, 1 month future. Before 1900 dropped. Older than 24 hours = backfill.</td></tr>
     <tr><td>AA comparison</td><td>Query rows per day vs data feed rows (exclude exclude_hit ≠ 0, hit_source 0, 3, 5, 7, 8, 9, 10, page_event 53, 63).</td></tr>
   </table>
@@ -157,9 +163,11 @@ official:
     <div class="c-ans"><b class="c-r">CJA accepts future event data only up to one month ahead.</b></div></details>
 
     <details class="c-qa"><summary>8. The event count in CJA differs from the number of rows in the AEP dataset. Which two do you check?</summary>
-    <div class="c-ans"><b class="c-r">Records skipped in Connection details</b> (missing person ID or timestamp) <b>and whether the dataset was deleted in AEP, or deleted and added again.</b> Skipped records lower the CJA count; a deleted dataset shows as records deleted; a dataset added again appears under a second Platform Dataset ID and raises the count.</div></details>
-  <details class="c-qa"><summary>9. A dataset shows double the rows in CJA, and a breakdown by Platform Dataset ID shows two IDs, one that no longer exists in AEP. What happened?</summary>
-    <div class="c-ans"><b class="c-r">The dataset was deleted in AEP and added again, so it got a new Platform Dataset ID.</b> Both versions are in the connection.</div></details>
+    <div class="c-ans"><b class="c-r">Records skipped in Connection details</b> (missing person ID or timestamp) <b>and a breakdown by Platform Dataset ID.</b> Skipped records lower the CJA count; the same data in two datasets of the connection raises it.</div></details>
+  <details class="c-qa"><summary>9. A dataset shows about double the rows in CJA, and a breakdown by Platform Dataset ID shows two IDs. What happened?</summary>
+    <div class="c-ans"><b class="c-r">The same data entered the connection through two datasets</b>, each with its own Platform Dataset ID.</div></details>
+  <details class="c-qa"><summary>10. A dataset in a connection is deleted in AEP. What happens in CJA?</summary>
+    <div class="c-ans"><b class="c-r">The data flow stops and its data is automatically deleted</b> from every connection that includes it.</div></details>
 
   <h2 id="takeaway"><span class="c-n">7</span>Takeaway</h2>
   <div class="c-take">Three places: <b>AEP</b> (Monitoring, Dataset activity: batches and error codes), <b>CJA Connection details</b> (records added, <b>skipped</b>, deleted), <b>Query Service</b> (values). Batch validation: schema, data type, constraints; partial ingestion threshold <b>5%</b>. Skipped = missing timestamp or missing or invalid Person ID; IDs on more than <b>1 million</b> events a month are invalid. Watch UTC vs data view time zone, case-sensitive IDs, placeholder IDs, lookup key mismatches. Event dates: up to <b>10 years</b> back, <b>1 month</b> ahead.</div>
