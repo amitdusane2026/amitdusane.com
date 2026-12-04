@@ -83,7 +83,7 @@ The app's own classes (`story`, `say`, `rule`, `step`, `where`, `shotfig`, `trap
 
 ### Exam-era wording notes
 
-The E608 and E604 lessons carry grey notes where the wording the exam was written in (June 2023) differs from today's product, such as "official" becoming "organization-approved": 82 and 55 mentions of 2023. E610 has none. These notes help a candidate read an old question correctly, so they become one standard component, **Exam wording**, used wherever it applies. E610 is checked for places where its exam's wording differs from today's product.
+The E608 and E604 lessons carry grey notes where the wording the exam was written in (June 2023) differs from today's product, such as "official" becoming "organization-approved": 82 and 55 mentions of 2023. E610's app had none, so on 4 December 2026 Amit asked for the other two books' 2023 notes to be reused wherever they suit an E610 step, with no new research: 19 notes, labelled "2023 documentation" because they come from both the April and June 2023 notes, each at the end of the step teaching the same thing, and an example on the exam page. Amit's rule for all three books: a passing mention of 2023 in the main text is fine; repeated discussion of the 2023 documentation goes in gray notes, so it does not break the learning flow. These notes help a candidate read an old question correctly, so they become one standard component, **Exam wording**, used wherever it applies. E610 is checked for places where its exam's wording differs from today's product.
 
 ### Rules for this section type
 

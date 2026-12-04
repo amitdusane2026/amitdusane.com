@@ -3235,4 +3235,9 @@ latency as two hops added up, as E604 does, and about thirty shared facts across
 fourteen lessons and three reference pages now match E604. The list is in
 `certifications-plan.md`. Page count unchanged.
 
+E610 also gained the gray 2023 notes the other two books carry: 19 notes
+reused from E604 and E608 where they suit an E610 step, labelled "2023
+documentation". Rule for all three books: a passing mention of 2023 is fine;
+repeated discussion of the 2023 documentation belongs in gray notes.
+
 Next: Amit reads AD0-E610, then AD0-E604.
