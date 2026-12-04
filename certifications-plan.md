@@ -130,6 +130,14 @@ All on 3 December 2026, on Amit's calls. These supersede anything above that dis
 - **A lesson's pointers to other lessons are rewritten, not deleted**, so the sentence still says what the other lesson would have told the reader. Eighteen of them in E608.
 - **"The last hour" on Exam day names the pages** ("Read Numbers to know once") instead of the app's tabs.
 
+**The AD0-E610 book is on `develop`** (4 December 2026): 23 lessons and the four reference pages, through the same tools. What was different:
+
+- **Practice-test material came out of the lessons, not only the bank.** The E610 Lessons app was revised after Amit's second Adobe practice test. Its twelve "Updated 13 Nov" boxes each retell a practice-test question and the answer Adobe marked, so `capture.js` drops them whole; `support.js` drops the same tag on the reference pages. By hand: four check questions that copy a practice-test question with its options were removed, two (retention, loyalty data) were rewritten as new questions on the same concept, and two facts that exist only as practice-exam answers, Algorithmic Pruning and Service Payment Details, were removed from the lessons and the glossary. Concepts stay; scenarios, wording and options do not.
+- **The check questions are not yet screened against the exclusion list**, in either book. The app marks only what Amit noted after each test, and the practice tests are screenshots in Word files. The Phase 3 screen therefore covers every lesson's Check yourself questions as well as the bank, before launch.
+- **Exam wording is one gray note, labelled "Exam wording"**, the component E608 calls by its date. E610's objectives say "filter" (4.2 and the exam page) and "DULE" (5.1).
+- **The objectives are Adobe's full wording**, read from each lesson's objective box; `exam-meta.json` held short labels. Every lesson shows its objective, as in E608. There is no separate objectives page in either book.
+- **Two exam facts are unverified**: the pass mark (36 of 50) and the audience line. The app records neither, and Adobe's exam guide is behind a sign-in. Check both before launch.
+
 **A Documentation section is planned and deferred.** Amit named it on 3 December 2026 and asked that nothing be done about it yet.
 
 ---

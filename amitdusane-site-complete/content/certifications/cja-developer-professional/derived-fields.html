@@ -1,0 +1,205 @@
+---
+title: "Derived fields: new fields built from rules"
+seotitle: "CJA Derived Fields and Their Functions: AD0-E610"
+slug: "derived-fields"
+description: "A derived field is a chain of rules, one function each, where the last rule is the answer. The functions the exam tests, with worked examples."
+published: 2026-12-04
+lastmod: 2026-12-04
+type: certlesson
+exam: "AD0-E610"
+lessonnum: "2.6"
+examsection: 2
+objective: 8
+weight: 11
+official:
+  - t: "Derived fields"
+    u: "https://experienceleague.adobe.com/en/docs/analytics-platform/using/cja-dataviews/derived-fields/derived-fields"
+  - t: "Derived fields guidelines"
+    u: "https://experienceleague.adobe.com/en/docs/analytics-platform/using/cja-usecases/data-views/derived-fields/guidelines"
+---
+<h2 id="the-problem"><span class="c-n">1</span>The problem</h2>
+  <div class="c-story">
+    <p style="margin-top:0">Priya asks for a <b>Marketing Channel</b> dimension. In Adobe Analytics that came from channel processing rules. Indigo Loom's data has no channel field at all. It has a page URL with a <code>cid</code> parameter, a referrer, and a campaign lookup dataset.</p>
+  </div>
+  <div class="c-say"><span class="c-who">Priya, Marketing</span>"If cid starts with 'ps_' it is Paid search. If the referrer is Instagram or Facebook it is Social. And I want the real campaign name, not 'SUMMER_Sale%20'."</div>
+  <div class="c-say"><span class="c-who">Meera, Mobile app</span>"Web has page names, the app has screen names. I want one 'Page or Screen' dimension."</div>
+  <p>No component setting can do this. Substring cuts one field, Lower case cleans one field. Priya needs <b>logic across several fields</b>, in a fixed order. That is a derived field.</p>
+
+  <h2 id="the-idea"><span class="c-n">2</span>The idea</h2>
+  <p>Remember this: <b>a derived field is a chain of rules. Each rule is one function. The last rule is the answer.</b></p>
+  <figure class="c-viz"><div class="c-hv"><div class="c-fl"><div class="c-rl c-"><b>Collected in Page URL</b>…/rugs.html?cid=SUMMER_Sale%20</div><div class="c-arrow">↓</div><div class="c-rl c-"><b>Rule 1 · URL PARSE</b>Get query string value, key cid → "SUMMER_Sale "</div><div class="c-arrow">↓</div><div class="c-rl c-"><b>Rule 2 · LOWERCASE</b>→ "summer_sale "</div><div class="c-arrow">↓</div><div class="c-rl c-"><b>Rule 3 · TRIM</b>Trim whitespace → "summer_sale"</div><div class="c-arrow">↓</div><div class="c-rl c-fin"><b>Rule 4 · LOOKUP · FINAL OUTPUT</b>Campaigns lookup dataset, key summer_sale → "Summer Sale 2026"</div></div></div><figcaption>Rules run top to bottom. Each rule can use the output of the rule before it. Clean the key first, then look it up.</figcaption></figure>
+  <div class="c-rule"><b class="c-lbl">Fact 1:</b> it is built at <b>report time</b>, on the fly. Nothing changes in AEP, and it works on past data too.</div>
+  <div class="c-rule"><b class="c-lbl">Fact 2:</b> you create it in a data view, but it is <b>managed at the connection level</b>. Edit it in one data view and the change applies in every data view of that connection.</div>
+  <div class="c-rule"><b class="c-lbl">Fact 3:</b> a derived field is a <b>field</b>, like a schema field. To report on it, you drag it into Metrics or Dimensions and give it component settings.</div>
+
+  <h2 id="step-by-step"><span class="c-n">3</span>Step by step</h2>
+
+  <div class="c-step">
+    <div class="c-sh"><b class="c-k">1</b><h3>Open the builder</h3></div>
+    <span class="c-where">Data view &gt; Components tab &gt; left rail &gt; Create derived field</span>
+    <p>The button sits in the left rail, under the Schema fields count. Saved derived fields live in the <b>Derived fields</b> folder of the same rail.</p>
+    <figure class="c-shotfig c-crop" data-full="/img/cert/cja-attribution-settings.webp" data-w="3354" data-h="1854" data-boxes="[[3.9,40.8,9.7,3.6],[3.9,64.4,13,3.7]]" data-title="Components tab: left rail"><button type="button" class="c-shotbtn" aria-label="Open full screen: Components tab: left rail"><span class="c-frame c-crop" style="aspect-ratio:0.9821;max-width:491px"><img loading="lazy" src="/img/cert/cja-attribution-settings.webp" width="3354" height="1854" alt="Components tab: left rail" style="width:526.316%;height:285.714%;left:-7.895%;top:-102.857%"><span class="c-bx c-glow" style="left:12.631578947368421%;top:13.714285714285706%;width:51.05263157894736%;height:10.285714285714285%"></span><span class="c-bx c-glow" style="left:12.631578947368421%;top:81.14285714285717%;width:68.42105263157895%;height:10.571428571428571%"></span></span></button><figcaption><b>Look at:</b> Create derived field sits right under the Schema fields count. Saved derived fields appear in the Derived fields folder, next to Lookup datasets, Event datasets and Adobe lookups.<span class="c-src">Part of the Components tab. Adobe Experience League documentation, MIT License, &copy; Adobe.</span></figcaption></figure>
+    <p>The first time you open it, a <b>Start with a field template</b> wizard appears. Pick a card, such as Marketing channels, and <b>Select</b>: the rule builder is pre-filled with the rules for that kind of field. Or <b>Skip</b>.</p>
+    <figure class="c-shotfig c-crop" data-full="/img/cert/cja-field-template-dialog.webp" data-w="2832" data-h="1768" data-boxes="[[28.3,37.5,19.7,26.3],[66.5,71,5.3,3.6],[60.6,71,4.8,3.6]]" data-title="Start with a field template"><button type="button" class="c-shotbtn" aria-label="Open full screen: Start with a field template"><span class="c-frame c-crop" style="aspect-ratio:1.3809;max-width:690px"><img loading="lazy" src="/img/cert/cja-field-template-dialog.webp" width="2832" height="1768" alt="Start with a field template" style="width:200.000%;height:172.414%;left:-50.000%;top:-34.483%"><span class="c-bx c-glow" style="left:6.600000000000001%;top:30.17241379310345%;width:39.4%;height:45.3448275862069%"></span><span class="c-bx c-glow" style="left:83%;top:87.93103448275862%;width:10.6%;height:6.206896551724138%"></span><span class="c-bx c-glow" style="left:71.2%;top:87.93103448275862%;width:9.6%;height:6.206896551724138%"></span></span></button><figcaption><b>Look at:</b> The first time you open the interface, the wizard asks "What best describes the type of field you are trying to create?" Cards such as Marketing channels and Data clean up. Then Select, or Skip.<span class="c-src">Part of the Create derived field screen. Adobe Experience League documentation, MIT License, &copy; Adobe.</span></figcaption></figure>
+  </div>
+
+  <div class="c-step">
+    <div class="c-sh"><b class="c-k">2</b><h3>Know the four areas</h3></div>
+    <span class="c-where">Create derived field screen</span>
+    <figure class="c-viz"><div class="c-hv"><div class="c-mock"><div class="c-pane c-p1"><span class="c-no">1</span><b>Selector</b><p style="margin:6px 0 4px">Drop-down:</p><div class="c-lst"><span>Functions</span><span>Function templates</span><span>Schema fields</span><span>Standard fields</span></div><p style="margin:6px 0 0;font-size:12.5px;color:var(--muted)">Drag from here into the rule builder.</p></div><div class="c-pane c-p2"><span class="c-no">2</span><b>Rule builder</b><div class="c-rl"><b>Rule 1 · URL PARSE</b>Field: Page URL · Get query string value · cid</div><div class="c-rl"><b>Rule 2 · LOWERCASE</b>Field: Rule 1</div><div class="c-rl c-fin"><b>Rule 3 · LOOKUP - FINAL OUTPUT</b>the last rule is the final output</div></div><div class="c-pane"><span class="c-no">3</span><b>Field settings</b><p style="margin:4px 0 0">Field name, Description, Field type</p></div><div class="c-pane"><span class="c-no">4</span><b>Final output</b><p style="margin:4px 0 0">Live preview of values, <b>last 30 days</b></p></div></div></div><figcaption>The four areas of the Create derived field screen. Numbers match Adobe's screenshot below.</figcaption></figure>
+    <figure class="c-shotfig c-full" data-full="/img/cert/cja-derived-field-dialog.webp" data-w="3193" data-h="1466" data-boxes="[[2,2.5,16,94],[19,2.5,62,94],[82,2.5,16,32],[82,37,16,59]]" data-title="Create derived field: the four areas"><button type="button" class="c-shotbtn" aria-label="Open full screen: Create derived field: the four areas"><span class="c-frame" style="aspect-ratio:2.1780"><img loading="lazy" src="/img/cert/cja-derived-field-dialog.webp" width="3193" height="1466" alt="Create derived field: the four areas"><span class="c-bx c-glow" style="left:2%;top:2.5%;width:16%;height:94%"></span><span class="c-bx c-glow" style="left:19%;top:2.5%;width:62%;height:94%"></span><span class="c-bx c-glow" style="left:82%;top:2.5%;width:16%;height:32%"></span><span class="c-bx c-glow" style="left:82%;top:37%;width:16%;height:59%"></span></span></button><figcaption><b>Look at:</b> 1 Selector on the left (Functions list here). 2 Rule builder in the middle with two URL PARSE rules, Query Parameter and Referring Domain. 3 Field settings top right. 4 Final output bottom right, a preview of the last 30 days.<span class="c-src">Adobe screenshot: Create derived field screen. Adobe Experience League documentation, MIT License, &copy; Adobe.</span></figcaption></figure>
+    <ol>
+      <li><b>Selector</b>: a drop-down switches between Functions, Function templates, Schema fields and Standard fields. You drag from here.</li>
+      <li><b>Rule builder</b>: the rules, in order. You can drop a function at the start, at the end, or between rules.</li>
+      <li><b>Field settings</b>: Field name, Description, and the Field type (read only).</li>
+      <li><b>Final output</b>: a live preview of values, from the <b>last 30 days</b>.</li>
+    </ol>
+  </div>
+
+  <div class="c-step">
+    <div class="c-sh"><b class="c-k">3</b><h3>Build the rules</h3></div>
+    <span class="c-where">Drag a function into the rule builder, then fill its Function area</span>
+    <figure class="c-shotfig c-full" data-full="/img/cert/cja-rule-interface.webp" data-w="2008" data-h="864" data-boxes="[[0.6,1.5,19,17.5],[3,54,58,41]]" data-title="One rule"><button type="button" class="c-shotbtn" aria-label="Open full screen: One rule"><span class="c-frame" style="aspect-ratio:2.3241"><img loading="lazy" src="/img/cert/cja-rule-interface.webp" width="2008" height="864" alt="One rule"><span class="c-bx c-glow" style="left:0.6%;top:1.5%;width:19%;height:17.5%"></span><span class="c-bx c-glow" style="left:3%;top:54%;width:57.99999999999999%;height:41%"></span></span></button><figcaption><b>Look at:</b> A Rule name (Query Parameter, default name Rule X). B Function name (URL PARSE). C optional rule description. D Function area: Field Page URL, Option Get query string value, Query parameter cid.<span class="c-src">Adobe screenshot: Create derived field screen. Adobe Experience League documentation, MIT License, &copy; Adobe.</span></figcaption></figure>
+    <ul>
+      <li><b>A Rule name</b>: Rule 1, Rule 2 by default. Rename it, for example "Query Parameter".</li>
+      <li><b>B Function name</b>: such as URL PARSE. The last rule shows "URL PARSE - FINAL OUTPUT".</li>
+      <li><b>C Description</b>: optional, through the More menu.</li>
+      <li><b>D Function area</b>: the inputs. The Field or Value drop-down offers <b>Rules</b> (output of earlier rules), <b>Standard fields</b> and <b>Fields</b>. You can also drag a field onto it.</li>
+    </ul>
+    <p>A neat detail: if you drag a field that comes from a <b>lookup dataset</b>, CJA automatically inserts a <b>Lookup</b> function before your function.</p>
+    <p>Save with <b>Save</b>. The field appears in the Derived fields folder. Drag it into Dimensions (Marketing Channel) and set persistence there if you need it.</p>
+  </div>
+
+  <div class="c-step">
+    <div class="c-sh"><b class="c-k">4</b><h3>Pick the right function</h3></div>
+    <span class="c-where">This is what objective 8 tests</span>
+    
+    <p>There are 18 functions. Group them by the verb in the scenario.</p>
+    <figure class="c-viz"><div class="c-hv"><div class="c-fam"><div class="c-card" style="--tc:var(--c4)"><h5>Clean text</h5><div class="c-fn"><b>Lowercase</b>"Rug", "RUG" → "rug"</div><div class="c-fn"><b>Trim</b>spaces, special characters, or keep N characters from left or right</div><div class="c-fn"><b>Find and Replace</b>every "%20" → " "</div><div class="c-fn"><b>Regex Replace</b>replace by a pattern</div></div><div class="c-card" style="--tc:var(--c1)"><h5>Pull out a part</h5><div class="c-fn"><b>URL Parse</b>protocol, host, path, query value, hash</div><div class="c-fn"><b>Split</b>by delimiter, from left or right, or convert to array (max 10 values)</div><div class="c-fn"><b>Regex Replace</b>capture a group and output it</div></div><div class="c-card" style="--tc:var(--c2)"><h5>Join values</h5><div class="c-fn"><b>Concatenate</b>"PNQ" + "-" + "JFK" → "PNQ-JFK"</div><div class="c-fn"><b>Merge Fields</b>use field 1; if not set, field 2, and so on (same type)</div></div><div class="c-card" style="--tc:var(--c3)"><h5>Label and group</h5><div class="c-fn"><b>Case When</b>if / else if conditions on one or more fields → a value (marketing channels)</div><div class="c-fn"><b>Classify</b>value equals X → replace with Y, typed in</div><div class="c-fn"><b>Lookup</b>return a column of a lookup dataset by a matching key</div></div><div class="c-card" style="--tc:var(--s4)"><h5>Numbers and dates</h5><div class="c-fn"><b>Math</b>+ − × ÷ and power on numeric fields and constants</div><div class="c-fn"><b>Date Math</b>difference between two dates, in seconds up to years</div><div class="c-fn"><b>Typecast</b>change the type, for example number to string</div><div class="c-fn"><b>Summarize</b>MAX, MIN, SUM, COUNT, DISTINCT, MOST COMMON… at event, session or person level</div></div><div class="c-card" style="--tc:var(--s3)"><h5>Order and counting</h5><div class="c-fn"><b>Next or Previous</b>the next or previous value in the session or person</div><div class="c-fn"><b>Depth</b>the position of a value, like Event Depth</div><div class="c-fn"><b>Deduplicate</b>count a value once per session or person, optional deduplication ID</div></div></div></div><figcaption>The 18 functions in six families. In the exam, find the verb in the scenario (clean, extract, join, label, calculate, sequence), then pick the function.</figcaption></figure>
+    <table class="c-t">
+      <tr><th>The scenario says</th><th>Function</th></tr>
+      <tr><td>Rules with conditions on one or more fields, checked in order (marketing channel, bot flag)</td><td><b>Case When</b></td></tr>
+      <tr><td>A fixed list: when the value is X, show Y (typed in)</td><td><b>Classify</b></td></tr>
+      <tr><td>Bring a column from a lookup dataset using a key</td><td><b>Lookup</b></td></tr>
+      <tr><td>Take the host, path or a query parameter from a URL</td><td><b>URL Parse</b></td></tr>
+      <tr><td>A delimited list: turn it into separate values, or get a value by its position</td><td><b>Split</b></td></tr>
+<tr><td>Only the first (or last) value of a delimited list</td><td>Template <b>Get First Value in Delimited List</b> (or Get Last Value)</td></tr>
+      <tr><td>Join two or three fields into one value with a delimiter</td><td><b>Concatenate</b></td></tr>
+      <tr><td>Use the first field that has a value (page name or screen name)</td><td><b>Merge Fields</b></td></tr>
+      <tr><td>Same text in different cases</td><td><b>Lowercase</b></td></tr>
+      <tr><td>Spaces or special characters at the start or end, or keep N characters</td><td><b>Trim</b></td></tr>
+      <tr><td>Replace every occurrence of a string with another</td><td><b>Find and Replace</b></td></tr>
+      <tr><td>Replace or extract by a pattern</td><td><b>Regex Replace</b></td></tr>
+      <tr><td>Arithmetic on numbers (revenue × 1.05)</td><td><b>Math</b></td></tr>
+      <tr><td>Time between two dates (days from signup to first order)</td><td><b>Date Math</b></td></tr>
+      <tr><td>Change a field's type, such as number to string</td><td><b>Typecast</b></td></tr>
+      <tr><td>Aggregate per event, session or person (total cart value per person, then size class)</td><td><b>Summarize</b></td></tr>
+      <tr><td>The previous or next value of a field (previous page)</td><td><b>Next or Previous</b></td></tr>
+      <tr><td>The position of a value in the sequence, like Event Depth</td><td><b>Depth</b></td></tr>
+      <tr><td>Count a value only once per session or person</td><td><b>Deduplicate</b></td></tr>
+    </table>
+    <details class="c-predict">
+      <summary>Meera's "Page or Screen" dimension: web events have page name, app events have screen name. Which function?</summary>
+      <div class="c-ans"><b>Merge Fields.</b> It takes the first field if it is set, otherwise the next one. Both fields must be of the same type. Concatenate would join both values into one string, which is not what she wants.</div>
+      <span class="c-reveal">Think first, then click.</span>
+    </details>
+    <details class="c-predict">
+      <summary>Priya's channel rules: cid starts with "ps_" means Paid search, else referrer contains "instagram" means Social, otherwise no value. Which function, and does the order of conditions matter?</summary>
+      <div class="c-ans"><b>Case When</b>, and <b>yes</b>: conditions are evaluated in sequence. Adobe's guidelines: put the strongest signals first, and end with an explicit "Otherwise set value to" No value, not a catch-all string like "Direct".</div>
+      <span class="c-reveal">Think first, then click.</span>
+    </details>
+  </div>
+
+  <div class="c-step">
+    <div class="c-sh"><b class="c-k">5</b><h3>Start from a function template</h3></div>
+    <span class="c-where">Selector &gt; Function templates</span>
+    <p>Templates are ready-made rule sets. Know their names, because a scenario may describe one:</p>
+    <p><b>Marketing channels</b>, Bounces, Multi-Dimension Combine, Friendly Dataset Name, Page Name from URL, Holiday Season, Monthly Goals, Get All Values in Delimited List, Get First Value in Delimited List, Get Last Value in Delimited List, Domain Name, <b>Get Query String Parameter</b>, Transition Field, Simple Bot Detection, Exit Link, Download Link, State Latitude, State Longitude, UTM Parameters Parse.</p>
+    <p>Two that carry exam facts: <b>Get Query String Parameter</b> is case sensitive about the parameter, so Adobe suggests adding a Lowercase function. <b>Transition Field</b> moves reporting from an old field to a new one, for example after an implementation change.</p>
+    <div class="c-rule"><b class="c-lbl">Exam rule:</b> when a function template does exactly what the scenario asks, it is the "best" answer, even if a plain function such as Split or Regex Replace could also do it. Customer ID as the first value of "ID, SKU, price, date": <b>Get First Value in Delimited List</b>. These templates need the Select package or higher; in a Foundation scenario, Split is the answer.</div>
+  </div>
+
+  <div class="c-step">
+    <div class="c-sh"><b class="c-k">6</b><h3>Respect the limits</h3></div>
+    <span class="c-where">Limits per derived field</span>
+    <ul>
+      <li>At most <b>10 different schema fields</b> per derived field (standard fields do not count). Of these, at most <b>3</b> from lookup or profile schemas.</li>
+      <li>The number of derived fields per connection depends on your <b>package</b>. Functions and templates need the <b>Select</b> package or higher.</li>
+      <li><b>Case When</b> and <b>Classify</b>: 5 functions and <b>200 operators</b> per derived field. In Case When, one criterion with one value is one operator; each extra value adds one. In Classify, each "when value equals, replace with" line is one operator.</li>
+      <li><b>Regex Replace</b> and <b>Trim</b>: only 1 per derived field. <b>Concatenate</b>: 2, with up to 3 values each. <b>Split</b>: returns at most 10 values. <b>Math</b>: 5 functions, 25 operations.</li>
+      <li><b>Standard components</b> in a derived field only work on <b>event dataset</b> data.</li>
+      <li><b>Case When</b> containers: values you select inside one If or Else If must come from the same container. All values you set across a rule must come from the same container and be of the same type. Across different If and Else If blocks, they may differ.</li>
+    </ul>
+    <p>When <b>not</b> to use a derived field, from Adobe's guidelines: plain lower case or trim, simple value exclusion, and number ranges are better as component settings (Behavior, Substring, Include exclude, Value bucketing). Carrying a value forward is persistence, not Next or Previous. A very long list of "if value then label" belongs in a lookup dataset with the Lookup function.</p>
+  </div>
+
+  <div class="c-step">
+    <div class="c-sh"><b class="c-k">7</b><h3>Edit and delete</h3></div>
+    <span class="c-where">Components tab &gt; Schema fields &gt; Derived fields folder &gt; hover &gt; Edit icon</span>
+    <ul>
+      <li>Or select a component built on it, and use the Edit icon next to the derived field under Schema field name in the component panel.</li>
+      <li><b>Save</b>, <b>Cancel</b>, or <b>Save As</b>, which makes a copy named with "(copy)".</li>
+      <li><b>Delete</b> is inside the Edit derived field screen. A Delete component dialog asks you to confirm. Think of projects that use it, in this and other data views.</li>
+    </ul>
+  </div>
+
+  <h3>The result</h3>
+  <table class="c-t">
+    <tr><th>Derived field</th><th>Rules</th></tr>
+    <tr><td>Marketing Channel</td><td>Template Marketing channels, adjusted: URL Parse for cid, URL Parse for referring domain, Case When with Indigo Loom's rules</td></tr>
+    <tr><td>Campaign Name</td><td>URL Parse (cid) → Lowercase → Trim → Lookup in the campaigns lookup dataset</td></tr>
+    <tr><td>Page or Screen</td><td>Merge Fields: page name, then screen name</td></tr>
+  </table>
+
+  <h2 id="unlearn-from-aa"><span class="c-n">4</span>Unlearn from AA</h2>
+  <div class="c-unlearn">
+    <div class="c-h c-aa">AA habit</div><div class="c-h c-cja">CJA reality</div>
+    <div class="c-aa">Processing rules, VISTA and channel processing rules change the data as it is collected, going forward only.</div>
+    <div class="c-cja">Derived fields work at report time on all data. Fix a rule and history is fixed too.</div>
+    <div class="c-aa">Classifications add metadata to a variable through the importer or the rule builder.</div>
+    <div class="c-cja">Lookup datasets plus the Lookup function, or the Classify function for short typed-in lists.</div>
+    <div class="c-aa">A processing rule copies screen name into the page name variable for app hits.</div>
+    <div class="c-cja">Merge Fields combines the two fields into one dimension at report time.</div>
+    <div class="c-aa">Admin settings belong to one report suite.</div>
+    <div class="c-cja">A derived field is managed at the connection level and shared by all data views of that connection.</div>
+  </div>
+  <div class="c-trap"><b class="c-lbl">Exam warning:</b> if the answer says "create a processing rule" or "re-ingest the data with the new field", look for the derived field option instead. Data Prep is right only when the stored data itself must change.</div>
+
+  <h2 id="exact-details"><span class="c-n">5</span>Exact details</h2>
+  <table class="c-t">
+    <tr><th>Item</th><th>Detail</th></tr>
+    <tr><td>Where</td><td>Data view &gt; Components tab &gt; Create derived field. Stored in the Derived fields folder of Schema fields.</td></tr>
+    <tr><td>Scope</td><td>Managed at connection level: changes apply to all data views of the connection.</td></tr>
+    <tr><td>Interface</td><td>1 Selector (Functions, Function templates, Schema fields, Standard fields), 2 Rule builder, 3 Field settings, 4 Final output (last 30 days).</td></tr>
+    <tr><td>Rules</td><td>One function per rule. Default name Rule X. Last rule = FINAL OUTPUT. Inputs: Rules, Standard fields, Fields. Dragging a lookup field inserts a Lookup function.</td></tr>
+    <tr><td>Functions (18)</td><td>Case When, Classify, Concatenate, Date Math, Deduplicate, Depth, Find and Replace, Lookup, Lowercase, Math, Merge Fields, Next or Previous, Regex Replace, Split, Summarize, Trim, Typecast, URL Parse.</td></tr>
+    <tr><td>Field limits</td><td>Max 10 schema fields, max 3 of them lookup or profile. Derived field count per connection by package. Select package or higher.</td></tr>
+    <tr><td>Function limits</td><td>Case When and Classify 5 each, 200 operators. Regex Replace 1. Trim 1. Concatenate 2 (3 values each). Split max 10 values. Math 5 functions, 25 operations. Next or Previous 3. Date Math 2.</td></tr>
+    <tr><td>Standard fields</td><td>Only work against event dataset data.</td></tr>
+  </table>
+  
+
+  <h2 id="check-yourself"><span class="c-n">6</span>Check yourself</h2>
+  <p>Answer in your head first. Then open the answer.</p>
+  <details class="c-qa"><summary>1. Product names come in as "Tennis racket", "Tennis Racket" and "tennis racket", and the clean name must then be used to look up a category. Which functions, in which order?</summary>
+    <div class="c-ans"><b class="c-r">Lowercase, then Lookup.</b> Normalize the key first, then look it up. A lookup on a non-normalized key returns no match.</div></details>
+  <details class="c-qa"><summary>2. You need the value of the utm_source parameter from the page URL. Which function?</summary>
+    <div class="c-ans"><b class="c-r">URL Parse</b>, Get query string value, parameter utm_source. (The Get Query String Parameter and UTM Parameters Parse templates do the same job.)</div></details>
+  <details class="c-qa"><summary>3. A voice app sends "lights|music|weather" in one field. Each answer should be its own item. Which function?</summary>
+    <div class="c-ans"><b class="c-r">Split</b>, with delimiter | (Convert to array). It returns at most 10 values.</div></details>
+  <details class="c-qa"><summary>4. You want "Origin - Destination", for example "PNQ - JFK", from two fields. Which function?</summary>
+    <div class="c-ans"><b class="c-r">Concatenate</b> with the delimiter " - ".</div></details>
+  <details class="c-qa"><summary>5. You need the number of days between the first visit and the purchase. Which function?</summary>
+    <div class="c-ans"><b class="c-r">Date Math.</b> It returns the difference between two date or date-time values, in a granularity you choose.</div></details>
+  <details class="c-qa"><summary>6. Annual revenue in a profile dataset must be increased by 5% for a forecast. Which function?</summary>
+    <div class="c-ans"><b class="c-r">Math</b>, multiply by 1.05.</div></details>
+  <details class="c-qa"><summary>7. You want to report the page a person saw just before the checkout page. Which function?</summary>
+    <div class="c-ans"><b class="c-r">Next or Previous</b>, method Previous value, scope Session, index 1. Choose whether to include repeats.</div></details>
+  <details class="c-qa"><summary>8. You edit a derived field in the Marketing data view. Will the Finance data view, on the same connection, see the change?</summary>
+    <div class="c-ans"><b class="c-r">Yes.</b> Derived fields are managed at the connection level, so the change applies in every data view of that connection.</div></details>
+
+    <details class="c-qa"><summary>9. "Order Info" holds Customer ID, SKU, price and date, separated by commas. You need a dimension with only the Customer ID. What is the best choice?</summary>
+    <div class="c-ans"><b class="c-r">The template Get First Value in Delimited List.</b> Split would work too, but the template does exactly this job, so it is the best answer.</div></details>
+
+  <h2 id="takeaway"><span class="c-n">7</span>Takeaway</h2>
+  <div class="c-take">A derived field is a <b>chain of rules</b>, one function per rule, and the <b>last rule is the final output</b>. Create it in the Components tab with <b>Create derived field</b>. It works at report time on all data and is <b>managed at the connection level</b>. Four areas: Selector, Rule builder, Field settings, Final output (last 30 days). Pick the function by the verb: <b>clean</b> (Lowercase, Trim, Find and Replace, Regex Replace), <b>extract</b> (URL Parse, Split), <b>join</b> (Concatenate, Merge Fields), <b>label</b> (Case When, Classify, Lookup), <b>calculate</b> (Math, Date Math, Typecast, Summarize), <b>sequence</b> (Next or Previous, Depth, Deduplicate). Max 10 schema fields, 3 from lookup or profile.</div>

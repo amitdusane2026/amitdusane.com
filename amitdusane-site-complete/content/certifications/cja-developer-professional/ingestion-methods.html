@@ -1,0 +1,162 @@
+---
+title: "Ingestion methods: how data reaches AEP"
+seotitle: "How Data Reaches Experience Platform: AD0-E610"
+slug: "ingestion-methods"
+description: "Web SDK, Mobile SDK, the Edge Network Server API, source connectors, batch and streaming. Every road ends in a dataset; here is how to pick the road."
+published: 2026-12-04
+lastmod: 2026-12-04
+type: certlesson
+exam: "AD0-E610"
+lessonnum: "1.2"
+examsection: 1
+objective: 2
+weight: 2
+official:
+  - t: "Data ingestion overview"
+    u: "https://experienceleague.adobe.com/en/docs/analytics-platform/using/cja-data-ingestion/data-ingestion"
+  - t: "Ingest Adobe Analytics data"
+    u: "https://experienceleague.adobe.com/en/docs/analytics-platform/using/cja-data-ingestion/ingest-use-guides/analytics"
+---
+<h2 id="the-problem"><span class="c-n">1</span>The problem</h2>
+  <div class="c-story">
+    <p style="margin-top:0">Indigo Loom's data comes from everywhere: the website, the mobile app, store tills that export a file each night, a call center system that can only send HTTP messages, a CRM with an Adobe source connector, and two years of history in an old Adobe Analytics report suite. Next year they plan self-service kiosks in the stores.</p>
+  </div>
+  <div class="c-say"><span class="c-who">Meera, Mobile app</span>"Do we tag the app the same way as the website?"</div>
+  <div class="c-say"><span class="c-who">Ravi, BI</span>"And the kiosks have no browser. How do they send data?"</div>
+  <p>Each source has its own road into Experience Platform. The exam gives you a source and asks for the road.</p>
+
+  <h2 id="the-idea"><span class="c-n">2</span>The idea</h2>
+  <p>Remember this: <b>every road ends in an AEP dataset, and CJA only reads datasets.</b> Pick the road by the kind of source.</p>
+  <figure class="c-viz"><div class="c-hv"><div class="c-cards"><div class="c-card c-bar2" style="--tc:var(--c1)"><div class="c-k">Website</div><h5 style="margin:3px 0 2px">Web SDK</h5><p style="font-size:13px;margin:0">Tags with the Web SDK extension, a datastream on the Edge Network</p></div><div class="c-card c-bar2" style="--tc:var(--c1)"><div class="c-k">Mobile app</div><h5 style="margin:3px 0 2px">Mobile SDK</h5><p style="font-size:13px;margin:0">Same Edge Network path, from iOS or Android</p></div><div class="c-card c-bar2" style="--tc:var(--c1)"><div class="c-k">Kiosk, game console, set-top box, IoT, desktop app</div><h5 style="margin:3px 0 2px">Edge Network Server API</h5><p style="font-size:13px;margin:0">Your code sends events straight to a datastream</p></div><div class="c-card c-bar2" style="--tc:var(--c3)"><div class="c-k">Existing Adobe Analytics report suite</div><h5 style="margin:3px 0 2px">Analytics source connector</h5><p style="font-size:13px;margin:0">Sources &gt; Adobe applications. Default schema and dataset created for you. Up to 13 months history (3 in non-production sandboxes)</p></div><div class="c-card c-bar2" style="--tc:var(--c2)"><div class="c-k">CRM, cloud storage, database with an Adobe connector</div><h5 style="margin:3px 0 2px">Source connector</h5><p style="font-size:13px;margin:0">Sources catalog, scheduled dataflows</p></div><div class="c-card c-bar2" style="--tc:var(--c4)"><div class="c-k">Files with no connector: CSV, JSON, Parquet</div><h5 style="margin:3px 0 2px">Batch ingestion</h5><p style="font-size:13px;margin:0">Workflows &gt; Map CSV to XDM schema, or the batch API</p></div><div class="c-card c-bar2" style="--tc:var(--c4)"><div class="c-k">A system that can push over HTTP, no connector</div><h5 style="margin:3px 0 2px">Streaming ingestion</h5><p style="font-size:13px;margin:0">HTTP API source connector gives a streaming endpoint</p></div><div class="c-card c-bar2" style="--tc:var(--muted)"><div class="c-k">One CSV, no XDM schema wanted</div><h5 style="margin:3px 0 2px">Ad hoc dataset</h5><p style="font-size:13px;margin:0">Create dataset from CSV file. Use for lookup or profile data, not for events</p></div></div><div class="c-card c-hl" style="margin-top:10px;text-align:center"><b>Every road ends in an Experience Platform dataset.</b> A CJA connection only reads datasets.</div></div><figcaption>Match the source to the method. The exam describes the source ("a game console", "an existing report suite", "nightly CSV from the CRM") and asks for the method.</figcaption></figure>
+  <div class="c-rule"><b class="c-lbl">Fact 1:</b> the three <b>Edge Network</b> roads (Web SDK, Mobile SDK, Server API) all need a <b>datastream</b> that routes data to the AEP dataset.</div>
+  <div class="c-rule"><b class="c-lbl">Fact 2:</b> use a <b>source connector</b> whenever Adobe has one for the system. Batch and streaming APIs are for sources without a connector.</div>
+  <div class="c-rule"><b class="c-lbl">Fact 3:</b> every road (except ad hoc) starts with a <b>schema and a dataset</b> in AEP.</div>
+
+  <h2 id="step-by-step"><span class="c-n">3</span>Step by step</h2>
+
+  <div class="c-step">
+    <div class="c-sh"><b class="c-k">1</b><h3>Website and app: Web SDK and Mobile SDK</h3></div>
+    <span class="c-where">AEP: schema and dataset &gt; datastream &gt; Tags &gt; deploy &gt; CJA connection</span>
+    <ol>
+      <li>Create an <b>Experience Event schema</b> (behavior) and a dataset. Mark identities, for example ECID as primary and email as another identity.</li>
+      <li>Create a <b>datastream</b>: it tells the Edge Network to send the data to that dataset.</li>
+      <li>In <b>Tags</b>, configure rules and data elements and send the data to the datastream, with the Web SDK (website) or Mobile SDK (app).</li>
+      <li>Deploy and validate in a development environment, then publish to production.</li>
+      <li>Then the CJA part: connection, data view, project.</li>
+    </ol>
+    <p>Meera's answer: <b>yes</b>, same pattern, with the Mobile SDK instead of the Web SDK.</p>
+  </div>
+
+  <div class="c-step">
+    <div class="c-sh"><b class="c-k">2</b><h3>Devices without a browser: Edge Network Server API</h3></div>
+    <span class="c-where">Your application calls the Server API, which sends to a datastream</span>
+    
+    <p>For desktop applications, game consoles, set-top boxes and IoT devices. The schema, dataset and datastream are the same as for the SDKs; only the sending part is your own code. Ravi's kiosks: <b>Server API</b>.</p>
+    <p>Web SDK runs inside a browser, so a device without a browser cannot use it. A kiosk can also send through the <b>Streaming Ingestion API</b> (an HTTP API source). Both are real-time roads, and a website can use the streaming API too.</p>
+  </div>
+
+  <div class="c-step">
+    <div class="c-sh"><b class="c-k">3</b><h3>Existing Adobe Analytics: the Analytics source connector</h3></div>
+    <span class="c-where">AEP &gt; Sources &gt; Adobe applications &gt; Adobe Analytics &gt; Add data</span>
+    
+    <figure class="c-shotfig c-full" data-full="/img/cert/cja-sources-overview.webp" data-w="3360" data-h="1826" data-boxes="[[0.5,18.4,12.4,4.5],[14.1,50.5,14,4.8],[38.7,62.2,5.1,4.3]]" data-title="Experience Platform: Sources"><button type="button" class="c-shotbtn" aria-label="Open full screen: Experience Platform: Sources"><span class="c-frame" style="aspect-ratio:1.8401"><img loading="lazy" src="/img/cert/cja-sources-overview.webp" width="3360" height="1826" alt="Experience Platform: Sources"><span class="c-bx c-glow" style="left:0.5%;top:18.4%;width:12.4%;height:4.5%"></span><span class="c-bx c-glow" style="left:14.099999999999998%;top:50.5%;width:14.000000000000002%;height:4.8%"></span><span class="c-bx c-glow" style="left:38.7%;top:62.2%;width:5.1%;height:4.3%"></span></span></button><figcaption><b>Look at:</b> Left rail: Sources. Categories: Adobe applications. Tile: Adobe Analytics with Add data. Next you pick the report suite and the Default schema.<span class="c-src">Adobe screenshot: Experience Platform Sources screen. Adobe Experience League documentation, MIT License, &copy; Adobe.</span></figcaption></figure>
+    <figure class="c-shotfig c-crop" data-full="/img/cert/aep-add-data.webp" data-w="1885" data-h="1080" data-boxes="[[14.5,9.5,28.5,4.6],[13.3,15.6,8.2,4.4],[13,37.6,46,5]]" data-title="Analytics source: select one report suite"><button type="button" class="c-shotbtn" aria-label="Open full screen: Analytics source: select one report suite"><span class="c-frame c-crop" style="aspect-ratio:2.2690;max-width:1134px"><img loading="lazy" src="/img/cert/aep-add-data.webp" width="1885" height="1080" alt="Analytics source: select one report suite" style="width:192.308%;height:250.000%;left:-23.077%;top:-12.500%"><span class="c-bx c-glow" style="left:4.807692307692308%;top:11.25%;width:54.807692307692314%;height:11.5%"></span><span class="c-bx c-glow" style="left:2.5000000000000013%;top:26.5%;width:15.769230769230768%;height:11.000000000000002%"></span><span class="c-bx c-glow" style="left:1.9230769230769231%;top:81.5%;width:88.46153846153845%;height:12.5%"></span></span></button><figcaption><b>Look at:</b> The steps across the top: Select data, Mapping, Dataflow detail, Review. Choose Report suite (or Classifications), then select one report suite with its radio button. One dataflow brings one report suite; repeat the flow for the next one.<span class="c-src">Part of the Analytics source, Select data. Adobe Experience League documentation, MIT License, &copy; Adobe.</span></figcaption></figure>
+    <ol>
+      <li><b>Select data</b>: choose Report suite (Classifications is the other option), then select <b>one</b> report suite. A report suite can have only one active dataflow and can be added to only one sandbox.</li>
+      <li><b>Mapping</b>: Default schema, or an existing schema with the <b>Adobe Analytics ExperienceEvent Template</b> field group (only those schemas are listed). Standard fields map automatically; custom mappings use Data Prep.</li>
+      <li><b>Filtering</b> for Real-Time Customer Profile: row and column rules. They apply only to data sent to Profile; the data lake gets everything.</li>
+      <li><b>Dataflow detail</b>: name and description.</li>
+      <li><b>Review</b>, Finish.</li>
+    </ol>
+    <p><b>Several brands in several report suites:</b> run the flow once per report suite, then add every dataset to the CJA connection. In a production sandbox each flow creates two dataflows: a 13 month backfill into the data lake that ends when done, and a live dataflow that keeps running.</p>
+    <p>The dataflow ingests up to <b>13 months</b> of history in production sandboxes, <b>3 months</b> in non-production sandboxes. Then add the dataset to a connection.</p>
+  </div>
+
+  <div class="c-step">
+    <div class="c-sh"><b class="c-k">4</b><h3>Other systems: source connector, batch or streaming</h3></div>
+    <span class="c-where">AEP &gt; Sources (catalog) · Workflows · HTTP API</span>
+    <ul>
+      <li><b>Source connector</b>: for systems Adobe supports, such as CRM, cloud storage and databases. Configure it in the Sources catalog. Indigo Loom's CRM.</li>
+      <li><b>Batch</b>: flat files in CSV, JSON or Parquet from a system with no connector. In the UI: <b>Workflows &gt; Map CSV to XDM schema</b> (AI suggests the field mapping). Indigo Loom's nightly store till file.</li>
+      <li><b>Streaming</b>: a system that can send over HTTP but has no connector. Create an <b>HTTP API</b> source connection, which gives a streaming endpoint; choose XDM compatible if the data already matches an XDM schema. Indigo Loom's call center.</li>
+      <li><b>Ad hoc</b>: <b>Create dataset from CSV file</b> builds an ad hoc schema from the columns automatically. For lookup or profile data only.</li>
+    </ul>
+  </div>
+
+  <div class="c-step">
+    <div class="c-sh"><b class="c-k">5</b><h3>Flag bots in the datastream</h3></div>
+    <span class="c-where">Data Collection &gt; Datastreams &gt; a datastream &gt; Bot Detection</span>
+    <figure class="c-shotfig c-crop" data-full="/img/cert/aep-bot-detection-list.webp" data-w="1491" data-h="551" data-boxes="[[1.3,24.2,60.5,9.8],[0.8,49.5,39,7.2]]" data-title="Datastream bot detection"><button type="button" class="c-shotbtn" aria-label="Open full screen: Datastream bot detection"><span class="c-frame c-crop" style="aspect-ratio:2.7060;max-width:1353px"><img loading="lazy" src="/img/cert/aep-bot-detection-list.webp" width="1491" height="551" alt="Datastream bot detection" style="width:161.290%;height:161.290%;left:0.000%;top:0.000%"><span class="c-bx c-glow" style="left:2.0967741935483875%;top:39.03225806451613%;width:97.58064516129032%;height:15.806451612903228%"></span><span class="c-bx c-glow" style="left:1.2903225806451613%;top:79.83870967741935%;width:62.903225806451616%;height:11.612903225806452%"></span></span></button><figcaption><b>Look at:</b> Datastreams > a datastream > Bot Detection. The note says matching events are enhanced with bot information, not removed. The toggle uses the IAB/ABC International Spiders and Bots List. Add New Rule adds IP and header rules.<span class="c-src">Part of the Datastream bot detection. Adobe Experience League documentation, MIT License, &copy; Adobe.</span></figcaption></figure>
+    <ul>
+      <li>Switch on the <b>IAB/ABC International Spiders and Bots List</b>, and add your own rules by IP address or IP range, optionally combined with request header conditions such as user-agent.</li>
+      <li>The schema needs the <b>Bot Detection Information</b> field group.</li>
+      <li>Bot detection <b>never drops events</b>. A matching event gets <code>botDetection.score</code> = 1 and still reaches the dataset.</li>
+      <li>Only unauthenticated requests to <code>edge.adobedc.net</code> are checked; new rules take up to 15 minutes to apply.</li>
+      <li>To keep bots out of CJA reports, exclude score 1 events with a <b>data view segment</b>. The derived field template Simple Bot Detection (Select package or higher) can also flag likely bots; you still exclude them with a segment.</li>
+    </ul>
+  </div>
+
+  <h3>The result</h3>
+  <table class="c-t">
+    <tr><th>Indigo Loom source</th><th>Method</th></tr>
+    <tr><td>Website</td><td>Web SDK through Tags and a datastream</td></tr>
+    <tr><td>Mobile app</td><td>Mobile SDK through a datastream</td></tr>
+    <tr><td>Store kiosks</td><td>Edge Network Server API</td></tr>
+    <tr><td>Old report suite history</td><td>Analytics source connector</td></tr>
+    <tr><td>CRM</td><td>Source connector</td></tr>
+    <tr><td>Nightly till file</td><td>Batch ingestion</td></tr>
+    <tr><td>Call center system</td><td>Streaming ingestion, HTTP API</td></tr>
+  </table>
+
+  <h2 id="unlearn-from-aa"><span class="c-n">4</span>Unlearn from AA</h2>
+  <div class="c-unlearn">
+    <div class="c-h c-aa">AA habit</div><div class="c-h c-cja">CJA reality</div>
+    <div class="c-aa">AppMeasurement sends hits straight to a report suite.</div>
+    <div class="c-cja">The Web SDK sends to the Edge Network; a datastream routes the data to an AEP dataset.</div>
+    <div class="c-aa">Offline data comes in through Data Sources uploads.</div>
+    <div class="c-cja">Batch ingestion, streaming ingestion or a source connector into an AEP dataset.</div>
+    <div class="c-aa">The report suite is the end of the road.</div>
+    <div class="c-cja">The AEP dataset is the end of the road. The Analytics source connector can copy a report suite into one.</div>
+  </div>
+  <div class="c-trap"><b class="c-lbl">Exam warning:</b> if a source has an Adobe source connector, a custom batch or streaming upload is usually the wrong answer. And CJA itself never ingests directly from a website.</div>
+
+  <h2 id="exact-details"><span class="c-n">5</span>Exact details</h2>
+  <table class="c-t">
+    <tr><th>Method</th><th>Use for</th><th>Key parts</th></tr>
+    <tr><td>Web SDK</td><td>Websites</td><td>Schema, dataset, datastream, Tags, Edge Network</td></tr>
+    <tr><td>Mobile SDK</td><td>Mobile apps</td><td>Same, from the app</td></tr>
+    <tr><td>Edge Network Server API</td><td>Desktop apps, consoles, set-top boxes, IoT</td><td>Schema, dataset, datastream, your server calls</td></tr>
+    <tr><td>Analytics source connector</td><td>Existing report suites</td><td>Sources &gt; Adobe applications. Default schema. 13 months history (3 non-production)</td></tr>
+    <tr><td>Source connectors</td><td>Supported third-party and Adobe systems</td><td>Sources catalog</td></tr>
+    <tr><td>Batch</td><td>Files (CSV, JSON, Parquet) without a connector</td><td>Workflows &gt; Map CSV to XDM schema, or batch API</td></tr>
+    <tr><td>Streaming</td><td>HTTP-capable systems without a connector</td><td>HTTP API source connection, streaming endpoint</td></tr>
+    <tr><td>Ad hoc</td><td>One CSV, no XDM schema</td><td>Create dataset from CSV file. Lookup or profile only</td></tr>
+  <tr><td>Analytics source, several report suites</td><td>One report suite per dataflow: select data, mapping (AA ExperienceEvent Template schema), filtering for Profile, dataflow detail, review. Repeat per suite.</td></tr>
+    <tr><td>Bot detection</td><td>Datastream setting, IAB/ABC list plus IP and header rules, Bot Detection Information field group. Marks events, never drops them.</td></tr>
+    </table>
+  
+
+  <h2 id="check-yourself"><span class="c-n">6</span>Check yourself</h2>
+  <p>Answer in your head first. Then open the answer.</p>
+  <details class="c-qa"><summary>1. A company wants its existing Adobe Analytics report suite data, including history, in CJA. Which method, and how much history?</summary>
+    <div class="c-ans"><b class="c-r">The Analytics source connector.</b> Up to 13 months of history in production sandboxes, 3 months in non-production sandboxes.</div></details>
+  <details class="c-qa"><summary>2. A video app on smart TVs must send viewing events. No browser, no mobile OS. Method?</summary>
+    <div class="c-ans"><b class="c-r">Edge Network Server API</b>, sending to a datastream.</div></details>
+  <details class="c-qa"><summary>3. A loyalty system exports a CSV file every night. There is no Adobe connector. Method?</summary>
+    <div class="c-ans"><b class="c-r">Batch ingestion</b>, for example with Workflows &gt; Map CSV to XDM schema, or the batch API.</div></details>
+  <details class="c-qa"><summary>4. Which component tells the Edge Network which AEP dataset to send website data to?</summary>
+    <div class="c-ans"><b class="c-r">The datastream.</b></div></details>
+  <details class="c-qa"><summary>5. A system can post JSON messages over HTTP in real time and has no Adobe connector. Method?</summary>
+    <div class="c-ans"><b class="c-r">Streaming ingestion</b> through an HTTP API source connection (streaming endpoint).</div></details>
+  <details class="c-qa"><summary>6. Salesforce CRM data must reach AEP on a schedule. Adobe has a connector. Method?</summary>
+    <div class="c-ans"><b class="c-r">The source connector</b> from the Sources catalog.</div></details>
+  <details class="c-qa"><summary>7. A small CSV of store regions should become a lookup dataset without building an XDM schema. How?</summary>
+    <div class="c-ans"><b class="c-r">Create dataset from CSV file</b>, which makes an ad hoc schema and dataset automatically.</div></details>
+
+  <details class="c-qa"><summary>8. Three brands each have their own report suite. How do you bring all three into AEP with the Analytics source?</summary>
+    <div class="c-ans"><b class="c-r">One flow per report suite, three times</b>: select one report suite, choose the AA ExperienceEvent Template schema, set filtering rules, give dataflow details, review and finish.</div></details>
+  <details class="c-qa"><summary>9. Bot detection is on in the datastream and the field group is in the schema, but bots still show in Workspace. Why?</summary>
+    <div class="c-ans"><b class="c-r">Bot detection only marks events.</b> Nobody excluded them: add a data view segment that removes events with bot score 1.</div></details>
+
+  <h2 id="takeaway"><span class="c-n">7</span>Takeaway</h2>
+  <div class="c-take">All data reaches CJA through <b>AEP datasets</b>. Website: <b>Web SDK</b>. App: <b>Mobile SDK</b>. Console, TV, IoT, desktop app: <b>Edge Network Server API</b>. All three use a <b>datastream</b>. Existing report suite: <b>Analytics source connector</b> (13 months history in production, 3 in non-production). Supported system: <b>source connector</b>. Files without a connector: <b>batch</b>. HTTP push without a connector: <b>streaming</b> via HTTP API. One CSV, no schema: <b>ad hoc</b>, for lookups and profiles.</div>

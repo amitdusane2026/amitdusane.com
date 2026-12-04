@@ -1,0 +1,130 @@
+---
+title: "Previewing data before ingestion"
+seotitle: "Previewing Data Before Ingestion: AD0-E610"
+slug: "previewing-data"
+description: "Look at the source sample, map and validate with Data Prep, decide how errors are handled, and only then ingest. The checks that prevent bad data."
+published: 2026-12-04
+lastmod: 2026-12-04
+type: certlesson
+exam: "AD0-E610"
+lessonnum: "3.3"
+examsection: 3
+objective: 13
+weight: 15
+official:
+  - t: "Data Prep"
+    u: "https://experienceleague.adobe.com/en/docs/experience-platform/data-prep/home"
+  - t: "Data Prep UI"
+    u: "https://experienceleague.adobe.com/en/docs/experience-platform/data-prep/ui/mapping"
+  - t: "Data Prep functions"
+    u: "https://experienceleague.adobe.com/en/docs/experience-platform/data-prep/functions"
+---
+<h2 id="the-problem"><span class="c-n">1</span>The problem</h2>
+  <div class="c-story">
+    <p style="margin-top:0">Indigo Loom adds a new CRM export: one row per customer with name, email, tier and a join date written as "13/10/2026". Last time a new file arrived, the batch failed on dates and nobody noticed for a week.</p>
+  </div>
+  <div class="c-say"><span class="c-who">Ravi, BI</span>"This time I want to see the data, and how it maps, before a single row is ingested."</div>
+  <p>Experience Platform gives you previews and checks <b>inside the ingestion workflow</b>, before you start the dataflow.</p>
+
+  <h2 id="the-idea"><span class="c-n">2</span>The idea</h2>
+  <p>Remember this: <b>look at the source sample, then map and validate with Data Prep, then decide how errors are handled, and only then ingest.</b></p>
+  <figure class="c-viz"><div class="c-hv"><ol class="c-steps"><li><div><b>Select data</b><small>The source workflow shows a preview of the file or table you picked</small></div></li><li><div><b>Mapping (Data Prep)</b><small>Mapped, Required and Identity field counts, Errors. Validate, Preview data, Import mappings, calculated fields</small></div></li><li><div><b>Dataflow detail</b><small>Partial ingestion on or off, Error threshold (default 5%), Error diagnostics</small></div></li><li><div><b>After ingestion: the dataset</b><small>Dataset activity: ingested and failed batches. Preview dataset: up to 100 rows</small></div></li><li><div><b>Query Service</b><small>SQL checks on the ingested rows</small></div></li><li><div><b>CJA connection</b><small>Datasets preview step: recent sample rows, Show column namespace. Then Connection details</small></div></li></ol></div><figcaption>Six places to look at data before it reaches a report. The first three are before ingestion.</figcaption></figure>
+  <div class="c-rule"><b class="c-lbl">Fact 1:</b> Data Prep is the <b>"Map" step</b> of every ingestion workflow, including the CSV workflow and sources.</div>
+  <div class="c-rule"><b class="c-lbl">Fact 2:</b> it can map fields, build <b>calculated fields</b> with functions, construct XDM hierarchies and <b>preview</b> the data as it is manipulated.</div>
+  <div class="c-rule"><b class="c-lbl">Fact 3:</b> a transformation error sets that attribute to <b>null</b> and the rest of the row is ingested, unless the row becomes invalid XDM; then the row is not ingested. Either way the error is recorded.</div>
+
+  <h2 id="step-by-step"><span class="c-n">3</span>Step by step</h2>
+
+  <div class="c-step">
+    <div class="c-sh"><b class="c-k">1</b><h3>Start the workflow and look at the sample</h3></div>
+    <span class="c-where">Sources &gt; a connector &gt; Authentication, Select data · or Workflows &gt; Map CSV to XDM schema</span>
+    
+    <p>The source workflow steps are <b>Authentication</b>, <b>Select data</b>, <b>Dataflow detail</b>, <b>Mapping</b>, <b>Scheduling</b>, <b>Review</b>. In Select data you see a preview of the chosen file or table. For a one-off CSV file, the Map CSV to XDM schema workflow shows the file preview after upload.</p>
+  </div>
+
+  <div class="c-step">
+    <div class="c-sh"><b class="c-k">2</b><h3>Decide how errors are handled</h3></div>
+    <span class="c-where">Dataflow detail &gt; Partial ingestion · Error diagnostics · Error threshold</span>
+    <ul>
+      <li><b>Partial ingestion</b> on: good rows are ingested, bad rows are kept aside with the reason.</li>
+      <li><b>Error threshold</b>: the share of bad rows allowed before the whole batch fails. Default <b>5%</b>.</li>
+      <li><b>Error diagnostics</b>: detailed error messages. The toggle shows only when partial ingestion is off; with partial ingestion on, enhanced diagnostics are always applied.</li>
+    </ul>
+  </div>
+
+  <div class="c-step">
+    <div class="c-sh"><b class="c-k">3</b><h3>Map and validate with Data Prep</h3></div>
+    <span class="c-where">Mapping step</span>
+    <figure class="c-shotfig c-full" data-full="/img/cert/aep-base-mapping.webp" data-w="1920" data-h="1052" data-boxes="[[38.3,11,4.5,2.6],[14,21,82,4.4],[37.2,28.3,23.5,3.8],[71.5,28.3,17.5,3.8],[14,32.8,82,63]]" data-title="Data Prep mapping step"><button type="button" class="c-shotbtn" aria-label="Open full screen: Data Prep mapping step"><span class="c-frame" style="aspect-ratio:1.8251"><img loading="lazy" src="/img/cert/aep-base-mapping.webp" width="1920" height="1052" alt="Data Prep mapping step"><span class="c-bx c-glow" style="left:38.3%;top:11%;width:4.5%;height:2.6%"></span><span class="c-bx c-glow" style="left:14.000000000000002%;top:21%;width:82%;height:4.4%"></span><span class="c-bx c-glow" style="left:37.2%;top:28.300000000000004%;width:23.5%;height:3.8%"></span><span class="c-bx c-glow" style="left:71.5%;top:28.300000000000004%;width:17.5%;height:3.8%"></span><span class="c-bx c-glow" style="left:14.000000000000002%;top:32.8%;width:82%;height:63%"></span></span></button><figcaption><b>Look at:</b> The Mapping step of a source workflow. Top: Mapped fields, Required fields, Identity fields, Errors. Toolbar: New field type (add a field or a calculated field), Import mappings, Validate, Download template, Preview data. Below: source fields on the left, target XDM fields on the right.<span class="c-src">Adobe screenshot: mapping step. Adobe Experience League documentation, MIT License, &copy; Adobe.</span></figcaption></figure>
+    <ul>
+      <li>The dashboard shows <b>Mapped fields</b>, <b>Required fields</b>, <b>Identity fields</b> (fingerprint icon) and <b>Errors</b>.</li>
+      <li>Data Prep suggests mappings automatically where it can; you change, correct or delete them.</li>
+      <li><b>Validate</b> checks the mappings for errors. <b>Preview data</b> opens a panel with the source structure and values.</li>
+      <li><b>Import mappings</b> from an existing dataflow or from a file; <b>Download template</b> exports the mappings as CSV to edit offline.</li>
+      <li><b>New field type</b> adds a new mapping or a <b>calculated field</b>.</li>
+    </ul>
+    <details class="c-predict">
+      <summary>Ravi's join date "13/10/2026" must land in an XDM date field. Where is that fixed before ingestion?</summary>
+      <div class="c-ans">In a <b>calculated field</b> in the mapping step: <code>date(joinDate, "dd/MM/yyyy")</code>, where the second value is the format of the <b>source</b> date. Map it to the XDM date field, then Validate.</div>
+      <span class="c-reveal">Think first, then click.</span>
+    </details>
+  </div>
+
+  <div class="c-step">
+    <div class="c-sh"><b class="c-k">4</b><h3>Use calculated fields and functions</h3></div>
+    <span class="c-where">New field type &gt; Add calculated field</span>
+    <p>The Create calculated field window has three tabs: <b>Function</b>, <b>Field</b>, <b>Operator</b>, and an expression editor. A calculated field can be up to <b>4096 characters</b>.</p>
+    <figure class="c-viz"><div class="c-hv"><div class="c-fam"><div class="c-card" style="--tc:var(--c4)"><h5>String</h5><p style="font-size:13px;margin:0;font-family:var(--mono)">concat, split, join, substr, left, right, trim, lower, upper, replacestr, lpad, rpad</p></div><div class="c-card" style="--tc:var(--c3)"><h5>Logic</h5><p style="font-size:13px;margin:0;font-family:var(--mono)">iif (if, then, else), decode (lookup in a key and value list), coalesce (first non-null)</p></div><div class="c-card" style="--tc:var(--c1)"><h5>URL and regex</h5><p style="font-size:13px;margin:0;font-family:var(--mono)">get_url_host, get_url_path, get_url_query_str, extract_regex, matches_regex</p></div><div class="c-card" style="--tc:var(--c2)"><h5>Dates</h5><p style="font-size:13px;margin:0;font-family:var(--mono)">now, timestamp, date, format, date_part, zone_date_to_utc</p></div><div class="c-card" style="--tc:var(--s4)"><h5>Hierarchies</h5><p style="font-size:13px;margin:0;font-family:var(--mono)">to_object, to_array, add_to_array, size_of, first, last, upsert_array_append (Profile updates only)</p></div><div class="c-card" style="--tc:var(--s3)"><h5>Types, hashing, IDs</h5><p style="font-size:13px;margin:0;font-family:var(--mono)">to_integer, to_float, to_decimal, to_bigint · sha256, md5 · uuid</p></div></div></div><figcaption>Data Prep functions are used in calculated fields of the mapping step. They change data at ingestion, before it is stored.</figcaption></figure>
+    <p>Examples: <code>concat(firstName, " ", lastName)</code>, <code>lower(email)</code>, <code>iif(tier.equalsIgnoreCase("G"), "Gold", "Silver")</code>, <code>sha256(email)</code> to hash an ID before it is stored.</p>
+  </div>
+
+  <div class="c-step">
+    <div class="c-sh"><b class="c-k">5</b><h3>After ingestion: keep checking</h3></div>
+    <span class="c-where">Datasets · Query Service · the CJA connection</span>
+    <figure class="c-viz"><div class="c-hv"><table class="c-mt"><tr><th>Preview</th><th>When</th><th>What it shows</th></tr><tr><td><b>Source workflow: Select data</b></td><td class="c-n">Before ingestion</td><td>A sample of the file or table</td></tr><tr><td><b>Mapping step: Preview data</b></td><td class="c-n">Before ingestion</td><td>The source data structure and values while you map</td></tr><tr><td><b>Datasets: Preview dataset</b></td><td class="">After ingestion</td><td>Up to 100 rows, with the schema tree</td></tr><tr><td><b>CJA connection: Datasets preview</b></td><td class="">Before you add the dataset</td><td>A sample of recently ingested data</td></tr><tr><td><b>Stitching metrics</b></td><td class="">In the connection</td><td>Coverage from a sample of the last 7 days</td></tr><tr><td><b>Derived field: Final output</b></td><td class="">In the data view</td><td>Values from the last 30 days</td></tr><tr><td><b>Data view Settings: Data preview</b></td><td class="">In the data view</td><td>Data view vs connection, last 90 days</td></tr><tr><td><b>Calculated metric: Preview</b></td><td class="">In the builder</td><td>The last 90 days</td></tr></table></div><figcaption>Every preview in the journey and its window. Only the first two happen before the data is ingested.</figcaption></figure>
+    <p>Mapping sets (the API form of mappings) define an input schema, an output schema and the list of mappings.</p>
+  </div>
+
+  <h3>The result</h3>
+  <p>Ravi previews the CRM sample, turns on partial ingestion with a 5% threshold, maps email with <code>lower()</code>, converts the join date in a calculated field, validates, and only then starts the dataflow. After the first batch he checks Preview dataset and runs simple count queries in Query Service.</p>
+
+  <h2 id="unlearn-from-aa"><span class="c-n">4</span>Unlearn from AA</h2>
+  <div class="c-unlearn">
+    <div class="c-h c-aa">AA habit</div><div class="c-h c-cja">CJA reality</div>
+    <div class="c-aa">Validate a Data Sources or classification file after upload, in reports.</div>
+    <div class="c-cja">Preview, map and validate inside the ingestion workflow, before the dataflow runs.</div>
+    <div class="c-aa">Processing rules transform hits after collection.</div>
+    <div class="c-cja">Data Prep transforms data during ingestion. Derived fields transform at report time.</div>
+  </div>
+  <div class="c-trap"><b class="c-lbl">Exam warning:</b> a question about checks <b>before</b> ingestion points to the source workflow and the Data Prep mapping step, not to Workspace, the data view or Query Service.</div>
+
+  <h2 id="exact-details"><span class="c-n">5</span>Exact details</h2>
+  <table class="c-t">
+    <tr><th>Item</th><th>Detail</th></tr>
+    <tr><td>Source workflow</td><td>Authentication, Select data, Dataflow detail, Mapping, Scheduling, Review.</td></tr>
+    <tr><td>Dataflow detail</td><td>Partial ingestion, Error diagnostics (only shown when partial ingestion is off), Error threshold (default 5%).</td></tr>
+    <tr><td>Mapping dashboard</td><td>Mapped fields, Required fields, Identity fields, Errors.</td></tr>
+    <tr><td>Mapping tools</td><td>Search source fields, All fields filter, New field type, Import mappings, Validate, Download template, Preview data, Clear all.</td></tr>
+    <tr><td>Calculated field</td><td>Function, Field, Operator tabs. Max 4096 characters.</td></tr>
+    <tr><td>Errors</td><td>Transformation error: attribute set to null, row ingested. Invalid XDM: row not ingested. Error recorded.</td></tr>
+    <tr><td>Dataset preview</td><td>Up to 100 rows, after ingestion.</td></tr>
+  </table>
+  
+
+  <h2 id="check-yourself"><span class="c-n">6</span>Check yourself</h2>
+  <p>Answer in your head first. Then open the answer.</p>
+  <details class="c-qa"><summary>1. Where do you set how many bad rows are allowed before a batch fails?</summary>
+    <div class="c-ans"><b class="c-r">Dataflow detail: Error threshold</b>, with Partial ingestion on. Default 5%.</div></details>
+  <details class="c-qa"><summary>2. You need to combine first name and last name into one XDM field during ingestion. How?</summary>
+    <div class="c-ans"><b class="c-r">A calculated field with concat()</b> in the Data Prep mapping step.</div></details>
+  <details class="c-qa"><summary>3. Which mapping tool checks the mappings for errors before you continue?</summary>
+    <div class="c-ans"><b class="c-r">Validate.</b></div></details>
+  <details class="c-qa"><summary>4. You have 200 mappings that are almost the same as an existing dataflow. Fastest way?</summary>
+    <div class="c-ans"><b class="c-r">Import mappings from the existing flow</b> (or from a file), then adjust.</div></details>
+  <details class="c-qa"><summary>5. A calculated field fails for some rows, but the rows are still valid XDM. What is ingested?</summary>
+    <div class="c-ans"><b class="c-r">The rows, with that attribute set to null.</b> The error is recorded.</div></details>
+  <details class="c-qa"><summary>6. Put in order: Mapping, Select data, Review, Dataflow detail, Scheduling, Authentication.</summary>
+    <div class="c-ans"><b class="c-r">Authentication, Select data, Dataflow detail, Mapping, Scheduling, Review.</b></div></details>
+
+  <h2 id="takeaway"><span class="c-n">7</span>Takeaway</h2>
+  <div class="c-take">Before ingestion: <b>Select data</b> shows a sample; <b>Dataflow detail</b> sets Partial ingestion, Error diagnostics and the <b>Error threshold</b> (5% default); the <b>Mapping</b> step (Data Prep) shows Mapped, Required, Identity fields and Errors, with Validate, Preview data, Import mappings and <b>calculated fields</b> (Function, Field, Operator; up to 4096 characters; functions like concat, lower, iif, sha256, to_object). Transformation errors set the attribute to null unless the row becomes invalid XDM. After ingestion: Preview dataset (100 rows), Query Service, CJA connection preview.</div>

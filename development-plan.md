@@ -3218,3 +3218,15 @@ rail and onto the exam page as Quick reference cards. Page count 309 to 310:
 the exam's own index.
 
 Next is unchanged: Amit reads AD0-E608, then AD0-E610 and AD0-E604.
+
+## 4 December 2026: the AD0-E610 book
+
+Phase 2 started on Amit's word. AD0-E610 is on `develop`: 23 lessons, the four
+reference pages and the exam page, 29 pages, so the count is 339 and 340. The
+E610 app had been revised after Amit's Adobe practice tests, and everything that
+retold a practice-test question or its marked answer was removed (see
+`certifications-plan.md`). Still open before launch: the pass mark and audience
+line, and screening every Check yourself question in both books against the
+exclusion list, which belongs with Phase 3.
+
+Next: Amit reads AD0-E610, then AD0-E604.

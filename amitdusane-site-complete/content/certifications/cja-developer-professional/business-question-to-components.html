@@ -1,0 +1,166 @@
+---
+title: "From business question to components"
+seotitle: "Business Questions to CJA Components: AD0-E610"
+slug: "business-question-to-components"
+description: "Split the question into metric, dimension, segment and time, then let words like per session, per person or per order pick the denominator."
+published: 2026-12-04
+lastmod: 2026-12-04
+type: certlesson
+exam: "AD0-E610"
+lessonnum: "4.3"
+examsection: 4
+objective: 16
+weight: 18
+official:
+  - t: "Standard component reference"
+    u: "https://experienceleague.adobe.com/en/docs/analytics-platform/using/cja-dataviews/component-reference"
+  - t: "Calculated metric templates"
+    u: "https://experienceleague.adobe.com/en/docs/analytics-platform/using/cja-components/calc-metrics/default-calcmetrics"
+  - t: "Attribution panel"
+    u: "https://experienceleague.adobe.com/en/docs/analytics-platform/using/cja-workspace/panels/attribution"
+---
+<h2 id="the-problem"><span class="c-n">1</span>The problem</h2>
+  <div class="c-say"><span class="c-who">Priya, Marketing</span>"What is our conversion rate by marketing channel for loyalty Gold members last quarter?"</div>
+  <div class="c-say"><span class="c-who">Dan, Finance</span>"And how many different customers buy both online and in a store?"</div>
+  <p>Exam questions in this objective look the same: a business problem in plain words, then four answer options, each a set of dimensions and metrics. Usually two options measure something close but different: visits instead of people, events instead of page views, a total instead of a rate. Your job is to translate the words exactly.</p>
+
+  <h2 id="the-idea"><span class="c-n">2</span>The idea</h2>
+  <p>Remember this: <b>split the question into metric, dimension, segment and time. Then let the words "per session", "per person" or "per order" pick the denominator.</b></p>
+  <figure class="c-viz"><div class="c-hv"><div class="c-chain" style="justify-content:center;gap:6px"><div class="c-c" style="--tc:var(--c1);--ts:var(--c1s)"><b>How many / how much</b>metric</div><div class="c-c" style="--tc:var(--c4);--ts:var(--c4s)"><b>by what</b>dimension</div><div class="c-c" style="--tc:var(--c3);--ts:var(--c3s)"><b>for whom</b>segment</div><div class="c-c" style="--tc:var(--c2);--ts:var(--c2s)"><b>when / in what order</b>date range, visualization</div></div><p style="text-align:center;margin:10px 0 0;font-size:14px">"What is the <b style="color:var(--c1)">conversion rate</b> by <b style="color:var(--c4)">marketing channel</b> for <b style="color:var(--c3)">loyalty Gold members</b> <b style="color:var(--c2)">last quarter</b>?"</p><p style="text-align:center;margin:4px 0 0;font-size:13px;color:var(--muted)">Orders ÷ Sessions · Marketing Channel · segment Tier = Gold · panel date range · freeform table</p></div><figcaption>Split every business question into four parts before you look at the answer options.</figcaption></figure>
+  <figure class="c-viz"><div class="c-hv"><div class="c-cap2">Four people, one week. <span style="color:var(--c1);font-weight:700">●</span> = one session.</div><div class="c-cards" style="grid-template-columns:repeat(auto-fit,minmax(140px,1fr))"><div class="c-card"><h5>Asha</h5><div><span style="display:inline-block;width:13px;height:13px;border-radius:50%;background:var(--c1);margin:0 3px 0 0"></span><span style="display:inline-block;width:13px;height:13px;border-radius:50%;background:var(--c1);margin:0 3px 0 0"></span><span style="display:inline-block;width:13px;height:13px;border-radius:50%;background:var(--c1);margin:0 3px 0 0"></span></div><div style="margin-top:6px"><span class="c-tag" style="border-color:var(--c2);background:var(--c2s)">order ₹3,000</span><span class="c-tag" style="border-color:var(--c2);background:var(--c2s)">order ₹1,000</span></div></div><div class="c-card"><h5>Ravi</h5><div><span style="display:inline-block;width:13px;height:13px;border-radius:50%;background:var(--c1);margin:0 3px 0 0"></span><span style="display:inline-block;width:13px;height:13px;border-radius:50%;background:var(--c1);margin:0 3px 0 0"></span></div><div style="margin-top:6px"><span class="c-tag">no order</span></div></div><div class="c-card"><h5>Meera</h5><div><span style="display:inline-block;width:13px;height:13px;border-radius:50%;background:var(--c1);margin:0 3px 0 0"></span><span style="display:inline-block;width:13px;height:13px;border-radius:50%;background:var(--c1);margin:0 3px 0 0"></span><span style="display:inline-block;width:13px;height:13px;border-radius:50%;background:var(--c1);margin:0 3px 0 0"></span><span style="display:inline-block;width:13px;height:13px;border-radius:50%;background:var(--c1);margin:0 3px 0 0"></span></div><div style="margin-top:6px"><span class="c-tag" style="border-color:var(--c2);background:var(--c2s)">order ₹4,000</span></div></div><div class="c-card"><h5>John</h5><div><span style="display:inline-block;width:13px;height:13px;border-radius:50%;background:var(--c1);margin:0 3px 0 0"></span></div><div style="margin-top:6px"><span class="c-tag">no order</span></div></div></div><p style="margin:8px 0;font-size:13.5px;text-align:center">Totals: <b>People 4</b> · <b>Sessions 10</b> · <b>Orders 3</b> · <b>Revenue ₹8,000</b></p><div class="c-cards c-f3"><div class="c-card c-bar2" style="--tc:var(--c4)"><div class="c-k">Conversion rate per session</div><p style="font-size:13px">Orders ÷ Sessions</p><p><span style="color:var(--muted);font-size:13px">3 ÷ 10 = </span><span class="c-big">30%</span></p></div><div class="c-card c-bar2" style="--tc:var(--c4)"><div class="c-k">Buyer rate per person</div><p style="font-size:13px">People [segment Person: Orders exists] ÷ People</p><p><span style="color:var(--muted);font-size:13px">2 ÷ 4 = </span><span class="c-big">50%</span></p></div><div class="c-card c-bar2" style="--tc:var(--c4)"><div class="c-k">Average order value</div><p style="font-size:13px">Revenue ÷ Orders</p><p><span style="color:var(--muted);font-size:13px">₹8,000 ÷ 3 = </span><span class="c-big">₹2,667</span></p></div><div class="c-card c-bar2" style="--tc:var(--c4)"><div class="c-k">Revenue per person</div><p style="font-size:13px">Revenue ÷ People</p><p><span style="color:var(--muted);font-size:13px">₹8,000 ÷ 4 = </span><span class="c-big">₹2,000</span></p></div><div class="c-card c-bar2" style="--tc:var(--c4)"><div class="c-k">Sessions per person</div><p style="font-size:13px">Sessions ÷ People (Adobe template)</p><p><span style="color:var(--muted);font-size:13px">10 ÷ 4 = </span><span class="c-big">2.5</span></p></div><div class="c-card c-bar2" style="--tc:var(--c4)"><div class="c-k">Orders per person</div><p style="font-size:13px">Orders ÷ People</p><p><span style="color:var(--muted);font-size:13px">3 ÷ 4 = </span><span class="c-big">0.75</span></p></div></div></div><figcaption>Same data, six different answers. The words "per session", "per person", "per order" in the question pick the denominator.</figcaption></figure>
+  <div class="c-rule"><b class="c-lbl">Fact 1:</b> <b>People</b> counts Person IDs from the connection, across every dataset. <b>Sessions</b> follows the data view's session settings. <b>Events</b> counts rows from all event datasets, not only web page views.</div>
+  <div class="c-rule"><b class="c-lbl">Fact 2:</b> a "rate", "average", "per" or "share" in the question means a <b>calculated metric</b>. A plain "how many" or "how much" is usually one metric.</div>
+
+  <h2 id="step-by-step"><span class="c-n">3</span>Step by step</h2>
+
+  <div class="c-step">
+    <div class="c-sh"><b class="c-k">1</b><h3>Find the metric: how many, how much</h3></div>
+    <span class="c-where">The noun after "how many" or "how much"</span>
+    <table class="c-t">
+      <tr><th>Business words</th><th>Metric</th></tr>
+      <tr><td>Customers, visitors, users, unique people</td><td><b>People</b> (standard)</td></tr>
+      <tr><td>Visits</td><td><b>Sessions</b> (standard)</td></tr>
+      <tr><td>All interactions, rows, hits in every channel</td><td><b>Events</b> (standard)</td></tr>
+      <tr><td>Page views</td><td>A metric from <code>web.webPageDetails.pageViews.value</code>, not Events</td></tr>
+      <tr><td>Orders, revenue, units</td><td>Metrics from schema fields such as <code>commerce.purchases.value</code>, <code>commerce.order.priceTotal</code>, <code>productListItems.quantity</code></td></tr>
+      <tr><td>New and returning visits</td><td><b>First-time Sessions</b>, <b>Return Sessions</b>, dimension <b>Session Type</b> (optional standard components)</td></tr>
+      <tr><td>Time on site</td><td><b>Time Spent (seconds)</b> (standard); the templates Time spent per person and per session build on it</td></tr>
+      <tr><td>How many different products, stores, coupons</td><td>Calculated metric <b>Approximate Count Distinct (dimension)</b></td></tr>
+      <tr><td>Bounces</td><td>Derived field function template <b>Bounces</b></td></tr>
+    </table>
+  </div>
+
+  <div class="c-step">
+    <div class="c-sh"><b class="c-k">2</b><h3>Find the dimension: by what</h3></div>
+    <span class="c-where">The words after "by", "per each", "for every"</span>
+    <ul>
+      <li><b>By channel</b>: Marketing Channel, usually a derived field from the Marketing channels template.</li>
+      <li><b>By day, week, month</b>: standard time dimensions. <b>By hour of day, day of week</b>: optional time-parting dimensions.</li>
+      <li><b>By data source</b>: <b>Dataset ID</b> (optional standard component). <b>By type of ID</b>: <b>Person ID namespace</b>.</li>
+      <li><b>By product category</b>: a field from a <b>lookup dataset</b> joined on SKU. <b>By loyalty tier</b>: a field from the <b>profile dataset</b>.</li>
+      <li><b>By where in the session</b>: <b>Event Depth</b> or <b>Session Starts</b> exists as a segment.</li>
+    </ul>
+  </div>
+
+  <div class="c-step">
+    <div class="c-sh"><b class="c-k">3</b><h3>Find the segment: for whom, only</h3></div>
+    <span class="c-where">The group or the limit in the question</span>
+    <ul>
+      <li>"Gold members": <b>Person</b> container, Loyalty Tier equals Gold.</li>
+      <li>"Mobile app visits": <b>Session</b> container, Dataset ID or channel equals the app.</li>
+      <li>"Customers who bought online and in a store": <b>Person</b> container with two Event containers joined by <b>And</b>: an order in the web dataset, an order in the store dataset.</li>
+      <li>The time ("last quarter") is the <b>panel date range</b> or a date range component, not a segment you must build.</li>
+    </ul>
+    <p>Container rules: Event keeps matching rows, Session the whole session, Person everything.</p>
+  </div>
+
+  <div class="c-step">
+    <div class="c-sh"><b class="c-k">4</b><h3>Build the ratio</h3></div>
+    <span class="c-where">Components &gt; Calculated metrics, or select two columns &gt; Create metric from selection</span>
+    <table class="c-t">
+      <tr><th>Question</th><th>Formula</th></tr>
+      <tr><td>Conversion rate per visit</td><td>Orders ÷ Sessions</td></tr>
+      <tr><td>Share of people who bought</td><td>People [Person: Orders exists] ÷ People</td></tr>
+      <tr><td>Average order value</td><td>Revenue ÷ Orders</td></tr>
+      <tr><td>Revenue per customer</td><td>Revenue ÷ People</td></tr>
+      <tr><td>Visits per customer</td><td>Sessions ÷ People (Adobe template Sessions per person)</td></tr>
+      <tr><td>Share of total revenue</td><td>Revenue ÷ Revenue with metric type <b>Grand total</b></td></tr>
+      <tr><td>Repeat buyer rate</td><td>People [Person: Orders ≥ 2] ÷ People [Person: Orders exists]</td></tr>
+    </table>
+  </div>
+
+  <div class="c-step">
+    <div class="c-sh"><b class="c-k">5</b><h3>Pick the visualization when order or credit matters</h3></div>
+    <span class="c-where">Workspace visualizations</span>
+    <ul>
+      <li>"Which steps and in what order": <b>Flow</b>. "Where do they drop out of my steps": <b>Fallout</b>.</li>
+      <li>"Do they come back": <b>Cohort table</b>. "How much do groups overlap": <b>Venn</b>. "How is it distributed": <b>Histogram</b>.</li>
+      <li>"Which channel deserves the credit": the <b>Attribution panel</b>.</li>
+    </ul>
+    <figure class="c-shotfig c-crop" data-full="/img/cert/cja-attribution-panel.webp" data-w="1091" data-h="726" data-boxes="[[28.8,28.6,18.6,7],[52,28.6,18.6,7],[16.8,43,20.5,57],[40,43,20,5.5],[63,43,20,5.5],[46.5,51.5,7.5,5]]" data-title="Attribution panel setup"><button type="button" class="c-shotbtn" aria-label="Open full screen: Attribution panel setup"><span class="c-frame c-crop" style="aspect-ratio:1.2729;max-width:636px"><img loading="lazy" src="/img/cert/cja-attribution-panel.webp" width="1091" height="726" alt="Attribution panel setup" style="width:138.889%;height:117.647%;left:-19.444%;top:-17.647%"><span class="c-bx c-glow" style="left:20.555555555555557%;top:16%;width:25.833333333333336%;height:8.235294117647058%"></span><span class="c-bx c-glow" style="left:52.77777777777778%;top:16%;width:25.833333333333336%;height:8.235294117647058%"></span><span class="c-bx c-glow" style="left:3.8888888888888897%;top:32.94117647058823%;width:28.47222222222222%;height:67.05882352941175%"></span><span class="c-bx c-glow" style="left:36.11111111111111%;top:32.94117647058823%;width:27.77777777777778%;height:6.470588235294119%"></span><span class="c-bx c-glow" style="left:68.05555555555556%;top:32.94117647058823%;width:27.77777777777778%;height:6.470588235294119%"></span><span class="c-bx c-glow" style="left:45.13888888888889%;top:42.94117647058823%;width:10.416666666666668%;height:5.88235294117647%"></span></span></button><figcaption><b>Look at:</b> Success metric Online Orders, Channel Marketing Channel. Included models open: Last Touch, First Touch and Linear are ticked; the list also has Participation, Same Touch, U Shaped, J Curve, Inverse J, Time Decay, Custom, Algorithmic. Container Person, Lookback window 30 Days, then Build.<span class="c-src">Part of the Attribution panel. Adobe Experience League documentation, MIT License, &copy; Adobe.</span></figcaption></figure>
+    <p>The panel takes a <b>Success metric</b> and a <b>Channel</b> dimension, then compares the models you include, with a <b>Container</b> and a <b>Lookback window</b>. It builds a total, a comparison bar and table, an overlap Venn, performance detail, a trend and a flow.</p>
+  </div>
+
+  <div class="c-step">
+    <div class="c-sh"><b class="c-k">6</b><h3>Check the settings that change the number</h3></div>
+    <span class="c-where">Data view &gt; Components and Settings</span>
+    <ul>
+      <li><b>Session timeout</b> changes Sessions and every per-session rate.</li>
+      <li><b>Persistence</b> of the dimension decides which channel an order is tied to.</li>
+      <li><b>Attribution</b> on the metric decides how credit is shared.</li>
+      <li><b>Metric deduplication</b> with Deduplication ID Order ID stops a reloaded thank-you page from counting an order twice.</li>
+    </ul>
+  </div>
+
+  <h3>The result</h3>
+  <table class="c-t">
+    <tr><th>Question</th><th>Components</th></tr>
+    <tr><td>Priya: conversion rate by channel, Gold members, last quarter</td><td>Calculated metric Orders ÷ Sessions · dimension Marketing Channel · segment Person: Loyalty Tier = Gold · panel date range last quarter · freeform table</td></tr>
+    <tr><td>Dan: customers who buy online and in a store</td><td>Metric People · segment Person container with web order And store order · or a Venn of two segments</td></tr>
+  </table>
+
+  <h2 id="unlearn-from-aa"><span class="c-n">4</span>Unlearn from AA</h2>
+  <div class="c-unlearn">
+    <div class="c-h c-aa">AA habit</div><div class="c-h c-cja">CJA reality</div>
+    <div class="c-aa">Unique Visitors, Visits, Page Views, Orders, Revenue exist in every report suite.</div>
+    <div class="c-cja">People, Sessions, Events are standard. Page views, orders and revenue are components you create from schema fields in the data view.</div>
+    <div class="c-aa">Unique Visitors are counted per report suite, often per device.</div>
+    <div class="c-cja">People are counted by the connection's Person ID across all datasets, so one customer on web, app and store is one person.</div>
+    <div class="c-aa">Bounce rate is a built-in metric.</div>
+    <div class="c-cja">Use the Bounces function template, or build it as a calculated metric.</div>
+  </div>
+  <div class="c-trap"><b class="c-lbl">Exam warning:</b> an option that uses <b>Events</b> for "page views" or <b>Sessions</b> for "customers" measures something else. Events includes call center rows and store rows too.</div>
+
+  <h2 id="exact-details"><span class="c-n">5</span>Exact details</h2>
+  <table class="c-t">
+    <tr><th>Item</th><th>Detail</th></tr>
+    <tr><td>Required standard metrics</td><td>People, Sessions, Events, Session Starts, Session Ends, Time Spent (seconds). Added to every data view by default. The templates Session start rate, Session end rate and Time spent per person or per session build on them.</td></tr>
+    <tr><td>Optional standard components</td><td>Time-parting (such as AM/PM, Day of Week, Hour of Day, Month of Year), Dataset ID, Batch ID, First-time Sessions, Return Sessions, Session Type, Person ID, Person ID namespace</td></tr>
+    <tr><td>Adobe calculated metric templates</td><td>Session start rate, Session end rate, Time spent per person, Time spent per session, Sessions per person, Web sessions, Mobile app sessions, Web+app cross-channel sessions, Multi-channel session rate, Multi-channel person rate, Survey completion rate, Cost of calls, Average call duration, Average cost per call, Average call survey score</td></tr>
+    <tr><td>Find templates</td><td>Components filter: Adobe Template label; marked with a small Adobe logo</td></tr>
+    <tr><td>Distinct count</td><td>Approximate Count Distinct (dimension), in the calculated metric builder</td></tr>
+    <tr><td>Attribution panel inputs</td><td>Success metric, Channel, Included models, Container, Lookback window, then Build</td></tr>
+  </table>
+  
+
+  <h2 id="check-yourself"><span class="c-n">6</span>Check yourself</h2>
+  <p>Answer in your head first. Then open the answer.</p>
+  <details class="c-qa"><summary>1. "How many visitors came to the site?" The options are Events, Sessions, People and Unique Visitors. Which one?</summary>
+    <div class="c-ans"><b class="c-r">People.</b> Unique Visitors is the AA name; Sessions counts visits; Events counts rows.</div></details>
+  <details class="c-qa"><summary>2. "What is the average order value by marketing channel?"</summary>
+    <div class="c-ans"><b class="c-r">Calculated metric Revenue ÷ Orders</b>, dimension Marketing Channel, in a freeform table.</div></details>
+  <details class="c-qa"><summary>3. "What share of customers bought at least once?"</summary>
+    <div class="c-ans"><b class="c-r">People with a Person segment "Orders exists" ÷ People.</b> Orders ÷ Sessions answers a different question (per visit).</div></details>
+  <details class="c-qa"><summary>4. Orders look doubled because customers reload the thank-you page. What fixes the metric?</summary>
+    <div class="c-ans"><b class="c-r">Metric deduplication</b> on Orders, Deduplication ID Order ID, Keep first instance.</div></details>
+  <details class="c-qa"><summary>5. Marketing wants to compare Last Touch, First Touch and Linear credit for orders across channels in one place. What do you use?</summary>
+    <div class="c-ans"><b class="c-r">The Attribution panel</b>: Success metric Orders, Channel Marketing Channel, the three models, container and lookback window.</div></details>
+  <details class="c-qa"><summary>6. How many people who bought in March came back in each of the next months?</summary>
+    <div class="c-ans"><b class="c-r">A Cohort table</b>: inclusion Orders ≥ 1, return Sessions or Events ≥ 1, granularity Month, type Retention.</div></details>
+  <details class="c-qa"><summary>7. A report must count web rows, call center rows and store rows together. Which standard metric?</summary>
+    <div class="c-ans"><b class="c-r">Events.</b> It counts rows from all event datasets of the connection.</div></details>
+  <details class="c-qa"><summary>8. "How many different stores sold rugs last week?"</summary>
+    <div class="c-ans"><b class="c-r">Approximate Count Distinct (Store ID)</b>, with a segment Product Category = Rugs and the date range last week.</div></details>
+
+  <h2 id="takeaway"><span class="c-n">7</span>Takeaway</h2>
+  <div class="c-take">Split every question into <b>metric</b> (how many), <b>dimension</b> (by what), <b>segment</b> (for whom) and <b>time</b>. <b>People</b> = customers across all datasets, <b>Sessions</b> = visits, <b>Events</b> = all rows (not page views). "Per session", "per person", "per order" picks the denominator: conversion Orders ÷ Sessions, AOV Revenue ÷ Orders, revenue per person Revenue ÷ People, share Revenue ÷ Revenue (Grand total). Distinct counts: Approximate Count Distinct. Order and credit questions go to Flow, Fallout, Cohort, Venn or the <b>Attribution panel</b> (success metric, channel, models, container, lookback). Session timeout, persistence, attribution and deduplication change the number.</div>

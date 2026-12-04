@@ -28,11 +28,22 @@ if (!exam || !exam.support) { console.error('no exam or no support names for ' +
 const M = require('./exam-meta.json')[code];
 const lhtml = fs.readFileSync(lsrc, 'utf8'), shtml = fs.readFileSync(ssrc, 'utf8');
 
-// A Summary constant is one line, `const NAME=<JSON-ish literal>;`. Read it as data.
+// A Summary constant is `const NAME=<literal>;`, on one line (E608) or across many (E610).
+// Read the literal by matching its brackets, skipping strings, and evaluate it as data.
 function konst(name) {
-  const m = shtml.match(new RegExp('^const ' + name + '=(.*);\\s*$', 'm'));
+  const m = shtml.match(new RegExp('^const ' + name + '=([\\[{])', 'm'));
   if (!m) throw new Error('Summary app has no const ' + name);
-  return Function('"use strict";return (' + m[1] + ')')();
+  const start = m.index + m[0].length - 1;
+  let depth = 0, q = null, i = start;
+  for (; i < shtml.length; i++) {
+    const c = shtml[i];
+    if (q) { if (c === '\\') i++; else if (c === q) q = null; continue; }
+    if (c === '"' || c === "'" || c === '`') q = c;
+    else if (c === '[' || c === '{') depth++;
+    else if (c === ']' || c === '}') { if (--depth === 0) break; }
+  }
+  if (depth) throw new Error('unbalanced const ' + name);
+  return Function('"use strict";return (' + shtml.slice(start, i + 1) + ')')();
 }
 
 // lesson id "l2-8" -> its page, from names.js
@@ -55,6 +66,9 @@ const q = s => '"' + String(s).replace(/"/g, '\\"') + '"';
 // counted from the data so they can never disagree with the page.
 function write(key, slug, weight, body, hook) {
   const [title, seotitle, desc] = exam.support[key];
+  // E610's "Updated 13 Nov" tags were notes to Amit, after his practice test. The tag
+  // goes; the hand pass decides whether what it marked may stay.
+  body = body.replace(/<span class="updtag">[\s\S]*?<\/span>\s*/g, '');
   const fm = ['---', `title: ${q(title)}`, `seotitle: ${q(seotitle)}`, `slug: "${slug}"`, `description: ${q(desc)}`,
     `published: ${lastmod}`, `lastmod: ${lastmod}`, 'type: certref', `exam: "${code}"`, `weight: ${weight}`, `hook: ${q(hook)}`, '---', ''].join('\n');
   check(slug, body);

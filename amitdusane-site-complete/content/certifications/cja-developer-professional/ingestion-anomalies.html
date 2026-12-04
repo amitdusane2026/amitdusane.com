@@ -1,0 +1,165 @@
+---
+title: "Spotting ingestion anomalies"
+seotitle: "Spotting CJA Ingestion Anomalies: AD0-E610"
+slug: "ingestion-anomalies"
+description: "Three places, three levels: Experience Platform shows batches, CJA connection details show rows, Query Service shows values. Where to look for what."
+published: 2026-12-04
+lastmod: 2026-12-04
+type: certlesson
+exam: "AD0-E610"
+lessonnum: "3.2"
+examsection: 3
+objective: 12
+weight: 14
+official:
+  - t: "Monitor data ingestion"
+    u: "https://experienceleague.adobe.com/en/docs/experience-platform/ingestion/quality/monitor-data-ingestion"
+  - t: "Batch ingestion troubleshooting"
+    u: "https://experienceleague.adobe.com/en/docs/experience-platform/ingestion/batch/troubleshooting"
+  - t: "Compare with Adobe Analytics"
+    u: "https://experienceleague.adobe.com/en/docs/analytics-platform/using/troubleshooting/compare"
+---
+<h2 id="the-problem"><span class="c-n">1</span>The problem</h2>
+  <div class="c-story">
+    <p style="margin-top:0">Monday morning, three alarms at once. The store purchases dataset shows a failed batch. The connection shows a spike in skipped records. And the web data has one "person" with two million events.</p>
+  </div>
+  <div class="c-say"><span class="c-who">Dan, Finance</span>"Weekend store revenue is missing. Is it lost?"</div>
+  <p>Each alarm lives in a different place and has a different usual cause. The exam gives you the numbers and asks what went wrong.</p>
+
+  <h2 id="the-idea"><span class="c-n">2</span>The idea</h2>
+  <p>Remember this: <b>three places, three levels. AEP shows batches. CJA Connection details shows rows. Query Service shows values.</b></p>
+  <figure class="c-viz"><div class="c-hv"><div class="c-lrow"><div class="c-ll">Many rows never reach CJA</div><div class="c-chain c-eq"><div class="c-c" style="--tc:var(--c1);--ts:var(--c1s)"><b>Look</b>Connection details: Records skipped</div><span class="c-ar">→</span><div class="c-c" style="--tc:var(--c2);--ts:var(--c2s)"><b>Likely cause</b>Missing timestamp, missing or invalid Person ID</div></div></div><div class="c-lrow"><div class="c-ll">A batch shows Failed</div><div class="c-chain c-eq"><div class="c-c" style="--tc:var(--c1);--ts:var(--c1s)"><b>Look</b>AEP Monitoring or Dataset activity: failed batch, error code</div><span class="c-ar">→</span><div class="c-c" style="--tc:var(--c2);--ts:var(--c2s)"><b>Likely cause</b>Data does not match the schema, data type or constraints</div></div></div><div class="c-lrow"><div class="c-ll">One "person" with millions of events</div><div class="c-chain c-eq"><div class="c-c" style="--tc:var(--c1);--ts:var(--c1s)"><b>Look</b>Query: top person IDs by count</div><span class="c-ar">→</span><div class="c-c" style="--tc:var(--c2);--ts:var(--c2s)"><b>Likely cause</b>Placeholder IDs like undefined or 00000000 (Bad IDs), person collapse</div></div></div><div class="c-lrow"><div class="c-ll">Too many people</div><div class="c-chain c-eq"><div class="c-c" style="--tc:var(--c1);--ts:var(--c1s)"><b>Look</b>Query: same ID in two spellings</div><span class="c-ar">→</span><div class="c-c" style="--tc:var(--c2);--ts:var(--c2s)"><b>Likely cause</b>Person ID is case sensitive; stitching not enabled</div></div></div><div class="c-lrow"><div class="c-ll">Lookup attributes show No value</div><div class="c-chain c-eq"><div class="c-c" style="--tc:var(--c1);--ts:var(--c1s)"><b>Look</b>Query: compare key values in both datasets</div><span class="c-ar">→</span><div class="c-c" style="--tc:var(--c2);--ts:var(--c2s)"><b>Likely cause</b>Key mismatch in case or spaces; normalize with Lowercase and Trim</div></div></div><div class="c-lrow"><div class="c-ll">Orders on the wrong day</div><div class="c-chain c-eq"><div class="c-c" style="--tc:var(--c1);--ts:var(--c1s)"><b>Look</b>Compare UTC timestamps with the data view time zone</div><span class="c-ar">→</span><div class="c-c" style="--tc:var(--c2);--ts:var(--c2s)"><b>Likely cause</b>AEP stores UTC; time zone set differently from AA</div></div></div><div class="c-lrow"><div class="c-ll">Numbers differ from Adobe Analytics</div><div class="c-chain c-eq"><div class="c-c" style="--tc:var(--c1);--ts:var(--c1s)"><b>Look</b>Rows per day query vs AA data feed rows</div><span class="c-ar">→</span><div class="c-c" style="--tc:var(--c2);--ts:var(--c2s)"><b>Likely cause</b>Different report suite, time zone, extra datasets, Data Sources not included, settings</div></div></div><div class="c-lrow"><div class="c-ll">Today's data is missing</div><div class="c-chain c-eq"><div class="c-c" style="--tc:var(--c1);--ts:var(--c1s)"><b>Look</b>Latency guardrails</div><span class="c-ar">→</span><div class="c-c" style="--tc:var(--c2);--ts:var(--c2s)"><b>Likely cause</b>Normal: up to 90 minutes after AEP, up to 4 hours with stitching</div></div></div></div><figcaption>Symptom, where to look, likely cause. Most exam scenarios in objective 12 are one of these rows.</figcaption></figure>
+  <div class="c-rule"><b class="c-lbl">Fact 1:</b> a <b>failed batch</b> is an AEP problem: the data did not pass validation, so it never reached the dataset.</div>
+  <div class="c-rule"><b class="c-lbl">Fact 2:</b> <b>skipped records</b> are a CJA problem: the rows are in AEP, but CJA cannot use them (no timestamp, no valid Person ID).</div>
+  <div class="c-rule"><b class="c-lbl">Fact 3:</b> strange <b>values</b> (placeholder IDs, case variants, wrong days) are found with queries and fixed in the source, the connection or the data view.</div>
+
+  <h2 id="step-by-step"><span class="c-n">3</span>Step by step</h2>
+
+  <div class="c-step">
+    <div class="c-sh"><b class="c-k">1</b><h3>Know the batch states</h3></div>
+    <span class="c-where">Experience Platform batch lifecycle</span>
+    <figure class="c-viz"><div class="c-hv"><div class="c-lrow"><div class="c-ll">The happy path</div><div class="c-chain"><div class="c-c" style="--tc:var(--line);--ts:var(--card)"><b>Loading</b>client writing</div><span class="c-ar">→</span><div class="c-c" style="--tc:var(--line);--ts:var(--card)"><b>Loaded</b>ready</div><span class="c-ar">→</span><div class="c-c" style="--tc:var(--line);--ts:var(--card)"><b>Staging</b>being staged</div><span class="c-ar">→</span><div class="c-c" style="--tc:var(--ok);--ts:var(--card)"><b>Active / Success</b>data available</div></div></div><div class="c-lrow"><div class="c-ll">Trouble</div><div class="c-chain"><div class="c-c" style="--tc:var(--c2);--ts:var(--card)"><b>Retrying</b>may be delayed</div><span class="c-ar">→</span><div class="c-c" style="--tc:var(--c2);--ts:var(--card)"><b>Stalled</b>retries exhausted</div><div class="c-c" style="--tc:var(--bad);--ts:var(--card)"><b>Failed / Failure</b>bad data or configuration, error recorded</div></div></div><div class="c-lrow"><div class="c-ll">Ended by the client</div><div class="c-chain"><div class="c-c" style="--tc:var(--muted);--ts:var(--card)"><b>Abandoned</b>not completed in time</div><div class="c-c" style="--tc:var(--muted);--ts:var(--card)"><b>Aborted</b>abort called</div></div></div><div class="c-lrow"><div class="c-ll">Later life</div><div class="c-chain"><div class="c-c" style="--tc:var(--muted);--ts:var(--card)"><b>Inactive</b>reverted or expired</div><div class="c-c" style="--tc:var(--muted);--ts:var(--card)"><b>Archived</b>cold storage</div><div class="c-c" style="--tc:var(--muted);--ts:var(--card)"><b>Retained</b>out of master</div></div></div><div class="c-cards" style="--n:3;margin-top:10px"><div class="c-card"><div class="c-k">Validation levels</div><p>Schema · Data type · Constraints (required, enum, format)</p></div><div class="c-card"><div class="c-k">Partial ingestion</div><p>Good rows ingest, bad rows set aside. <b>Error threshold</b> default <b>5%</b>: more errors and the whole batch fails.</p></div><div class="c-card"><div class="c-k">Row errors</div><p>A row with errors is kept unless the result is invalid XDM. Data Prep errors set the attribute to null.</p></div></div></div><figcaption>Batch states in Experience Platform. Only Active (Success) and Inactive batches have data written to master.</figcaption></figure>
+    <p>Batch ingestion validates at three levels: <b>schema</b> (the data matches the dataset's schema), <b>data type</b> (each field's type), and <b>constraints</b> (required, enum, format). With <b>partial ingestion</b>, good rows are ingested and bad rows are set aside with the reason; the batch fails only above the <b>error threshold</b> (5% by default).</p>
+  </div>
+
+  <div class="c-step">
+    <div class="c-sh"><b class="c-k">2</b><h3>Read a failed batch</h3></div>
+    <span class="c-where">Experience Platform &gt; Monitoring (batch end-to-end), or Datasets &gt; a dataset &gt; Dataset activity</span>
+    <figure class="c-shotfig c-full" data-full="/img/cert/aep-batch-id.webp" data-w="1920" data-h="942" data-boxes="[[12.8,16.2,71,13.5],[84.5,20.8,11.3,6.8],[12,90.2,71,5.2],[90.3,5.6,7.7,2.9]]" data-title="Dataset activity"><button type="button" class="c-shotbtn" aria-label="Open full screen: Dataset activity"><span class="c-frame" style="aspect-ratio:2.0382"><img loading="lazy" src="/img/cert/aep-batch-id.webp" width="1920" height="942" alt="Dataset activity"><span class="c-bx c-glow" style="left:12.8%;top:16.2%;width:71%;height:13.5%"></span><span class="c-bx c-glow" style="left:84.5%;top:20.8%;width:11.3%;height:6.800000000000001%"></span><span class="c-bx c-glow" style="left:12%;top:90.2%;width:71%;height:5.2%"></span><span class="c-bx c-glow" style="left:90.3%;top:5.6%;width:7.7%;height:2.9%"></span></span></button><figcaption><b>Look at:</b> Top: Total records, Ingested records in the last 30 days, Ingested batches today, Failed batches today. The chart shows Ingested batches and Failed batches. Bottom: each batch with Batch ID, Records ingested, Records failed, Status. Top right: Preview dataset. Right panel: the Batch ID to use in SQL.<span class="c-src">Adobe screenshot: Dataset activity screen. Adobe Experience League documentation, MIT License, &copy; Adobe.</span></figcaption></figure>
+    <p>Dataset activity counts <b>Failed batches today</b> and lists each batch with Records ingested, Records failed and Status. Open a failed batch:</p>
+    <figure class="c-shotfig c-full" data-full="/img/cert/aep-failed-batch-error.webp" data-w="2876" data-h="1396" data-boxes="[[15,39.5,9,7],[27.5,29,9,8],[13,63,86,22]]" data-title="A failed batch"><button type="button" class="c-shotbtn" aria-label="Open full screen: A failed batch"><span class="c-frame" style="aspect-ratio:2.0602"><img loading="lazy" src="/img/cert/aep-failed-batch-error.webp" width="2876" height="1396" alt="A failed batch"><span class="c-bx c-glow" style="left:15%;top:39.5%;width:9%;height:7.000000000000001%"></span><span class="c-bx c-glow" style="left:27.500000000000004%;top:28.999999999999996%;width:9%;height:8%"></span><span class="c-bx c-glow" style="left:13%;top:63%;width:86%;height:22%"></span></span></button><figcaption><b>Look at:</b> Records ingested, Records failed, Status Failed, Dataset, Dataflow run ID. Bottom: the error table with Error code (for example INGEST-1212-400), Description and Details: parsing errors when converting or validating the data.<span class="c-src">Adobe screenshot: batch overview. Adobe Experience League documentation, MIT License, &copy; Adobe.</span></figcaption></figure>
+    <p>Dan's answer: the weekend file failed validation, here a parsing error when converting or validating the data. Nothing was lost; fix the file or the mapping and ingest it again.</p>
+  </div>
+
+  <div class="c-step">
+    <div class="c-sh"><b class="c-k">3</b><h3>Read skipped and deleted records in CJA</h3></div>
+    <span class="c-where">CJA &gt; Connections &gt; a connection &gt; Connection details</span>
+    
+    <figure class="c-shotfig c-crop" data-full="/img/cert/cja-conn-details.webp" data-w="3262" data-h="1836" data-boxes="[[38.5,22,12,10.5],[29.5,37,26,26]]" data-title="Connection details: metrics"><button type="button" class="c-shotbtn" aria-label="Open full screen: Connection details: metrics"><span class="c-frame c-crop" style="aspect-ratio:1.0250;max-width:513px"><img loading="lazy" src="/img/cert/cja-conn-details.webp" width="3262" height="1836" alt="Connection details: metrics" style="width:333.333%;height:192.308%;left:-93.333%;top:-25.000%"><span class="c-bx c-glow" style="left:35%;top:17.307692307692307%;width:40%;height:20.192307692307693%"></span><span class="c-bx c-glow" style="left:5%;top:46.15384615384615%;width:86.66666666666667%;height:50%"></span></span></button><figcaption><b>Look at:</b> Metrics: Records added, Records skipped (with Check details), and below the Records skipped chart per day. A spike in this chart is the anomaly to explain.<span class="c-src">Part of the Connection details screen. Adobe Experience League documentation, MIT License, &copy; Adobe.</span></figcaption></figure>
+    <ul>
+      <li><b>Records skipped</b>: reasons include missing timestamps and missing or invalid Person IDs. Invalid IDs include <code>undefined</code>, <code>00000000</code> and any ID on more than <b>1 million events in a month</b>.</li>
+      <li><b>Records deleted</b>: for example, someone deleted a dataset in Experience Platform. It can also include replaced records.</li>
+      <li>The charts update every <b>10 minutes</b>. Select one dataset in the table to see only its numbers.</li>
+    </ul>
+  </div>
+
+  <div class="c-step">
+    <div class="c-sh"><b class="c-k">4</b><h3>Check identity anomalies</h3></div>
+    <span class="c-where">Query Service, stitching preview, Connection details</span>
+    <ul>
+      <li><b>One giant person</b>: a placeholder value used as person ID (person collapse). Fix the source so unknown IDs are empty, not "Undefined".</li>
+      <li><b>Bad IDs</b> in stitched datasets: an ID value on more than 1 million events in a month. Future events with it are discarded.</li>
+      <li><b>Too many people</b>: IDs are case sensitive (<code>ABC123</code> and <code>abc123</code> are two people), or stitching is off, or datasets use different ID values.</li>
+      <li><b>Rows dropped</b>: no persistent ID and no person ID on a stitched dataset; or no value in the Person ID on any dataset.</li>
+    </ul>
+  </div>
+
+  <div class="c-step">
+    <div class="c-sh"><b class="c-k">5</b><h3>Check timestamps</h3></div>
+    <span class="c-where">The most common "wrong number" cause</span>
+    <ul>
+      <li>AEP stores <b>UTC</b>; the data view applies its own time zone. A mismatch moves events across midnight.</li>
+      <li>CJA accepts event data up to <b>ten years old</b> and up to <b>one month in the future</b>.</li>
+      <li>Rows with a timestamp before <b>1900</b> are dropped; date values before 1900 become null.</li>
+      <li>Events with a timestamp more than <b>24 hours</b> old are backfill, at lower priority. Recent data can simply still be on its way (90 minutes, or 4 hours with stitching).</li>
+    </ul>
+  </div>
+
+  <div class="c-step">
+    <div class="c-sh"><b class="c-k">6</b><h3>Check lookups and profiles</h3></div>
+    <span class="c-where">Attributes that do not appear</span>
+    <ul>
+      <li>Lookup attributes show <b>No value</b> when the key values do not match exactly, for example "SKU-1" vs "sku-1 ". Normalize the key (derived field Lowercase and Trim before Lookup) or fix the data.</li>
+      <li>Profile rows with no events for that Person ID are stored, but do not show in Workspace until an event with that ID appears.</li>
+    </ul>
+  </div>
+
+  <div class="c-step">
+    <div class="c-sh"><b class="c-k">7</b><h3>Compare with Adobe Analytics the right way</h3></div>
+    <span class="c-where">Differences are normal; check the known reasons first</span>
+    <ul>
+      <li>Different report suite behind the source connector; different <b>calendar and time zone</b>.</li>
+      <li>Extra datasets or stitched datasets in the connection.</li>
+      <li>AA <b>Data Sources</b> (summary or transaction ID) are not included in CJA.</li>
+      <li>Component settings and session settings differ, and in CJA they apply retroactively.</li>
+    </ul>
+    <p>To compare raw counts, Adobe suggests a rows-per-day query in Query Service versus AA <b>data feed</b> rows, excluding rows where <code>exclude_hit</code> is not 0, <code>hit_source</code> is 0, 3, 5, 7, 8, 9 or 10, and <code>page_event</code> is 53 or 63. The source connector does not ingest those rows.</p>
+  </div>
+
+  <h3>The result</h3>
+  <table class="c-t">
+    <tr><th>Alarm</th><th>Cause</th><th>Fix</th></tr>
+    <tr><td>Failed store batch</td><td>Parsing error in the weekend file</td><td>Correct the file, ingest again</td></tr>
+    <tr><td>Skipped records spike</td><td>Call center rows without loyalty ID</td><td>Fix the export; CJA cannot use rows without a Person ID</td></tr>
+    <tr><td>Two-million-event person</td><td>Loyalty ID "00000000" for guests</td><td>Send empty instead of a placeholder</td></tr>
+  </table>
+
+  <h2 id="unlearn-from-aa"><span class="c-n">4</span>Unlearn from AA</h2>
+  <div class="c-unlearn">
+    <div class="c-h c-aa">AA habit</div><div class="c-h c-cja">CJA reality</div>
+    <div class="c-aa">If hits were sent, they are in the report suite.</div>
+    <div class="c-cja">Data can stop at two gates: AEP validation (failed batch) and CJA ingestion (skipped records).</div>
+    <div class="c-aa">Bad data is cleaned with processing rules for future hits.</div>
+    <div class="c-cja">Fix the source or the mapping and re-ingest; or correct at report time with derived fields and component settings.</div>
+    <div class="c-aa">Totals should match the old report.</div>
+    <div class="c-cja">Expect differences: time zone, datasets, Data Sources, retroactive settings. Validate raw row counts instead.</div>
+  </div>
+  <div class="c-trap"><b class="c-lbl">Exam warning:</b> "records skipped" is not fixed in the data view. It is fixed in the data (timestamp, Person ID) or in the connection's Person ID choice.</div>
+
+  <h2 id="exact-details"><span class="c-n">5</span>Exact details</h2>
+  <table class="c-t">
+    <tr><th>Item</th><th>Detail</th></tr>
+    <tr><td>Batch states</td><td>Loading, Loaded, Staging, Active/Success, Retrying, Stalled, Failed/Failure, Abandoned, Aborted, Inactive, Archived, Retained.</td></tr>
+    <tr><td>Validation</td><td>Schema, data type, constraints (required, enum, format).</td></tr>
+    <tr><td>Partial ingestion</td><td>Error threshold, default 5%. Error diagnostics. Rows with errors kept unless invalid XDM.</td></tr>
+    <tr><td>Where to look</td><td>AEP: Monitoring, Dataset activity, batch overview (error code). CJA: Connection details. Values: Query Service.</td></tr>
+    <tr><td>Skipped records</td><td>Missing timestamp, missing or invalid Person ID. Invalid: placeholders, IDs on more than 1 million events per month.</td></tr>
+    <tr><td>Timestamps</td><td>UTC storage. Up to 10 years past, 1 month future. Before 1900 dropped. Older than 24 hours = backfill.</td></tr>
+    <tr><td>AA comparison</td><td>Query rows per day vs data feed rows (exclude exclude_hit ≠ 0, hit_source 0, 3, 5, 7, 8, 9, 10, page_event 53, 63).</td></tr>
+  </table>
+  
+
+  <h2 id="check-yourself"><span class="c-n">6</span>Check yourself</h2>
+  <p>Answer in your head first. Then open the answer.</p>
+  <details class="c-qa"><summary>1. Connection details show many skipped records for the call center dataset. Name two likely causes.</summary>
+    <div class="c-ans"><b class="c-r">Missing timestamps, and missing or invalid Person IDs.</b></div></details>
+  <details class="c-qa"><summary>2. A batch has status Failed with a parsing error. Did any of its rows reach the dataset?</summary>
+    <div class="c-ans"><b class="c-r">No, unless partial ingestion was enabled and errors stayed under the threshold.</b> A failed batch is a terminal state; correct and resubmit.</div></details>
+  <details class="c-qa"><summary>3. A batch is in Retrying. What does it tell you?</summary>
+    <div class="c-ans"><b class="c-r">Promotion hit an error and is being retried, so ingestion may be delayed.</b> After too many retries it becomes Stalled.</div></details>
+  <details class="c-qa"><summary>4. One Person ID value has 5 million events this month. What is happening?</summary>
+    <div class="c-ans"><b class="c-r">A placeholder or shared ID.</b> CJA treats IDs on more than 1 million events per month as invalid; with stitching it is a Bad ID.</div></details>
+  <details class="c-qa"><summary>5. Lookup attributes show No value for most products. Data is ingested fine. Cause?</summary>
+    <div class="c-ans"><b class="c-r">Key mismatch</b>, often case or extra spaces. Normalize the key or the data.</div></details>
+  <details class="c-qa"><summary>6. CJA shows fewer orders than AA. The report suite and dates are the same. First settings to compare?</summary>
+    <div class="c-ans"><b class="c-r">Time zone and calendar</b> of the data view versus the report suite, then session settings and component settings.</div></details>
+  <details class="c-qa"><summary>7. Events with a timestamp two months in the future are not in CJA. Why?</summary>
+    <div class="c-ans"><b class="c-r">CJA accepts future event data only up to one month ahead.</b></div></details>
+
+    <details class="c-qa"><summary>8. The event count in CJA differs from the number of rows in the AEP dataset. Which two do you check?</summary>
+    <div class="c-ans"><b class="c-r">Records skipped in Connection details</b> (missing person ID or timestamp) <b>and whether the dataset was deleted in AEP, or deleted and added again.</b> Skipped records lower the CJA count; a deleted dataset shows as records deleted; a dataset added again appears under a second Platform Dataset ID and raises the count.</div></details>
+  <details class="c-qa"><summary>9. A dataset shows double the rows in CJA, and a breakdown by Platform Dataset ID shows two IDs, one that no longer exists in AEP. What happened?</summary>
+    <div class="c-ans"><b class="c-r">The dataset was deleted in AEP and added again, so it got a new Platform Dataset ID.</b> Both versions are in the connection.</div></details>
+
+  <h2 id="takeaway"><span class="c-n">7</span>Takeaway</h2>
+  <div class="c-take">Three places: <b>AEP</b> (Monitoring, Dataset activity: batches and error codes), <b>CJA Connection details</b> (records added, <b>skipped</b>, deleted), <b>Query Service</b> (values). Batch validation: schema, data type, constraints; partial ingestion threshold <b>5%</b>. Skipped = missing timestamp or missing or invalid Person ID; IDs on more than <b>1 million</b> events a month are invalid. Watch UTC vs data view time zone, case-sensitive IDs, placeholder IDs, lookup key mismatches. Event dates: up to <b>10 years</b> back, <b>1 month</b> ahead.</div>

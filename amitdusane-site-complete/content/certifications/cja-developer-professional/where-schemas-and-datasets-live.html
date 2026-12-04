@@ -1,0 +1,142 @@
+---
+title: "Where schemas and datasets live in AEP"
+seotitle: "Where Schemas and Datasets Live in AEP: AD0-E610"
+slug: "where-schemas-and-datasets-live"
+description: "Schemas and datasets under Data management, identities and profiles under Customer, policies under Privacy, sources under Connections: the AEP map."
+published: 2026-12-04
+lastmod: 2026-12-04
+type: certlesson
+exam: "AD0-E610"
+lessonnum: "5.4"
+examsection: 5
+objective: 20
+weight: 22
+official:
+  - t: "Create a schema"
+    u: "https://experienceleague.adobe.com/en/docs/experience-platform/xdm/tutorials/create-schema-ui"
+  - t: "Datasets UI guide"
+    u: "https://experienceleague.adobe.com/en/docs/experience-platform/catalog/datasets/user-guide"
+---
+<h2 id="the-problem"><span class="c-n">1</span>The problem</h2>
+  <div class="c-say"><span class="c-who">A new developer</span>"For the store kiosks I need a schema, a dataset, an identity on the kiosk session ID, and I want to watch the batches. Where is each of these in Experience Platform?"</div>
+  <p>The exam asks the same: "where do you configure X?". The answer is a place in the AEP left rail.</p>
+
+  <h2 id="the-idea"><span class="c-n">2</span>The idea</h2>
+  <p>Remember this: <b>Schemas and Datasets are under Data management. Identities and Profiles under Customer. Policies under Privacy. Sources under Connections.</b></p>
+  <figure class="c-viz"><div class="c-hv"><div class="c-cards"><div class="c-card c-bar2" style="--tc:var(--c3)"><div class="c-k">Connections</div><p style="margin:2px 0 0">Sources (ingestion), Destinations</p></div><div class="c-card c-bar2" style="--tc:var(--c3)"><div class="c-k">Customer</div><p style="margin:2px 0 0">Profiles (merge policies), Audiences, Identities (namespaces, graph viewer)</p></div><div class="c-card c-bar2" style="--tc:var(--c3)"><div class="c-k">Privacy</div><p style="margin:2px 0 0">Policies (labels, governance and consent policies), Audits</p></div><div class="c-card c-bar2" style="--tc:var(--c3)"><div class="c-k">Data management</div><p style="margin:2px 0 0">Schemas, Datasets, Queries, Monitoring</p></div><div class="c-card c-bar2" style="--tc:var(--c3)"><div class="c-k">Top of the rail</div><p style="margin:2px 0 0">Workflows (Map CSV to XDM schema, Create dataset from CSV file), Dashboards</p></div><div class="c-card c-bar2" style="--tc:var(--c3)"><div class="c-k">Administration</div><p style="margin:2px 0 0">Sandboxes, Alerts</p></div></div><div class="c-card c-hl" style="margin-top:10px"><b>The sandbox switcher</b> sits in the top bar (for example "Prod (VA7)"). Everything you see belongs to the selected sandbox.</div></div><figcaption>The Experience Platform left rail, grouped the way the UI groups it. Schemas and Datasets are under Data management.</figcaption></figure>
+
+  <h2 id="step-by-step"><span class="c-n">3</span>Step by step</h2>
+
+  <div class="c-step">
+    <div class="c-sh"><b class="c-k">1</b><h3>Create the schema</h3></div>
+    <span class="c-where">Schemas &gt; Create schema</span>
+    <figure class="c-shotfig c-full" data-full="/img/cert/aep-loyalty-members-schema-editor.webp" data-w="1920" data-h="957" data-boxes="[[1,48.5,11,11],[12.5,30,16.5,10.2],[12.5,42.5,16.5,4.4],[30.8,22.8,20.4,46.4],[82.4,50.5,5,6]]" data-title="Schema Editor"><button type="button" class="c-shotbtn" aria-label="Open full screen: Schema Editor"><span class="c-frame" style="aspect-ratio:2.0063"><img loading="lazy" src="/img/cert/aep-loyalty-members-schema-editor.webp" width="1920" height="957" alt="Schema Editor"><span class="c-bx c-glow" style="left:1%;top:48.5%;width:11%;height:11%"></span><span class="c-bx c-glow" style="left:12.5%;top:30%;width:16.5%;height:10.2%"></span><span class="c-bx c-glow" style="left:12.5%;top:42.5%;width:16.5%;height:4.4%"></span><span class="c-bx c-glow" style="left:30.8%;top:22.8%;width:20.4%;height:46.4%"></span><span class="c-bx c-glow" style="left:82.4%;top:50.5%;width:5%;height:6%"></span></span></button><figcaption><b>Look at:</b> Left rail: Schemas and Datasets under Data management. Breadcrumb Schemas > Loyalty Members. Composition panel: Class (XDM Individual Profile), Field groups, Identities, Relationships. Middle: the Structure tree of fields. Right: Schema properties with the Profile toggle.<span class="c-src">Adobe screenshot: Schema Editor. Adobe Experience League documentation, MIT License, &copy; Adobe.</span></figcaption></figure>
+    <ol>
+      <li>Choose <b>manual</b> creation, or ML-assisted from a CSV file.</li>
+      <li>Choose the base class: <b>XDM Individual Profile</b>, <b>XDM ExperienceEvent</b>, or <b>Other</b>.</li>
+      <li>Name it (unique) and add <b>field groups</b>. The list only offers field groups compatible with the class.</li>
+      <li>Add custom fields; they go under your tenant object.</li>
+      <li>Mark identity fields: <b>Identity</b>, optionally <b>Primary identity</b>, and the <b>namespace</b>.</li>
+      <li>Optionally switch on <b>Profile</b> for Real-Time Customer Profile, then Save.</li>
+    </ol>
+    <p>The editor also has a <b>Labels</b> tab for data usage labels.</p>
+  </div>
+
+  <div class="c-step">
+    <div class="c-sh"><b class="c-k">2</b><h3>Respect schema evolution</h3></div>
+    <span class="c-where">After data is ingested, only additive changes</span>
+    <table class="c-t">
+      <tr><th>Allowed</th><th>Breaking (not allowed)</th></tr>
+      <tr><td>Add new fields</td><td>Remove fields</td></tr>
+      <tr><td>Make a required field optional</td><td>Rename or redefine fields, move them in the tree</td></tr>
+      <tr><td>Change display name and description</td><td>Remove or restrict allowed values</td></tr>
+      <tr><td>Enable the schema for Profile</td><td>Disable Profile, delete the schema, change the primary identity of a Profile schema with data</td></tr>
+    </table>
+  </div>
+
+  <div class="c-step">
+    <div class="c-sh"><b class="c-k">3</b><h3>Create and inspect the dataset</h3></div>
+    <span class="c-where">Datasets &gt; Create dataset · Datasets &gt; a dataset</span>
+    <ul>
+      <li><b>Create dataset from schema</b> (pick the schema) or from a CSV file.</li>
+      <li><b>Dataset activity</b>: ingested and failed batches, records.</li>
+      <li><b>Preview dataset</b>: up to 100 rows.</li>
+      <li><b>Data Governance</b> tab: dataset labels.</li>
+      <li><b>Profile</b> toggle: enable the dataset for Profile. Existing data is not consumed automatically; re-ingest it if Profile needs it.</li>
+      <li>Retention settings for the data lake and the Profile store need the <b>Manage datasets</b> permission.</li>
+    </ul>
+  </div>
+
+  <div class="c-step">
+    <div class="c-sh"><b class="c-k">4</b><h3>Know what CJA needs and what it does not</h3></div>
+    <span class="c-where">Data lake versus Profile store</span>
+    <ul>
+      <li>CJA connections read datasets in the <b>data lake</b>. The <b>Profile store</b> holds identity-stitched data for real-time personalization and activation.</li>
+      <li><b>Merge policies</b> (Customer &gt; Profiles) decide how profile fragments combine in Real-Time Customer Profile. CJA combines datasets through the <b>Person ID</b> in the connection instead.</li>
+      <li>The identity graph from <b>Identities</b> matters for CJA only with graph-based stitching.</li>
+    </ul>
+  </div>
+
+  <div class="c-step">
+    <div class="c-sh"><b class="c-k">5</b><h3>The other places, in one line each</h3></div>
+    <span class="c-where">Links to earlier lessons</span>
+    <ul>
+      <li><b>Sources</b>: connectors and dataflows. <b>Workflows</b>: Map CSV to XDM schema, Create dataset from CSV file.</li>
+      <li><b>Queries</b>: Query Service. <b>Monitoring</b>: batch and streaming end-to-end.</li>
+      <li><b>Policies</b>: labels, governance and consent policies.</li>
+      <li><b>Sandboxes</b>: under Administration; switch sandbox in the top bar.</li>
+    </ul>
+  </div>
+
+  <h3>The result</h3>
+  <table class="c-t">
+    <tr><th>Need</th><th>Where</th></tr>
+    <tr><td>Kiosk event schema</td><td>Schemas &gt; Create schema, class XDM ExperienceEvent</td></tr>
+    <tr><td>Identity on kiosk session ID</td><td>Schema Editor &gt; field &gt; Identity, namespace</td></tr>
+    <tr><td>Dataset</td><td>Datasets &gt; Create dataset from schema</td></tr>
+    <tr><td>Watch batches</td><td>Datasets &gt; Dataset activity, or Monitoring</td></tr>
+    <tr><td>Use in CJA</td><td>CJA Connections &gt; add the dataset</td></tr>
+  </table>
+
+  <h2 id="unlearn-from-aa"><span class="c-n">4</span>Unlearn from AA</h2>
+  <div class="c-unlearn">
+    <div class="c-h c-aa">AA habit</div><div class="c-h c-cja">CJA reality</div>
+    <div class="c-aa">Report Suite Admin is where data structure is defined.</div>
+    <div class="c-cja">Schemas (structure) and Datasets (storage) are defined in Experience Platform, outside CJA.</div>
+    <div class="c-aa">Variables can be renamed or repurposed any time.</div>
+    <div class="c-cja">After ingestion, schemas change only additively. Rename in the data view instead (component name).</div>
+  </div>
+  <div class="c-trap"><b class="c-lbl">Exam warning:</b> "enable the dataset for Profile so CJA can report on it" is a trap. CJA reads data lake datasets through the connection.</div>
+
+  <h2 id="exact-details"><span class="c-n">5</span>Exact details</h2>
+  <table class="c-t">
+    <tr><th>Task</th><th>AEP location</th></tr>
+    <tr><td>Create or edit a schema, identities, Profile toggle, schema labels</td><td>Data management &gt; Schemas</td></tr>
+    <tr><td>Create a dataset, see batches, preview, dataset labels, Profile toggle, retention</td><td>Data management &gt; Datasets</td></tr>
+    <tr><td>SQL on datasets</td><td>Data management &gt; Queries</td></tr>
+    <tr><td>Batch and streaming monitoring</td><td>Data management &gt; Monitoring</td></tr>
+    <tr><td>Connectors and dataflows</td><td>Connections &gt; Sources</td></tr>
+    <tr><td>Namespaces, identity graph viewer</td><td>Customer &gt; Identities</td></tr>
+    <tr><td>Profiles, merge policies</td><td>Customer &gt; Profiles</td></tr>
+    <tr><td>Labels and policies</td><td>Privacy &gt; Policies</td></tr>
+    <tr><td>Sandboxes</td><td>Administration &gt; Sandboxes</td></tr>
+  </table>
+  
+
+  <h2 id="check-yourself"><span class="c-n">6</span>Check yourself</h2>
+  <p>Answer in your head first. Then open the answer.</p>
+  <details class="c-qa"><summary>1. Where do you mark a schema field as an identity?</summary>
+    <div class="c-ans"><b class="c-r">In the Schema Editor</b> (Schemas), field properties: Identity, Primary identity, namespace.</div></details>
+  <details class="c-qa"><summary>2. Where do you see the failed batches of a dataset?</summary>
+    <div class="c-ans"><b class="c-r">Datasets &gt; the dataset &gt; Dataset activity</b>, or Monitoring.</div></details>
+  <details class="c-qa"><summary>3. After a month of ingestion, someone wants to rename a schema field. Possible?</summary>
+    <div class="c-ans"><b class="c-r">No</b>, renaming is a breaking change. Add a new field, or rename the component in the CJA data view.</div></details>
+  <details class="c-qa"><summary>4. Which classes can you choose when creating a schema?</summary>
+    <div class="c-ans"><b class="c-r">XDM Individual Profile, XDM ExperienceEvent, or Other</b> (other standard or custom classes).</div></details>
+  <details class="c-qa"><summary>5. Where are merge policies, and do they affect CJA reports?</summary>
+    <div class="c-ans"><b class="c-r">Customer &gt; Profiles.</b> They shape Real-Time Customer Profile; CJA combines datasets with the Person ID in the connection.</div></details>
+  <details class="c-qa"><summary>6. A dataset already had data and was then enabled for Profile. Is the old data in Profile?</summary>
+    <div class="c-ans"><b class="c-r">No.</b> Existing data is not consumed automatically; re-ingest it.</div></details>
+
+  <h2 id="takeaway"><span class="c-n">7</span>Takeaway</h2>
+  <div class="c-take"><b>Schemas</b> and <b>Datasets</b> are under <b>Data management</b>, with Queries and Monitoring. Create schema: manual or ML-assisted, class (Individual Profile, ExperienceEvent, Other), field groups, custom fields under the tenant, identities, optional Profile toggle. After ingestion only <b>additive</b> changes. Datasets: create from schema or CSV, activity, preview, Data Governance tab, Profile toggle. <b>Identities</b> and <b>Profiles</b> (merge policies) under Customer, <b>Policies</b> under Privacy, <b>Sources</b> under Connections, <b>Sandboxes</b> under Administration. CJA reads the data lake, not the Profile store.</div>

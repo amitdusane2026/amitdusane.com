@@ -1,0 +1,100 @@
+---
+title: "The vocabulary of AEP and CJA"
+seotitle: "The Vocabulary of AEP and CJA: AD0-E610"
+slug: "vocabulary-of-aep-and-cja"
+description: "Experience Platform stores, the connection selects, the data view interprets and Workspace analyzes. The words that hold the two products together."
+published: 2026-12-04
+lastmod: 2026-12-04
+type: certlesson
+exam: "AD0-E610"
+lessonnum: "5.5"
+examsection: 5
+objective: 21
+weight: 23
+---
+<h2 id="the-problem"><span class="c-n">1</span>The problem</h2>
+  <div class="c-say"><span class="c-who">Dan, Finance</span>"In AA I had report suites, visits and eVars. What are the words now, and which one is which?"</div>
+  <p>Many exam answers are wrong only because a word sits in the wrong layer: "configure the session timeout in the connection", "apply persistence in the schema". Knowing which layer owns which word removes those options at once.</p>
+
+  <h2 id="the-idea"><span class="c-n">2</span>The idea</h2>
+  <p>Remember this: <b>AEP stores, the connection selects, the data view interprets, Workspace analyzes.</b></p>
+  <figure class="c-viz"><div class="c-hv"><div class="c-fl"><div class="c-layer" style="--tc:var(--c3)"><h5>Experience Platform<small>storage</small></h5><ul><li>Sandbox: a separate data silo</li><li>Schema: the shape (class + field groups)</li><li>Dataset: stored data on a schema</li><li>Batch: one load of data into a dataset</li><li>Identity namespace: the kind of ID (ECID, Email)</li></ul></div><div class="c-arrow">↓</div><div class="c-layer" style="--tc:var(--c2)"><h5>Connection<small>what CJA reads</small></h5><ul><li>Datasets of one sandbox</li><li>Person ID per dataset, keys for lookups</li><li>Stitching, backfill, rolling data window</li></ul></div><div class="c-arrow">↓</div><div class="c-layer" style="--tc:var(--c1)"><h5>Data view<small>how CJA reads it</small></h5><ul><li>Components: dimensions and metrics</li><li>Containers: Person, Session, Event</li><li>Component settings, derived fields, session settings</li></ul></div><div class="c-arrow">↓</div><div class="c-layer" style="--tc:var(--c4)"><h5>Workspace<small>analysis</small></h5><ul><li>Projects, panels, visualizations</li><li>Segments (once called filters)</li><li>Calculated metrics</li></ul></div></div></div><figcaption>Four layers and the words that belong to each. Many exam distractors put a word in the wrong layer.</figcaption></figure>
+
+  <h2 id="step-by-step"><span class="c-n">3</span>Step by step</h2>
+
+  <div class="c-step">
+    <div class="c-sh"><b class="c-k">1</b><h3>Place each word in its layer</h3></div>
+    <span class="c-where">The question to ask: where is this configured?</span>
+    <ul>
+      <li><b>Schema, dataset, batch, sandbox, identity namespace, label, policy</b>: Experience Platform.</li>
+      <li><b>Person ID, lookup key, stitching, backfill, rolling data window</b>: the connection.</li>
+      <li><b>Component, container, persistence, attribution, session timeout, derived field, data view segment</b>: the data view. Derived fields are created here but managed per connection, so an edit reaches every data view of that connection.</li>
+      <li><b>Project, panel, visualization, segment, calculated metric, date range</b>: Workspace.</li>
+    </ul>
+  </div>
+
+  <div class="c-step">
+    <div class="c-sh"><b class="c-k">2</b><h3>Translate from Adobe Analytics</h3></div>
+    <span class="c-where">Adobe's own glossary plus the container names</span>
+    <table class="c-t">
+      <tr><th>Adobe Analytics</th><th>CJA</th></tr>
+      <tr><td>Report suite</td><td>No longer exists: a connection to AEP datasets plus data views</td></tr>
+      <tr><td>Virtual report suite</td><td>Data view (with its own settings, no parent report suite)</td></tr>
+      <tr><td>Visitor, Visit, Hit</td><td>Person, Session, Event</td></tr>
+      <tr><td>eVar, prop</td><td>Dimension, from any schema field</td></tr>
+      <tr><td>Success event</td><td>Metric, from any schema field</td></tr>
+      <tr><td>Classification</td><td>Lookup dataset</td></tr>
+      <tr><td>Login company</td><td>Experience Cloud organization</td></tr>
+      <tr><td>Visitor ID</td><td>Person ID, chosen per dataset</td></tr>
+      <tr><td>Cross-Device Analytics</td><td>Stitching</td></tr>
+      <tr><td>Processing rules, VISTA</td><td>Data Prep (ingestion) or derived fields (report time)</td></tr>
+      <tr><td>Marketing channel processing rules</td><td>Derived field (Marketing channels template)</td></tr>
+      <tr><td>Unspecified</td><td>No value</td></tr>
+      <tr><td>Segment</td><td>Segment. For a while CJA called them "filters"; Adobe renamed them back to segments</td></tr>
+    </table>
+    <div class="c-trap"><b class="c-lbl">Watch the word "filter":</b> older questions and documentation say <b>filter</b> where the current product says <b>segment</b>. Treat them as the same thing.</div>
+  </div>
+
+  <div class="c-step">
+    <div class="c-sh"><b class="c-k">3</b><h3>Use the Glossary page</h3></div>
+    <span class="c-where">Sidebar &gt; Glossary</span>
+    <p>Every term from all lessons, in alphabetical order, with one line each and the lesson where it is taught. Read it the evening before the exam.</p>
+  </div>
+
+  <h2 id="unlearn-from-aa"><span class="c-n">4</span>Unlearn from AA</h2>
+  <div class="c-unlearn">
+    <div class="c-h c-aa">AA habit</div><div class="c-h c-cja">CJA reality</div>
+    <div class="c-aa">Everything is configured in one place, the report suite.</div>
+    <div class="c-cja">Four layers, each with its own settings. AEP and the connection change what is stored and read; the data view and Workspace change only interpretation.</div>
+  </div>
+
+  <h2 id="exact-details"><span class="c-n">5</span>Exact details</h2>
+  <table class="c-t">
+    <tr><th>Term</th><th>Definition</th></tr>
+    <tr><td>Dataset</td><td>Storage in AEP for data that follows one schema.</td></tr>
+    <tr><td>Connection</td><td>The CJA object that selects AEP datasets of one sandbox and defines how they join (Person ID, keys).</td></tr>
+    <tr><td>Data view</td><td>The CJA container that defines how to interpret a connection's data: components, containers, settings. Retroactive and non-destructive.</td></tr>
+    <tr><td>Component</td><td>A dimension or a metric in a data view.</td></tr>
+    <tr><td>Container</td><td>Person, Session, Event (B2B adds others). The scope of segments and settings.</td></tr>
+    <tr><td>Person</td><td>One Person ID across all datasets of the connection.</td></tr>
+    <tr><td>Session</td><td>A person's events grouped by the data view's session settings.</td></tr>
+    <tr><td>Event</td><td>One row of an event dataset.</td></tr>
+  </table>
+
+  <h2 id="check-yourself"><span class="c-n">6</span>Check yourself</h2>
+  <p>Answer in your head first. Then open the answer.</p>
+  <details class="c-qa"><summary>1. What replaces the AA virtual report suite?</summary>
+    <div class="c-ans"><b class="c-r">The data view.</b></div></details>
+  <details class="c-qa"><summary>2. Where is the session timeout configured?</summary>
+    <div class="c-ans"><b class="c-r">In the data view</b> (Settings), not in the connection or the schema.</div></details>
+  <details class="c-qa"><summary>3. What is the CJA equivalent of a classification?</summary>
+    <div class="c-ans"><b class="c-r">A lookup dataset.</b></div></details>
+  <details class="c-qa"><summary>4. Which layer owns the Person ID?</summary>
+    <div class="c-ans"><b class="c-r">The connection</b>, set per dataset.</div></details>
+  <details class="c-qa"><summary>5. A question says "create a filter". What is meant in today's CJA?</summary>
+    <div class="c-ans"><b class="c-r">A segment.</b> Filters were renamed back to segments.</div></details>
+  <details class="c-qa"><summary>6. Visitor, visit, hit in AA. Which CJA containers?</summary>
+    <div class="c-ans"><b class="c-r">Person, Session, Event.</b></div></details>
+
+  <h2 id="takeaway"><span class="c-n">7</span>Takeaway</h2>
+  <div class="c-take"><b>AEP</b> stores (sandbox, schema, dataset, batch, namespace, labels, policies). The <b>connection</b> selects (datasets of one sandbox, Person ID, keys, stitching, backfill). The <b>data view</b> interprets (components, containers, persistence, attribution, sessions, derived fields managed per connection). <b>Workspace</b> analyzes (projects, visualizations, segments, calculated metrics). AA to CJA: report suite gone, VRS = data view, visitor/visit/hit = person/session/event, eVar/prop/event = dimension/metric, classification = lookup dataset, filter = segment.</div>

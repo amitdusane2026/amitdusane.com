@@ -1,0 +1,161 @@
+---
+title: "DULE labels and policies"
+seotitle: "DULE Labels and Policies for CJA: AD0-E610"
+slug: "dule-labels-and-policies"
+description: "A label says what the data is, and a policy says what may not be done with it. How labels and policies work, and why nothing is enforced until a policy is on."
+published: 2026-12-04
+lastmod: 2026-12-04
+type: certlesson
+exam: "AD0-E610"
+lessonnum: "5.1"
+examsection: 5
+objective: 17
+weight: 19
+official:
+  - t: "Labels and policies in CJA"
+    u: "https://experienceleague.adobe.com/en/docs/analytics-platform/using/cja-dataviews/data-governance"
+  - t: "Labels glossary"
+    u: "https://experienceleague.adobe.com/en/docs/experience-platform/data-governance/labels/reference"
+  - t: "Policies overview"
+    u: "https://experienceleague.adobe.com/en/docs/experience-platform/data-governance/policies/overview"
+---
+<h2 id="the-problem"><span class="c-n">1</span>The problem</h2>
+  <div class="c-story">
+    <p style="margin-top:0">Indigo Loom's legal team sends four rules. Ad network impression data may never be combined with customer emails. Loyalty emails must never leave Adobe. The app's exact store-visit location is sensitive. And one partner's data may not be used to measure the website at all.</p>
+  </div>
+  <div class="c-say"><span class="c-who">Priya, Marketing</span>"How do we make sure nobody breaks these rules by accident, in CJA or anywhere else?"</div>
+  <p>You describe the data with <b>labels</b>, and you forbid uses with <b>policies</b>. Together: Data Usage Labeling and Enforcement, <b>DULE</b>.</p>
+  <div class="c-was"><span class="c-wl">Exam wording</span>The objectives say <b>DULE</b>. Experience Platform's documentation now rarely uses that name: it speaks of <b>data usage labels</b> and <b>data governance</b> policies. The labels and policies are the same.</div>
+
+  <h2 id="the-idea"><span class="c-n">2</span>The idea</h2>
+  <p>Remember this: <b>a label says what the data is. A policy says what may not be done with data carrying that label. Nothing is enforced until the policy is enabled.</b></p>
+  <figure class="c-viz"><div class="c-hv"><div class="c-cards" style="--n:3"><div class="c-card c-bar2" style="--tc:var(--c1)"><div class="c-k">C · Contract labels</div><div class="c-mini"><b style="">C1</b><span style="">export only aggregated</span><b style="color:var(--s2)">C2</b><span style="font-weight:700">no export to third parties</span><b style="color:var(--s2)">C3</b><span style="font-weight:700">no combining with directly identifiable data</span><b style="">C4</b><span style="">no targeting at all (includes C5, C6, C7)</span><b style="">C5</b><span style="">no interest-based cross-site targeting</span><b style="">C6</b><span style="">no on-site ad targeting</span><b style="">C7</b><span style="">no on-site content targeting</span><b style="color:var(--s2)">C8</b><span style="font-weight:700">no measurement of your sites or apps</span><b style="color:var(--s2)">C9</b><span style="font-weight:700">no data science</span><b style="">C10</b><span style="">no stitched identity activation</span><b style="">C11</b><span style="">no sharing with Segment Match</span><b style="color:var(--s2)">C12</b><span style="font-weight:700">no export in any way</span></div></div><div class="c-card c-bar2" style="--tc:var(--c3)"><div class="c-k">I · Identity labels</div><div class="c-mini"><b>I1</b><span>directly identifiable: identifies or contacts a person (name, email)</span><b>I2</b><span>indirectly identifiable: identifies a person only when combined with other data</span></div><div class="c-k" style="margin-top:12px">S · Sensitive labels</div><div class="c-mini"><b>S1</b><span>precise location (latitude and longitude)</span><b>S2</b><span>broad geofence area</span><b>PSPD</b><span>permitted sensitive personal data</span><b>RHD</b><span>regulated health data</span></div></div><div class="c-card c-bar2" style="--tc:var(--c2)"><div class="c-k">Partner Ecosystem</div><div class="c-mini"><b>Third-Party</b><span>data from a data vendor</span><b>…Enrichment</b><span>third-party data to enrich first-party profiles</span><b>…Prospecting</b><span>third-party data to find new customers</span></div><div class="c-k" style="margin-top:12px">Custom</div><p style="margin:2px 0 0;font-size:13px">Your own labels: Policies &gt; Labels &gt; Create label.</p></div></div></div><figcaption>The label families. The five contract labels in bold (C2, C3, C8, C9, C12) are the ones Adobe lists as special for CJA.</figcaption></figure>
+  <figure class="c-viz"><div class="c-hv"><div class="c-chain" style="justify-content:center"><div class="c-c" style="--tc:var(--c1);--ts:var(--c1s)"><b>Label</b>what the data is · C8</div><span class="c-ar">+</span><div class="c-c" style="--tc:var(--c2);--ts:var(--c2s)"><b>Marketing action</b>what you want to do · Analytics</div><span class="c-ar">=</span><div class="c-c" style="--tc:var(--s2);--ts:var(--s2soft)"><b>Data governance policy</b>"C8 data cannot be used for Analytics"</div><span class="c-ar">→</span><div class="c-c" style="--tc:var(--ok);--ts:var(--oksoft)"><b>Enabled</b>only then it is enforced</div></div><div class="c-cards" style="--n:3;margin-top:12px"><div class="c-card"><div class="c-k">Labels alone</div><p>Labeling does not restrict anything. A policy must use the label, and the policy must be <b>enabled</b>.</p></div><div class="c-card"><div class="c-k">All policies start disabled</div><p>Including Adobe's core policies. A new custom policy is saved as <b>Draft</b> until you enable it.</p></div><div class="c-card"><div class="c-k">Two policy types</div><p><b>Data governance</b>: labels + marketing actions. <b>Consent</b>: filters profiles for activation by consent (needs Healthcare Shield or Privacy &amp; Security Shield).</p></div></div></div><figcaption>DULE = Data Usage Labeling and Enforcement. Labels describe, marketing actions name the use, policies forbid the combination.</figcaption></figure>
+  <div class="c-rule"><b class="c-lbl">Fact 1:</b> labels are applied in <b>Experience Platform</b>, at the <b>schema</b> (fields) or on a whole <b>dataset</b>. CJA shows them and obeys enabled policies.</div>
+  <div class="c-rule"><b class="c-lbl">Fact 2:</b> <b>all policies are disabled by default</b>, including Adobe's core policies.</div>
+  <div class="c-rule"><b class="c-lbl">Fact 3:</b> for CJA the key labels are <b>C2, C3, C8, C9 and C12</b>.</div>
+
+  <h2 id="step-by-step"><span class="c-n">3</span>Step by step</h2>
+
+  <div class="c-step">
+    <div class="c-sh"><b class="c-k">1</b><h3>Choose the label from the rule</h3></div>
+    <span class="c-where">Read the scenario's restriction, find the label</span>
+    <table class="c-t">
+      <tr><th>The rule says</th><th>Label</th></tr>
+      <tr><td>May not be combined with directly identifiable data (ad network data)</td><td><b>C3</b></td></tr>
+      <tr><td>May not be exported to a third party</td><td><b>C2</b></td></tr>
+      <tr><td>May not be exported in any way, not even downloaded</td><td><b>C12</b></td></tr>
+      <tr><td>May be exported only in aggregate, without IDs</td><td><b>C1</b></td></tr>
+      <tr><td>May not be used to measure our sites or apps</td><td><b>C8</b></td></tr>
+      <tr><td>May not be used in data science</td><td><b>C9</b></td></tr>
+      <tr><td>Identifies or contacts a person directly: email, name, phone</td><td><b>I1</b></td></tr>
+      <tr><td>Identifies a person only combined with other data: cookie ID, device ID</td><td><b>I2</b></td></tr>
+      <tr><td>Precise latitude and longitude</td><td><b>S1</b></td></tr>
+      <tr><td>Broad geofence area</td><td><b>S2</b></td></tr>
+    </table>
+    <details class="c-predict">
+      <summary>Legal's second rule: loyalty emails must never leave Adobe. Which labels describe that field, and which policy enforces it?</summary>
+      <div class="c-ans">The email field is <b>I1</b> (directly identifiable). To stop any export, label it <b>C12</b> and enable <b>Restrict data export</b> (C12). In CJA, C12 fields then cannot be exported or downloaded through reporting, export or the API.</div>
+      <span class="c-reveal">Think first, then click.</span>
+    </details>
+  </div>
+
+  <div class="c-step">
+    <div class="c-sh"><b class="c-k">2</b><h3>Apply the labels in Experience Platform</h3></div>
+    <span class="c-where">Schemas &gt; a schema &gt; select a field &gt; Apply labels · or Datasets &gt; a dataset &gt; Data Governance tab</span>
+    <figure class="c-shotfig c-full" data-full="/img/cert/aep-apply-labels-field.webp" data-w="939" data-h="704" data-boxes="[[6,17,57.5,29],[64.5,40,20,16.5],[82,87.3,14.5,7.5]]" data-title="Edit governance labels"><button type="button" class="c-shotbtn" aria-label="Open full screen: Edit governance labels"><span class="c-frame" style="aspect-ratio:1.3338"><img loading="lazy" src="/img/cert/aep-apply-labels-field.webp" width="939" height="704" alt="Edit governance labels"><span class="c-bx c-glow" style="left:6%;top:17%;width:57.49999999999999%;height:28.999999999999996%"></span><span class="c-bx c-glow" style="left:64.5%;top:40%;width:20%;height:16.5%"></span><span class="c-bx c-glow" style="left:82%;top:87.3%;width:14.499999999999998%;height:7.5%"></span></span></button><figcaption><b>Look at:</b> Identity labels open: I1 (directly identifiable) ticked, I2 (indirectly identifiable) not. Sensitive, Contract and Custom labels are collapsed below. Summary on the right: Applied labels I1, and Inherited labels C2, C5.<span class="c-src">Adobe screenshot: Edit governance labels dialog. Adobe Experience League documentation, MIT License, &copy; Adobe.</span></figcaption></figure>
+    <ul>
+      <li><b>Schema level</b> (the standard way): labels on a field propagate to <b>every dataset</b> built on that schema.</li>
+      <li><b>Dataset level</b>: labels on a whole dataset are inherited by all its fields. Inherited labels are greyed and read-only at field level.</li>
+      <li>Labels on <b>individual fields at dataset level are deprecated</b>; Adobe asks you to move them to the schema.</li>
+      <li>You need the <b>Manage Usage Labels</b> permission. Creating a custom label also needs product profile admin rights: <b>Policies &gt; Labels &gt; Create label</b>. Labels cannot be deleted, only removed from data.</li>
+    </ul>
+    <figure class="c-shotfig c-crop" data-full="/img/cert/aep-apply-labels-dataset.webp" data-w="1920" data-h="1055" data-boxes="[[17.5,66,34,4],[77.6,19.8,18.5,6]]" data-title="Labels on a whole dataset"><button type="button" class="c-shotbtn" aria-label="Open full screen: Labels on a whole dataset"><span class="c-frame c-crop" style="aspect-ratio:1.1699;max-width:585px"><img loading="lazy" src="/img/cert/aep-apply-labels-dataset.webp" width="1920" height="1055" alt="Labels on a whole dataset" style="width:277.778%;height:178.571%;left:-44.444%;top:-42.857%"><span class="c-bx c-glow" style="left:4.166666666666666%;top:75%;width:94.44444444444444%;height:7.142857142857142%"></span><span class="c-bx c-glow" style="left:171.11111111111111%;top:-7.499999999999998%;width:51.388888888888886%;height:10.714285714285714%"></span></span></button><figcaption><b>Look at:</b> The Apply access and data governance labels dialog for a dataset lists all labels by type. C8 (No measurement) is ticked; the Summary shows Applied labels: C8. Dataset-level labels are inherited by every field of the dataset.<span class="c-src">Part of the dataset labels dialog. Adobe Experience League documentation, MIT License, &copy; Adobe.</span></figcaption></figure>
+  </div>
+
+  <div class="c-step">
+    <div class="c-sh"><b class="c-k">3</b><h3>Create and enable the policy</h3></div>
+    <span class="c-where">Policies &gt; Browse &gt; Create policy &gt; Data governance policy</span>
+    <figure class="c-shotfig c-full" data-full="/img/cert/aep-browse-policies.webp" data-w="1920" data-h="1043" data-boxes="[[0.5,51,12.8,4.8],[18.7,10.4,4.8,4],[14.5,15,21,3.6],[48,20.6,48,3.2],[14,83,82,4.8],[88.6,14.8,8.4,3.8]]" data-title="Policies: Browse"><button type="button" class="c-shotbtn" aria-label="Open full screen: Policies: Browse"><span class="c-frame" style="aspect-ratio:1.8408"><img loading="lazy" src="/img/cert/aep-browse-policies.webp" width="1920" height="1043" alt="Policies: Browse"><span class="c-bx c-glow" style="left:0.5%;top:51%;width:12.8%;height:4.8%"></span><span class="c-bx c-glow" style="left:18.7%;top:10.4%;width:4.8%;height:4%"></span><span class="c-bx c-glow" style="left:14.499999999999998%;top:15%;width:21%;height:3.6000000000000005%"></span><span class="c-bx c-glow" style="left:48%;top:20.6%;width:48%;height:3.2%"></span><span class="c-bx c-glow" style="left:14.000000000000002%;top:83%;width:82%;height:4.8%"></span><span class="c-bx c-glow" style="left:88.6%;top:14.800000000000002%;width:8.4%;height:3.8%"></span></span></button><figcaption><b>Look at:</b> Left rail: Policies. Tabs: Overview, Browse, Labels, Marketing actions. Toggle between Governance policies and Consent policies. Columns: Name, Associated labels, Associated marketing actions, Created by, Policy status. Almost all are Disabled; the last row, Restrict usage analytics and user based measurement (C8, Analytics), is Enabled. Top right: Create policy.<span class="c-src">Adobe screenshot: Experience Platform Policies workspace. Adobe Experience League documentation, MIT License, &copy; Adobe.</span></figcaption></figure>
+    <ol>
+      <li>Select the <b>labels</b>. With several labels, choose whether data must have <b>all</b> of them or <b>any</b> of them.</li>
+      <li>Select the <b>marketing actions</b> (Analytics, Data Export, Export to Third Party, Combine with directly identifiable data, Data Science, Email Targeting, and so on). Several actions work as <b>OR</b>.</li>
+      <li>Review, Finish. The policy is saved as <b>Draft</b>.</li>
+      <li><b>Enable</b> it. Only enabled policies are enforced.</li>
+    </ol>
+    <p>Adobe already provides core policies for the CJA labels, for example <b>Restrict usage analytics and user based measurement</b> (C8 + Analytics). You only have to enable them.</p>
+  </div>
+
+  <div class="c-step">
+    <div class="c-sh"><b class="c-k">4</b><h3>Know what CJA does with enabled policies</h3></div>
+    <span class="c-where">The data view reacts</span>
+    
+    <figure class="c-viz"><div class="c-hv"><table class="c-mt"><tr><th>Label</th><th>Adobe policy</th><th>Effect in CJA when the policy is enabled</th></tr><tr><td class="c-p">C2</td><td>Restrict third-party data export</td><td>Data cannot be exported to a third party</td></tr><tr><td class="c-p">C3</td><td>Restrict directly identifiable data combination</td><td>Labeled fields cannot be added to data views (greyed out)</td></tr><tr><td class="c-p">C8</td><td>Restrict usage analytics and user based measurement</td><td>Labeled fields cannot be added to data views (greyed out)</td></tr><tr><td class="c-p">C9</td><td>Restrict data science</td><td>Labeled fields unavailable for Analytics MCP servers</td></tr><tr><td class="c-p">C12</td><td>Restrict data export</td><td>Labeled fields cannot be exported or downloaded from CJA: reporting, export, API</td></tr></table><div class="c-cards" style="--n:2;margin-top:10px"><div class="c-card c-bad"><div class="c-k">Blocked fields</div><p>A data view with blocked fields cannot be saved. Remove the components first.</p></div><div class="c-card"><div class="c-k">Stitched datasets</div><p>Labels are <b>not</b> copied automatically to stitched datasets. Add them by hand.</p></div></div></div><figcaption>The five Adobe-defined policies that surface in CJA. In AEP's Browse list they appear with status Disabled until someone enables them.</figcaption></figure>
+    <figure class="c-shotfig c-crop" data-full="/img/cert/cja-component-greyed.webp" data-w="3182" data-h="1646" data-boxes="[[4.5,31.8,7.8,8.4],[1.5,43,14.5,57],[18,57.5,18.5,6]]" data-title="Fields blocked by a policy"><button type="button" class="c-shotbtn" aria-label="Open full screen: Fields blocked by a policy"><span class="c-frame c-crop" style="aspect-ratio:0.8959;max-width:448px"><img loading="lazy" src="/img/cert/cja-component-greyed.webp" width="3182" height="1646" alt="Fields blocked by a policy" style="width:263.158%;height:121.951%;left:0.000%;top:-21.951%"><span class="c-bx c-glow" style="left:11.842105263157894%;top:16.82926829268293%;width:20.526315789473685%;height:10.24390243902439%"></span><span class="c-bx c-glow" style="left:3.9473684210526314%;top:30.48780487804878%;width:38.15789473684211%;height:69.51219512195121%"></span><span class="c-bx c-glow" style="left:47.368421052631575%;top:48.170731707317074%;width:48.68421052631579%;height:7.317073170731707%"></span></span></button><figcaption><b>Look at:</b> Left rail: the advertisingDetails fields are greyed out, with the message "Policies have been applied to this field restricting use of this data". The info popup of Ad Advertiser shows Data Usage Labels: C8.<span class="c-src">Part of the Components tab. Adobe Experience League documentation, MIT License, &copy; Adobe.</span></figcaption></figure>
+    <p>If you add a label to a field that is already a component in a data view, and an enabled policy now blocks it, you see a violation dialog. Resolve it first, for example by removing the component.</p>
+    <div class="c-trap"><b class="c-lbl">Do not mix them up:</b> enabled <b>C3</b> or <b>C8</b> policies block fields from data views, and <b>C12</b> blocks export. <b>C2</b> also matters to CJA, because it restricts export to third parties, but it does not keep a field out of a data view.</div>
+  </div>
+
+  <div class="c-step">
+    <div class="c-sh"><b class="c-k">5</b><h3>Know the rest of AEP enforcement</h3></div>
+    <span class="c-where">Beyond CJA</span>
+    <ul>
+      <li>AEP enforces policies <b>automatically</b> when audiences are activated to destinations, using data lineage: labels flow from schemas to datasets, Profile, audiences and destinations.</li>
+      <li>Audiences inherit the labels of their datasets.</li>
+      <li><b>Consent policies</b> filter profiles by consent for activation, and need Adobe Healthcare Shield or Privacy &amp; Security Shield.</li>
+      <li>Data usage policies are not <b>access control</b> policies. Access control decides which users can see fields (Permissions); usage policies decide which uses are allowed.</li>
+    </ul>
+  </div>
+
+  <h3>The result</h3>
+  <table class="c-t">
+    <tr><th>Legal's rule</th><th>Label</th><th>Policy to enable</th></tr>
+    <tr><td>Ad network data never combined with emails</td><td>C3 on the ad data</td><td>Restrict directly identifiable data combination</td></tr>
+    <tr><td>Emails never leave Adobe</td><td>I1 and C12 on the email field</td><td>Restrict data export</td></tr>
+    <tr><td>Exact store-visit location sensitive</td><td>S1 on latitude and longitude</td><td>A custom policy for the uses legal names</td></tr>
+    <tr><td>Partner data not for measurement</td><td>C8 on the partner dataset</td><td>Restrict usage analytics and user based measurement</td></tr>
+  </table>
+
+  <h2 id="unlearn-from-aa"><span class="c-n">4</span>Unlearn from AA</h2>
+  <div class="c-unlearn">
+    <div class="c-h c-aa">AA habit</div><div class="c-h c-cja">CJA reality</div>
+    <div class="c-aa">Data governance labels are set per variable in the report suite admin, mainly to handle privacy access and delete requests.</div>
+    <div class="c-cja">Labels are set in Experience Platform on schemas or datasets. CJA displays them and obeys enabled policies.</div>
+    <div class="c-aa">A label is the rule.</div>
+    <div class="c-cja">A label only describes. A policy, enabled, is the rule.</div>
+  </div>
+  <div class="c-trap"><b class="c-lbl">Exam warning:</b> "label the field and it is protected" is wrong. The label needs an <b>enabled</b> policy with a marketing action. And labels are not set in the CJA data view.</div>
+
+  <h2 id="exact-details"><span class="c-n">5</span>Exact details</h2>
+  <table class="c-t">
+    <tr><th>Item</th><th>Detail</th></tr>
+    <tr><td>Label families</td><td>Contract C1 to C12, Identity I1 and I2, Sensitive S1, S2, PSPD, RHD, Partner Ecosystem, custom.</td></tr>
+    <tr><td>CJA labels</td><td>C2 export to third parties, C3 combine with directly identifiable data, C8 analytics, C9 data science, C12 data export.</td></tr>
+    <tr><td>Where to label</td><td>Schema fields (propagate to all datasets of the schema) or a whole dataset (inherited by its fields). Field labels at dataset level deprecated.</td></tr>
+    <tr><td>Permissions</td><td>Manage Usage Labels. Custom labels: admin on the product profile. Labels cannot be deleted.</td></tr>
+    <tr><td>Policy</td><td>Labels (all or any) + marketing actions (OR). Saved as Draft, then enabled. All policies disabled by default.</td></tr>
+    <tr><td>Policy types</td><td>Data governance, Consent (Healthcare Shield or Privacy &amp; Security Shield).</td></tr>
+    <tr><td>CJA effect</td><td>C3, C8: fields cannot be added to data views; data view with blocked fields cannot be saved. C9: unavailable to Analytics MCP servers. C12: no export or download. Labels not copied to stitched datasets.</td></tr>
+  </table>
+  
+
+  <h2 id="check-yourself"><span class="c-n">6</span>Check yourself</h2>
+  <p>Answer in your head first. Then open the answer.</p>
+  <details class="c-qa"><summary>1. Data from an ad server must never be used together with emails or names. Which label?</summary>
+    <div class="c-ans"><b class="c-r">C3</b>, with the policy Restrict directly identifiable data combination enabled.</div></details>
+  <details class="c-qa"><summary>2. A field is labeled C8, but analysts can still add it to a data view. Why?</summary>
+    <div class="c-ans"><b class="c-r">The C8 policy is not enabled.</b> Labels alone enforce nothing; all policies start disabled.</div></details>
+  <details class="c-qa"><summary>3. Which label stops a field from being exported or downloaded from CJA in any way?</summary>
+    <div class="c-ans"><b class="c-r">C12</b>, with Restrict data export enabled.</div></details>
+  <details class="c-qa"><summary>4. What is the difference between I1 and I2?</summary>
+    <div class="c-ans"><b class="c-r">I1</b> is directly identifiable (identifies or contacts a person). <b class="c-r">I2</b> is indirectly identifiable (identifies a person only when combined with other data).</div></details>
+  <details class="c-qa"><summary>5. You label a field in the schema. Which datasets get the label?</summary>
+    <div class="c-ans"><b class="c-r">Every dataset based on that schema.</b></div></details>
+  <details class="c-qa"><summary>6. A new custom policy does not block anything. Its status is Draft. What is missing?</summary>
+    <div class="c-ans"><b class="c-r">Enabling it.</b> New policies are created as Draft.</div></details>
+  <details class="c-qa"><summary>7. A stitched dataset shows no labels, although the source dataset has them. Normal?</summary>
+    <div class="c-ans"><b class="c-r">Yes.</b> Labels are not propagated automatically to stitched datasets; add them manually.</div></details>
+
+
+  <h2 id="takeaway"><span class="c-n">7</span>Takeaway</h2>
+  <div class="c-take"><b>DULE</b> = labels + policies. Labels: <b>C1 to C12</b> (contract), <b>I1</b> direct, <b>I2</b> indirect identity, <b>S1</b> precise, <b>S2</b> broad location, plus custom. CJA cares about <b>C2</b> (third-party export), <b>C3</b> (combine with identifiable), <b>C8</b> (analytics), <b>C9</b> (data science), <b>C12</b> (any export). Label in AEP on <b>schema fields</b> (all datasets inherit) or a whole <b>dataset</b>. Policy = labels + marketing actions, saved as Draft, <b>enabled</b> to enforce; all start disabled. Enabled C3 or C8: fields greyed out in data views; C12: no export.</div>

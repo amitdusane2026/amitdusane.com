@@ -1,0 +1,169 @@
+---
+title: "Simple queries to check data quality"
+seotitle: "Query Service Checks for CJA Data Quality: AD0-E610"
+slug: "queries-for-data-quality"
+description: "Every dataset is a table, and a handful of simple SQL patterns answer most data quality questions before they reach a CJA report."
+published: 2026-12-04
+lastmod: 2026-12-04
+type: certlesson
+exam: "AD0-E610"
+lessonnum: "3.1"
+examsection: 3
+objective: 11
+weight: 13
+official:
+  - t: "Query Service"
+    u: "https://experienceleague.adobe.com/en/docs/experience-platform/query/home"
+  - t: "Verify batch ingestion with SQL"
+    u: "https://experienceleague.adobe.com/en/docs/experience-platform/query/use-cases/data-exploration"
+  - t: "Troubleshooting"
+    u: "https://experienceleague.adobe.com/en/docs/experience-platform/query/troubleshooting-guide"
+---
+<h2 id="the-problem"><span class="c-n">1</span>The problem</h2>
+  <div class="c-story">
+    <p style="margin-top:0">The new data view shows 20% fewer web orders than the old Adobe Analytics report. Priya asks whether CJA is "losing data".</p>
+  </div>
+  <div class="c-say"><span class="c-who">Ravi, BI</span>"Before we touch the data view, let's look at the raw rows. Are the orders even in the dataset? Do they all have a loyalty ID?"</div>
+  <p>The dataset in Experience Platform is the truth that CJA reads. <b>Query Service</b> lets you ask it questions in SQL.</p>
+
+  <h2 id="the-idea"><span class="c-n">2</span>The idea</h2>
+  <p>Remember this: <b>every dataset is a table, and a handful of simple SQL patterns answer most data quality questions.</b></p>
+  <figure class="c-viz"><div class="c-hv"><div class="c-fl"><div class="c-card c-bar2" style="--tc:var(--c3)"><div class="c-k">Experience Platform data lake</div><p>Every dataset is a <b>table</b>. <code>SHOW TABLES</code> lists them. Nested XDM fields are reached with dots: <code>web.webPageDetails.name</code></p></div><div class="c-arrow">↓</div><div class="c-card c-hl"><div class="c-k">Queries &gt; Create query &gt; Query Editor</div><p>Write SQL, press Run. Results and Console tabs below. Saved queries are visible to everyone in the organization with Query Service access.</p></div><div class="c-arrow">↓</div><div class="c-cards" style="--n:3"><div class="c-card"><div class="c-k">Interactive limits</div><p>Timeout <b>10 minutes</b> · max <b>50,000</b> rows returned · <b>5</b> concurrent queries</p></div><div class="c-card"><div class="c-k">In the UI console</div><p>Result count 50 to <b>1,000</b> rows. A LIMIT above 1,000 is ignored there.</p></div><div class="c-card c-ok"><div class="c-k">Keep the result</div><p><b>CREATE TABLE … AS SELECT</b> (CTAS) writes a new dataset.</p></div></div></div></div><figcaption>Query Service is SQL on the AEP data lake. It is how you check the data itself, before or beside CJA.</figcaption></figure>
+  <div class="c-rule"><b class="c-lbl">Fact 1:</b> Query Service runs SQL on the <b>AEP data lake</b>, from the Query Editor in the UI, a connected client (such as DBVisualizer) or the API.</div>
+  <div class="c-rule"><b class="c-lbl">Fact 2:</b> Experience Platform stores timestamps in <b>UTC</b>. Convert them before you compare days with a report.</div>
+  <div class="c-rule"><b class="c-lbl">Fact 3:</b> the rows you see are the ones that were <b>ingested successfully</b>. Failed rows and batches must be checked separately.</div>
+
+  <h2 id="step-by-step"><span class="c-n">3</span>Step by step</h2>
+
+  <div class="c-step">
+    <div class="c-sh"><b class="c-k">1</b><h3>Open the Query Editor</h3></div>
+    <span class="c-where">Experience Platform &gt; Queries &gt; Create query</span>
+    <figure class="c-shotfig c-full" data-full="/img/cert/aep-editor.webp" data-w="1920" data-h="948" data-boxes="[[12.3,9.8,3.9,6.2],[18,10.3,10.2,5.2],[82,5,16.5,6],[12.2,15.6,69,46.5],[12.5,64.6,8.8,4.6],[81,17.4,9.8,4.8]]" data-title="Query Editor"><button type="button" class="c-shotbtn" aria-label="Open full screen: Query Editor"><span class="c-frame" style="aspect-ratio:2.0253"><img loading="lazy" src="/img/cert/aep-editor.webp" width="1920" height="948" alt="Query Editor"><span class="c-bx c-glow" style="left:12.3%;top:9.8%;width:3.9%;height:6.2%"></span><span class="c-bx c-glow" style="left:18%;top:10.3%;width:10.2%;height:5.2%"></span><span class="c-bx c-glow" style="left:82%;top:5%;width:16.5%;height:6%"></span><span class="c-bx c-glow" style="left:12.2%;top:15.6%;width:69%;height:46.5%"></span><span class="c-bx c-glow" style="left:12.5%;top:64.6%;width:8.8%;height:4.6%"></span><span class="c-bx c-glow" style="left:81%;top:17.4%;width:9.8%;height:4.8%"></span></span></button><figcaption><b>Look at:</b> Top: the Run (play) button, Show 100 results, Undo text, Format text. Top right: the Database selector. The big box is where you type SQL. Below it: Console and Results tabs. Right: Run as CTAS to write the output to a dataset.<span class="c-src">Adobe screenshot: Query Editor. Adobe Experience League documentation, MIT License, &copy; Adobe.</span></figcaption></figure>
+    <ul>
+      <li>The editor connects to Query Service in a few seconds; the Console tells you when it is connected.</li>
+      <li>Queries run <b>interactively</b>: if you close the browser or leave the page, the query is cancelled.</li>
+      <li>Pick the database in the <b>Database</b> selector, type the SQL, press Run. With several queries in the editor, only the first one's results show; highlight one to run just that one.</li>
+    </ul>
+  </div>
+
+  <div class="c-step">
+    <div class="c-sh"><b class="c-k">2</b><h3>Find the table and column names</h3></div>
+    <span class="c-where">Datasets &gt; a dataset &gt; Preview dataset · or SHOW TABLES</span>
+    <figure class="c-shotfig c-full" data-full="/img/cert/aep-preview-dataset.webp" data-w="1920" data-h="980" data-boxes="[[14.6,25,18,62],[32,16.8,25,5],[32.5,46,62,40],[87,10.4,9.6,5]]" data-title="Preview dataset"><button type="button" class="c-shotbtn" aria-label="Open full screen: Preview dataset"><span class="c-frame" style="aspect-ratio:1.9592"><img loading="lazy" src="/img/cert/aep-preview-dataset.webp" width="1920" height="980" alt="Preview dataset"><span class="c-bx c-glow" style="left:14.6%;top:25%;width:18%;height:62%"></span><span class="c-bx c-glow" style="left:32%;top:16.8%;width:25%;height:5%"></span><span class="c-bx c-glow" style="left:32.5%;top:46%;width:62%;height:40%"></span><span class="c-bx c-glow" style="left:87%;top:10.4%;width:9.6%;height:5%"></span></span></button><figcaption><b>Look at:</b> Left: the schema structure as a tree. Middle: a SQL line (select * from the dataset limit 100) and the Results table with sample rows. Top right: Advanced query editor, shown only with a Data Distiller license.<span class="c-src">Adobe screenshot: dataset preview window. Adobe Experience League documentation, MIT License, &copy; Adobe.</span></figcaption></figure>
+    <ul>
+      <li><code>SHOW TABLES</code> lists the datasets you can query.</li>
+      <li>To get a nested column name, open <b>Preview dataset</b>, select the field in the schema tree, and copy the flattened name shown above its values.</li>
+      <li>Reach nested fields with <b>dot notation</b> (<code>web.webPageDetails.name</code>) or brackets (<code>endUserIds['_experience']['mcid']</code>). Both return the same.</li>
+      <li>Quotes: <b>single</b> quotes for text values (<code>= 'homepage'</code>), <b>double</b> quotes for identifiers with spaces, <b>back quotes</b> for reserved words and names starting with a number (<code>commerce.`order`</code>, <code>`30_day_value`</code>).</li>
+    </ul>
+  </div>
+
+  <div class="c-step">
+    <div class="c-sh"><b class="c-k">3</b><h3>Run the six checks</h3></div>
+    <span class="c-where">The patterns behind most scenario questions</span>
+    
+    <figure class="c-viz"><div class="c-hv"><div class="c-cards"><div class="c-card"><div class="c-k">Check 1</div><p style="font-weight:700;margin:2px 0 6px">Is there any data?</p><pre class="c-sql">SELECT COUNT(1) FROM web_events;</pre></div><div class="c-card"><div class="c-k">Check 2</div><p style="font-weight:700;margin:2px 0 6px">How many rows per day? (compare with CJA)</p><pre class="c-sql">SELECT substring(from_utc_timestamp(timestamp,'Asia/Kolkata'),1,10) AS day,
+       COUNT(_id) AS records
+FROM web_events
+GROUP BY day ORDER BY day;</pre></div><div class="c-card"><div class="c-k">Check 3</div><p style="font-weight:700;margin:2px 0 6px">What share of rows has the ID? (target above 95% for a persistent ID)</p><pre class="c-sql">SELECT COUNT(*) AS total,
+       COUNT(identityMap.ecid[0]) AS with_ecid,
+       ROUND(COUNT(identityMap.ecid[0])/COUNT(*),2) AS share
+FROM web_events;</pre></div><div class="c-card"><div class="c-k">Check 4</div><p style="font-weight:700;margin:2px 0 6px">Which person IDs look wrong?</p><pre class="c-sql">SELECT loyaltyId, COUNT(*) AS events
+FROM web_events
+GROUP BY loyaltyId
+ORDER BY events DESC LIMIT 20;</pre></div><div class="c-card"><div class="c-k">Check 5</div><p style="font-weight:700;margin:2px 0 6px">Are there duplicate events?</p><pre class="c-sql">SELECT _id, COUNT(*) AS copies
+FROM web_events
+GROUP BY _id HAVING COUNT(*) > 1;</pre></div><div class="c-card"><div class="c-k">Check 6</div><p style="font-weight:700;margin:2px 0 6px">What arrived in one batch?</p><pre class="c-sql">SET drop_system_columns=false;
+SELECT * FROM web_events
+WHERE _acp_batchid='01H00BKCT...' LIMIT 10;</pre></div></div></div><figcaption>Six checks that answer most data quality questions. Table and field names are Indigo Loom examples; the patterns are Adobe's.</figcaption></figure>
+    <ol>
+      <li><b>Is there data?</b> A tiny count. Adobe suggests it when a query returns nothing: then remove parts of the WHERE clause one at a time.</li>
+      <li><b>Rows per day</b>, converted to a time zone. Adobe uses this pattern to compare record counts with Adobe Analytics data feeds.</li>
+      <li><b>ID coverage</b>: rows with the field divided by all rows. Adobe's stitching preflight wants a persistent ID above 95% and a person ID ideally above 5%.</li>
+      <li><b>Top person IDs by count</b>: one value with a huge count, like <code>undefined</code> or <code>00000000</code>, is a placeholder that CJA treats as invalid.</li>
+      <li><b>Duplicates</b>: the same event ID more than once.</li>
+      <li><b>One batch</b>: show the rows that a specific batch brought in.</li>
+    </ol>
+    <details class="c-predict">
+      <summary>Ravi's orders: the rows-per-day query in UTC shows the "missing" orders on the next day. What is the likely cause?</summary>
+      <div class="c-ans"><b>A time zone difference.</b> AEP stores UTC. Convert with <code>from_utc_timestamp(timestamp,'Asia/Kolkata')</code> and compare with the data view's time zone.</div>
+      <span class="c-reveal">Think first, then click.</span>
+    </details>
+  </div>
+
+  <div class="c-step">
+    <div class="c-sh"><b class="c-k">4</b><h3>Convert time zones</h3></div>
+    <span class="c-where">Two built-in functions</span>
+    <pre class="c-code">SELECT from_utc_timestamp('2026-10-13 14:40:00', 'Asia/Kolkata');  -- UTC to Pune time
+SELECT to_utc_timestamp('2026-10-13', 'Asia/Kolkata');              -- Pune midnight to UTC</pre>
+    <p>Both take a timestamp and a time zone in <code>continent/city</code> form from the TZ database. A date without a time means midnight.</p>
+  </div>
+
+  <div class="c-step">
+    <div class="c-sh"><b class="c-k">5</b><h3>Look at batches with system columns</h3></div>
+    <span class="c-where">SET drop_system_columns=false</span>
+    <p>System columns are hidden by default. Run <code>SET drop_system_columns=false</code> in the session (again after a new session), then <code>SELECT *</code>:</p>
+    <figure class="c-shotfig c-crop" data-full="/img/cert/aep-movie-data-table-with-metadata-columns.webp" data-w="1920" data-h="687" data-boxes="[[63,13,35.5,86]]" data-title="System columns"><button type="button" class="c-shotbtn" aria-label="Open full screen: System columns"><span class="c-frame c-crop" style="aspect-ratio:1.4709;max-width:735px"><img loading="lazy" src="/img/cert/aep-movie-data-table-with-metadata-columns.webp" width="1920" height="687" alt="System columns" style="width:200.000%;height:105.263%;left:-100.000%;top:-5.263%"><span class="c-bx c-glow" style="left:26%;top:8.421052631578947%;width:71%;height:90.52631578947368%"></span></span></button><figcaption><b>Look at:</b> After SET drop_system_columns=false, two extra columns appear on the right: _acp_system_metadata (the logical batch from the source) and _ACP_BATCHID (the physical batch in the data lake).<span class="c-src">Part of the query result in a SQL client. Adobe Experience League documentation, MIT License, &copy; Adobe.</span></figcaption></figure>
+    <ul>
+      <li><code>_acp_system_metadata</code> holds the <b>logical</b> batch (<code>acp_sourceBatchId</code>) from the source.</li>
+      <li><code>_ACP_BATCHID</code> is the <b>physical</b> batch in the data lake. Input and output batch counts need not match.</li>
+      <li>Copy a Batch ID from the dataset's activity screen and filter with <code>WHERE _acp_batchid='…'</code>.</li>
+    </ul>
+  </div>
+
+  <div class="c-step">
+    <div class="c-sh"><b class="c-k">6</b><h3>Deduplicate when needed</h3></div>
+    <span class="c-where">ROW_NUMBER() over a window</span>
+    <pre class="c-code">SELECT COUNT(*) FROM (
+  SELECT *, ROW_NUMBER() OVER (PARTITION BY id ORDER BY timestamp ASC) AS dup_num
+  FROM web_events) WHERE dup_num = 1;</pre>
+    <p><code>dup_num = 1</code> is the original row. Adobe's note: datasets from the Adobe Analytics source connector already have event-level deduplication, so do not repeat it there. Streamed data may need it.</p>
+  </div>
+
+  <h3>The result</h3>
+  <p>Ravi's queries show all orders are in the dataset, every order row has a loyalty ID, and the gap disappears when days are grouped in Asia/Kolkata time. The fix is the data view time zone, not the data.</p>
+
+  <h2 id="unlearn-from-aa"><span class="c-n">4</span>Unlearn from AA</h2>
+  <div class="c-unlearn">
+    <div class="c-h c-aa">AA habit</div><div class="c-h c-cja">CJA reality</div>
+    <div class="c-aa">Raw hit data means Data Feeds or Data Warehouse exports, analyzed elsewhere.</div>
+    <div class="c-cja">Query Service runs SQL directly on the AEP datasets that CJA reads.</div>
+    <div class="c-aa">The report suite is processed data, already in the report suite time zone.</div>
+    <div class="c-cja">AEP stores UTC timestamps. Convert in SQL; CJA applies the data view time zone at report time.</div>
+  </div>
+  <div class="c-trap"><b class="c-lbl">Exam warning:</b> "check the data in Workspace first" is rarely the best first step for a data quality question about raw rows. Query Service, Dataset activity and Connection details are.</div>
+
+  <h2 id="exact-details"><span class="c-n">5</span>Exact details</h2>
+  <table class="c-t">
+    <tr><th>Item</th><th>Detail</th></tr>
+    <tr><td>Where</td><td>Experience Platform &gt; Queries &gt; Create query (Query Editor). Also SQL clients and the API.</td></tr>
+    <tr><td>Interactive limits</td><td>Timeout 10 minutes. Max 50,000 rows returned (LIMIT 0 overrides the row limit). 5 concurrent queries.</td></tr>
+    <tr><td>UI console</td><td>Result count 50, 100, 150, 300, 500 or 1,000 rows. LIMIT above 1,000 ignored in the UI.</td></tr>
+    <tr><td>Keep results</td><td>CREATE TABLE … AS SELECT (CTAS), or Run as CTAS in the editor.</td></tr>
+    <tr><td>Names</td><td>SHOW TABLES. Preview dataset shows flattened column names. Dot or bracket notation.</td></tr>
+    <tr><td>Quotes</td><td>Single: strings. Double: identifiers with spaces. Back quotes: reserved words, names starting with a digit.</td></tr>
+    <tr><td>Time</td><td>Stored in UTC. from_utc_timestamp, to_utc_timestamp.</td></tr>
+    <tr><td>Batches</td><td>SET drop_system_columns=false. _acp_system_metadata (logical), _ACP_BATCHID (physical).</td></tr>
+    <tr><td>Duplicates</td><td>ROW_NUMBER() OVER (PARTITION BY id ORDER BY timestamp). AA connector data already deduplicated.</td></tr>
+  </table>
+  
+
+  <h2 id="check-yourself"><span class="c-n">6</span>Check yourself</h2>
+  <p>Answer in your head first. Then open the answer.</p>
+  <details class="c-qa"><summary>1. A query returns no rows. What does Adobe suggest?</summary>
+    <div class="c-ans"><b class="c-r">Check that the table has data with SELECT count(1) FROM table, then remove WHERE conditions one at a time.</b> The query is usually too narrow.</div></details>
+  <details class="c-qa"><summary>2. You need to know what share of events have an ECID. Which query shape?</summary>
+    <div class="c-ans"><b class="c-r">COUNT(field) divided by COUNT(*)</b> over a date range. COUNT(field) counts only non-null values.</div></details>
+  <details class="c-qa"><summary>3. You want to see which batch each row came from, but the columns are not in the result. Why?</summary>
+    <div class="c-ans"><b class="c-r">System columns are hidden by default.</b> Run SET drop_system_columns=false first.</div></details>
+  <details class="c-qa"><summary>4. A Person ID value appears on 3 million events this month. What does it probably mean?</summary>
+    <div class="c-ans"><b class="c-r">A placeholder or bad ID</b> (like undefined). IDs on more than 1 million events in a month are treated as invalid by CJA.</div></details>
+  <details class="c-qa"><summary>5. An interactive query keeps stopping after 10 minutes. Why?</summary>
+    <div class="c-ans"><b class="c-r">The interactive timeout is 10 minutes.</b> Narrow the query, or run it non-interactively (for example as CTAS through the API or a schedule).</div></details>
+  <details class="c-qa"><summary>6. You must count events per day in Indian time from an AEP dataset. Which function?</summary>
+    <div class="c-ans"><b class="c-r">from_utc_timestamp(timestamp, 'Asia/Kolkata')</b>, then group by the date part.</div></details>
+  <details class="c-qa"><summary>7. A field is named commerce.order. The query fails on "order". Fix?</summary>
+    <div class="c-ans"><b class="c-r">Use back quotes:</b> commerce.`order`. ORDER is a reserved word.</div></details>
+
+  <h2 id="takeaway"><span class="c-n">7</span>Takeaway</h2>
+  <div class="c-take"><b>Query Service</b> = SQL on the AEP data lake; each dataset is a table (<code>SHOW TABLES</code>). Open it from <b>Queries &gt; Create query</b>. Interactive: <b>10 minute</b> timeout, <b>50,000</b> rows, <b>5</b> concurrent; console shows up to 1,000. Six checks: data exists (count), rows per day (UTC converted), ID coverage (COUNT(field)/COUNT(*)), top IDs (placeholders), duplicates (GROUP BY id HAVING COUNT(*)&gt;1 or ROW_NUMBER), one batch (<code>SET drop_system_columns=false</code>, <code>_acp_batchid</code>). AEP stores <b>UTC</b>. CTAS keeps results as a dataset.</div>

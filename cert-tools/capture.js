@@ -191,7 +191,10 @@ function clean(body, notes) {
     for (const m of p.matchAll(/<a href="([^"]+)"[^>]*>([\s\S]*?)<\/a>/g)) official.push({ t: m[2].replace(/<[^>]+>/g, '').trim(), u: m[1] });
     return '';
   });
-  // 4. app furniture
+  // 4. app furniture. The "Updated 13 Nov" boxes (E610) go whole: each one retells a
+  // question from Adobe's practice test and the answer Adobe marked, which plan rule 12
+  // keeps off the site. Their concepts are taught in the lesson body; the hand pass checks.
+  body = body.replace(/<div class="upd"[^>]*>[\s\S]*?<\/div>/g, () => { notes.push('dropped an Updated box'); return ''; });
   body = body.replace(/<p class="credit-line">[\s\S]*?<\/p>/g, '')
              .replace(/<a class="practbtn"[\s\S]*?<\/a>/g, '')
              .replace(/<label class="doneline">[\s\S]*?<\/label>/g, '');

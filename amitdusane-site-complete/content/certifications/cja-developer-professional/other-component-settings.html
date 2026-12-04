@@ -1,0 +1,218 @@
+---
+title: "The other component settings"
+seotitle: "CJA Component Settings in the Data View: AD0-E610"
+slug: "other-component-settings"
+description: "Format, behavior, value bucketing, no-value options, include and exclude values: the settings each kind of component gets, and what each one changes."
+published: 2026-12-04
+lastmod: 2026-12-04
+type: certlesson
+exam: "AD0-E610"
+lessonnum: "2.5"
+examsection: 2
+objective: 9
+weight: 10
+official:
+  - t: "Component settings"
+    u: "https://experienceleague.adobe.com/en/docs/analytics-platform/using/cja-dataviews/component-settings/overview"
+  - t: "Metric deduplication"
+    u: "https://experienceleague.adobe.com/en/docs/analytics-platform/using/cja-dataviews/component-settings/metric-deduplication"
+  - t: "Format"
+    u: "https://experienceleague.adobe.com/en/docs/analytics-platform/using/cja-dataviews/component-settings/format"
+---
+<h2 id="the-problem"><span class="c-n">1</span>The problem</h2>
+  <div class="c-story">
+    <p style="margin-top:0">The data view works. Now the complaints arrive, all on the same Monday.</p>
+  </div>
+  <div class="c-say"><span class="c-who">Priya, Marketing</span>"The search term report has 'Silk Bedsheet', 'silk bedsheet' and 'SILK BEDSHEET' as three rows. And our QA team's 'test' searches are in there too."</div>
+  <div class="c-say"><span class="c-who">Dan, Finance</span>"Shoppers reload the order confirmation page, and the order counts twice. Also, I want order sizes as ranges, and US revenue in dollars."</div>
+  <div class="c-say"><span class="c-who">Meera, Mobile app</span>"Device type is empty for desktop web traffic. The report shows a big 'No value' row. I want to call it Desktop."</div>
+  <p>Every one of these is a <b>component setting</b> in the data view. No change in AEP, no new field, no reprocessing. Each setting is a group in the right panel of the Components tab.</p>
+
+  <h2 id="the-idea"><span class="c-n">2</span>The idea</h2>
+  <p>Remember this: <b>the right panel only shows the groups that fit the component</b>. A string dimension, a numeric dimension and a metric each get a different set.</p>
+  <figure class="c-viz"><div class="c-hv"><div class="c-cards" style="--n:3"><div class="c-card c-bar2" style="--tc:var(--c4)"><div class="c-k">Only dimensions</div><ul><li>Substring</li><li>No value options</li><li>Value bucketing <small>(numeric dimensions)</small></li><li>Persistence</li><li>Summary data group</li></ul></div><div class="c-card c-bar2" style="--tc:var(--c2)"><div class="c-k">Both, but different</div><ul><li>Behavior <small>(dimension: Lower case · metric: Count values, Count instances, Values to count)</small></li><li>Include exclude values</li><li>Format <small>(metric: Decimal, Time, Percent, Currency · dimension: date and true/false labels)</small></li></ul></div><div class="c-card c-bar2" style="--tc:var(--c1)"><div class="c-k">Only metrics</div><ul><li>Metric deduplication</li><li>Attribution</li></ul></div></div></div><figcaption>The right panel shows only the groups that fit the component type and the schema data type. Memorize the two outer columns: they are where wrong answers hide.</figcaption></figure>
+  <div class="c-rule"><b class="c-lbl">Fact 1:</b> all of these settings are <b>retroactive</b> and <b>non-destructive</b>. They change reports, never the data in AEP.</div>
+  <div class="c-rule"><b class="c-lbl">Fact 2:</b> they belong to the <b>component</b>, not to the field. Two copies of one field can have different settings.</div>
+  <div class="c-rule"><b class="c-lbl">Fact 3:</b> Include exclude values and Substring run <b>before</b> attribution and segments.</div>
+
+  <h2 id="step-by-step"><span class="c-n">3</span>Step by step</h2>
+
+  <div class="c-step">
+    <div class="c-sh"><b class="c-k">1</b><h3>Behavior: merge case variants, or count differently</h3></div>
+    <span class="c-where">Components tab &gt; component &gt; Behavior</span>
+    <p>For Priya's search terms: on a string <b>dimension</b>, Behavior has one checkbox, <b>Lower case</b>. "Silk Bedsheet", "silk bedsheet" and "SILK BEDSHEET" become one row, "silk bedsheet".</p>
+    <figure class="c-shotfig c-crop" data-full="/img/cert/cja-behavior-settings.webp" data-w="3354" data-h="1844" data-boxes="[[82.3,78.5,15,9.5]]" data-title="Behavior for a string dimension"><button type="button" class="c-shotbtn" aria-label="Open full screen: Behavior for a string dimension"><span class="c-frame c-crop" style="aspect-ratio:0.9561;max-width:478px"><img loading="lazy" src="/img/cert/cja-behavior-settings.webp" width="3354" height="1844" alt="Behavior for a string dimension" style="width:487.805%;height:256.410%;left:-385.366%;top:-153.846%"><span class="c-bx c-glow" style="left:16.097560975609742%;top:47.43589743589743%;width:73.17073170731707%;height:24.358974358974358%"></span></span></button><figcaption><b>Look at:</b> A string dimension (Description) is selected. Behavior has one checkbox: Lower case. For a numeric metric, Behavior shows Count values and Count instances instead.<span class="c-src">Part of the Components tab. Adobe Experience League documentation, MIT License, &copy; Adobe.</span></figcaption></figure>
+    <p>On a <b>metric</b>, Behavior decides what one event adds:</p>
+    <ul>
+      <li><b>Count values</b> (Integer and Double): adds the value. A field with 50 adds 50. This is Revenue.</li>
+      <li><b>Count instances</b> (Integer and Double): adds 1 whenever there is any value. This is Orders.</li>
+      <li><b>Values to count</b> (Boolean): count true, false, or both.</li>
+    </ul>
+    <p>Lookup caution: Lower case on a lookup dataset dimension can create two lookup values for one key. CJA then uses the first ASCII collated value (uppercase comes first). Adobe advises against it.</p>
+  </div>
+
+  <div class="c-step">
+    <div class="c-sh"><b class="c-k">2</b><h3>Include exclude values: keep only the values you want</h3></div>
+    <span class="c-where">Components tab &gt; component &gt; Include exclude values &gt; Set include/exclude values</span>
+    <p>For the QA searches: tick <b>Set include/exclude values</b>, choose criteria <b>Does not contain the phrase</b>, value "test".</p>
+    <figure class="c-viz"><div class="c-hv"><div class="c-cards" style="--n:3"><div class="c-card"><div class="c-k">Search terms collected</div><div class="c-lst"><span>silk bedsheet</span><span>test order</span><span>TEST</span><span>jute rug</span></div></div><div class="c-card"><div class="c-k">Rule: Does not contain the phrase "test" · Case sensitive ON (default)</div><div class="c-lst"><span class="c-g">silk bedsheet</span><span class="c-x">test order</span><span class="c-g">TEST</span><span class="c-g">jute rug</span></div></div><div class="c-card c-ok"><div class="c-k">Same rule · Case sensitive OFF</div><div class="c-lst"><span class="c-g">silk bedsheet</span><span class="c-x">test order</span><span class="c-x">TEST</span><span class="c-g">jute rug</span></div></div></div></div><figcaption>Values that fail the rule are treated as if they never existed, before attribution and segments. The data in AEP is untouched.</figcaption></figure>
+    <figure class="c-shotfig c-crop" data-full="/img/cert/cja-include-exclude.webp" data-w="3354" data-h="1844" data-boxes="[[82,60.8,15,34.4]]" data-title="Include exclude values"><button type="button" class="c-shotbtn" aria-label="Open full screen: Include exclude values"><span class="c-frame c-crop" style="aspect-ratio:0.7933;max-width:397px"><img loading="lazy" src="/img/cert/cja-include-exclude.webp" width="3354" height="1844" alt="Include exclude values" style="width:487.805%;height:212.766%;left:-385.366%;top:-110.638%"><span class="c-bx c-glow" style="left:14.634146341463413%;top:18.723404255319142%;width:73.17073170731707%;height:73.19148936170212%"></span></span></button><figcaption><b>Look at:</b> Set include/exclude values and Case sensitive are both ticked. Match: If all criteria are met. Criteria: Contains the phrase, with a value box below, and + Add rule.<span class="c-src">Part of the Components tab. Adobe Experience League documentation, MIT License, &copy; Adobe.</span></figcaption></figure>
+    <ul>
+      <li><b>Case sensitive</b>: only for String data, <b>on by default</b>. It affects only the matching, not the resulting values.</li>
+      <li><b>Match</b>: If all criteria are met, or If any criteria are met.</li>
+      <li><b>Criteria</b> for strings: Contains the phrase, Contains any term, Contains all terms, Does not contain any term, Does not contain the phrase, Equals, Does not equal, Starts with, Ends with. Numbers and dates have their own comparisons.</li>
+      <li><b>Add rule</b> for more conditions.</li>
+    </ul>
+    <p>Values that fail are treated <b>as if they never existed</b>. This is also how you build an Errors metric from the page name field.</p>
+  </div>
+
+  <div class="c-step">
+    <div class="c-sh"><b class="c-k">3</b><h3>Metric deduplication: count it once</h3></div>
+    <span class="c-where">Components tab &gt; metric &gt; Metric deduplication</span>
+    <p>For Dan's reloads. Tick <b>Metric deduplication</b> (off by default) on Orders and on Revenue.</p>
+    <figure class="c-viz"><div class="c-hv"><div class="c-cards"><div class="c-card"><div class="c-k">What was collected · one session</div><div class="c-lst"><span>Event 1 · Order confirmation · Order ID <b>5021</b> · ₹4,000</span><span>Event 2 · shopper presses reload · Order ID <b>5021</b> · ₹4,000</span></div></div><div class="c-card c-bad"><div class="c-k">No deduplication</div><p>Orders <span class="c-big">2</span> · Revenue <span class="c-big">₹8,000</span></p><p style="font-size:13px">Finance sees money that never came in.</p></div></div><div class="c-cards" style="margin-top:10px"><div class="c-card c-ok" style="grid-column:1 / -1"><div class="c-k">Metric deduplication on Orders and on Revenue</div><p>Scope <b>Session</b> · Deduplication ID <b>Order ID</b> · Value to keep <b>Keep first instance</b></p><p>Orders <span class="c-big">1</span> · Revenue <span class="c-big">₹4,000</span></p></div></div></div><figcaption>The deduplication ID is a dimension (Order ID). Hide it in reporting if analysts do not need it.</figcaption></figure>
+    <figure class="c-shotfig c-crop" data-full="/img/cert/cja-metric-deduplication.webp" data-w="3354" data-h="1844" data-boxes="[[82.3,64.8,15,30.5]]" data-title="Metric deduplication"><button type="button" class="c-shotbtn" aria-label="Open full screen: Metric deduplication"><span class="c-frame c-crop" style="aspect-ratio:0.7768;max-width:388px"><img loading="lazy" src="/img/cert/cja-metric-deduplication.webp" width="3354" height="1844" alt="Metric deduplication" style="width:487.805%;height:208.333%;left:-385.366%;top:-106.250%"><span class="c-bx c-glow" style="left:16.097560975609742%;top:28.749999999999993%;width:73.17073170731707%;height:63.541666666666664%"></span></span></button><figcaption><b>Look at:</b> Tick Metric deduplication, then choose Deduplication scope (here Person), Deduplication ID (optional, here None) and Value to keep (Keep first instance).<span class="c-src">Part of the Components tab. Adobe Experience League documentation, MIT License, &copy; Adobe.</span></figcaption></figure>
+    <ul>
+      <li><b>Deduplication scope</b>: <b>Session</b> (only the first occurrence in the session counts) or <b>Person</b> (only the first occurrence in the reporting window counts). B2B Edition adds Global account, Account, Opportunity, Buying group.</li>
+      <li><b>Deduplication ID</b> (optional): deduplicate by a dimension instead of the metric itself. The classic choice is a Purchase ID or Order ID.</li>
+      <li><b>Value to keep</b>: <b>Keep first instance</b> (the purchase confirmation case) or <b>Keep last instance</b> (for example, many profile updates in one session where only the last one should count).</li>
+    </ul>
+    <div class="c-trap"><b class="c-lbl">Watch out:</b> Person scope is evaluated by <b>complete months in UTC</b>. A reporting window that covers part of a month may miss some first or last instances.</div>
+  </div>
+
+  <div class="c-step">
+    <div class="c-sh"><b class="c-k">4</b><h3>Value bucketing: numbers into ranges</h3></div>
+    <span class="c-where">Components tab &gt; numeric dimension &gt; Value bucketing &gt; Bucket value</span>
+    <p>For Dan's order sizes. Drag the order total field into <b>Dimensions</b> (a number used as a dimension), then tick <b>Bucket value</b>.</p>
+    <figure class="c-viz"><div class="c-hv"><div class="c-cap2">Order total as a numeric dimension: thousands of distinct numbers become 4 buckets.</div><div class="c-mrow"><div class="c-ml">Less than 1,000<small>₹650</small></div><div class="c-sbar"><span style="width:36%;background:var(--c1)">12 orders</span></div></div><div class="c-mrow"><div class="c-ml">1,000 to 3,000<small>₹1,200 · ₹2,800</small></div><div class="c-sbar"><span style="width:90%;background:var(--c1)">30 orders</span></div></div><div class="c-mrow"><div class="c-ml">3,000 to 5,000<small>₹4,000</small></div><div class="c-sbar"><span style="width:54%;background:var(--c1)">18 orders</span></div></div><div class="c-mrow"><div class="c-ml">5,000 or more<small>₹7,700</small></div><div class="c-sbar"><span style="width:24%;background:var(--c1)">8 orders</span></div></div></div><figcaption>Value bucketing: only for dimensions with Integer or Double data. Up to 20 buckets. Keep a second copy without bucketing if you also need exact values.</figcaption></figure>
+    <figure class="c-shotfig c-crop" data-full="/img/cert/cja-value-bucketing.webp" data-w="3354" data-h="1844" data-boxes="[[82,62.8,15,32.4]]" data-title="Value bucketing"><button type="button" class="c-shotbtn" aria-label="Open full screen: Value bucketing"><span class="c-frame c-crop" style="aspect-ratio:0.8106;max-width:405px"><img loading="lazy" src="/img/cert/cja-value-bucketing.webp" width="3354" height="1844" alt="Value bucketing" style="width:487.805%;height:217.391%;left:-385.366%;top:-115.217%"><span class="c-bx c-glow" style="left:14.634146341463413%;top:21.30434782608695%;width:73.17073170731707%;height:70.43478260869564%"></span></span></button><figcaption><b>Look at:</b> A numeric field used as a dimension. Bucket value is ticked: Less than 10, then Including 10 and less than 15, then Greater than or equal to 15, and + Add bucket.<span class="c-src">Part of the Components tab. Adobe Experience League documentation, MIT License, &copy; Adobe.</span></figcaption></figure>
+    <p>The fields are <b>Less than</b> (top of the first bucket), <b>Including … and less than</b> (each middle bucket), <b>Greater than or equal to</b> (the last bucket), and <b>Add bucket</b>. Up to <b>20 buckets</b>. Only for dimensions with <b>Integer or Double</b> data.</p>
+  </div>
+
+  <div class="c-step">
+    <div class="c-sh"><b class="c-k">5</b><h3>No value options: what to do with empty values</h3></div>
+    <span class="c-where">Components tab &gt; dimension &gt; No value options</span>
+    <p>"No value" appears when an event has a metric but the dimension is empty. For Meera:</p>
+    <figure class="c-viz"><div class="c-hv"><div class="c-cap2">Device type dimension. 300 events have no value. "If shown, call 'No value'" is set to "Not set".</div><div class="c-cards" style="--n:3"><div class="c-card"><div class="c-k">Show "No value" by default</div><div class="c-lst"><span>Mobile · 500</span><span>Tablet · 120</span><span class="c-g">Not set · 300</span></div></div><div class="c-card"><div class="c-k">Don't show "No value" by default</div><div class="c-lst"><span>Mobile · 500</span><span>Tablet · 120</span><span class="c-x">Not set · 300 (hidden)</span></div></div><div class="c-card c-hl"><div class="c-k">Treat "No value" as a value · named "Desktop"</div><div class="c-lst"><span>Mobile · 500</span><span>Tablet · 120</span><span class="c-g">Desktop · 300 (a real value now)</span></div></div></div></div><figcaption>Only the third option changes the data's meaning: "Desktop" becomes a real string that segments can match. Not available for numeric dimensions.</figcaption></figure>
+    <figure class="c-shotfig c-crop" data-full="/img/cert/cja-no-value-options.webp" data-w="3354" data-h="1844" data-boxes="[[82,66,15,25]]" data-title="No value options"><button type="button" class="c-shotbtn" aria-label="Open full screen: No value options"><span class="c-frame c-crop" style="aspect-ratio:0.9322;max-width:466px"><img loading="lazy" src="/img/cert/cja-no-value-options.webp" width="3354" height="1844" alt="No value options" style="width:487.805%;height:250.000%;left:-385.366%;top:-140.000%"><span class="c-bx c-glow" style="left:14.634146341463413%;top:25%;width:73.17073170731707%;height:62.5%"></span></span></button><figcaption><b>Look at:</b> If shown, call "No value" (a text box), then three radio buttons: Don't show "No value" by default, Show "No value" by default (selected), Treat "No value" as a value.<span class="c-src">Part of the Components tab. Adobe Experience League documentation, MIT License, &copy; Adobe.</span></figcaption></figure>
+    <ul>
+      <li><b>If shown, call "No value"</b>: rename the row.</li>
+      <li><b>Show "No value" by default</b> or <b>Don't show "No value" by default</b>.</li>
+      <li><b>Treat "No value" as a value</b>: empty values are replaced with your text, which becomes a real value. <b>Not for numeric dimensions.</b></li>
+    </ul>
+    <p>Two links to earlier lessons. With Most recent persistence, "Treat No value as a value" lets empty events <b>overwrite</b> the persisted value. And whether users see the No value row is one of the few things Workspace <b>can</b> override in a report.</p>
+  </div>
+
+  <div class="c-step">
+    <div class="c-sh"><b class="c-k">6</b><h3>Format: how values look</h3></div>
+    <span class="c-where">Components tab &gt; component &gt; Format</span>
+    <figure class="c-shotfig c-crop" data-full="/img/cert/cja-format-settings.webp" data-w="3354" data-h="1844" data-boxes="[[82.2,55.8,14.8,26.5]]" data-title="Format"><button type="button" class="c-shotbtn" aria-label="Open full screen: Format"><span class="c-frame c-crop" style="aspect-ratio:0.8878;max-width:444px"><img loading="lazy" src="/img/cert/cja-format-settings.webp" width="3354" height="1844" alt="Format" style="width:487.805%;height:238.095%;left:-385.366%;top:-111.905%"><span class="c-bx c-glow" style="left:15.60975609756099%;top:20.952380952380945%;width:72.19512195121952%;height:63.095238095238095%"></span></span></button><figcaption><b>Look at:</b> A metric (Price Total). Format: Decimal, Decimal places 2, Show upward trend as Good (Green).<span class="c-src">Part of the Components tab. Adobe Experience League documentation, MIT License, &copy; Adobe.</span></figcaption></figure>
+    <ul>
+      <li><b>Format</b>: Decimal, Time, Percent or Currency.</li>
+      <li><b>Decimal places</b>: not shown for Integer data.</li>
+      <li><b>Show upward trend as</b>: Good (Green) or Bad (Red). Bounce rate going up is Bad.</li>
+      <li><b>Date</b> and <b>Date-Time</b>: how a date field looks as a dimension. <b>True value</b> and <b>False value</b>: labels for Boolean data.</li>
+    </ul>
+    <p><b>Currency conversion</b>, for Dan's dollars: choose Currency, tick <b>Convert Currency</b>, pick the <b>currency code dimension</b>, and choose the currency to display. The rules:</p>
+    <ul>
+      <li>The metric must be numeric.</li>
+      <li>An event dataset must hold a currency code dimension on every event with the currency metric, using <b>ISO 4217</b> codes in <b>uppercase</b> (INR, USD).</li>
+      <li>No such field? Create it with Data Prep, Data Distiller or a derived field.</li>
+      <li>At report time the value goes to <b>USD first</b>, then to the display currency, using the <b>daily rate of the event's date</b>. Daily rates are kept for <b>4 years</b>.</li>
+    </ul>
+    <p>Metric formatting can <b>not</b> be overridden in Workspace.</p>
+  </div>
+
+  <div class="c-step">
+    <div class="c-sh"><b class="c-k">7</b><h3>Substring: cut a string</h3></div>
+    <span class="c-where">Components tab &gt; string dimension &gt; Substring &gt; Set substring</span>
+    <p>Priya wants the campaign code that sits inside the page URL. Copy the Page URL component, tick <b>Set substring</b>, method <b>URL parse</b>, <b>Get query string value</b>, query key <code>cid</code>.</p>
+    <figure class="c-viz"><div class="c-hv"><div class="c-url"><span style="background:var(--c1s)">https://</span><span style="background:var(--c4s)">www.indigoloom.in</span>/<span style="background:var(--c2s)">rugs/jute.html</span>?cid=<span style="background:var(--c3s)">summer_sale</span>#<span style="background:var(--soft);border:1px solid var(--line)">reviews</span></div><div class="c-cards"><div class="c-card"><div class="c-k">URL parse</div><div class="c-mini"><b>Get protocol</b><span>https://</span><b>Get host</b><span>www.indigoloom.in</span><b>Get path</b><span>rugs/jute.html</span><b>Get query string value</b><span>key cid → summer_sale</span><b>Get hash value</b><span>reviews</span></div></div><div class="c-card"><div class="c-k">The other methods</div><div class="c-mini"><b>From the Left / Right</b><span>by String Start, String End, Position, String match, Length</span><b>Delimiter</b><span>"rug|towel|curtain", index 2 → towel · or Convert to array</span><b>Trim</b><span>whitespace, special characters</span><b>Regex</b><span>Perl subset, Output format with $1</span></div></div></div></div><figcaption>Substring works on dimensions only, retroactively, before segments. No match means the No value options apply.</figcaption></figure>
+    <figure class="c-shotfig c-crop" data-full="/img/cert/cja-substring-settings.webp" data-w="3354" data-h="1844" data-boxes="[[82,51.5,15,30.7]]" data-title="Substring"><button type="button" class="c-shotbtn" aria-label="Open full screen: Substring"><span class="c-frame c-crop" style="aspect-ratio:0.8474;max-width:424px"><img loading="lazy" src="/img/cert/cja-substring-settings.webp" width="3354" height="1844" alt="Substring" style="width:487.805%;height:227.273%;left:-385.366%;top:-100.000%"><span class="c-bx c-glow" style="left:14.634146341463413%;top:17.045454545454543%;width:73.17073170731707%;height:69.77272727272728%"></span></span></button><figcaption><b>Look at:</b> Set substring is ticked. Method From the Left, From String Start, To String End. Other methods in the Method list: From the Right, Delimiter, URL parse, Trim, Regex.<span class="c-src">Part of the Components tab. Adobe Experience League documentation, MIT License, &copy; Adobe.</span></figcaption></figure>
+    <ul>
+      <li><b>From the Left</b> / <b>From the Right</b>: From and To can be String Start, String End, Position, or String (Match, Index, Include String); To can also be Length.</li>
+      <li><b>Delimiter</b>: From the Left, From the Right (with an Index), or <b>Convert to array</b>. The array becomes a custom container for sub-event analysis.</li>
+      <li><b>URL parse</b>: Get protocol, Get host, Get path, Get query string value, Get hash value.</li>
+      <li><b>Trim</b>: Trim whitespaces, Trim special characters.</li>
+      <li><b>Regex</b>: a subset of Perl regex, with Output format for groups and a Case sensitive box.</li>
+    </ul>
+    <p>Substring is for <b>dimensions only</b>, retroactive, and runs before segments. If there is no match, or the index is too high, the <b>No value options</b> apply.</p>
+  </div>
+
+  <div class="c-step">
+    <div class="c-sh"><b class="c-k">8</b><h3>Summary data group: join summary data</h3></div>
+    <span class="c-where">Components tab &gt; dimension &gt; Summary data group &gt; Create grouping</span>
+    <p>If Indigo Loom later loads daily ad spend as a <b>summary dataset</b>, its campaign code must line up with the campaign code in the event data. A summary data group associates those dimensions for reporting.</p>
+    <ul>
+      <li>Select a dimension, open Summary data group, enable <b>Create grouping</b>, pick the dimension to group with. Optional: <b>Hide in reporting</b> for the grouped one.</li>
+      <li>Up to <b>10 dimensions</b> per group (the selected one plus nine).</li>
+      <li>Grouped dimensions need the <b>same</b> Substring, Behavior (Lower case) and Include exclude settings.</li>
+      <li>Create the grouping from <b>one dimension only</b>, not from each member.</li>
+    </ul>
+  </div>
+
+  <h3>The result</h3>
+  <table class="c-t">
+    <tr><th>Request</th><th>Component</th><th>Setting</th></tr>
+    <tr><td>One row per search term</td><td>Search Term</td><td>Behavior: Lower case</td></tr>
+    <tr><td>No QA searches</td><td>Search Term</td><td>Include exclude: Does not contain the phrase "test", Case sensitive off</td></tr>
+    <tr><td>No double orders</td><td>Orders, Revenue</td><td>Metric deduplication: Session, ID Order ID, Keep first instance</td></tr>
+    <tr><td>Order size ranges</td><td>Order Size (copy of order total as dimension)</td><td>Value bucketing: 4 buckets</td></tr>
+    <tr><td>Desktop instead of No value</td><td>Device Type</td><td>No value options: Treat "No value" as a value, called Desktop</td></tr>
+    <tr><td>Dollars for the US</td><td>Revenue (USD), a copy</td><td>Format: Currency, Convert Currency to USD</td></tr>
+    <tr><td>Campaign code</td><td>Campaign Code (copy of Page URL)</td><td>Substring: URL parse, query key cid</td></tr>
+  </table>
+
+  <h2 id="unlearn-from-aa"><span class="c-n">4</span>Unlearn from AA</h2>
+  <div class="c-unlearn">
+    <div class="c-h c-aa">AA habit</div><div class="c-h c-cja">CJA reality</div>
+    <div class="c-aa">Clean case and cut URLs with processing rules or the classification rule builder, which work going forward.</div>
+    <div class="c-cja">Behavior (Lower case) and Substring do it at report time, for all data, past and future.</div>
+    <div class="c-aa">Duplicate orders are prevented at collection with a purchase ID or event serialization, and removed for good.</div>
+    <div class="c-cja">Metric deduplication works at report time, with a Deduplication ID. You can change or remove it any time.</div>
+    <div class="c-aa">An empty variable shows as "Unspecified" or "None".</div>
+    <div class="c-cja">It shows as "No value", and you choose its name, whether it shows, or to treat it as a real value.</div>
+    <div class="c-aa">Currency is converted when the hit is collected, to the report suite currency.</div>
+    <div class="c-cja">Currency is converted at report time, through USD, with the daily rate of the event date.</div>
+  </div>
+  <div class="c-trap"><b class="c-lbl">Exam warning:</b> wrong answers often put a dimension-only setting on a metric (Substring, Persistence, Value bucketing on a metric) or a metric-only setting on a dimension (Metric deduplication, Attribution). Check the setmap picture.</div>
+  <div class="c-trap"><b class="c-lbl">Behavior or Format?</b> <b>Behavior</b> changes how values are read or counted: Lower case for dimensions, Count values or Count instances for metrics. <b>Format</b> controls how a value is displayed: decimals, currency (with optional currency conversion), percent, time, date and Boolean labels. It never merges rows or removes values. "Liverpool" and "LIVERPOOL" in one row is <b>Behavior &gt; Lower case</b>; inconsistent decimal places is <b>Format</b>. And Value bucketing needs an <b>Integer or Double</b> field set as a <b>dimension</b>.</div>
+
+  <h2 id="exact-details"><span class="c-n">5</span>Exact details</h2>
+  <table class="c-t">
+    <tr><th>Setting</th><th>For</th><th>Key facts</th></tr>
+    <tr><td>Behavior</td><td>Dimensions and metrics</td><td>Dimension: Lower case. Metric: Count values or Count instances (Integer, Double), Values to count (Boolean).</td></tr>
+    <tr><td>Include exclude values</td><td>Dimensions and metrics</td><td>Case sensitive (String, default on, matching only). If all / any criteria are met. Failing values treated as never existing. Before attribution and segments.</td></tr>
+    <tr><td>Metric deduplication</td><td>Metrics</td><td>Off by default. Scope Session or Person (B2B more). Optional Deduplication ID. Keep first or last instance. Person scope by complete UTC months.</td></tr>
+    <tr><td>Value bucketing</td><td>Integer or Double dimensions</td><td>Less than, Including and less than, Greater than or equal to. Up to 20 buckets.</td></tr>
+    <tr><td>No value options</td><td>Dimensions</td><td>Rename, show or hide by default, Treat "No value" as a value (not numeric). Show or hide can be overridden in Workspace.</td></tr>
+    <tr><td>Format</td><td>Mostly metrics</td><td>Decimal, Time, Percent, Currency. Decimal places (not Integer). Upward trend Good or Bad. Date, Date-Time, True and False labels. Currency conversion through USD, ISO 4217 uppercase code dimension, 4 years of daily rates. Not overridable in Workspace.</td></tr>
+    <tr><td>Substring</td><td>Dimensions</td><td>From the Left, From the Right, Delimiter (incl. Convert to array), URL parse, Trim, Regex (Perl subset). No match: No value options.</td></tr>
+    <tr><td>Summary data group</td><td>Dimensions</td><td>Associates dimensions to combine summary data with other data. Up to 10 dimensions. Same Substring, Lower case, Include exclude.</td></tr>
+  </table>
+  
+
+  <h2 id="check-yourself"><span class="c-n">6</span>Check yourself</h2>
+  <p>Answer in your head first. Then open the answer.</p>
+  <details class="c-qa"><summary>1. A purchase confirmation page is sometimes reloaded, and orders are counted twice. Each order has a unique ID. What do you configure?</summary>
+    <div class="c-ans"><b class="c-r">Metric deduplication</b> on the order metrics, Deduplication ID = the order ID dimension, Keep first instance. Scope Session or Person as needed.</div></details>
+  <details class="c-qa"><summary>2. One field holds the order total. You need both Orders and Revenue metrics. How?</summary>
+    <div class="c-ans"><b class="c-r">Add the field twice.</b> Behavior Count instances for Orders, Count values for Revenue.</div></details>
+  <details class="c-qa"><summary>3. A dimension has "Paris", "paris" and "PARIS". The report should show one row. Which setting?</summary>
+    <div class="c-ans"><b class="c-r">Behavior: Lower case.</b> Not Include exclude values, which removes values instead of merging them.</div></details>
+  <details class="c-qa"><summary>4. You want to report hotel stay length (a number) as 1 to 3 nights, 4 to 7 nights, 8 or more. Which setting, and on what component type?</summary>
+    <div class="c-ans"><b class="c-r">Value bucketing on a dimension</b> built from the numeric field (Integer or Double).</div></details>
+  <details class="c-qa"><summary>5. You want empty values of a string dimension reported as "Unknown" and usable in segments as a real value. Which option?</summary>
+    <div class="c-ans"><b class="c-r">No value options: Treat "No value" as a value</b>, with "If shown, call" set to Unknown.</div></details>
+  <details class="c-qa"><summary>6. An exclude rule for "Test" does not remove "test". Why?</summary>
+    <div class="c-ans"><b class="c-r">Case sensitive is on by default.</b> Untick it, or add both spellings.</div></details>
+  <details class="c-qa"><summary>7. Revenue is collected in INR, EUR and USD. Leadership wants all of it in USD in Workspace. What is needed?</summary>
+    <div class="c-ans"><b class="c-r">Format Currency with Convert Currency</b> on the revenue metric, a currency code dimension with ISO 4217 uppercase codes on every event with revenue, and USD as the display currency.</div></details>
+  <details class="c-qa"><summary>8. A field holds "rug|towel|curtain". You want each product as its own item for sub-event analysis. Which setting?</summary>
+    <div class="c-ans"><b class="c-r">Substring, Delimiter, Convert to array</b> (delimiter |). The array then shows as a custom container.</div></details>
+
+    <details class="c-qa"><summary>9. Company Name arrives as "Acme" from one source and "acme" from another. Which setting makes them one row?</summary>
+    <div class="c-ans"><b class="c-r">Behavior &gt; Lower case.</b> Format controls display; it cannot merge "Acme" and "acme" into one row.</div></details>
+
+  <h2 id="takeaway"><span class="c-n">7</span>Takeaway</h2>
+  <div class="c-take"><b>Only dimensions:</b> Substring, No value options, Value bucketing (numeric), Persistence, Summary data group. <b>Only metrics:</b> Metric deduplication, Attribution. <b>Both:</b> Behavior (Lower case, or Count values / Count instances), Include exclude values (case sensitive by default), Format. Dedup: Session or Person, optional Deduplication ID, keep first or last. Up to 20 buckets. Treat No value as a value is not for numbers. Currency converts through USD with daily rates kept 4 years. All retroactive, nothing changes in AEP.</div>

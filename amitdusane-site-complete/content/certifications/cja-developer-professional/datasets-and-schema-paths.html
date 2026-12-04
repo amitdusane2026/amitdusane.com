@@ -1,0 +1,143 @@
+---
+title: "Datasets and schema paths"
+seotitle: "Datasets and Schema Paths in AEP: AD0-E610"
+slug: "datasets-and-schema-paths"
+description: "The class decides the dataset type and the path decides the meaning. Same field name, different path, different field, and why that matters in CJA."
+published: 2026-12-04
+lastmod: 2026-12-04
+type: certlesson
+exam: "AD0-E610"
+lessonnum: "5.3"
+examsection: 5
+objective: 19
+weight: 21
+official:
+  - t: "Schema composition"
+    u: "https://experienceleague.adobe.com/en/docs/experience-platform/xdm/schema/composition"
+  - t: "ExperienceEvent class"
+    u: "https://experienceleague.adobe.com/en/docs/experience-platform/xdm/classes/experienceevent"
+  - t: "Analytics field mappings"
+    u: "https://experienceleague.adobe.com/en/docs/experience-platform/sources/connectors/adobe-applications/mapping/analytics"
+---
+<h2 id="the-problem"><span class="c-n">1</span>The problem</h2>
+  <div class="c-story">
+    <p style="margin-top:0">Priya wants a Page Name dimension and an Orders metric. In the left rail she finds three fields called "name" and two called "value". The old report suite history also came in through the Analytics source connector, with eVars.</p>
+  </div>
+  <div class="c-say"><span class="c-who">Priya, Marketing</span>"Which one is the real page name?"</div>
+  <p>The <b>schema path</b> tells you. A path is the address of a field in the XDM tree, and the dataset tells you what kind of data it is.</p>
+
+  <h2 id="the-idea"><span class="c-n">2</span>The idea</h2>
+  <p>Remember this: <b>the class decides the dataset type, and the path decides the meaning.</b> Same field name, different path, different field.</p>
+  <figure class="c-viz"><div class="c-hv"><div class="c-chain" style="justify-content:center"><div class="c-c" style="--tc:var(--c1);--ts:var(--c1s)"><b>Class</b>sets the behavior: record or time series</div><span class="c-ar">+</span><div class="c-c" style="--tc:var(--c4);--ts:var(--c4s)"><b>Field groups</b>reusable sets of fields, zero or more</div><span class="c-ar">=</span><div class="c-c" style="--tc:var(--s2);--ts:var(--s2soft)"><b>Schema</b>the shape of a dataset</div><span class="c-ar">→</span><div class="c-c" style="--tc:var(--c2);--ts:var(--c2s)"><b>Dataset</b>stores data in that shape</div></div><div class="c-two" style="margin-top:12px"><div class="c-card"><div class="c-k">Time series · events</div><p><b>XDM ExperienceEvent</b>. Required fields <code>_id</code> and <code>timestamp</code>. Becomes an <b>event</b> dataset (or summary with XDM Summary Metrics).</p></div><div class="c-card"><div class="c-k">Record · attributes</div><p><b>XDM Individual Profile</b> becomes a <b>profile</b> dataset. Other record classes become <b>lookup</b> datasets.</p></div></div><div class="c-cards" style="--n:3;margin-top:10px"><div class="c-card"><div class="c-k">Data types</div><p>Reusable multi-field structures used as a field's type, anywhere in a schema.</p></div><div class="c-card"><div class="c-k">Your own fields</div><p>Custom fields sit under your tenant: <code>_indigoloom.loyaltyTier</code>.</p></div><div class="c-card"><div class="c-k">Identities</div><p>Mark fields as Identity with a namespace, or use <code>identityMap</code>. One primary identity for Profile.</p></div></div></div><figcaption>A schema is a class plus field groups. The class decides record or time series, and that decides the CJA dataset type.</figcaption></figure>
+
+  <h2 id="step-by-step"><span class="c-n">3</span>Step by step</h2>
+
+  <div class="c-step">
+    <div class="c-sh"><b class="c-k">1</b><h3>Pick the dataset by the kind of data</h3></div>
+    <span class="c-where">Events, attributes of a person, attributes of a value</span>
+    
+    <ul>
+      <li>Something that happened at a time (a page view, an order, a call): an <b>event</b> dataset, schema class <b>XDM ExperienceEvent</b>.</li>
+      <li>A fact about a person (tier, home city): a <b>profile</b> dataset, class <b>XDM Individual Profile</b>.</li>
+      <li>A fact about a value (SKU name, store region): a <b>lookup</b> dataset, another record class.</li>
+      <li>Aggregated numbers per day or hour without a person (campaign spend): a <b>summary</b> dataset, class <b>XDM Summary Metrics</b>.</li>
+    </ul>
+    <p>Loyalty points and their expiry date describe a person, so they belong in the <b>profile</b> dataset, even if an event dataset also mentions loyalty.</p>
+    <p><b>Industry field groups</b> are named after the business event they capture: Commerce Details, Card Actions, Deposit Details, Balance Transfers, Quote Request Details and more. Pick the name that matches the event most exactly.</p>
+  </div>
+
+  <div class="c-step">
+    <div class="c-sh"><b class="c-k">2</b><h3>Read a path</h3></div>
+    <span class="c-where">Dots are levels in the tree</span>
+    <ul>
+      <li><code>web.webPageDetails.name</code>: object <code>web</code>, inside it <code>webPageDetails</code>, inside it the field <code>name</code>. That is the page name.</li>
+      <li><code>productListItems</code> is an <b>array of objects</b>, one per product, each with SKU, name, quantity, priceTotal. Arrays become custom containers for sub-event analysis.</li>
+      <li>Fields you add yourself sit under your <b>tenant</b> object, which starts with an underscore: <code>_indigoloom.loyaltyTier</code>.</li>
+      <li>Adobe's own extension fields sit under <code>_experience</code>, for example the Analytics fields.</li>
+    </ul>
+  </div>
+
+  <div class="c-step">
+    <div class="c-sh"><b class="c-k">3</b><h3>Know the common paths</h3></div>
+    <span class="c-where">Standard XDM and Analytics source connector paths</span>
+    <figure class="c-viz"><div class="c-hv"><table class="c-mt"><tr><th>What</th><th>XDM path</th></tr><tr><td>Page name</td><td><code>web.webPageDetails.name</code></td></tr><tr><td>Page URL</td><td><code>web.webPageDetails.URL</code></td></tr><tr><td>Page views (metric)</td><td><code>web.webPageDetails.pageViews.value</code></td></tr><tr><td>Referrer</td><td><code>web.webReferrer.URL</code></td></tr><tr><td>Tracking code (campaign)</td><td><code>marketing.trackingCode</code></td></tr><tr><td>Products (array)</td><td><code>productListItems[] with SKU, quantity, priceTotal</code></td></tr><tr><td>Orders</td><td><code>commerce.purchases.value</code></td></tr><tr><td>Product views</td><td><code>commerce.productViews.value</code></td></tr><tr><td>Order total</td><td><code>commerce.order.priceTotal</code></td></tr><tr><td>Country</td><td><code>placeContext.geo.countryCode</code></td></tr><tr><td>ECID</td><td><code>endUserIDs._experience.mcid.id or identityMap.ECID</code></td></tr><tr><td>AA visitor ID</td><td><code>endUserIDs._experience.aaid.id</code></td></tr><tr><td>eVar1 (AA connector)</td><td><code>_experience.analytics.customDimensions.eVars.eVar1</code></td></tr><tr><td>prop1 (AA connector)</td><td><code>_experience.analytics.customDimensions.props.prop1</code></td></tr><tr><td>event1 (AA connector)</td><td><code>_experience.analytics.event1to100.event1</code></td></tr><tr><td>Custom field</td><td><code>_tenantId.loyaltyTier</code></td></tr></table></div><figcaption>Paths you should recognize on sight. The <code>_experience.analytics</code> paths come from the Analytics source connector; Web SDK data usually uses the standard web and commerce paths.</figcaption></figure>
+    <details class="c-predict">
+      <summary>Priya's three "name" fields have the paths web.webPageDetails.name, productListItems.name and _indigoloom.campaign.name. Which one is the page name?</summary>
+      <div class="c-ans"><b>web.webPageDetails.name.</b> The second is a product name inside the products array; the third is a custom campaign field.</div>
+      <span class="c-reveal">Think first, then click.</span>
+    </details>
+  </div>
+
+  <div class="c-step">
+    <div class="c-sh"><b class="c-k">4</b><h3>Know where identities live</h3></div>
+    <span class="c-where">Identity fields and identityMap</span>
+    <ul>
+      <li>A field can be marked <b>Identity</b> with a namespace (Email, ECID, CRM ID). One can be the <b>primary identity</b> (used by Real-Time Customer Profile).</li>
+      <li><code>identityMap</code> is a map: each key is a namespace, each value a list of <code>{id, primary}</code>. The Mobile SDK requires it. CJA can use it as Person ID.</li>
+      <li>From the Analytics source connector, the ECID is <code>endUserIDs._experience.mcid.id</code> and the Analytics visitor ID is <code>endUserIDs._experience.aaid.id</code>.</li>
+    </ul>
+    <figure class="c-shotfig c-crop" data-full="/img/cert/aep-primary-identity.webp" data-w="1920" data-h="957" data-boxes="[[82,71.5,16.4,16.5],[82.4,94.8,4.8,3.8]]" data-title="Set a field as an identity"><button type="button" class="c-shotbtn" aria-label="Open full screen: Set a field as an identity"><span class="c-frame c-crop" style="aspect-ratio:1.0031;max-width:502px"><img loading="lazy" src="/img/cert/aep-primary-identity.webp" width="1920" height="957" alt="Set a field as an identity" style="width:500.000%;height:250.000%;left:-400.000%;top:-150.000%"><span class="c-bx c-glow" style="left:10%;top:28.749999999999996%;width:82%;height:41.25%"></span><span class="c-bx c-glow" style="left:12.000000000000028%;top:86.99999999999999%;width:24%;height:9.5%"></span></span></button><figcaption><b>Look at:</b> The field personalEmail.address is selected in the structure (click to see it). In Field properties: tick Identity, tick Primary identity, choose the Identity namespace (Email), then Apply.<span class="c-src">Part of the Schema Editor. Adobe Experience League documentation, MIT License, &copy; Adobe.</span></figcaption></figure>
+  </div>
+
+  <div class="c-step">
+    <div class="c-sh"><b class="c-k">5</b><h3>Check the path in CJA</h3></div>
+    <span class="c-where">Components tab</span>
+    <ul>
+      <li>The <b>Schema path</b> column in Included components, and <b>Schema path</b> in the component settings.</li>
+      <li>The info button on a schema field shows the path and the dataset.</li>
+      <li>Event datasets merge fields with the <b>same path</b> into one column. Same name with a different path stays two columns.</li>
+    </ul>
+  </div>
+
+  <h3>The result</h3>
+  <table class="c-t">
+    <tr><th>Component</th><th>Dataset</th><th>Path</th></tr>
+    <tr><td>Page Name</td><td>Web and app events</td><td>web.webPageDetails.name</td></tr>
+    <tr><td>Orders</td><td>Web and app events</td><td>commerce.purchases.value</td></tr>
+    <tr><td>Product</td><td>Web and app events</td><td>productListItems.SKU (enriched by the product catalog lookup)</td></tr>
+    <tr><td>Old campaign eVar</td><td>AA source connector dataset</td><td>_experience.analytics.customDimensions.eVars.eVar5</td></tr>
+    <tr><td>Loyalty Tier</td><td>Loyalty profiles</td><td>_indigoloom.loyaltyTier</td></tr>
+  </table>
+
+  <h2 id="unlearn-from-aa"><span class="c-n">4</span>Unlearn from AA</h2>
+  <div class="c-unlearn">
+    <div class="c-h c-aa">AA habit</div><div class="c-h c-cja">CJA reality</div>
+    <div class="c-aa">Variables have numbers: eVar5, prop12, event3.</div>
+    <div class="c-cja">Fields have meaningful paths. eVars only appear under _experience.analytics when the data comes from the Analytics source connector.</div>
+    <div class="c-aa">Page name is s.pageName.</div>
+    <div class="c-cja">Page name is web.webPageDetails.name; page views are web.webPageDetails.pageViews.value.</div>
+  </div>
+  <div class="c-trap"><b class="c-lbl">Exam warning:</b> in path questions, watch the class. A person attribute in an ExperienceEvent schema, or an event in a Profile schema, is a design mistake the exam likes to show.</div>
+
+  <h2 id="exact-details"><span class="c-n">5</span>Exact details</h2>
+  <table class="c-t">
+    <tr><th>Item</th><th>Detail</th></tr>
+    <tr><td>Schema</td><td>Class + zero or more field groups. Class sets the behavior: record or time series.</td></tr>
+    <tr><td>ExperienceEvent</td><td>Time series. Required: _id and timestamp. Also eventType, identityMap.</td></tr>
+    <tr><td>Individual Profile</td><td>Record, person attributes. Profile dataset.</td></tr>
+    <tr><td>Custom fields</td><td>Under the tenant object _tenantId. Standard (Adobe) classes and field groups show a padlock.</td></tr>
+    <tr><td>Common paths</td><td>web.webPageDetails.name, web.webPageDetails.URL, commerce.purchases.value, commerce.order.priceTotal, productListItems, marketing.trackingCode, placeContext.geo.countryCode.</td></tr>
+    <tr><td>AA connector paths</td><td>_experience.analytics.customDimensions.eVars.eVar1, .props.prop1, _experience.analytics.event1to100.event1, endUserIDs._experience.mcid.id, endUserIDs._experience.aaid.id.</td></tr>
+  </table>
+  
+
+  <h2 id="check-yourself"><span class="c-n">6</span>Check yourself</h2>
+  <p>Answer in your head first. Then open the answer.</p>
+  <details class="c-qa"><summary>1. Which schema class do you use for order events from the website?</summary>
+    <div class="c-ans"><b class="c-r">XDM ExperienceEvent</b>, giving an event dataset.</div></details>
+  <details class="c-qa"><summary>2. Which two fields does every ExperienceEvent need?</summary>
+    <div class="c-ans"><b class="c-r">_id and timestamp.</b></div></details>
+  <details class="c-qa"><summary>3. Where is the page URL in standard XDM?</summary>
+    <div class="c-ans"><b class="c-r">web.webPageDetails.URL.</b></div></details>
+  <details class="c-qa"><summary>4. An analyst sees _experience.analytics.customDimensions.eVars.eVar10. Where did this data come from?</summary>
+    <div class="c-ans"><b class="c-r">The Adobe Analytics source connector</b>, mapping report suite eVar10.</div></details>
+  <details class="c-qa"><summary>5. A custom field "loyaltyTier" was added to a schema. What does its path start with?</summary>
+    <div class="c-ans"><b class="c-r">The tenant ID with an underscore</b>, for example _indigoloom.loyaltyTier.</div></details>
+  <details class="c-qa"><summary>6. Two event datasets both have a field "color" but at different paths. How many columns does CJA create?</summary>
+    <div class="c-ans"><b class="c-r">Two.</b> Only fields with the same schema path are merged.</div></details>
+
+  <details class="c-qa"><summary>7. Each customer has a current credit limit and the date it will next be reviewed. Event, profile or lookup data?</summary>
+    <div class="c-ans"><b class="c-r">Profile.</b> Both describe where the person stands now. Nothing happened at a moment, so it is not event data, and it describes a person rather than a value such as a product, so it is not lookup data.</div></details>
+
+  <h2 id="takeaway"><span class="c-n">7</span>Takeaway</h2>
+  <div class="c-take">Schema = <b>class + field groups</b>. Class decides behavior: <b>ExperienceEvent</b> (time series, needs _id and timestamp) for events, <b>Individual Profile</b> for person attributes, other record classes for lookups, <b>Summary Metrics</b> for summary data. Paths: <code>web.webPageDetails.name</code>, <code>.URL</code>, <code>commerce.purchases.value</code>, <code>productListItems</code> (array), custom under <code>_tenantId</code>, AA connector under <code>_experience.analytics</code>, ECID at <code>endUserIDs._experience.mcid.id</code>. Same path = same column across event datasets.</div>

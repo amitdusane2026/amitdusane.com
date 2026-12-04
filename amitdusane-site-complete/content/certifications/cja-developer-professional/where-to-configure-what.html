@@ -1,0 +1,159 @@
+---
+title: "Where to configure what"
+seotitle: "Where to Configure What in CJA: AD0-E610"
+slug: "where-to-configure-what"
+description: "Schema, connection, data view or Workspace: four layers, and the higher the layer, the more people and products a change affects. Where each setting belongs."
+published: 2026-12-04
+lastmod: 2026-12-04
+type: certlesson
+exam: "AD0-E610"
+lessonnum: "2.7"
+examsection: 2
+objective: 7
+weight: 12
+official:
+  - t: "Shared metrics &amp; dimensions"
+    u: "https://experienceleague.adobe.com/en/docs/analytics-platform/using/cja-dataviews/shared-metrics-dimensions/smd-overview"
+  - t: "Build calculated metrics"
+    u: "https://experienceleague.adobe.com/en/docs/analytics-platform/using/cja-components/cja-calcmetrics/cm-workflow/cm-build-metrics"
+  - t: "Data view metrics vs calculated metrics"
+    u: "https://experienceleague.adobe.com/en/perspectives/data-view-metrics-vs-calculated-metrics-in-cja"
+---
+<h2 id="the-problem"><span class="c-n">1</span>The problem</h2>
+  <div class="c-story">
+    <p style="margin-top:0">You now know every setting. The last skill is choosing <b>where</b> to build something. Four requests arrive in one week:</p>
+  </div>
+  <div class="c-say"><span class="c-who">Priya, Marketing</span>"For Friday's deck I need Add to Cart Rate. Just for me, just this once."</div>
+  <div class="c-say"><span class="c-who">Dan, Finance</span>"Revenue must mean exactly the same thing in Marketing India, Finance US and Mobile App. Today each data view has its own copy."</div>
+  <div class="c-say"><span class="c-who">Meera, Mobile app</span>"I need a Cart Value metric in a Fallout and in a Cohort table."</div>
+  <div class="c-say"><span class="c-who">The AEP team</span>"Country codes arrive in lower case. AJO and Real-Time CDP also need them in upper case, stored that way."</div>
+  <p>Each one has a different right place. The wrong place either does not work, or works but cannot be governed.</p>
+
+  <h2 id="the-idea"><span class="c-n">2</span>The idea</h2>
+  <p>Remember this: <b>there are four layers. The higher the layer, the more people and products it affects.</b></p>
+  <figure class="c-viz"><div class="c-hv"><div class="c-fl"><div class="c-layer" style="--tc:var(--c3)"><h5>AEP: Data Prep<small>at ingestion</small></h5><ul><li>Changes the data that is stored</li><li>Go forward only: old batches stay as they were</li><li>Every AEP app sees the result</li></ul></div><div class="c-arrow">↓</div><div class="c-layer" style="--tc:var(--c2)"><h5>Connection<small>shared by all its data views</small></h5><ul><li>Derived fields are managed here: a change applies in every data view of the connection</li><li>Shared metrics &amp; dimensions: one connection, up to 10,000 of each</li></ul></div><div class="c-arrow">↓</div><div class="c-layer" style="--tc:var(--c1)"><h5>Data view<small>report time, retroactive</small></h5><ul><li>Components and component settings, derived fields used as components</li><li>Governed: same definition for every user of the data view</li><li>Works in every visualization</li></ul></div><div class="c-arrow">↓</div><div class="c-layer" style="--tc:var(--c4)"><h5>Workspace<small>per project or user</small></h5><ul><li>Calculated metrics (a data view is selected in the builder), project-only metrics, segments</li><li>Column overrides: attribution model and lookback, No value row</li><li>Not changeable here: component type, metric format, data view name, dimension allocation</li></ul></div></div></div><figcaption>Four places to shape a metric or dimension. The higher the layer, the more people and products it affects.</figcaption></figure>
+  <div class="c-rule"><b class="c-lbl">Fact 1:</b> <b>Data Prep</b> is the only layer that changes stored data, and only <b>from now on</b>. Everything in CJA is retroactive and non-destructive.</div>
+  <div class="c-rule"><b class="c-lbl">Fact 2:</b> derived fields and shared metrics and dimensions both belong to <b>one connection</b>.</div>
+  <div class="c-rule"><b class="c-lbl">Fact 3:</b> calculated metrics are built <b>on a data view</b>: the builder has a data view selector.</div>
+
+  <h2 id="step-by-step"><span class="c-n">3</span>Step by step</h2>
+
+  <div class="c-step">
+    <div class="c-sh"><b class="c-k">1</b><h3>Data view components: the governed default</h3></div>
+    <span class="c-where">Data views &gt; a data view &gt; Components tab</span>
+    <p>Schema fields, standard components and derived fields become metrics and dimensions here, with all their settings: persistence, attribution, format and the rest. Only people who can edit the data view (admins) change them. Every user of the data view gets the same definition, in every visualization.</p>
+    <p>Adobe's own comparison: data view metrics are for standard, governed metrics, and for metrics needed in <b>Flow, Fallout, Cohort tables or Histograms</b>, where calculated metrics are not supported. That answers Meera: Cart Value as a <b>data view metric</b>.</p>
+  </div>
+
+  <div class="c-step">
+    <div class="c-sh"><b class="c-k">2</b><h3>Derived fields: new logic, shared by the connection</h3></div>
+    <span class="c-where">Components tab &gt; Create derived field</span>
+    <p>Use one when no component setting can produce the value. Remember that a change applies to every data view on the connection.</p>
+  </div>
+
+  <div class="c-step">
+    <div class="c-sh"><b class="c-k">3</b><h3>Shared metrics &amp; dimensions: one definition, many data views</h3></div>
+    <span class="c-where">Data views &gt; Shared Metrics &amp; Dimensions</span>
+    <p>Dan's request. A central place for components used in several data views. A change applies <b>instantly</b> to every data view the component is shared to. In a data view, shared components carry a shared icon.</p>
+    <figure class="c-shotfig c-full" data-full="/img/cert/cja-shared-metrics-dimensions.webp" data-w="1833" data-h="591" data-boxes="[[74.5,2.2,20.5,7.5],[44.5,20,12,78]]" data-title="Shared Metrics &amp; Dimensions manager"><button type="button" class="c-shotbtn" aria-label="Open full screen: Shared Metrics &amp; Dimensions manager"><span class="c-frame" style="aspect-ratio:3.1015"><img loading="lazy" src="/img/cert/cja-shared-metrics-dimensions.webp" width="1833" height="591" alt="Shared Metrics &amp; Dimensions manager"><span class="c-bx c-glow" style="left:74.5%;top:2.2%;width:20.5%;height:7.5%"></span><span class="c-bx c-glow" style="left:44.5%;top:20%;width:12%;height:78%"></span></span></button><figcaption><b>Look at:</b> Top right: the Connection drop-down. Shared components always belong to one connection. The Shared to data view column lists the data views each component is shared to.<span class="c-src">Adobe screenshot: Shared Metrics & Dimensions manager. Adobe Experience League documentation, MIT License, &copy; Adobe.</span></figcaption></figure>
+    <ul>
+      <li><b>Import</b> (pick a data view, then its components) or <b>Create new</b> (the Shared component editor).</li>
+      <li>Four overview cards: Metrics, Dimensions, Duplicate components to review (same component ID, different settings), Components available to merge (same ID, same settings).</li>
+      <li>Shared components are always specific to <b>one connection</b> and cannot be shared across connections. Up to <b>10,000</b> shared metrics and <b>10,000</b> shared dimensions per connection.</li>
+      <li>Product administrators also need the <b>Manage Data Usage Policies</b> and <b>View Data Usage Policies</b> permissions in Experience Platform for all sandboxes.</li>
+    </ul>
+    <p>Adobe's workflow: import every copy (duplicates included, so project references survive), resolve the copies with the same ID but different settings, then merge the identical ones. This is why the Component ID matters.</p>
+  </div>
+
+  <div class="c-step">
+    <div class="c-sh"><b class="c-k">4</b><h3>Calculated metrics: formulas for analysis</h3></div>
+    <span class="c-where">Components &gt; Calculated metrics, or from a Workspace project</span>
+    <p>Priya's Add to Cart Rate. The <b>Calculated metric builder</b> combines metrics, segments, dimensions and functions into a formula.</p>
+    <figure class="c-shotfig c-full" data-full="/img/cert/cja-calculated-metric-builder.webp" data-w="2864" data-h="1918" data-boxes="[[84.5,6.8,14.5,3.4],[22,13.8,49,4.4],[22,36.8,48,5.8],[22.5,66.5,75.5,17.5]]" data-title="Calculated metric builder"><button type="button" class="c-shotbtn" aria-label="Open full screen: Calculated metric builder"><span class="c-frame" style="aspect-ratio:1.4932"><img loading="lazy" src="/img/cert/cja-calculated-metric-builder.webp" width="2864" height="1918" alt="Calculated metric builder"><span class="c-bx c-glow" style="left:84.5%;top:6.800000000000001%;width:14.499999999999998%;height:3.4000000000000004%"></span><span class="c-bx c-glow" style="left:22%;top:13.8%;width:49%;height:4.4%"></span><span class="c-bx c-glow" style="left:22%;top:36.8%;width:48%;height:5.8%"></span><span class="c-bx c-glow" style="left:22.5%;top:66.5%;width:75.5%;height:17.5%"></span></span></button><figcaption><b>Look at:</b> Top right: the data view selector (here Omni-Channel - Multi-Industry). The metric is available in projects that use this data view. Middle: Title, External ID, Format. Bottom: the Definition, Total Orders divided by Sessions.<span class="c-src">Adobe screenshot: Calculated metric builder. Adobe Experience League documentation, MIT License, &copy; Adobe.</span></figcaption></figure>
+    <ul>
+      <li><b>Data view</b>: the metric is available in projects that use the selected data view.</li>
+      <li><b>Title</b> and <b>External ID</b> are required (External ID is the name used by BI tools through the BI extension). Then Description, Format, Decimal places, Show upward trend as, Currency, Tags.</li>
+      <li><b>Preview</b> covers the last 90 days. <b>Product compatibility</b> says where it works: Everywhere, or not in Experimentation or Full table export.</li>
+      <li>Saved from the builder, it appears in the component list for projects across the organization. Created quickly inside a project, it is a <b>project-only metric</b>, which you can later make available to all projects.</li>
+      <li>Owners can share it with users or groups. Managed in the Calculated metrics manager (tag, approve, share, copy).</li>
+    </ul>
+  </div>
+
+  <div class="c-step">
+    <div class="c-sh"><b class="c-k">5</b><h3>Workspace overrides: per report</h3></div>
+    <span class="c-where">A table column's settings in a project</span>
+    <table class="c-t">
+      <tr><th>Workspace can override</th><th>Workspace cannot override</th></tr>
+      <tr><td>Lookback window</td><td>Component type</td></tr>
+      <tr><td>Metric attribution</td><td>Metric formatting</td></tr>
+      <tr><td>Whether users see the No value line item</td><td>Data view name</td></tr>
+      <tr><td></td><td>Dimension allocation</td></tr>
+    </table>
+  </div>
+
+  <div class="c-step">
+    <div class="c-sh"><b class="c-k">6</b><h3>Data Prep: change the data itself</h3></div>
+    <span class="c-where">Experience Platform &gt; dataflow mapping, at ingestion</span>
+    <p>The AEP team's request. Data Prep maps and transforms fields while data is ingested, so the stored data changes, and every AEP application sees the result. It applies only to data ingested <b>after</b> the change; older batches keep their values unless they are ingested again. For CJA alone, a derived field or a component setting would do the same job retroactively.</p>
+  </div>
+
+  <div class="c-step">
+    <div class="c-sh"><b class="c-k">7</b><h3>Decide in ten seconds</h3></div>
+    <span class="c-where">The exam pattern</span>
+    <figure class="c-viz"><div class="c-hv"><div class="c-cards"><div class="c-card c-hl"><div class="c-k">If you need</div><p style="margin:2px 0 6px">Rename, format, bucket, filter values, persistence, attribution, dedup</p><div class="c-k">Use</div><p style="margin:2px 0 0;font-weight:700">Component settings in the data view</p></div><div class="c-card c-hl"><div class="c-k">If you need</div><p style="margin:2px 0 6px">A new value built from logic on fields: channel rules, URL parts, clean-up, lookups</p><div class="c-k">Use</div><p style="margin:2px 0 0;font-weight:700">Derived field (Components tab)</p></div><div class="c-card c-ok"><div class="c-k">If you need</div><p style="margin:2px 0 6px">A ratio or formula for one analysis, or for a few users</p><div class="c-k">Use</div><p style="margin:2px 0 0;font-weight:700">Calculated metric in Workspace</p></div><div class="c-card c-hl"><div class="c-k">If you need</div><p style="margin:2px 0 6px">The same component in many data views of one connection</p><div class="c-k">Use</div><p style="margin:2px 0 0;font-weight:700">Shared metrics &amp; dimensions</p></div><div class="c-card c-"><div class="c-k">If you need</div><p style="margin:2px 0 6px">Change the stored data, for every AEP app, from now on</p><div class="c-k">Use</div><p style="margin:2px 0 0;font-weight:700">Data Prep in AEP (at ingestion)</p></div><div class="c-card c-bad"><div class="c-k">If you need</div><p style="margin:2px 0 6px">Needed in Flow, Fallout, Cohort table or Histogram</p><div class="c-k">Use</div><p style="margin:2px 0 0;font-weight:700">A data view metric, not a calculated metric</p></div></div></div><figcaption>Read the scenario for three clues: who needs it, where it must work, and whether stored data may change.</figcaption></figure>
+  </div>
+
+  <h3>The result</h3>
+  <table class="c-t">
+    <tr><th>Request</th><th>Place</th><th>Why</th></tr>
+    <tr><td>Add to Cart Rate for one deck</td><td>Calculated metric (project-only is fine)</td><td>One analysis, one person</td></tr>
+    <tr><td>Revenue identical in three data views</td><td>Shared metrics &amp; dimensions</td><td>One definition, all data views of the connection</td></tr>
+    <tr><td>Cart Value in Fallout and Cohort</td><td>Data view metric</td><td>Calculated metrics are not supported there</td></tr>
+    <tr><td>Upper-case country codes for AJO and RTCDP</td><td>Data Prep</td><td>Other AEP apps need the stored value</td></tr>
+  </table>
+
+  <h2 id="unlearn-from-aa"><span class="c-n">4</span>Unlearn from AA</h2>
+  <div class="c-unlearn">
+    <div class="c-h c-aa">AA habit</div><div class="c-h c-cja">CJA reality</div>
+    <div class="c-aa">A new metric that is not in the implementation means a calculated metric, or a change in collection.</div>
+    <div class="c-cja">Most new metrics are data view components: a field plus settings, or a derived field. Calculated metrics are for formulas and analysis.</div>
+    <div class="c-aa">Virtual report suites curate which components users see.</div>
+    <div class="c-cja">Data views do this, with Hide component in reporting for helpers.</div>
+    <div class="c-aa">Calculated metrics are company-wide components.</div>
+    <div class="c-cja">The builder asks for a data view. The metric is available in projects based on that data view.</div>
+    <div class="c-aa">Processing rules or VISTA change the data for good.</div>
+    <div class="c-cja">Inside CJA nothing changes stored data. Only Data Prep in AEP does, from now on.</div>
+  </div>
+  <div class="c-trap"><b class="c-lbl">Exam warning:</b> "the change must be visible in last year's reports" rules out Data Prep. "Other AEP applications need it" rules out CJA-only options.</div>
+
+  <h2 id="exact-details"><span class="c-n">5</span>Exact details</h2>
+  <table class="c-t">
+    <tr><th>Place</th><th>Where in the UI</th><th>Scope and timing</th></tr>
+    <tr><td>Component settings</td><td>Data view &gt; Components tab &gt; right panel</td><td>One data view. Retroactive. Admins.</td></tr>
+    <tr><td>Derived fields</td><td>Components tab &gt; Create derived field</td><td>Managed per connection. Retroactive.</td></tr>
+    <tr><td>Shared metrics &amp; dimensions</td><td>Data views &gt; Shared Metrics &amp; Dimensions</td><td>One connection, up to 10,000 metrics and 10,000 dimensions. Changes apply instantly to the data views they are shared to.</td></tr>
+    <tr><td>Calculated metrics</td><td>Calculated metric builder (Components or Workspace)</td><td>Tied to a selected data view. Preview 90 days. Project-only option. Not in Flow, Fallout, Cohort tables, Histograms.</td></tr>
+    <tr><td>Workspace overrides</td><td>Column settings</td><td>Lookback, metric attribution, No value line item. Not type, format, data view name, allocation.</td></tr>
+    <tr><td>Data Prep</td><td>AEP dataflow mapping</td><td>At ingestion, go forward only, changes stored data for all AEP apps.</td></tr>
+  </table>
+  
+
+  <h2 id="check-yourself"><span class="c-n">6</span>Check yourself</h2>
+  <p>Answer in your head first. Then open the answer.</p>
+  <details class="c-qa"><summary>1. An analyst needs a metric for one ad hoc analysis. Admin rights are not needed. Where?</summary>
+    <div class="c-ans"><b class="c-r">A calculated metric</b>, even a project-only one.</div></details>
+  <details class="c-qa"><summary>2. The same Revenue component must behave identically in five data views of one connection, and future changes must apply to all five at once. Where?</summary>
+    <div class="c-ans"><b class="c-r">Shared metrics &amp; dimensions.</b> Changes apply instantly to every data view the component is shared to.</div></details>
+  <details class="c-qa"><summary>3. Can a shared dimension be used in data views of two different connections?</summary>
+    <div class="c-ans"><b class="c-r">No.</b> Shared metrics and dimensions are specific to a single connection.</div></details>
+  <details class="c-qa"><summary>4. A metric must be available in a Histogram. Calculated metric or data view metric?</summary>
+    <div class="c-ans"><b class="c-r">Data view metric.</b> Calculated metrics are not supported in Flow, Fallout, Cohort tables or Histograms.</div></details>
+  <details class="c-qa"><summary>5. A field must be corrected for all historical reports in CJA. Data Prep or derived field?</summary>
+    <div class="c-ans"><b class="c-r">Derived field</b> (or a component setting). Data Prep works only for data ingested after the change.</div></details>
+  <details class="c-qa"><summary>6. An analyst wants to change a metric's display format from Decimal to Currency only in her report. Possible in Workspace?</summary>
+    <div class="c-ans"><b class="c-r">No.</b> Metric formatting cannot be overridden in Workspace. Change it in the data view, or build a calculated metric with its own format.</div></details>
+  <details class="c-qa"><summary>7. In the calculated metric builder, which data view does a new metric use?</summary>
+    <div class="c-ans"><b class="c-r">The one selected in the builder's Data view selector.</b> The metric is available in projects based on that data view.</div></details>
+
+  <h2 id="takeaway"><span class="c-n">7</span>Takeaway</h2>
+  <div class="c-take">Four layers. <b>Data Prep</b> (AEP): changes stored data, at ingestion, from now on, for all AEP apps. <b>Connection</b>: derived fields and shared metrics &amp; dimensions (one connection, up to 10,000 each, changes apply instantly). <b>Data view</b>: components and settings, governed, retroactive, work in every visualization. <b>Workspace</b>: calculated metrics on a selected data view (not in Flow, Fallout, Cohort, Histogram), project-only metrics, segments, and overrides of lookback, attribution and the No value row. Workspace cannot change component type, format, data view name or allocation.</div>

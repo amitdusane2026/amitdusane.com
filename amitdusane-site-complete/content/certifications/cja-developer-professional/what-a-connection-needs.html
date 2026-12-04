@@ -1,0 +1,167 @@
+---
+title: "What a connection needs"
+seotitle: "What a CJA Connection Needs: AD0-E610"
+slug: "what-a-connection-needs"
+description: "A connection is one sandbox plus a set of datasets, and each dataset type brings its own required settings. Event, profile, lookup and summary data explained."
+published: 2026-12-04
+lastmod: 2026-12-04
+type: certlesson
+exam: "AD0-E610"
+lessonnum: "1.1"
+examsection: 1
+objective: 1
+weight: 1
+official:
+  - t: "Connections overview"
+    u: "https://experienceleague.adobe.com/en/docs/analytics-platform/using/cja-connections/overview"
+  - t: "Create or edit a connection"
+    u: "https://experienceleague.adobe.com/en/docs/analytics-platform/using/cja-connections/create-connection"
+---
+<h2 id="the-problem"><span class="c-n">1</span>The problem</h2>
+  <div class="c-story">
+    <p style="margin-top:0">Section 2 started with a finished connection. Now go back one step. Indigo Loom's data sits in Experience Platform as datasets: web and app events, store purchases, call center calls, loyalty profiles and a product catalog. Marketing also wants daily ad spend per campaign.</p>
+  </div>
+  <div class="c-say"><span class="c-who">Priya, Marketing</span>"Can CJA just read all of it?"</div>
+  <div class="c-say"><span class="c-who">Ravi, BI</span>"Our test data is in a Dev sandbox and the real data is in Prod. Can one connection use both?"</div>
+  <p>CJA reads nothing until a <b>connection</b> says which datasets to read, from which sandbox, and how each dataset identifies people or joins to other data.</p>
+
+  <h2 id="the-idea"><span class="c-n">2</span>The idea</h2>
+  <p>Remember this: <b>a connection is one sandbox plus a set of datasets, and each dataset type brings its own required settings.</b></p>
+  <figure class="c-viz"><div class="c-hv"><div class="c-card c-bar2" style="--tc:var(--s1)"><div class="c-k">Sandbox: Prod · chosen once, fixed after saving</div><div class="c-cards" style="--n:3;margin-top:8px"><div class="c-card" style="border-color:var(--c1)"><span class="c-tt2" style="--tc:var(--c1)">Event</span><h5 style="margin-top:5px">Web and app events</h5><div style="font-size:12px;color:var(--muted)">Schema: XDM ExperienceEvent (time series)</div><ul style="margin-top:4px"><li>Person ID: loyalty ID or ECID</li><li>Timestamp: set automatically</li></ul></div><div class="c-card" style="border-color:var(--c1)"><span class="c-tt2" style="--tc:var(--c1)">Event</span><h5 style="margin-top:5px">Store purchases</h5><div style="font-size:12px;color:var(--muted)">Schema: time series</div><ul style="margin-top:4px"><li>Person ID: loyalty ID</li><li>Timestamp: set automatically</li></ul></div><div class="c-card" style="border-color:var(--c4)"><span class="c-tt2" style="--tc:var(--c4)">Profile</span><h5 style="margin-top:5px">Loyalty profiles</h5><div style="font-size:12px;color:var(--muted)">Schema: XDM Individual Profile</div><ul style="margin-top:4px"><li>Person ID: loyalty ID</li><li>No timestamp</li></ul></div><div class="c-card" style="border-color:var(--c2)"><span class="c-tt2" style="--tc:var(--c2)">Lookup</span><h5 style="margin-top:5px">Product catalog</h5><div style="font-size:12px;color:var(--muted)">Schema: record behavior (not Individual Profile)</div><ul style="margin-top:4px"><li>Key: SKU</li><li>Matching key: SKU in the event data</li></ul></div><div class="c-card" style="border-color:var(--c3)"><span class="c-tt2" style="--tc:var(--c3)">Summary</span><h5 style="margin-top:5px">Ad spend per campaign per day</h5><div style="font-size:12px;color:var(--muted)">Schema: XDM Summary Metrics</div><ul style="margin-top:4px"><li>No Person ID</li><li>Timestamp, Timezone, Granularity: hour or day</li></ul></div><div class="c-card c-hl"><div class="c-k">Connection</div><h5>Indigo Loom All Channels</h5><ul><li>At least one event or summary dataset</li><li>Up to 100 datasets</li><li>Optional rolling data window, in months</li></ul></div></div></div></div><figcaption>A connection is one sandbox plus datasets. Each dataset type needs different settings: IDs and timestamps for events, a Person ID for profiles, a key pair for lookups.</figcaption></figure>
+  <div class="c-rule"><b class="c-lbl">Fact 1:</b> everything CJA uses is <b>ingested into Experience Platform first</b>. A connection only points at AEP datasets.</div>
+  <div class="c-rule"><b class="c-lbl">Fact 2:</b> a connection uses <b>one sandbox</b>. You cannot change the sandbox after the connection is saved.</div>
+  <div class="c-rule"><b class="c-lbl">Fact 3:</b> it needs <b>at least one event or summary dataset</b>. Profile and lookup datasets only add attributes.</div>
+
+  <h2 id="step-by-step"><span class="c-n">3</span>Step by step</h2>
+
+  <div class="c-step">
+    <div class="c-sh"><b class="c-k">1</b><h3>Choose the sandbox</h3></div>
+    <span class="c-where">Connections &gt; Create new connection &gt; Data settings &gt; Sandbox</span>
+    <p>Adobe describes sandboxes as "data silos" that partition one Platform instance. After you pick one, the left rail lists only that sandbox's datasets. Ravi's answer: <b>no</b>, one connection cannot mix Dev and Prod. Build one connection per sandbox.</p>
+    <figure class="c-shotfig c-full" data-full="/img/cert/cja-create-conn1.webp" data-w="3252" data-h="1730" data-boxes="[[53.1,16.7,18.2,9.2],[72.1,17.2,23.4,7.6],[3.5,45.6,87,4.8],[32,72.6,36,6.6]]" data-title="A new connection"><button type="button" class="c-shotbtn" aria-label="Open full screen: A new connection"><span class="c-frame" style="aspect-ratio:1.8798"><img loading="lazy" src="/img/cert/cja-create-conn1.webp" width="3252" height="1730" alt="A new connection"><span class="c-bx c-glow" style="left:53.1%;top:16.7%;width:18.2%;height:9.2%"></span><span class="c-bx c-glow" style="left:72.1%;top:17.2%;width:23.4%;height:7.6%"></span><span class="c-bx c-glow" style="left:3.5000000000000004%;top:45.6%;width:87%;height:4.8%"></span><span class="c-bx c-glow" style="left:32%;top:72.6%;width:36%;height:6.6000000000000005%"></span></span></button><figcaption><b>Look at:</b> Connection settings on the left: Connection name (required), Tags, Connection description. Data settings on the right: Enable rolling data window with Select number of months, and Sandbox (required). The empty dataset table says you must have at least one event dataset; its columns include Dataset type, Data source type, Person ID and Key.<span class="c-src">Adobe screenshot: new connection screen. Adobe Experience League documentation, MIT License, &copy; Adobe.</span></figcaption></figure>
+  </div>
+
+  <div class="c-step">
+    <div class="c-sh"><b class="c-k">2</b><h3>Know the four dataset types</h3></div>
+    <span class="c-where">CJA sets the dataset type automatically, from the schema's class</span>
+    
+    <table class="c-t">
+      <tr><th>Type</th><th>What it holds</th><th>Schema</th><th>Needs</th></tr>
+      <tr><td><b>Event</b></td><td>Things that happened at a time: web visits, app actions, POS sales, calls</td><td>A class with time series behavior, such as XDM ExperienceEvent</td><td>Person ID (you choose) and Timestamp (automatic)</td></tr>
+      <tr><td><b>Profile</b></td><td>Attributes of a person: loyalty tier, home city</td><td>XDM Individual Profile</td><td>Person ID. No timestamp</td></tr>
+      <tr><td><b>Lookup</b></td><td>Attributes of a value: SKU to product name and category</td><td>A class with record behavior, except Individual Profile</td><td>Key and Matching key. No Person ID, no timestamp</td></tr>
+      <tr><td><b>Summary</b></td><td>Aggregated time series not tied to a person: spend per campaign per day</td><td>XDM Summary Metrics</td><td>Timestamp, Timezone. Granularity hour or day. No Person ID</td></tr>
+    </table>
+    <p>Any of these can also be based on an <b>ad hoc</b> schema (fields for one dataset only, often from a CSV) or a <b>relational</b> schema. Adobe advises ad hoc only for record data (lookup, profile), not for events.</p>
+    <p><b>Lookup size:</b> the number of unique keys in one lookup dataset depends on the package: Foundation <b>10 million</b>, Select <b>100 million</b>, Prime <b>250 million</b>, Ultimate <b>1 billion</b>.</p>
+    <details class="c-predict">
+      <summary>Marketing's ad spend file has date, campaign code, impressions and cost, but no customer ID. Which dataset type?</summary>
+      <div class="c-ans"><b>Summary.</b> Time series data at campaign level, not tied to a Person ID. Hourly or daily granularity.</div>
+      <span class="c-reveal">Think first, then click.</span>
+    </details>
+  </div>
+
+  <div class="c-step">
+    <div class="c-sh"><b class="c-k">3</b><h3>Pick the IDs that join everything</h3></div>
+    <span class="c-where">Add datasets &gt; Datasets settings</span>
+    <p>For <b>event and profile</b> datasets you pick a <b>Person ID</b> from the identities defined in the dataset's schema. Use the <b>same kind of value</b> in every dataset (Indigo Loom: the loyalty ID), so CJA can see one person across web, store and call center.</p>
+    <figure class="c-shotfig c-crop" data-full="/img/cert/cja-event-dataset-settings-b2c.webp" data-w="2340" data-h="1552" data-boxes="[[1.5,15,33.5,7.5],[1.5,23.6,19,3.4],[1.5,37,18,3.8],[1.5,42.4,33.5,7.4],[1.5,50.6,33.5,7.4]]" data-title="Event dataset settings"><button type="button" class="c-shotbtn" aria-label="Open full screen: Event dataset settings"><span class="c-frame c-crop" style="aspect-ratio:1.4449;max-width:722px"><img loading="lazy" src="/img/cert/cja-event-dataset-settings-b2c.webp" width="2340" height="1552" alt="Event dataset settings" style="width:217.391%;height:208.333%;left:0.000%;top:-25.000%"><span class="c-bx c-glow" style="left:3.260869565217391%;top:6.25%;width:72.82608695652173%;height:15.625%"></span><span class="c-bx c-glow" style="left:3.260869565217391%;top:24.16666666666667%;width:41.30434782608695%;height:7.083333333333333%"></span><span class="c-bx c-glow" style="left:3.260869565217391%;top:52.083333333333336%;width:39.130434782608695%;height:7.916666666666666%"></span><span class="c-bx c-glow" style="left:3.260869565217391%;top:63.33333333333333%;width:72.82608695652173%;height:15.416666666666668%"></span><span class="c-bx c-glow" style="left:3.260869565217391%;top:80.41666666666667%;width:72.82608695652173%;height:15.416666666666668%"></span></span></button><figcaption><b>Look at:</b> Person ID (here Identity Map with Use primary identity namespace), Enable identity stitching, Timestamp (automatic), Data source type. Below: Import all new data, Dataset backfill with Backfill all existing data and Request backfill.<span class="c-src">Part of the Datasets settings step. Adobe Experience League documentation, MIT License, &copy; Adobe.</span></figcaption></figure>
+    <ul>
+      <li>If no Person ID is offered, the schema defines no identity. Fix the schema in AEP.</li>
+      <li>The Person ID is <b>case sensitive</b>: <code>abc123</code> and <code>ABC123</code> are two people.</li>
+      <li>A record without a value for the selected Person ID is <b>skipped</b>.</li>
+      <li><b>Identity Map</b> can be the Person ID: either <b>Use primary identity namespace</b> (the identity marked primary=true) or a specific <b>Namespace</b>. With primary namespace and no primary ID in a row, the row is dropped.</li>
+    </ul>
+    <p>For a <b>lookup</b> dataset you pick a <b>Key</b> (the field in the lookup data) and a <b>Matching key</b> (the field in the event data it joins to).</p>
+    <figure class="c-shotfig c-crop" data-full="/img/cert/cja-lookup-dataset-settings-b2c.webp" data-w="1306" data-h="616" data-boxes="[[0.1,11.8,40.5,10.3],[0.1,22.4,40.5,10.3]]" data-title="Lookup dataset settings"><button type="button" class="c-shotbtn" aria-label="Open full screen: Lookup dataset settings"><span class="c-frame c-crop" style="aspect-ratio:1.7415;max-width:871px"><img loading="lazy" src="/img/cert/cja-lookup-dataset-settings-b2c.webp" width="1306" height="616" alt="Lookup dataset settings" style="width:217.391%;height:178.571%;left:0.000%;top:0.000%"><span class="c-bx c-glow" style="left:0.21739130434782608%;top:21.071428571428573%;width:88.04347826086956%;height:18.392857142857146%"></span><span class="c-bx c-glow" style="left:0.21739130434782608%;top:40%;width:88.04347826086956%;height:18.392857142857146%"></span></span></button><figcaption><b>Look at:</b> Key: the field in the lookup dataset (ProductID). Matching key: the field in the event data to join on (SKU, from the event datasets). Then Data source type and Import new data, like any dataset.<span class="c-src">Part of the Datasets settings step. Adobe Experience League documentation, MIT License, &copy; Adobe.</span></figcaption></figure>
+    <p>Lookups can be used on event, profile and lookup data, up to <b>three levels</b> deep. A <b>derived field cannot be a matching key</b> in a connection. Numeric fields can be lookup keys and values.</p>
+  </div>
+
+  <div class="c-step">
+    <div class="c-sh"><b class="c-k">4</b><h3>See how event datasets combine</h3></div>
+    <span class="c-where">What CJA does with all the event datasets of a connection</span>
+    <figure class="c-viz"><div class="c-hv"><div class="c-two"><div class="c-card"><div class="c-k"><span class="c-tt2" style="--tc:var(--c1)">Event</span> Web and app events · Person ID field: loyaltyId</div><table class="c-mt"><tr><th>Time</th><th>Person ID</th><th>Page</th></tr><tr><td>10:02</td><td class="c-p">L-77</td><td>Rugs</td></tr><tr><td>10:05</td><td class="c-p">L-77</td><td>Cart</td></tr></table></div><div class="c-card"><div class="c-k"><span class="c-tt2" style="--tc:var(--c1)">Event</span> Store purchases · Person ID field: memberNo</div><table class="c-mt"><tr><th>Time</th><th>Person ID</th><th>Revenue</th></tr><tr><td>10:20</td><td class="c-p">L-77</td><td>₹4,000</td></tr></table></div></div><div class="c-fl"><div class="c-arrow">↓</div><div class="c-card c-hl"><div class="c-k">Combined event dataset used for reporting</div><table class="c-mt"><tr><th>Time</th><th>Person ID</th><th>Page</th><th>Revenue</th></tr><tr><td>10:02</td><td class="c-p">L-77</td><td>Rugs</td><td class="c-d">-</td></tr><tr><td>10:05</td><td class="c-p">L-77</td><td>Cart</td><td class="c-d">-</td></tr><tr><td>10:20</td><td class="c-p">L-77</td><td class="c-d">-</td><td>₹4,000</td></tr></table><p style="font-size:13px;margin:6px 0 0">One person, one session (within 30 minutes), and the web visit can get credit for the store order.</p></div></div></div><figcaption>CJA merges all event datasets: Person ID columns become one column whatever their names, rows are ordered by timestamp, and fields with the same schema path share one column.</figcaption></figure>
+    <ul>
+      <li>All event datasets become <b>one combined event dataset</b>. It does not matter which dataset a row came from.</li>
+      <li>The Person ID columns are merged into one, <b>whatever their field names</b>.</li>
+      <li>Rows are processed by <b>timestamp</b>, to the millisecond.</li>
+      <li>Fields with the <b>same schema path</b> share one column. Same name but a different path means two columns.</li>
+      <li>Matching Person ID within 30 minutes: same session. Attribution works across datasets as if they were one.</li>
+    </ul>
+  </div>
+
+  <div class="c-step">
+    <div class="c-sh"><b class="c-k">5</b><h3>Decide the data retention</h3></div>
+    <span class="c-where">Data settings &gt; Enable rolling data window &gt; Select number of months</span>
+    
+    <ul>
+      <li>A rolling window in <b>months</b> (1, 3, 6 and so on), set at the <b>connection</b> level, not per dataset.</li>
+      <li>Based on <b>event dataset timestamps</b>. Profile and lookup data have no timestamps, but are kept for the same period.</li>
+      <li>Unchecked (the default): AEP's own retention decides. 25 months in AEP means 25 months in CJA through backfill.</li>
+      <li><b>No rolling data window setting exists for profile or lookup datasets.</b> There is nothing to set per dataset: the one connection setting covers them.</li>
+      <li>Why: report only on useful data, stay under contract limits, avoid overage cost.</li>
+    </ul>
+  </div>
+
+  <h3>The result</h3>
+  <table class="c-t">
+    <tr><th>Dataset</th><th>Type</th><th>Key settings</th></tr>
+    <tr><td>Web and app events</td><td>Event</td><td>Person ID loyalty ID (stitched)</td></tr>
+    <tr><td>Store purchases</td><td>Event</td><td>Person ID loyalty ID</td></tr>
+    <tr><td>Call center calls</td><td>Event</td><td>Person ID loyalty ID</td></tr>
+    <tr><td>Loyalty profiles</td><td>Profile</td><td>Person ID loyalty ID</td></tr>
+    <tr><td>Product catalog</td><td>Lookup</td><td>Key SKU, Matching key SKU</td></tr>
+    <tr><td>Ad spend</td><td>Summary</td><td>Timezone, daily granularity</td></tr>
+  </table>
+
+  <h2 id="unlearn-from-aa"><span class="c-n">4</span>Unlearn from AA</h2>
+  <div class="c-unlearn">
+    <div class="c-h c-aa">AA habit</div><div class="c-h c-cja">CJA reality</div>
+    <div class="c-aa">Data is collected straight into a report suite.</div>
+    <div class="c-cja">Data is ingested into AEP datasets. A connection then reads those datasets.</div>
+    <div class="c-aa">One report suite holds one site's data. Combining means a global report suite.</div>
+    <div class="c-cja">One connection combines many datasets of one sandbox, up to 100.</div>
+    <div class="c-aa">The visitor ID is assigned for you.</div>
+    <div class="c-cja">You choose the Person ID per dataset. Matching values join the datasets.</div>
+    <div class="c-aa">Classifications enrich a variable.</div>
+    <div class="c-cja">Lookup datasets with a Key and a Matching key enrich the data.</div>
+  </div>
+  <div class="c-trap"><b class="c-lbl">Exam warning:</b> "add datasets from two sandboxes to one connection" is never right. Neither is a connection with only profile or lookup datasets.</div>
+
+  <h2 id="exact-details"><span class="c-n">5</span>Exact details</h2>
+  <table class="c-t">
+    <tr><th>Element</th><th>Rule</th></tr>
+    <tr><td>Sandbox</td><td>Required. One per connection. Cannot be changed after saving.</td></tr>
+    <tr><td>Connection name</td><td>Required, unique. Description and Tags optional.</td></tr>
+    <tr><td>Datasets</td><td>Up to 100. At least one event or summary. Select package: any mix. Foundation package: one event dataset, up to 99 profile, lookup or summary.</td></tr>
+    <tr><td>Event dataset</td><td>Person ID (from schema identities, case sensitive, rows without it skipped), Timestamp (automatic), Data source type.</td></tr>
+    <tr><td>Profile dataset</td><td>Person ID. No timestamp.</td></tr>
+    <tr><td>Lookup dataset</td><td>Key, Matching key. Up to three levels of lookups. Derived fields cannot be matching keys.</td></tr>
+    <tr><td>Summary dataset</td><td>Timestamp, Timezone, Granularity (hour or day). No Person ID.</td></tr>
+    <tr><td>Rolling data window</td><td>Optional, months, connection level, based on event timestamps.</td></tr>
+    <tr><td>Old dates</td><td>Date values before 1900 become null. Event or summary rows with a timestamp before 1900 are dropped.</td></tr>
+  <tr><td>Lookup unique keys</td><td>Foundation 10 million, Select 100 million, Prime 250 million, Ultimate 1 billion.</td></tr>
+    <tr><td>Data retention</td><td>Rolling data window on the connection, in months, event timestamps. No setting per dataset, none for profile or lookup datasets. Unchecked: AEP retention applies.</td></tr>
+    </table>
+  
+
+  <h2 id="check-yourself"><span class="c-n">6</span>Check yourself</h2>
+  <p>Answer in your head first. Then open the answer.</p>
+  <details class="c-qa"><summary>1. CRM data with one row per customer and attributes like tier and city. Which dataset type, and what must you set?</summary>
+    <div class="c-ans"><b class="c-r">Profile</b>, with a Person ID that matches the Person ID of the event data.</div></details>
+  <details class="c-qa"><summary>2. A file maps product SKUs to names and categories. Which type, and which settings?</summary>
+    <div class="c-ans"><b class="c-r">Lookup</b>, with Key = SKU in the lookup data and Matching key = the SKU field in the event data.</div></details>
+  <details class="c-qa"><summary>3. A connection must include data from a Dev sandbox and a Prod sandbox. What do you do?</summary>
+    <div class="c-ans"><b class="c-r">Create separate connections.</b> A connection uses one sandbox, fixed after saving.</div></details>
+  <details class="c-qa"><summary>4. The web dataset uses field loyaltyId and the store dataset uses memberNo, both holding the same loyalty numbers. Can CJA see one person?</summary>
+    <div class="c-ans"><b class="c-r">Yes.</b> Pick each field as that dataset's Person ID. Person ID columns are merged regardless of name; matching values mean the same person.</div></details>
+  <details class="c-qa"><summary>5. You want CJA to keep only the last 13 months of event data. Which setting, and at which level?</summary>
+    <div class="c-ans"><b class="c-r">Enable rolling data window, 13 months</b>, at the connection level.</div></details>
+  <details class="c-qa"><summary>6. Many web events are missing from reports. They have no value in the field chosen as Person ID. Why?</summary>
+    <div class="c-ans"><b class="c-r">Records without a Person ID value are skipped.</b> Choose an ID present on every row (or stitch the dataset).</div></details>
+
+  <details class="c-qa"><summary>7. You want to keep event data for 18 months in one dataset and 24 months in another. Can you?</summary>
+    <div class="c-ans"><b class="c-r">No.</b> Data retention is one setting on the connection, the rolling data window, based on event timestamps. There is no setting per dataset, and none for profile or lookup datasets.</div></details>
+
+  <h2 id="takeaway"><span class="c-n">7</span>Takeaway</h2>
+  <div class="c-take">A connection = <b>one sandbox</b> (fixed after save) + datasets (up to 100, at least one <b>event or summary</b>). <b>Event</b>: Person ID + automatic Timestamp. <b>Profile</b>: Person ID. <b>Lookup</b>: Key + Matching key, up to three levels. <b>Summary</b>: Timestamp, Timezone, hour or day granularity, no Person ID. Person IDs are case sensitive; rows without one are skipped. All event datasets merge into one, by timestamp, with one Person ID column. Optional <b>rolling data window</b> in months at connection level.</div>
