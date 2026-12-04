@@ -1,0 +1,299 @@
+---
+title: "Creating a connection"
+seotitle: "Creating a CJA Connection: AD0-E604"
+slug: "creating-a-connection"
+description: "Sandbox first, then datasets, then the settings for each dataset, then save and check. Every screen of the connection builder, and the choices that stick."
+published: 2026-12-04
+lastmod: 2026-12-04
+type: certlesson
+exam: "AD0-E604"
+lessonnum: "1.3"
+examsection: 1
+objective: 2
+weight: 3
+official:
+  - t: "Create or edit a connection"
+    u: "https://experienceleague.adobe.com/en/docs/analytics-platform/using/cja-connections/create-connection"
+  - t: "Manage connections"
+    u: "https://experienceleague.adobe.com/en/docs/analytics-platform/using/cja-connections/manage-connections"
+  - t: "Guardrails"
+    u: "https://experienceleague.adobe.com/en/docs/analytics-platform/using/technotes/guardrails"
+---
+<h2 id="the-problem"><span class="c-n">1</span>The problem</h2>
+  <div class="c-story">
+    <p style="margin-top:0">Indigo Loom's data is in Experience Platform: web and app events, store purchases, call center calls, loyalty profiles, a product catalog and a daily ad spend file. Today you build the connection that brings all of it into CJA: "Indigo Loom All Channels".</p>
+  </div>
+  <div class="c-say"><span class="c-who">Ravi, BI</span>"Our test data is in the Dev sandbox. Can I build the connection there and switch it to Prod later?"</div>
+  <div class="c-say"><span class="c-who">Priya, Marketing</span>"And the ad spend file has no customer ID at all. Can it still go in?"</div>
+  <p>Both answers depend on settings you choose while you build. Some of them cannot be changed after you save, so the order matters.</p>
+
+  <h2 id="the-idea"><span class="c-n">2</span>The idea</h2>
+  <p>Remember this: <b>sandbox first, then datasets, then settings for each dataset, then save, then check.</b></p>
+  <figure class="c-viz"><div class="c-hv"><ol class="c-steps"><li><div><b>Data is in Experience Platform datasets</b><small>In one sandbox. Each schema defines the identities that can become a Person ID</small></div></li><li><div><b>Connections &gt; Create new connection</b><small>From the top menu, optionally under Data management. Needs Product administrator plus an Experience Platform role</small></div></li><li><div><b>Connection settings</b><small>Connection name (required, unique), Connection description, Tags</small></div></li><li><div><b>Data settings</b><small>Sandbox (required, fixed after saving) · Enable rolling data window, Select number of months · Average number of daily events</small></div></li><li><div><b>Add datasets: ➊ Select datasets</b><small>At least one event or summary dataset. Up to 100 datasets</small></div></li><li><div><b>➋ Datasets settings, one dataset at a time</b><small>Person ID or Key and Matching key, Timestamp, Data source type, Import new data, Dataset backfill</small></div></li><li><div><b>➌ Datasets preview</b><small>A sample of recently ingested rows. Then select Add datasets</small></div></li><li><div><b>Save</b><small>Import of new data and queued backfills start when the connection is saved</small></div></li><li><div><b>Check, then use</b><small>Connection preview · Connection map · Connection details · Create data view</small></div></li></ol></div><figcaption>The build order. Each step needs the one before it: no connection without datasets in Experience Platform, no data view without a saved connection.</figcaption></figure>
+  <div class="c-rule"><b class="c-lbl">Fact 1:</b> a connection only points at datasets that <b>already exist in Experience Platform</b>. CJA collects nothing itself.</div>
+  <div class="c-rule"><b class="c-lbl">Fact 2:</b> a connection uses <b>one sandbox</b>, and you <b>cannot change the sandbox once the connection is saved</b>. Ravi's answer is no: he builds a second connection in Prod.</div>
+  <div class="c-rule"><b class="c-lbl">Fact 3:</b> a connection holds up to <b>100 datasets</b> and needs <b>at least one event or summary dataset</b>. Priya's answer is yes: the ad spend file is a summary dataset, which has no Person ID.</div>
+
+  <h2 id="step-by-step"><span class="c-n">3</span>Step by step</h2>
+
+  <div class="c-step">
+    <div class="c-sh"><b class="c-k">1</b><h3>Check what must exist, and who may build</h3></div>
+    <span class="c-where">Before you open Connections</span>
+    <ul>
+      <li><b>Datasets in Experience Platform</b>, each based on a schema. The schema's class decides the dataset type, and the schema's <b>identity fields</b> decide what you can pick as a Person ID.</li>
+      <li><b>A sandbox</b> that holds all the datasets you want to combine.</li>
+      <li><b>Permissions.</b> A Product administrator in CJA alone cannot create a connection. The user also needs an Experience Platform role with at least one sandbox, <b>View Schemas</b>, <b>Manage Schemas</b>, <b>View Datasets</b> and <b>View Identity Namespaces</b>.</li>
+    </ul>
+    <div class="c-was"><span class="c-wl">April 2023 documentation</span>The Experience Platform permissions for connections were listed as: View Schemas, Manage Schemas, View Datasets, Manage Datasets, Data Ingestion: <b>Manage Sources</b>, View Identity Namespaces. Today's list has no Manage Datasets and no source permission.</div>
+  </div>
+
+  <div class="c-step">
+    <div class="c-sh"><b class="c-k">2</b><h3>Start the connection: Connection settings</h3></div>
+    <span class="c-where">CJA top menu &gt; Connections (optionally under Data management) &gt; Create new connection</span>
+    <figure class="c-shotfig c-full" data-full="/img/cert/cja-create-conn1.webp" data-w="3252" data-h="1730" data-boxes="[[53.1,16.7,18.2,9.2],[72.1,17.2,23.4,7.6],[3.5,45.6,87,4.8],[32,72.6,36,6.6]]" data-title="A new connection"><button type="button" class="c-shotbtn" aria-label="Open full screen: A new connection"><span class="c-frame" style="aspect-ratio:1.8798"><img loading="lazy" src="/img/cert/cja-create-conn1.webp" width="3252" height="1730" alt="A new connection"><span class="c-bx c-glow" style="left:53.1%;top:16.7%;width:18.2%;height:9.2%"></span><span class="c-bx c-glow" style="left:72.1%;top:17.2%;width:23.4%;height:7.6%"></span><span class="c-bx c-glow" style="left:3.5000000000000004%;top:45.6%;width:87%;height:4.8%"></span><span class="c-bx c-glow" style="left:32%;top:72.6%;width:36%;height:6.6000000000000005%"></span></span></button><figcaption><b>Look at:</b> Connection settings on the left: Connection name (required), Tags, Connection description. Data settings on the right: Enable rolling data window with Select number of months, Sandbox (required) and Average number of daily events (required). The empty dataset table says "You must have at least one event dataset" (older screenshot wording; today at least one event or summary dataset is required). Its columns include Dataset type, Data source type, Person ID and Key.<span class="c-src">Adobe screenshot: new connection screen. Adobe Experience League documentation, MIT License, &copy; Adobe.</span></figcaption></figure>
+    <ul>
+      <li><b>Connection name</b>: required, and unique. Up to 500 characters.</li>
+      <li><b>Connection description</b>: the purpose of the connection.</li>
+      <li><b>Tags</b>: to find the connection later by searching or filtering.</li>
+    </ul>
+    <p>The header has <b>Add datasets</b>, <b>Connection preview</b>, <b>Cancel</b> and <b>Save</b>. On a new, empty connection Save is greyed out: a connection can only be saved with at least one event or summary dataset.</p>
+  </div>
+
+  <div class="c-step">
+    <div class="c-sh"><b class="c-k">3</b><h3>Data settings: sandbox, rolling window, daily events</h3></div>
+    <span class="c-where">Create new connection &gt; Data settings</span>
+    <figure class="c-shotfig c-crop" data-full="/img/cert/cja-create-conn1.webp" data-w="3252" data-h="1730" data-boxes="[[53.4,17,17.6,7.8],[72.1,17.6,23,7],[72.1,26.9,23,7]]" data-title="Data settings of a new connection"><button type="button" class="c-shotbtn" aria-label="Open full screen: Data settings of a new connection"><span class="c-frame c-crop" style="aspect-ratio:3.2560;max-width:1628px"><img loading="lazy" src="/img/cert/cja-create-conn1.webp" width="3252" height="1730" alt="Data settings of a new connection" style="width:206.186%;height:357.143%;left:-103.093%;top:-28.571%"><span class="c-bx c-glow" style="left:7.010309278350513%;top:32.142857142857146%;width:36.28865979381444%;height:27.857142857142858%"></span><span class="c-bx c-glow" style="left:45.56701030927834%;top:34.28571428571429%;width:47.42268041237113%;height:25%"></span><span class="c-bx c-glow" style="left:45.56701030927834%;top:67.5%;width:47.42268041237113%;height:25%"></span></span></button><figcaption><b>Look at:</b> Enable rolling data window with Select number of months. Sandbox, required. Average number of daily events, required: a range you select from a list.<span class="c-src">Part of the new connection screen. Adobe Experience League documentation, MIT License, &copy; Adobe.</span></figcaption></figure>
+    <ul>
+      <li><b>Sandbox</b> (required). Sandboxes partition one Experience Platform instance into separate virtual environments. Adobe calls them "data silos" that contain datasets, and they control access to datasets. Once you choose one, the dataset list shows only that sandbox's datasets. <b>It cannot be changed after saving.</b></li>
+      <li><b>Enable rolling data window</b> and <b>Select number of months</b> (optional). Retention in months for the whole connection, based on event dataset timestamps. Older data is deleted from CJA. Left unchecked, the Experience Platform retention decides.</li>
+      <li><b>Average number of daily events</b> (required in the screen). You select a range for the expected daily events of the <b>entire connection</b>.</li>
+    </ul>
+    <p><b>How to work out the daily events.</b> Adobe's method uses Experience Platform <b>Query Service</b>, and the calculation is done for <b>every dataset in the connection</b>:</p>
+    <pre class="c-sql">Select AVG(A.total_events) from (
+  Select DISTINCT COUNT (*) as total_events, date(TIMESTAMP)
+  from analytics_demo_data
+  GROUP BY 2
+  Having total_events&gt;0) A;</pre>
+    <p><code>analytics_demo_data</code> is the dataset's table name. The query <code>Show Tables</code> lists all datasets. Since the setting covers the whole connection, you add the results of all its datasets together.</p>
+    <details class="c-predict">
+      <summary>Ravi saved the connection in Dev by mistake. Can he edit the sandbox to Prod?</summary>
+      <div class="c-ans"><b>No.</b> The sandbox is fixed once the connection is saved. He creates a new connection and chooses Prod.</div>
+      <span class="c-reveal">Think first, then click.</span>
+    </details>
+  </div>
+
+  <div class="c-step">
+    <div class="c-sh"><b class="c-k">4</b><h3>Add datasets: ➊ Select datasets</h3></div>
+    <span class="c-where">Add datasets &gt; Select datasets</span>
+    <figure class="c-shotfig c-full" data-full="/img/cert/cja-select-datasets.webp" data-w="3252" data-h="1846" data-boxes="[[27.2,7.6,22.5,4.2],[26.4,27.5,8.5,62],[77.6,18.8,17.6,17.5],[90.4,7.8,5.2,3.8]]" data-title="Add datasets: Select datasets"><button type="button" class="c-shotbtn" aria-label="Open full screen: Add datasets: Select datasets"><span class="c-frame" style="aspect-ratio:1.7616"><img loading="lazy" src="/img/cert/cja-select-datasets.webp" width="3252" height="1846" alt="Add datasets: Select datasets"><span class="c-bx c-glow" style="left:27.200000000000003%;top:7.6%;width:22.5%;height:4.2%"></span><span class="c-bx c-glow" style="left:26.400000000000002%;top:27.500000000000004%;width:8.5%;height:62%"></span><span class="c-bx c-glow" style="left:77.6%;top:18.8%;width:17.6%;height:17.5%"></span><span class="c-bx c-glow" style="left:90.4%;top:7.8%;width:5.2%;height:3.8%"></span></span></button><figcaption><b>Look at:</b> Step 1 Select datasets, then step 2 Datasets settings. Each dataset shows its Dataset type (Event, Lookup, Profile) and its Schema. The selected datasets appear on the right with their type. Next moves to the settings.<span class="c-src">Adobe screenshot: Add datasets dialog. Adobe Experience League documentation, MIT License, &copy; Adobe.</span></figcaption></figure>
+    <p>The list shows every Experience Platform dataset of the chosen sandbox, with these columns:</p>
+    <table class="c-t">
+      <tr><th>Column</th><th>What it shows</th></tr>
+      <tr><td>Dataset</td><td>The name. The info icon shows details; Edit in Platform opens the dataset in Experience Platform.</td></tr>
+      <tr><td>Dataset type</td><td>Event, Profile, Lookup, Summary, Adhoc or Relational</td></tr>
+      <tr><td>Number of records</td><td>Total records in the previous month</td></tr>
+      <tr><td>Schema</td><td>The schema the dataset is based on</td></tr>
+      <tr><td>Last batch</td><td>The state of the last batch ingested in Experience Platform</td></tr>
+      <tr><td>Dataset ID</td><td>The ID Experience Platform generated</td></tr>
+      <tr><td>Last updated</td><td>When the dataset last changed</td></tr>
+    </table>
+    <p>You can search, choose the columns, and switch between <b>Hide selected</b> and <b>Show selected</b>. Selected datasets appear on the right; <b>Clear all</b> removes them. Select one or more and choose <b>Next</b>. <b>At least one event or summary dataset</b> must be part of the connection.</p>
+    <div class="c-was"><span class="c-wl">April 2023 documentation</span>Three dataset types: event, profile and lookup, and the rule "at least one <b>event</b> dataset". Summary, ad hoc and relational datasets are not in that documentation. Today's page still has one older sentence, "There are 3 different dataset types", in its datasets table.</div>
+  </div>
+
+  <div class="c-step">
+    <div class="c-sh"><b class="c-k">5</b><h3>➋ Datasets settings, one dataset at a time</h3></div>
+    <span class="c-where">Add datasets &gt; Datasets settings</span>
+    <p>CJA sets the dataset type <b>automatically</b> from the schema. The settings you then give depend on that type.</p>
+    <figure class="c-viz"><div class="c-hv"><div class="c-cards" style="--n:3"><div class="c-card c-bar2" style="--tc:var(--c1)"><span class="c-tt2" style="--tc:var(--c1)">Event</span><div style="font-size:12px;color:var(--muted);margin-top:4px">Things that happened at a time</div><ul style="margin:4px 0 0;padding-left:18px"><li>Person ID (from the schema identities, or Identity Map)</li><li>Enable identity stitching (optional)</li><li>Timestamp (set automatically)</li><li>Data source type</li></ul></div><div class="c-card c-bar2" style="--tc:var(--c4)"><span class="c-tt2" style="--tc:var(--c4)">Profile</span><div style="font-size:12px;color:var(--muted);margin-top:4px">Attributes of a person</div><ul style="margin:4px 0 0;padding-left:18px"><li>Person ID</li><li>Data source type</li><li>No timestamp</li></ul></div><div class="c-card c-bar2" style="--tc:var(--c3)"><span class="c-tt2" style="--tc:var(--c3)">Lookup</span><div style="font-size:12px;color:var(--muted);margin-top:4px">Attributes of a value, such as a SKU</div><ul style="margin:4px 0 0;padding-left:18px"><li>Key (in the lookup data)</li><li>Matching key (in the event data)</li><li>Data source type</li></ul></div><div class="c-card c-bar2" style="--tc:var(--c2)"><span class="c-tt2" style="--tc:var(--c2)">Summary</span><div style="font-size:12px;color:var(--muted);margin-top:4px">Aggregated time series, no person</div><ul style="margin:4px 0 0;padding-left:18px"><li>Timestamp</li><li>Timezone</li><li>Granularity: hour or day</li><li>No Person ID</li></ul></div><div class="c-card c-bar2" style="--tc:var(--muted)"><span class="c-tt2" style="--tc:var(--muted)">Ad hoc</span><div style="font-size:12px;color:var(--muted);margin-top:4px">Any type, on an ad hoc schema</div><ul style="margin:4px 0 0;padding-left:18px"><li>Dataset type (you choose)</li><li>Person ID from identity or non-identity fields, plus Identity namespace</li><li>Timestamp: any Date-time field</li></ul></div><div class="c-card c-bar2" style="--tc:var(--muted)"><span class="c-tt2" style="--tc:var(--muted)">Relational</span><div style="font-size:12px;color:var(--muted);margin-top:4px">Any type, on a relational schema</div><ul style="margin:4px 0 0;padding-left:18px"><li>Dataset type (you choose)</li><li>Person ID from identity fields only</li><li>Timestamp from the schema descriptor</li></ul></div></div><div class="c-card c-hl" style="margin-top:10px"><div class="c-k">Every dataset, whatever its type</div><p style="margin:2px 0 0"><b>Import new data</b> (Import all new data) and <b>Dataset backfill</b> (Backfill all existing data, or Request backfill for up to 10 periods).</p></div></div><figcaption>What the ➋ Datasets settings step asks for, per dataset type. A missing required setting shows a red count and a red explanation, and you cannot continue.</figcaption></figure>
+    <figure class="c-shotfig c-full" data-full="/img/cert/cja-add-dataset.webp" data-w="3306" data-h="2048" data-boxes="[[38,7.4,34.7,3.4],[3.7,12.8,8.6,8.4],[12.3,23.6,45.7,6],[12.3,44.6,45.7,6],[12.3,51,45.7,6]]" data-title="Datasets settings for an event dataset"><button type="button" class="c-shotbtn" aria-label="Open full screen: Datasets settings for an event dataset"><span class="c-frame" style="aspect-ratio:1.6143"><img loading="lazy" src="/img/cert/cja-add-dataset.webp" width="3306" height="2048" alt="Datasets settings for an event dataset"><span class="c-bx c-glow" style="left:38%;top:7.400000000000001%;width:34.7%;height:3.4000000000000004%"></span><span class="c-bx c-glow" style="left:3.7000000000000006%;top:12.8%;width:8.6%;height:8.4%"></span><span class="c-bx c-glow" style="left:12.3%;top:23.6%;width:45.7%;height:6%"></span><span class="c-bx c-glow" style="left:12.3%;top:44.6%;width:45.7%;height:6%"></span><span class="c-bx c-glow" style="left:12.3%;top:51%;width:45.7%;height:6%"></span></span></button><figcaption><b>Look at:</b> The three steps at the top: Select datasets, Datasets settings, Datasets preview. Left: one tab per dataset type, with a red count while required settings are missing. Settings: Person ID, Timestamp, Data source type.<span class="c-src">Adobe screenshot: Add datasets dialog, Datasets settings step. Adobe Experience League documentation, MIT License, &copy; Adobe.</span></figcaption></figure>
+    <p><b>Event dataset</b> (person-based connection):</p>
+    <ul>
+      <li><b>Person ID</b>: picked from the identities defined in the dataset's schema. <b>An empty list means no identity is defined in the schema</b>; you fix that in Experience Platform, not in CJA. The value is <b>case sensitive</b>: <code>abc123</code> and <code>ABC123</code> are two people. A record with <b>no value</b> in the chosen Person ID is <b>skipped</b>.</li>
+      <li><b>Enable identity stitching</b>: optional, re-keys this dataset's Person ID.</li>
+      <li><b>Timestamp</b>: set automatically to the schema's default timestamp field.</li>
+      <li><b>Data source type</b>: Web data, Mobile App data, POS data, CRM data, Survey data, Call Center data, Product data, Accounts data, Transaction data, Customer Feedback data, or Other. Adobe uses it to survey the types of data sources in use. Choosing <b>Other</b> requires a <b>Data source description</b>.</li>
+    </ul>
+    <p><b>Profile dataset</b>: <b>Person ID</b> (same rules: case sensitive, a record without a value is skipped) and <b>Data source type</b>. No timestamp.</p>
+    <p><b>Lookup dataset</b>:</p>
+    <figure class="c-shotfig c-crop" data-full="/img/cert/cja-lookup-dataset-settings-b2c.webp" data-w="1306" data-h="616" data-boxes="[[0.1,11.8,40.5,10.3],[0.1,22.4,40.5,10.3]]" data-title="Lookup dataset settings"><button type="button" class="c-shotbtn" aria-label="Open full screen: Lookup dataset settings"><span class="c-frame c-crop" style="aspect-ratio:1.7415;max-width:871px"><img loading="lazy" src="/img/cert/cja-lookup-dataset-settings-b2c.webp" width="1306" height="616" alt="Lookup dataset settings" style="width:217.391%;height:178.571%;left:0.000%;top:0.000%"><span class="c-bx c-glow" style="left:0.21739130434782608%;top:21.071428571428573%;width:88.04347826086956%;height:18.392857142857146%"></span><span class="c-bx c-glow" style="left:0.21739130434782608%;top:40%;width:88.04347826086956%;height:18.392857142857146%"></span></span></button><figcaption><b>Look at:</b> Key: the field in the lookup dataset (ProductID). Matching key: the field in the event data to join on (SKU, from the event datasets). Then Data source type and Import new data, like any dataset.<span class="c-src">Part of the Datasets settings step. Adobe Experience League documentation, MIT License, &copy; Adobe.</span></figcaption></figure>
+    <ul>
+      <li><b>Key</b>: the field in the lookup data. A record with no value in the Key is <b>skipped</b>.</li>
+      <li><b>Matching key</b>: the field to join on in the event data. <b>An empty Matching key list usually means no event dataset is added or configured yet.</b></li>
+      <li>Lookups can enrich event, profile and lookup data, up to <b>three levels</b> deep. A <b>derived field cannot be a matching key</b>.</li>
+      <li>A lookup dataset can hold 10 million unique keys (Foundation), 100 million (Select), 250 million (Prime) or 1 billion (Ultimate).</li>
+    </ul>
+    <p><b>Summary dataset</b>: <b>Timestamp</b> (automatic), <b>Timezone</b> (you select it), <b>Granularity</b> (hour or day, derived from the data). No Person ID: summary data is aggregated, for example per campaign.</p>
+    <p><b>Ad hoc dataset</b>: based on an ad hoc schema, whose fields belong to that one dataset. You choose its <b>Dataset type</b> (Event, Profile, Lookup or Summary), a <b>Person ID</b> from identity or non-identity fields (with an <b>Identity namespace</b> for a non-identity field), and a <b>Timestamp</b> from any Date-time field. Adobe advises against ad hoc datasets for time-series data, for performance.</p>
+    <p><b>Relational dataset</b>: based on a relational schema, mainly for Experience Platform Data Mirror. The Person ID can only be an identity field with a namespace, and the timestamp comes from the schema's timestamp descriptor.</p>
+    <p>A required setting that is missing shows a <b>red count</b> next to the dataset type and a red explanation at the field. You cannot continue until all are filled. <b>Remove</b> takes a dataset out of the selection.</p>
+  </div>
+
+  <div class="c-step">
+    <div class="c-sh"><b class="c-k">6</b><h3>Identity Map as the Person ID</h3></div>
+    <span class="c-where">Datasets settings &gt; Person ID &gt; Identity Map</span>
+    <p>The Identity Map is a field on each row that holds identities as pairs: the key is an identity namespace (ECID, Email, Phone) and the value holds the ID. When you pick it as the Person ID, you choose one of two options:</p>
+    <ul>
+      <li><b>Use primary identity namespace</b>: per row, CJA uses the identity marked <code>primary=true</code>. That identity is also Experience Platform's partitioning key.</li>
+      <li><b>Namespace</b>: a specific namespace you select, used for every row. Only available when the first option is off.</li>
+    </ul>
+    <figure class="c-shotfig c-crop" data-full="/img/cert/cja-add-dataset.webp" data-w="3306" data-h="2048" data-boxes="[[12.3,23.4,45.7,6.2],[12.3,31.3,45.7,9],[12.3,40.8,13.4,3.2]]" data-title="Person ID: Identity Map"><button type="button" class="c-shotbtn" aria-label="Open full screen: Person ID: Identity Map"><span class="c-frame c-crop" style="aspect-ratio:3.2285;max-width:1614px"><img loading="lazy" src="/img/cert/cja-add-dataset.webp" width="3306" height="2048" alt="Person ID: Identity Map" style="width:200.000%;height:400.000%;left:-20.000%;top:-78.000%"><span class="c-bx c-glow" style="left:4.600000000000001%;top:15.599999999999994%;width:91.4%;height:24.8%"></span><span class="c-bx c-glow" style="left:4.600000000000001%;top:47.2%;width:91.4%;height:36%"></span><span class="c-bx c-glow" style="left:4.600000000000001%;top:85.19999999999999%;width:26.8%;height:12.8%"></span></span></button><figcaption><b>Look at:</b> Person ID set to Identity Map, with Use primary identity namespace checked, so the Namespace list is greyed out. Below: Enable identity stitching.<span class="c-src">Part of the Add datasets dialog, Datasets settings step. Adobe Experience League documentation, MIT License, &copy; Adobe.</span></figcaption></figure>
+    <figure class="c-shotfig c-crop" data-full="/img/cert/cja-idmap1.webp" data-w="3252" data-h="1846" data-boxes="[[13.4,25.8,32.8,4],[13.4,30.2,13.8,2.9],[13.4,34.6,32.8,6]]" data-title="Identity Map with a specific namespace"><button type="button" class="c-shotbtn" aria-label="Open full screen: Identity Map with a specific namespace"><span class="c-frame c-crop" style="aspect-ratio:1.4680;max-width:734px"><img loading="lazy" src="/img/cert/cja-idmap1.webp" width="3252" height="1846" alt="Identity Map with a specific namespace" style="width:250.000%;height:208.333%;left:-25.000%;top:-43.750%"><span class="c-bx c-glow" style="left:8.5%;top:10.000000000000002%;width:82%;height:8.333333333333332%"></span><span class="c-bx c-glow" style="left:8.5%;top:19.166666666666664%;width:34.5%;height:6.041666666666667%"></span><span class="c-bx c-glow" style="left:8.5%;top:28.33333333333334%;width:82%;height:12.5%"></span></span></button><figcaption><b>Look at:</b> Person ID: identityMap. Use primary identity namespace is unchecked, so a Namespace is required. The list shows the identity namespaces, such as ECID, Email and Phone.<span class="c-src">Part of the Datasets settings step. Adobe Experience League documentation, MIT License, &copy; Adobe.</span></figcaption></figure>
+    <p>Rows do not always hold one clean ID. This is what CJA does in each case:</p>
+    <figure class="c-viz"><div class="c-hv"><table class="c-mt"><tr><th>The row has</th><th>Use primary identity namespace</th><th>A specific Namespace</th></tr><tr><td class="c-p">No IDs in the Identity Map</td><td style="color:var(--bad);font-weight:700">Row dropped</td><td style="color:var(--bad);font-weight:700">Row dropped</td></tr><tr><td class="c-p">Several IDs, none marked primary</td><td style="color:var(--bad);font-weight:700">Row dropped</td><td>First ID under the selected namespace</td></tr><tr><td class="c-p">Several IDs marked primary</td><td>All primary IDs sorted alphabetically; the first namespace's first ID</td><td>First ID under the selected namespace</td></tr><tr><td class="c-p">One ID, primary or not</td><td>That ID</td><td>First ID under the selected namespace</td></tr><tr><td class="c-p">Invalid namespace, ID marked primary</td><td>The primary ID is still used</td><td>Cannot happen: only a valid namespace can be selected</td></tr></table></div><figcaption>Identity Map as the Person ID: which ID CJA uses for each row. Only two cases drop the row, and both start with "no usable ID".</figcaption></figure>
+    <details class="c-predict">
+      <summary>Use primary identity namespace is on. A row holds an ECID and an email, and neither is marked primary. Which Person ID does CJA use?</summary>
+      <div class="c-ans"><b>None: the row is dropped</b>, because no primary ID is specified. With a specific namespace selected instead, CJA would take the first ID under that namespace.</div>
+      <span class="c-reveal">Think first, then click.</span>
+    </details>
+  </div>
+
+  <div class="c-step">
+    <div class="c-sh"><b class="c-k">7</b><h3>Import new data and Dataset backfill</h3></div>
+    <span class="c-where">Datasets settings, at the bottom of every dataset</span>
+    <figure class="c-shotfig c-crop" data-full="/img/cert/cja-add-dataset.webp" data-w="3306" data-h="2048" data-boxes="[[12.3,57.6,11,5.2],[12.3,64.6,45.7,18.6],[12.3,83.6,12.4,7.4]]" data-title="Import new data and Dataset backfill"><button type="button" class="c-shotbtn" aria-label="Open full screen: Import new data and Dataset backfill"><span class="c-frame c-crop" style="aspect-ratio:2.1814;max-width:1091px"><img loading="lazy" src="/img/cert/cja-add-dataset.webp" width="3306" height="2048" alt="Import new data and Dataset backfill" style="width:200.000%;height:270.270%;left:-20.000%;top:-148.649%"><span class="c-bx c-glow" style="left:4.600000000000001%;top:7.02702702702703%;width:22%;height:14.054054054054054%"></span><span class="c-bx c-glow" style="left:4.600000000000001%;top:25.94594594594593%;width:91.4%;height:50.27027027027028%"></span><span class="c-bx c-glow" style="left:4.600000000000001%;top:77.29729729729729%;width:24.8%;height:20%"></span></span></button><figcaption><b>Look at:</b> Import all new data, switched on. Dataset backfill shows 1 of 10: a period to Queue backfill, which starts when the connection is saved. Below: Backfill all existing data, and Request backfill for another period.<span class="c-src">Part of the Add datasets dialog, Datasets settings step. Adobe Experience League documentation, MIT License, &copy; Adobe.</span></figcaption></figure>
+    <ul>
+      <li><b>Import all new data</b>: an ongoing connection. New batches added to the dataset become available in Workspace automatically.</li>
+      <li><b>Backfill all existing data</b>: loads everything the dataset already holds.</li>
+      <li><b>Request backfill</b>: a start and an end date, then <b>Queue backfill</b>. Up to <b>10 backfill periods</b> per dataset.</li>
+      <li>Each dataset is backfilled individually. New data has priority and the lowest latency; backfill data is imported at a slower rate.</li>
+      <li>Imports and queued backfills <b>start when the connection is saved</b>.</li>
+    </ul>
+    <p>Live data then takes two hops, and you add them up: up to 60 minutes into the data lake from the Web SDK or streaming, then up to 90 minutes into CJA, or up to 4 hours with stitching.</p>
+    <div class="c-was"><span class="c-wl">April 2023 documentation</span>Backfill is a request by date range, with Adobe's advice to backfill the last 7 days first, check the Person ID and configuration, then backfill the rest. There is no "Backfill all existing data" switch and no limit of 10 periods.</div>
+  </div>
+
+  <div class="c-step">
+    <div class="c-sh"><b class="c-k">8</b><h3>➌ Datasets preview, then Add datasets, then Save</h3></div>
+    <span class="c-where">Add datasets &gt; Datasets preview</span>
+    <figure class="c-shotfig c-full" data-full="/img/cert/cja-add-dataset-preview.webp" data-w="3306" data-h="2048" data-boxes="[[61,7.5,9.5,3.6],[4.3,21.6,26,6.8],[59.5,21.8,36,10.5],[88.5,7.8,6.6,3.2]]" data-title="Datasets preview"><button type="button" class="c-shotbtn" aria-label="Open full screen: Datasets preview"><span class="c-frame" style="aspect-ratio:1.6143"><img loading="lazy" src="/img/cert/cja-add-dataset-preview.webp" width="3306" height="2048" alt="Datasets preview"><span class="c-bx c-glow" style="left:61%;top:7.5%;width:9.5%;height:3.6000000000000005%"></span><span class="c-bx c-glow" style="left:4.3%;top:21.6%;width:26%;height:6.800000000000001%"></span><span class="c-bx c-glow" style="left:59.5%;top:21.8%;width:36%;height:10.5%"></span><span class="c-bx c-glow" style="left:88.5%;top:7.8%;width:6.6000000000000005%;height:3.2%"></span></span></button><figcaption><b>Look at:</b> Step 3, Datasets preview. A sample of recently ingested data, with Show column namespace. Values opens an array or object. Right: Dataset info with Batch status, Dataset ID, Number of records and Schema. Top right: Add datasets.<span class="c-src">Adobe screenshot: Add datasets dialog, Datasets preview step. Adobe Experience League documentation, MIT License, &copy; Adobe.</span></figcaption></figure>
+    <ul>
+      <li>A preview of each dataset, based on a sample of recently ingested data.</li>
+      <li><b>Show column namespace</b> shows the namespace of each column. You can search the sample and choose the columns. <b>Values</b> opens array or object data.</li>
+      <li><b>Dataset info</b>: batch status, dataset ID, number of records, description, schema and dataset, with links to Experience Platform.</li>
+    </ul>
+    <p>Select <b>Add datasets</b> to add the configured datasets to the connection, then <b>Save</b> the connection.</p>
+  </div>
+
+  <div class="c-step">
+    <div class="c-sh"><b class="c-k">9</b><h3>Check the result, then create a data view</h3></div>
+    <span class="c-where">Connection header, the Connections list, and Connection details</span>
+    <ul>
+      <li><b>Connection preview</b> (in the connection's header): the configuration as columns. Which columns appear depends on the datasets.</li>
+      <li><b>Connection map</b> (Connections list &gt; More &gt; Connection map): a diagram of how the event, profile and lookup datasets relate, and through which keys.</li>
+      <li><b>Connection details</b> (select the connection's name): records added, skipped and deleted, and the backfill status.</li>
+      <li><b>Create data view</b>: from the right panel of Connection details, or Create new data view in the More menu of the list.</li>
+    </ul>
+    <figure class="c-shotfig c-full" data-full="/img/cert/cja-connectionmap.webp" data-w="1205" data-h="884" data-boxes="[[11,49.2,11,5.9],[33.3,36.6,11,13.4],[55.7,39.8,11,9]]" data-title="Connection map"><button type="button" class="c-shotbtn" aria-label="Open full screen: Connection map"><span class="c-frame" style="aspect-ratio:1.3631"><img loading="lazy" src="/img/cert/cja-connectionmap.webp" width="1205" height="884" alt="Connection map"><span class="c-bx c-glow" style="left:11%;top:49.2%;width:11%;height:5.9%"></span><span class="c-bx c-glow" style="left:33.3%;top:36.6%;width:11%;height:13.4%"></span><span class="c-bx c-glow" style="left:55.7%;top:39.8%;width:11%;height:9%"></span></span></button><figcaption><b>Look at:</b> The event datasets on the left. Lines run to each lookup dataset, labeled with what joins them. Each box shows the dataset type and its keys. A lookup can join to another lookup, like the chain on the right.<span class="c-src">Adobe screenshot: Connection map. Adobe Experience League documentation, MIT License, &copy; Adobe.</span></figcaption></figure>
+    <figure class="c-shotfig c-crop" data-full="/img/cert/cja-conn-details.webp" data-w="3262" data-h="1836" data-boxes="[[84.6,21.5,13.5,4.2],[84.6,42,14,23]]" data-title="Connection details: right panel"><button type="button" class="c-shotbtn" aria-label="Open full screen: Connection details: right panel"><span class="c-frame c-crop" style="aspect-ratio:0.5146;max-width:257px"><img loading="lazy" src="/img/cert/cja-conn-details.webp" width="3262" height="1836" alt="Connection details: right panel" style="width:595.238%;height:172.414%;left:-494.048%;top:-12.069%"><span class="c-bx c-glow" style="left:9.52380952380949%;top:25%;width:80.35714285714285%;height:7.241379310344828%"></span><span class="c-bx c-glow" style="left:9.52380952380949%;top:60.3448275862069%;width:83.33333333333333%;height:39.6551724137931%"></span></span></button><figcaption><b>Look at:</b> The panel of the selected connection: Refresh, Delete, Create data view. Below: Connection name, description, Sandbox, Connection ID, Data views using connection.<span class="c-src">Part of the Connection details screen. Adobe Experience League documentation, MIT License, &copy; Adobe.</span></figcaption></figure>
+  </div>
+
+  <div class="c-step">
+    <div class="c-sh"><b class="c-k">10</b><h3>Change a saved connection</h3></div>
+    <span class="c-where">Connection &gt; Edit connection &gt; More (…) on a dataset</span>
+    <ul>
+      <li><b>Edit dataset</b>, <b>Delete dataset</b>, <b>Past backfills</b>.</li>
+      <li><b>Re-ingest</b> a dataset: change its identifier (such as the Person ID of an event dataset), or the key, matching key or matching key type of a profile or lookup dataset, or toggle Backfill all existing data. Apply, then Save. The data is ingested again.</li>
+      <li>An <b>ad hoc or relational</b> dataset: Dataset type, Person ID, Identity namespace and Timestamp cannot be edited. <b>Delete it and add it again</b> with the new settings.</li>
+      <li><b>Delete dataset</b> shows the implications first: data views and projects that rely on the dataset stop working. If it is the only event or summary dataset, you must add another before you can save.</li>
+      <li>The <b>sandbox</b> never changes. A different sandbox means a new connection.</li>
+      <li><b>Delete a connection</b>: a panel lists the data views that are deleted and the projects that are affected, and you confirm by typing the connection name. You cannot delete a connection whose sandbox you have no permissions for, or one used in a configuration such as audience analysis, until that is resolved.</li>
+    </ul>
+    <div class="c-was"><span class="c-wl">April 2023 documentation</span>The connections page says you can "delete or remove the dataset and change the Person ID without deleting the whole connection". The FAQ, then and still today, says to contact your Adobe Account Team to delete a dataset within a saved connection.</div>
+  </div>
+
+  <div class="c-step">
+    <div class="c-sh"><b class="c-k">11</b><h3>Know the limits before you design</h3></div>
+    <span class="c-where">Package and guardrails</span>
+    <table class="c-t">
+      <tr><th>Limit</th><th>Value</th></tr>
+      <tr><td>Datasets per connection</td><td>100</td></tr>
+      <tr><td>Select package</td><td>Any combination of event, profile, lookup and summary datasets, up to 100</td></tr>
+      <tr><td>Foundation package</td><td><b>One event dataset</b> per connection, plus up to 99 profile, lookup or summary datasets</td></tr>
+      <tr><td>Connections per organization</td><td>1,000</td></tr>
+      <tr><td>Data views per connection</td><td>500 to 1,000, by package</td></tr>
+      <tr><td>Rows per Person ID</td><td>1 million in a month within a connection</td></tr>
+      <tr><td>Event timestamps accepted</td><td>Up to 10 years old, and up to 1 month in the future</td></tr>
+      <tr><td>Dates before 1900</td><td>Date and Date-time values become null. Event or summary rows with a timestamp before 1900 are dropped.</td></tr>
+    </table>
+  </div>
+
+  <h3>The result</h3>
+  <table class="c-t">
+    <tr><th>Dataset</th><th>Type</th><th>Settings</th></tr>
+    <tr><td>Web and app events</td><td>Event</td><td>Person ID: loyalty ID, with identity stitching from ECID; Data source type Web data</td></tr>
+    <tr><td>Store purchases</td><td>Event</td><td>Person ID: loyaltyId; Data source type POS data</td></tr>
+    <tr><td>Call center calls</td><td>Event</td><td>Person ID: loyaltyId; Data source type Call Center data</td></tr>
+    <tr><td>Loyalty profiles</td><td>Profile</td><td>Person ID: loyaltyId; Data source type CRM data</td></tr>
+    <tr><td>Product catalog</td><td>Lookup</td><td>Key: SKU; Matching key: SKU in the event data</td></tr>
+    <tr><td>Ad spend</td><td>Summary</td><td>Timezone India Standard Time; granularity day</td></tr>
+  </table>
+  <p>Sandbox Prod, Import all new data on for every dataset, Backfill all existing data on, rolling data window 25 months. Ravi's Dev connection stays as a separate test connection.</p>
+
+  <h2 id="unlearn-from-aa"><span class="c-n">4</span>Unlearn from AA</h2>
+  <div class="c-unlearn">
+    <div class="c-h c-aa">AA habit</div><div class="c-h c-cja">CJA reality</div>
+    <div class="c-aa">Create a report suite in Admin, then start collecting.</div>
+    <div class="c-cja">Collect into Experience Platform first. The connection reads datasets that already exist.</div>
+    <div class="c-aa">The visitor ID is assigned for you.</div>
+    <div class="c-cja">You choose the Person ID per dataset, from identities in the schema. Matching values join the datasets.</div>
+    <div class="c-aa">Combining sites means a global report suite.</div>
+    <div class="c-cja">One connection combines up to 100 datasets of one sandbox.</div>
+    <div class="c-aa">Classifications enrich a variable.</div>
+    <div class="c-cja">A lookup dataset with a Key and a Matching key enriches the data.</div>
+    <div class="c-aa">History is already in the report suite.</div>
+    <div class="c-cja">History is backfilled into the connection, dataset by dataset.</div>
+  </div>
+  <div class="c-trap"><b class="c-lbl">Exam warning:</b> in sequence questions, "select the sandbox" comes before "add datasets", and "create the data view" never comes before the connection is saved. An option that puts two sandboxes in one connection, or a connection with only profile or lookup datasets, is wrong.</div>
+
+  <h2 id="exact-details"><span class="c-n">5</span>Exact details</h2>
+  <table class="c-t">
+    <tr><th>Item</th><th>Rule</th></tr>
+    <tr><td>Connection name</td><td>Required, unique, up to 500 characters. Description and Tags optional.</td></tr>
+    <tr><td>Sandbox</td><td>Required. One per connection. Cannot be changed after saving.</td></tr>
+    <tr><td>Rolling data window</td><td>Optional. Months, connection level, event timestamps.</td></tr>
+    <tr><td>Average number of daily events</td><td>A range for the entire connection. Query Service, for every dataset; Show Tables lists datasets.</td></tr>
+    <tr><td>Add datasets</td><td>➊ Select datasets, ➋ Datasets settings, ➌ Datasets preview. At least one event or summary dataset.</td></tr>
+    <tr><td>Event</td><td>Person ID, Enable identity stitching, Timestamp (automatic), Data source type</td></tr>
+    <tr><td>Profile</td><td>Person ID, Data source type</td></tr>
+    <tr><td>Lookup</td><td>Key, Matching key, Data source type. Three levels. No derived field as matching key.</td></tr>
+    <tr><td>Summary</td><td>Timestamp, Timezone, Granularity (hour or day). No Person ID.</td></tr>
+    <tr><td>Ad hoc, relational</td><td>You choose the dataset type. Type, Person ID, namespace and timestamp cannot be edited later.</td></tr>
+    <tr><td>Person ID</td><td>From schema identities. Case sensitive. No value: record skipped. Empty list: no identity in the schema.</td></tr>
+    <tr><td>Identity Map</td><td>Use primary identity namespace, or one Namespace. No IDs: row dropped. Primary option and no primary ID: row dropped.</td></tr>
+    <tr><td>Data source type</td><td>11 choices; Other needs a Data source description</td></tr>
+    <tr><td>Backfill</td><td>Backfill all existing data, or Request backfill (up to 10 periods). Starts at save.</td></tr>
+    <tr><td>After saving</td><td>Connection preview, Connection map, Connection details, Create data view</td></tr>
+    <tr><td>Re-ingest</td><td>Change Person ID, key, matching key or matching key type, or toggle Backfill all existing data</td></tr>
+  </table>
+  
+
+  <h2 id="check-yourself"><span class="c-n">6</span>Check yourself</h2>
+  <p>Answer in your head first. Then open the answer.</p>
+  <details class="c-qa"><summary>1. Put in order: Add datasets, Select sandbox, Create data view, Configure Person ID, Save connection.</summary>
+    <div class="c-ans"><b class="c-r">Select sandbox, Add datasets, Configure Person ID, Save connection, Create data view.</b></div></details>
+  <details class="c-qa"><summary>2. The Person ID list of the call center dataset is empty, though the data has a customer number. Why, and where do you fix it?</summary>
+    <div class="c-ans"><b class="c-r">No identity is defined in the dataset's schema.</b> Define the field as an identity in Experience Platform.</div></details>
+  <details class="c-qa"><summary>3. A connection must combine a Dev dataset and a Prod dataset. What do you do?</summary>
+    <div class="c-ans"><b class="c-r">You cannot.</b> A connection uses one sandbox. Build one connection per sandbox.</div></details>
+  <details class="c-qa"><summary>4. Which settings does a lookup dataset need, and what does an empty Matching key list tell you?</summary>
+    <div class="c-ans"><b class="c-r">Key and Matching key</b> (plus Data source type). An empty Matching key list usually means no event dataset is added or configured yet.</div></details>
+  <details class="c-qa"><summary>5. The ad spend file has date, campaign, cost and impressions, and no customer ID. Which dataset type, and which settings?</summary>
+    <div class="c-ans"><b class="c-r">Summary.</b> Timestamp, Timezone, and Granularity hour or day. No Person ID.</div></details>
+  <details class="c-qa"><summary>6. Identity Map with a specific namespace selected. A row holds three emails under that namespace. Which one is the Person ID?</summary>
+    <div class="c-ans"><b class="c-r">The first ID under the selected namespace.</b></div></details>
+  <details class="c-qa"><summary>7. Identity Map with Use primary identity namespace. A row has no IDs in the map. What happens?</summary>
+    <div class="c-ans"><b class="c-r">The row is dropped.</b> The same happens with a specific namespace.</div></details>
+  <details class="c-qa"><summary>8. You pick Other as the Data source type. What else is required?</summary>
+    <div class="c-ans"><b class="c-r">A Data source description.</b></div></details>
+  <details class="c-qa"><summary>9. The Person ID of an ad hoc event dataset in a saved connection is wrong. Can you edit it?</summary>
+    <div class="c-ans"><b class="c-r">No.</b> Delete the ad hoc dataset from the connection and add it again with the right settings.</div></details>
+  <details class="c-qa"><summary>10. You change the Person ID of a saved event dataset. What happens to its data?</summary>
+    <div class="c-ans"><b class="c-r">It is re-ingested</b> after you apply the change and save the connection.</div></details>
+  <details class="c-qa"><summary>11. Where do you see how the datasets of a connection relate through keys?</summary>
+    <div class="c-ans"><b class="c-r">Connection map</b>, from the More menu in the Connections list.</div></details>
+  <details class="c-qa"><summary>12. Your company has the Foundation package. Can one connection hold the web events and the store events as two event datasets?</summary>
+    <div class="c-ans"><b class="c-r">No.</b> Foundation allows one event dataset per connection, plus up to 99 profile, lookup or summary datasets.</div></details>
+
+  <h2 id="takeaway"><span class="c-n">7</span>Takeaway</h2>
+  <div class="c-take">Data in Experience Platform → <b>Create new connection</b> → name (required, unique) → <b>sandbox</b> (fixed after saving), optional <b>rolling data window</b>, <b>average number of daily events</b> → <b>➊ Select datasets</b> (up to 100, at least one event or summary) → <b>➋ Datasets settings</b>: event = Person ID, stitching, timestamp, data source type; profile = Person ID; lookup = Key and Matching key; summary = Timestamp, Timezone, Granularity; every dataset = import and backfill → <b>➌ Datasets preview</b> → Add datasets, <b>Save</b> → Connection preview, Connection map, Connection details → <b>Create data view</b>. Person IDs are case sensitive and come from schema identities; rows without one are skipped. Changing an ID or key re-ingests; ad hoc and relational datasets are deleted and added again.</div>

@@ -1,0 +1,266 @@
+---
+title: "Experience Platform foundations: sandboxes, schemas, identities"
+seotitle: "AEP Foundations for CJA Developers: AD0-E604"
+slug: "platform-foundations"
+description: "Sandbox, schema, dataset, identity. Every road in ends in a dataset, and CJA only reads datasets. The Experience Platform ground floor, step by step."
+published: 2026-12-04
+lastmod: 2026-12-04
+type: certlesson
+exam: "AD0-E604"
+lessonnum: "1.1"
+examsection: 1
+objective: 1
+weight: 1
+official:
+  - t: "Data ingestion"
+    u: "https://experienceleague.adobe.com/en/docs/analytics-platform/using/cja-data-ingestion/data-ingestion"
+  - t: "Schema composition"
+    u: "https://experienceleague.adobe.com/en/docs/experience-platform/xdm/schema/composition"
+  - t: "AAID, ECID, AACUSTOMID"
+    u: "https://experienceleague.adobe.com/en/docs/analytics-platform/using/compare-aa-cja/aaid-ecid-adc"
+---
+<h2 id="the-problem"><span class="c-n">1</span>The problem</h2>
+  <div class="c-story">
+    <p style="margin-top:0">Indigo Loom sells home textiles: a website, a mobile app, 40 stores, a call center and a loyalty program. Its data comes from everywhere: the website, the app, store tills that export a file each night, a call center system that can only send HTTP messages, a CRM with an Adobe source connector, and two years of history in an old Adobe Analytics report suite. Next year: self-service kiosks.</p>
+  </div>
+  <div class="c-say"><span class="c-who">Ravi, BI</span>"Can one CJA connection read both our Dev and Prod data? And the kiosks have no browser. How do they send data?"</div>
+  <div class="c-say"><span class="c-who">Meera, Mobile app</span>"Do we tag the app the same way as the website?"</div>
+  <div class="c-say"><span class="c-who">Priya, Marketing</span>"The web report shows three people for one shopper. The call center shows one."</div>
+  <p>CJA reads nothing directly from these systems. Everything first becomes an <b>Experience Platform dataset</b>, built on a <b>schema</b>, inside a <b>sandbox</b>, with <b>identities</b> that later join the journey. This lesson is the ground floor for every other one.</p>
+
+  <h2 id="the-idea"><span class="c-n">2</span>The idea</h2>
+  <p>Remember this: <b>sandbox, schema, dataset, identity. Every road in ends in a dataset, and CJA only reads datasets.</b></p>
+  <figure class="c-viz"><div class="c-hv"><div class="c-cards"><div class="c-card c-bar2" style="--tc:var(--c1)"><div class="c-k">Website</div><h5 style="margin:3px 0 2px">Web SDK</h5><p style="font-size:13px;margin:0">Tags with the Web SDK extension, a datastream on the Edge Network</p></div><div class="c-card c-bar2" style="--tc:var(--c1)"><div class="c-k">Mobile app</div><h5 style="margin:3px 0 2px">Mobile SDK</h5><p style="font-size:13px;margin:0">Same Edge Network path, from iOS or Android</p></div><div class="c-card c-bar2" style="--tc:var(--c1)"><div class="c-k">Kiosk, game console, set-top box, IoT, desktop app</div><h5 style="margin:3px 0 2px">Edge Network Server API</h5><p style="font-size:13px;margin:0">Your code sends events straight to a datastream</p></div><div class="c-card c-bar2" style="--tc:var(--c3)"><div class="c-k">Existing Adobe Analytics report suite</div><h5 style="margin:3px 0 2px">Analytics source connector</h5><p style="font-size:13px;margin:0">Sources &gt; Adobe applications. Default schema and dataset created for you. Up to 13 months history (3 in non-production sandboxes)</p></div><div class="c-card c-bar2" style="--tc:var(--c2)"><div class="c-k">CRM, cloud storage, database with an Adobe connector</div><h5 style="margin:3px 0 2px">Source connector</h5><p style="font-size:13px;margin:0">Sources catalog, scheduled dataflows</p></div><div class="c-card c-bar2" style="--tc:var(--c4)"><div class="c-k">Files with no connector: CSV, JSON, Parquet</div><h5 style="margin:3px 0 2px">Batch ingestion</h5><p style="font-size:13px;margin:0">Workflows &gt; Map CSV to XDM schema, or the batch API</p></div><div class="c-card c-bar2" style="--tc:var(--c4)"><div class="c-k">A system that can push over HTTP, no connector</div><h5 style="margin:3px 0 2px">Streaming ingestion</h5><p style="font-size:13px;margin:0">HTTP API source connector gives a streaming endpoint</p></div><div class="c-card c-bar2" style="--tc:var(--muted)"><div class="c-k">One CSV, no XDM schema wanted</div><h5 style="margin:3px 0 2px">Ad hoc dataset</h5><p style="font-size:13px;margin:0">Create dataset from CSV file. Use for lookup or profile data, not for events</p></div></div><div class="c-card c-hl" style="margin-top:10px;text-align:center"><b>Every road ends in an Experience Platform dataset.</b> A CJA connection only reads datasets.</div></div><figcaption>Match the source to the method. The exam describes the source ("a game console", "an existing report suite", "nightly CSV from the CRM") and asks for the method.</figcaption></figure>
+  <div class="c-rule"><b class="c-lbl">Fact 1:</b> a <b>sandbox</b> is a data silo. A CJA connection reads datasets from <b>one</b> sandbox.</div>
+  <div class="c-rule"><b class="c-lbl">Fact 2:</b> a <b>schema's class</b> decides the kind of data (event, profile, record). A <b>dataset</b> is data stored against one schema, in the data lake.</div>
+  <div class="c-rule"><b class="c-lbl">Fact 3:</b> a <b>persistent ID</b> is on every row (a device); a <b>transient ID</b> is on some rows (the person). The Person ID you pick later decides who is one person.</div>
+
+  <h2 id="step-by-step"><span class="c-n">3</span>Step by step</h2>
+  <div class="c-step">
+    <div class="c-sh"><b class="c-k">1</b><h3>Choose the sandbox</h3></div>
+    <span class="c-where">Connections &gt; Create new connection &gt; Data settings &gt; Sandbox</span>
+    <p>Adobe describes sandboxes as "data silos" that partition one Platform instance. After you pick one, the left rail lists only that sandbox's datasets.</p>
+    <figure class="c-shotfig c-full" data-full="/img/cert/cja-create-conn1.webp" data-w="3252" data-h="1730" data-boxes="[[53.1,16.7,18.2,9.2],[72.1,17.2,23.4,7.6],[3.5,45.6,87,4.8],[32,72.6,36,6.6]]" data-title="A new connection"><button type="button" class="c-shotbtn" aria-label="Open full screen: A new connection"><span class="c-frame" style="aspect-ratio:1.8798"><img loading="lazy" src="/img/cert/cja-create-conn1.webp" width="3252" height="1730" alt="A new connection"><span class="c-bx c-glow" style="left:53.1%;top:16.7%;width:18.2%;height:9.2%"></span><span class="c-bx c-glow" style="left:72.1%;top:17.2%;width:23.4%;height:7.6%"></span><span class="c-bx c-glow" style="left:3.5000000000000004%;top:45.6%;width:87%;height:4.8%"></span><span class="c-bx c-glow" style="left:32%;top:72.6%;width:36%;height:6.6000000000000005%"></span></span></button><figcaption><b>Look at:</b> Connection settings on the left: Connection name (required), Tags, Connection description. Data settings on the right: Enable rolling data window with Select number of months, Sandbox (required) and Average number of daily events (required). The empty dataset table says "You must have at least one event dataset" (older screenshot wording; today at least one event or summary dataset is required). Its columns include Dataset type, Data source type, Person ID and Key.<span class="c-src">Adobe screenshot: new connection screen. Adobe Experience League documentation, MIT License, &copy; Adobe.</span></figcaption></figure>    <ul>
+      <li>Ravi's answer: <b>no</b>, one connection cannot mix Dev and Prod. Build one connection per sandbox. The sandbox cannot be changed after the connection is saved.</li>
+      <li>Deleting or resetting a sandbox removes its connections and data views in CJA too.</li>
+    </ul>
+  </div>
+
+  <div class="c-step">
+    <div class="c-sh"><b class="c-k">2</b><h3>Create the schema</h3></div>
+    <span class="c-where">Schemas &gt; Create schema</span>
+    <figure class="c-shotfig c-full" data-full="/img/cert/aep-loyalty-members-schema-editor.webp" data-w="1920" data-h="957" data-boxes="[[1,48.5,11,11],[12.5,30,16.5,10.2],[12.5,42.5,16.5,4.4],[30.8,22.8,20.4,46.4],[82.4,50.5,5,6]]" data-title="Schema Editor"><button type="button" class="c-shotbtn" aria-label="Open full screen: Schema Editor"><span class="c-frame" style="aspect-ratio:2.0063"><img loading="lazy" src="/img/cert/aep-loyalty-members-schema-editor.webp" width="1920" height="957" alt="Schema Editor"><span class="c-bx c-glow" style="left:1%;top:48.5%;width:11%;height:11%"></span><span class="c-bx c-glow" style="left:12.5%;top:30%;width:16.5%;height:10.2%"></span><span class="c-bx c-glow" style="left:12.5%;top:42.5%;width:16.5%;height:4.4%"></span><span class="c-bx c-glow" style="left:30.8%;top:22.8%;width:20.4%;height:46.4%"></span><span class="c-bx c-glow" style="left:82.4%;top:50.5%;width:5%;height:6%"></span></span></button><figcaption><b>Look at:</b> Left rail: Schemas and Datasets under Data management. Breadcrumb Schemas > Loyalty Members. Composition panel: Class (XDM Individual Profile), Field groups, Identities, Relationships. Middle: the Structure tree of fields. Right: Schema properties with the Profile toggle.<span class="c-src">Adobe screenshot: Schema Editor. Adobe Experience League documentation, MIT License, &copy; Adobe.</span></figcaption></figure>
+    <ol>
+      <li>Choose <b>manual</b> creation, or ML-assisted from a CSV file.</li>
+      <li>Choose the base class: <b>XDM Individual Profile</b>, <b>XDM ExperienceEvent</b>, or <b>Other</b>.</li>
+      <li>Name it (unique) and add <b>field groups</b>. The list only offers field groups compatible with the class.</li>
+      <li>Add custom fields; they go under your tenant object.</li>
+      <li>Mark identity fields: <b>Identity</b>, optionally <b>Primary identity</b>, and the <b>namespace</b> (step 12).</li>
+      <li>Optionally switch on <b>Profile</b> for Real-Time Customer Profile, then Save.</li>
+    </ol>
+    <p>The editor also has a <b>Labels</b> tab for data usage labels.</p>
+  </div>
+
+  <div class="c-step">
+    <div class="c-sh"><b class="c-k">3</b><h3>Respect schema evolution</h3></div>
+    <span class="c-where">After data is ingested, only additive changes</span>
+    <table class="c-t">
+      <tr><th>Allowed</th><th>Breaking (not allowed)</th></tr>
+      <tr><td>Add new fields</td><td>Remove fields</td></tr>
+      <tr><td>Make a required field optional</td><td>Rename or redefine fields, move them in the tree</td></tr>
+      <tr><td>Change display name and description</td><td>Remove or restrict allowed values</td></tr>
+      <tr><td>Enable the schema for Profile</td><td>Disable Profile, delete the schema, change the primary identity of a Profile schema with data</td></tr>
+    </table>
+  </div>
+
+  <div class="c-step">
+    <div class="c-sh"><b class="c-k">4</b><h3>Create and inspect the dataset</h3></div>
+    <span class="c-where">Datasets &gt; Create dataset · Datasets &gt; a dataset</span>
+    <ul>
+      <li><b>Create dataset from schema</b> (pick the schema) or from a CSV file.</li>
+      <li><b>Dataset activity</b>: ingested and failed batches, records.</li>
+      <li><b>Preview dataset</b>: up to 100 rows.</li>
+      <li><b>Data Governance</b> tab: dataset labels.</li>
+      <li><b>Profile</b> toggle: enable the dataset for Profile. Existing data is not consumed automatically; re-ingest it if Profile needs it.</li>
+      <li>Retention settings for the data lake and the Profile store need the <b>Manage datasets</b> permission.</li>
+    </ul>
+  </div>
+
+  <div class="c-step">
+    <div class="c-sh"><b class="c-k">5</b><h3>Know what CJA needs and what it does not</h3></div>
+    <span class="c-where">Data lake versus Profile store</span>
+    <ul>
+      <li>CJA connections read datasets in the <b>data lake</b>. The <b>Profile store</b> holds identity-stitched data for real-time personalization and activation.</li>
+      <li><b>Merge policies</b> (Customer &gt; Profiles) decide how profile fragments combine in Real-Time Customer Profile. CJA combines datasets through the <b>Person ID</b> in the connection instead.</li>
+      <li>The identity graph from <b>Identities</b> matters for CJA only with graph-based stitching.</li>
+    </ul>
+  </div>
+
+  <div class="c-step">
+    <div class="c-sh"><b class="c-k">6</b><h3>Website and app: Web SDK and Mobile SDK</h3></div>
+    <span class="c-where">AEP: schema and dataset &gt; datastream &gt; Tags &gt; deploy &gt; CJA connection</span>
+    <ol>
+      <li>Create an <b>Experience Event schema</b> (behavior) and a dataset. Mark identities, for example ECID as primary and email as another identity.</li>
+      <li>Create a <b>datastream</b>: it tells the Edge Network to send the data to that dataset.</li>
+      <li>In <b>Tags</b>, configure rules and data elements and send the data to the datastream, with the Web SDK (website) or Mobile SDK (app).</li>
+      <li>Deploy and validate in a development environment, then publish to production.</li>
+      <li>Then the CJA part: connection, data view, project.</li>
+    </ol>
+    <p>Meera's answer: <b>yes</b>, same pattern, with the Mobile SDK instead of the Web SDK.</p>
+  </div>
+
+  <div class="c-step">
+    <div class="c-sh"><b class="c-k">7</b><h3>Devices without a browser: Edge Network Server API</h3></div>
+    <span class="c-where">Your application calls the Server API, which sends to a datastream</span>
+    <p>For desktop applications, game consoles, set-top boxes and IoT devices. The schema, dataset and datastream are the same as for the SDKs; only the sending part is your own code. Ravi's kiosks: <b>Server API</b>.</p>
+    <p>Adobe documents the Edge Network <b>Server API</b> for desktop applications, game consoles, set-top boxes and IoT devices. The <b>HTTP API</b> streaming source is documented for systems such as a CRM or ERP that can send over HTTP but have no source connector. <b>Web SDK through Tags</b> needs a browser, so it is never a kiosk road.</p>
+  </div>
+
+  <div class="c-step">
+    <div class="c-sh"><b class="c-k">8</b><h3>Existing Adobe Analytics: the Analytics source connector</h3></div>
+    <span class="c-where">Experience Platform &gt; Sources &gt; Adobe applications &gt; Adobe Analytics &gt; Add data</span>
+    <figure class="c-shotfig c-full" data-full="/img/cert/cja-sources-overview.webp" data-w="3360" data-h="1826" data-boxes="[[0.5,18.4,12.4,4.5],[14.1,50.5,14,4.8],[38.7,62.2,5.1,4.3]]" data-title="Experience Platform: Sources"><button type="button" class="c-shotbtn" aria-label="Open full screen: Experience Platform: Sources"><span class="c-frame" style="aspect-ratio:1.8401"><img loading="lazy" src="/img/cert/cja-sources-overview.webp" width="3360" height="1826" alt="Experience Platform: Sources"><span class="c-bx c-glow" style="left:0.5%;top:18.4%;width:12.4%;height:4.5%"></span><span class="c-bx c-glow" style="left:14.099999999999998%;top:50.5%;width:14.000000000000002%;height:4.8%"></span><span class="c-bx c-glow" style="left:38.7%;top:62.2%;width:5.1%;height:4.3%"></span></span></button><figcaption><b>Look at:</b> Left rail: Sources. Categories: Adobe applications. Tile: Adobe Analytics with Add data. Next you pick the report suite and the Default schema.<span class="c-src">Adobe screenshot: Experience Platform Sources screen. Adobe Experience League documentation, MIT License, &copy; Adobe.</span></figcaption></figure>
+    <figure class="c-shotfig c-crop" data-full="/img/cert/aep-add-data.webp" data-w="1885" data-h="1080" data-boxes="[[14.5,9.5,28.5,4.6],[13.3,15.6,8.2,4.4],[13,37.6,46,5]]" data-title="Analytics source: select one report suite"><button type="button" class="c-shotbtn" aria-label="Open full screen: Analytics source: select one report suite"><span class="c-frame c-crop" style="aspect-ratio:2.2690;max-width:1134px"><img loading="lazy" src="/img/cert/aep-add-data.webp" width="1885" height="1080" alt="Analytics source: select one report suite" style="width:192.308%;height:250.000%;left:-23.077%;top:-12.500%"><span class="c-bx c-glow" style="left:4.807692307692308%;top:11.25%;width:54.807692307692314%;height:11.5%"></span><span class="c-bx c-glow" style="left:2.5000000000000013%;top:26.5%;width:15.769230769230768%;height:11.000000000000002%"></span><span class="c-bx c-glow" style="left:1.9230769230769231%;top:81.5%;width:88.46153846153845%;height:12.5%"></span></span></button><figcaption><b>Look at:</b> The steps across the top: Select data, Mapping, Dataflow detail, Review. Filtering for Real-Time Customer Profile is set after mapping, before Dataflow detail; the stepper does not show it as a separate step. Choose Report suite (or Classifications), then select one report suite with its radio button. One dataflow brings one report suite; repeat the flow for the next one.<span class="c-src">Part of the Analytics source, Select data. Adobe Experience League documentation, MIT License, &copy; Adobe.</span></figcaption></figure>
+    <p>The order of the flow: <b>Select data</b> → <b>Mapping</b> → <b>Filtering</b> → <b>Dataflow detail</b> → <b>Review</b>. Filter the data before you name the flow.</p>
+    <ol>
+      <li><b>Select data</b>: choose Report suite (Classifications is the other option), then select <b>one</b> report suite. A report suite can have only one active dataflow and can be added to only one sandbox.</li>
+      <li><b>Mapping</b>: Default schema, or an existing schema with the <b>Adobe Analytics ExperienceEvent Template</b> field group (only those schemas are listed). Standard fields map automatically; custom mappings use Data Prep.</li>
+      <li><b>Filtering</b> for Real-Time Customer Profile: row and column rules. They apply only to data sent to Profile; the data lake gets everything.</li>
+      <li><b>Dataflow detail</b>: name and description.</li>
+      <li><b>Review</b>, Finish.</li>
+    </ol>
+    <p><b>Several brands in several report suites:</b> run the flow once per report suite, then add every dataset to the CJA connection. In a production sandbox each flow creates two dataflows: a 13 month backfill into the data lake that ends when done, and a live dataflow that keeps running.</p>
+    <p>The dataflow ingests up to <b>13 months</b> of history in production sandboxes, <b>3 months</b> in non-production sandboxes. Then add the dataset to a connection.</p>
+  </div>
+
+  <div class="c-step">
+    <div class="c-sh"><b class="c-k">9</b><h3>Other systems: source connector, batch or streaming</h3></div>
+    <span class="c-where">Experience Platform &gt; Sources (catalog) · Workflows · HTTP API</span>
+    <ul>
+      <li><b>Source connector</b>: for systems Adobe supports, such as CRM, cloud storage and databases. Configure it in the Sources catalog. Indigo Loom's CRM.</li>
+      <li><b>Batch</b>: flat files in CSV, JSON or Parquet from a system with no connector. In the UI: <b>Workflows &gt; Map CSV to XDM schema</b> (AI suggests the field mapping). Indigo Loom's nightly store till file.</li>
+      <li><b>Streaming</b>: a system that can send over HTTP but has no connector. Create an <b>HTTP API</b> source connection, which gives a streaming endpoint; choose XDM compatible if the data already matches an XDM schema. Indigo Loom's call center.</li>
+      <li><b>Ad hoc</b>: <b>Create dataset from CSV file</b> builds an ad hoc schema from the columns automatically. Meant for lookup or profile data; Adobe advises against ad hoc datasets for event or summary data.</li>
+    </ul>
+  </div>
+
+  <div class="c-step">
+    <div class="c-sh"><b class="c-k">10</b><h3>Flag bots in the datastream</h3></div>
+    <span class="c-where">Data Collection &gt; Datastreams &gt; a datastream &gt; Bot Detection</span>
+    <figure class="c-shotfig c-crop" data-full="/img/cert/aep-bot-detection-list.webp" data-w="1491" data-h="551" data-boxes="[[1.3,24.2,60.5,9.8],[0.8,49.5,39,7.2]]" data-title="Datastream bot detection"><button type="button" class="c-shotbtn" aria-label="Open full screen: Datastream bot detection"><span class="c-frame c-crop" style="aspect-ratio:2.7060;max-width:1353px"><img loading="lazy" src="/img/cert/aep-bot-detection-list.webp" width="1491" height="551" alt="Datastream bot detection" style="width:161.290%;height:161.290%;left:0.000%;top:0.000%"><span class="c-bx c-glow" style="left:2.0967741935483875%;top:39.03225806451613%;width:97.58064516129032%;height:15.806451612903228%"></span><span class="c-bx c-glow" style="left:1.2903225806451613%;top:79.83870967741935%;width:62.903225806451616%;height:11.612903225806452%"></span></span></button><figcaption><b>Look at:</b> Datastreams > a datastream > Bot Detection. The note says matching events are enhanced with bot information, not removed. The toggle uses the IAB/ABC International Spiders and Bots List. Add New Rule adds IP and header rules.<span class="c-src">Part of the Datastream bot detection. Adobe Experience League documentation, MIT License, &copy; Adobe.</span></figcaption></figure>
+    <ul>
+      <li>Switch on the <b>IAB/ABC International Spiders and Bots List</b>, and add your own rules by IP address or IP range, optionally combined with request header conditions such as user-agent.</li>
+      <li>The schema needs the <b>Bot Detection Information</b> field group.</li>
+      <li>Bot detection <b>never drops events</b>. A matching event gets <code>botDetection.score</code> = 1 and still reaches the dataset.</li>
+      <li>Only unauthenticated requests to <code>edge.adobedc.net</code> are checked; new rules take up to 15 minutes to apply.</li>
+      <li>Adobe names two places for bot filtering: the <b>datastream</b>, and in CJA the <b>Simple Bot Detection</b> derived field template. Study tip (not Adobe documentation): to keep flagged events out of every report, exclude them with a <b>data view segment</b>. The derived field template Simple Bot Detection (Select package or higher) can also flag likely bots; you still exclude them with a segment.</li>
+    </ul>
+  </div>
+
+  <div class="c-step">
+    <div class="c-sh"><b class="c-k">11</b><h3>Persistent and transient IDs</h3></div>
+    <span class="c-where">What each dataset knows about the person</span>
+    <figure class="c-viz"><div class="c-hv"><div class="c-cap2">One laptop, six events in the web dataset.</div><div class="c-ev"><div class="c-e"><b>Event 1</b><span class="c-pid">ECID-246</span><span class="c-none">no login ID</span></div><div class="c-e"><b>Event 2</b><span class="c-pid">ECID-246</span><span class="c-none">no login ID</span></div><div class="c-e"><b>Event 3 · login</b><span class="c-pid">ECID-246</span><span class="c-tid">L-77</span></div><div class="c-e"><b>Event 4</b><span class="c-pid">ECID-246</span><span class="c-tid">L-77</span></div><div class="c-e"><b>Event 5 · logout</b><span class="c-pid">ECID-246</span><span class="c-none">no login ID</span></div><div class="c-e"><b>Event 6</b><span class="c-pid">ECID-246</span><span class="c-none">no login ID</span></div></div><div class="c-two" style="margin-top:10px"><div class="c-card c-bar2" style="--tc:var(--c4)"><div class="c-k">Persistent ID</div><p><b>On every row.</b> Identifies a device or browser.</p><p style="font-size:13px">ECID, Adobe Analytics visitor ID, cookie ID</p></div><div class="c-card c-bar2" style="--tc:var(--c1)"><div class="c-k">Transient ID (the person ID)</div><p><b>Only on some rows</b>, when the person identifies.</p><p style="font-size:13px">Loyalty ID, CRM ID, hashed email, login ID</p></div></div></div><figcaption>The exam question "which field is persistent and which is transient?" is answered by one test: is it on every row, or only on some?</figcaption></figure>
+    <ul>
+      <li><b>Persistent ID</b>: identifies the device or browser and is present on every row: ECID, Analytics visitor ID, a cookie ID.</li>
+      <li><b>Transient ID</b>: the person ID, present only when the person identifies: CRM ID, loyalty ID, hashed email, login.</li>
+      <li>Priya's three people: the web dataset knows the ECID on every event but the loyalty ID only after login. The store and call center datasets know only the loyalty ID. <b>Stitching</b> copies the loyalty ID onto the anonymous web rows of the same device.</li>
+    </ul>
+    <details class="c-predict">
+      <summary>A web dataset has ECID on every row and hashed email on rows after login. Which ID is persistent and which is transient?</summary>
+      <div class="c-ans"><b>ECID is persistent</b> (every row). <b>Hashed email is transient</b> (only some rows).</div>
+      <span class="c-reveal">Think first, then click.</span>
+    </details>
+  </div>
+
+  <div class="c-step">
+    <div class="c-sh"><b class="c-k">12</b><h3>Know where identities live</h3></div>
+    <span class="c-where">Identity fields and identityMap</span>
+    <ul>
+      <li>A field can be marked <b>Identity</b> with a namespace (Email, ECID, CRM ID). One can be the <b>primary identity</b> (used by Real-Time Customer Profile).</li>
+      <li><code>identityMap</code> is a map: each key is a namespace, each value a list of <code>{id, primary}</code>. The Mobile SDK requires it. CJA can use it as Person ID.</li>
+      <li>From the Analytics source connector, the ECID is <code>endUserIDs._experience.mcid.id</code> and the Analytics visitor ID is <code>endUserIDs._experience.aaid.id</code>.</li>
+    </ul>
+    <figure class="c-shotfig c-crop" data-full="/img/cert/aep-primary-identity.webp" data-w="1920" data-h="957" data-boxes="[[82,71.5,16.4,16.5],[82.4,94.8,4.8,3.8]]" data-title="Set a field as an identity"><button type="button" class="c-shotbtn" aria-label="Open full screen: Set a field as an identity"><span class="c-frame c-crop" style="aspect-ratio:1.0031;max-width:502px"><img loading="lazy" src="/img/cert/aep-primary-identity.webp" width="1920" height="957" alt="Set a field as an identity" style="width:500.000%;height:250.000%;left:-400.000%;top:-150.000%"><span class="c-bx c-glow" style="left:10%;top:28.749999999999996%;width:82%;height:41.25%"></span><span class="c-bx c-glow" style="left:12.000000000000028%;top:86.99999999999999%;width:24%;height:9.5%"></span></span></button><figcaption><b>Look at:</b> The field personalEmail.address is selected in the structure (click to see it). In Field properties: tick Identity, tick Primary identity, choose the Identity namespace (Email), then Apply.<span class="c-src">Part of the Schema Editor. Adobe Experience League documentation, MIT License, &copy; Adobe.</span></figcaption></figure>
+  </div>
+
+  <div class="c-step">
+    <div class="c-sh"><b class="c-k">13</b><h3>The other places, in one line each</h3></div>
+    <span class="c-where">Where each thing lives in Experience Platform</span>
+    <figure class="c-viz"><div class="c-hv"><div class="c-cards"><div class="c-card c-bar2" style="--tc:var(--c3)"><div class="c-k">Connections</div><p style="margin:2px 0 0">Sources (ingestion), Destinations</p></div><div class="c-card c-bar2" style="--tc:var(--c3)"><div class="c-k">Customer</div><p style="margin:2px 0 0">Profiles (merge policies), Audiences, Identities (namespaces, graph viewer)</p></div><div class="c-card c-bar2" style="--tc:var(--c3)"><div class="c-k">Privacy</div><p style="margin:2px 0 0">Policies (labels, governance and consent policies), Audits</p></div><div class="c-card c-bar2" style="--tc:var(--c3)"><div class="c-k">Data management</div><p style="margin:2px 0 0">Schemas, Datasets, Queries, Monitoring</p></div><div class="c-card c-bar2" style="--tc:var(--c3)"><div class="c-k">Top of the rail</div><p style="margin:2px 0 0">Workflows (Map CSV to XDM schema, Create dataset from CSV file), Dashboards</p></div><div class="c-card c-bar2" style="--tc:var(--c3)"><div class="c-k">Administration</div><p style="margin:2px 0 0">Sandboxes, Alerts</p></div></div><div class="c-card c-hl" style="margin-top:10px"><b>The sandbox switcher</b> sits in the top bar (for example "Prod (VA7)"). Everything you see belongs to the selected sandbox.</div></div><figcaption>The Experience Platform left rail, grouped the way the UI groups it. Schemas and Datasets are under Data management.</figcaption></figure>
+    <ul>
+      <li><b>Sources</b>: connectors and dataflows (steps 6 to 9). <b>Workflows</b>: Map CSV to XDM schema, Create dataset from CSV file.</li>
+      <li><b>Queries</b>: Query Service. <b>Monitoring</b>: batch and streaming end-to-end.</li>
+      <li><b>Policies</b>: labels, governance and consent policies.</li>
+      <li><b>Sandboxes</b>: under Administration; switch sandbox in the top bar (step 1).</li>
+    </ul>
+  </div>
+
+  <h3>The result</h3>
+  <table class="c-t">
+    <tr><th>Indigo Loom source</th><th>Road into Experience Platform</th><th>Identity it carries</th></tr>
+    <tr><td>Website</td><td>Web SDK through Tags and a datastream</td><td>ECID; loyalty ID after login</td></tr>
+    <tr><td>Mobile app</td><td>Mobile SDK through a datastream</td><td>ECID in identityMap; loyalty ID after login</td></tr>
+    <tr><td>Store kiosks</td><td>Edge Network Server API</td><td>Kiosk session ID; loyalty ID when scanned</td></tr>
+    <tr><td>Old report suite history</td><td>Analytics source connector</td><td>AAID, ECID (endUserIDs fields)</td></tr>
+    <tr><td>CRM</td><td>Source connector</td><td>Loyalty ID</td></tr>
+    <tr><td>Nightly till file</td><td>Batch ingestion</td><td>Loyalty ID</td></tr>
+    <tr><td>Call center system</td><td>Streaming ingestion, HTTP API</td><td>Loyalty ID</td></tr>
+  </table>
+  <p>All of it lands in the Production sandbox, in datasets built on schemas with identities marked. A connection then combines these datasets.</p>
+
+  <h2 id="unlearn-from-aa"><span class="c-n">4</span>Unlearn from AA</h2>
+  <div class="c-unlearn">
+    <div class="c-h c-aa">AA habit</div><div class="c-h c-cja">CJA reality</div>
+    <div class="c-aa">Data goes into a report suite, defined by its variables.</div>
+    <div class="c-cja">Data goes into Experience Platform datasets, defined by XDM schemas, inside a sandbox.</div>
+    <div class="c-aa">AppMeasurement sends image requests to Analytics.</div>
+    <div class="c-cja">Web SDK and Mobile SDK send to the Edge Network; a datastream routes the data to a dataset.</div>
+    <div class="c-aa">The visitor ID is set by Adobe.</div>
+    <div class="c-cja">You mark identities in the schema, and you choose the Person ID per dataset in the connection.</div>
+    <div class="c-aa">Bot rules drop bot hits.</div>
+    <div class="c-cja">Datastream bot detection only flags events (score 1); exclusion happens in CJA, for example with a data view segment.</div>
+  </div>
+  <div class="c-trap"><b class="c-lbl">Exam warning:</b> "a kiosk with Web SDK through a tag manager" is wrong: Tags and the Web SDK need a browser. And "change the schema field type after data is ingested" is a breaking change that Experience Platform does not allow.</div>
+
+  <h2 id="exact-details"><span class="c-n">5</span>Exact details</h2>
+  <table class="c-t">
+    <tr><th>Item</th><th>Detail</th></tr>
+    <tr><td>Sandbox</td><td>Data silo; one connection reads one sandbox; fixed after saving</td></tr>
+    <tr><td>Schema classes</td><td>XDM Individual Profile, XDM ExperienceEvent, or Other (for example XDM Summary Metrics, record classes)</td></tr>
+    <tr><td>Schema evolution</td><td>After ingestion, additive changes only</td></tr>
+    <tr><td>Dataset</td><td>From a schema or a CSV file; Dataset activity; Preview up to 100 rows; Data Governance tab; Profile toggle</td></tr>
+    <tr><td>Edge Network roads</td><td>Web SDK, Mobile SDK, Server API; all need a datastream</td></tr>
+    <tr><td>Analytics source connector</td><td>Select data (one report suite) → Mapping → Filtering → Dataflow detail → Review. 13 months history in production, 3 months in non-production</td></tr>
+    <tr><td>Other sources</td><td>Source connector; batch (CSV, JSON, Parquet); streaming HTTP API; ad hoc from CSV (meant for lookup or profile data)</td></tr>
+    <tr><td>Bot detection</td><td>Datastream; flags botDetection.score = 1; does not drop events</td></tr>
+    <tr><td>Identities</td><td>Identity fields with a namespace, one primary; identityMap (namespace → list of id and primary)</td></tr>
+    <tr><td>Analytics source connector IDs</td><td>endUserIDs._experience.aaid.id (every event), mcid.id (ECID), aacustomid.id</td></tr>
+  </table>
+  
+
+  <h2 id="check-yourself"><span class="c-n">6</span>Check yourself</h2>
+  <p>Answer in your head first. Then open the answer.</p>
+  <details class="c-qa"><summary>1. Can one connection include datasets from the Dev and the Prod sandbox?</summary>
+    <div class="c-ans"><b class="c-r">No.</b> A connection reads one sandbox; build one connection per sandbox.</div></details>
+  <details class="c-qa"><summary>2. Which schema class do you choose for web events, and which for loyalty tier per member?</summary>
+    <div class="c-ans"><b class="c-r">XDM ExperienceEvent for web events; XDM Individual Profile for the loyalty tier.</b></div></details>
+  <details class="c-qa"><summary>3. After data is ingested, can you rename a schema field?</summary>
+    <div class="c-ans"><b class="c-r">No.</b> Only additive changes are allowed; renaming is breaking.</div></details>
+  <details class="c-qa"><summary>4. Website and app should send data the same way. Which two tools?</summary>
+    <div class="c-ans"><b class="c-r">Web SDK for the website, Mobile SDK for the app,</b> both through a datastream.</div></details>
+  <details class="c-qa"><summary>5. A kiosk without a browser must send events in real time. Which road does Adobe document for such devices?</summary>
+    <div class="c-ans"><b class="c-r">Edge Network Server API</b> (Adobe's documented road for devices without a browser). Not the Web SDK through Tags.</div></details>
+  <details class="c-qa"><summary>6. Put the Analytics source connector steps in order.</summary>
+    <div class="c-ans"><b class="c-r">Select data (one report suite), Mapping, Filtering, Dataflow detail, Review.</b> Repeat for each report suite.</div></details>
+  <details class="c-qa"><summary>7. How much report suite history does the Analytics source connector bring into a production sandbox?</summary>
+    <div class="c-ans"><b class="c-r">Up to 13 months</b> (3 months in non-production sandboxes).</div></details>
+  <details class="c-qa"><summary>8. Datastream bot detection is on. Are bot events in the dataset?</summary>
+    <div class="c-ans"><b class="c-r">Yes,</b> flagged with botDetection.score = 1. Exclude them with a data view segment.</div></details>
+  <details class="c-qa"><summary>9. ECID on every row, CRM ID after login. Persistent or transient?</summary>
+    <div class="c-ans"><b class="c-r">ECID persistent, CRM ID transient.</b></div></details>
+  <details class="c-qa"><summary>10. Where is the ECID in an Analytics source connector dataset?</summary>
+    <div class="c-ans"><b class="c-r">endUserIDs._experience.mcid.id</b> (the Analytics visitor ID is aaid.id).</div></details>
+
+  <h2 id="takeaway"><span class="c-n">7</span>Takeaway</h2>
+  <div class="c-take"><b>Sandbox</b> = data silo; one connection, one sandbox. <b>Schema</b>: class decides the kind of data (ExperienceEvent, Individual Profile, other); after ingestion only additive changes. <b>Dataset</b>: data against one schema in the data lake; CJA reads the data lake, not the Profile store. <b>Roads in</b>: Web SDK, Mobile SDK, Server API (all through a datastream), Analytics source connector (one report suite per flow, 13 months), source connectors, batch, streaming HTTP API. Bot detection flags, never drops. <b>Identities</b>: persistent on every row (ECID), transient on some (loyalty ID); identity fields and identityMap.</div>

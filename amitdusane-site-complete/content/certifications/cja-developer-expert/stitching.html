@@ -1,0 +1,176 @@
+---
+title: "Stitching: field-based and graph-based"
+seotitle: "CJA Stitching, Field-Based and Graph-Based: AD0-E604"
+slug: "stitching"
+description: "A persistent ID is on every row, a transient ID only on some. How stitching fills the gaps, how field-based and graph-based differ, and what replay does."
+published: 2026-12-04
+lastmod: 2026-12-04
+type: certlesson
+exam: "AD0-E604"
+lessonnum: "1.5"
+examsection: 1
+objective: 1
+weight: 5
+official:
+  - t: "Stitching overview"
+    u: "https://experienceleague.adobe.com/en/docs/analytics-platform/using/stitching/overview"
+  - t: "Field-based"
+    u: "https://experienceleague.adobe.com/en/docs/analytics-platform/using/stitching/fbs"
+  - t: "Graph-based"
+    u: "https://experienceleague.adobe.com/en/docs/analytics-platform/using/stitching/gbs"
+  - t: "Stitching FAQ"
+    u: "https://experienceleague.adobe.com/en/docs/analytics-platform/using/stitching/faq"
+---
+<h2 id="the-problem"><span class="c-n">1</span>The problem</h2>
+  <div class="c-story">
+    <p style="margin-top:0">A shopper browses rugs on her laptop without logging in. Later she logs in with her loyalty ID and adds a rug to the cart. The next day she opens the app on her phone, logs in, and orders. That evening she calls the call center about delivery.</p>
+  </div>
+  <div class="c-say"><span class="c-who">Priya, Marketing</span>"The web report shows three people. The call center shows one. It is one woman."</div>
+  <p>The store and call center datasets only know the <b>loyalty ID</b>. The web dataset knows the <b>ECID</b> on every event, but the loyalty ID only after login. To join the journey, the anonymous web events need the loyalty ID too. That is what <b>stitching</b> does.</p>
+
+  <h2 id="the-idea"><span class="c-n">2</span>The idea</h2>
+  <p>Remember this: <b>a persistent ID is on every row; a transient ID is only on some rows.</b> Stitching copies the transient person ID onto the other rows of the same device.</p>
+  <figure class="c-viz"><div class="c-hv"><div class="c-cap2">One laptop, six events in the web dataset.</div><div class="c-ev"><div class="c-e"><b>Event 1</b><span class="c-pid">ECID-246</span><span class="c-none">no login ID</span></div><div class="c-e"><b>Event 2</b><span class="c-pid">ECID-246</span><span class="c-none">no login ID</span></div><div class="c-e"><b>Event 3 · login</b><span class="c-pid">ECID-246</span><span class="c-tid">L-77</span></div><div class="c-e"><b>Event 4</b><span class="c-pid">ECID-246</span><span class="c-tid">L-77</span></div><div class="c-e"><b>Event 5 · logout</b><span class="c-pid">ECID-246</span><span class="c-none">no login ID</span></div><div class="c-e"><b>Event 6</b><span class="c-pid">ECID-246</span><span class="c-none">no login ID</span></div></div><div class="c-two" style="margin-top:10px"><div class="c-card c-bar2" style="--tc:var(--c4)"><div class="c-k">Persistent ID</div><p><b>On every row.</b> Identifies a device or browser.</p><p style="font-size:13px">ECID, Adobe Analytics visitor ID, cookie ID</p></div><div class="c-card c-bar2" style="--tc:var(--c1)"><div class="c-k">Transient ID (the person ID)</div><p><b>Only on some rows</b>, when the person identifies.</p><p style="font-size:13px">Loyalty ID, CRM ID, hashed email, login ID</p></div></div></div><figcaption>The exam question "which field is persistent and which is transient?" is answered by one test: is it on every row, or only on some?</figcaption></figure>
+  <div class="c-rule"><b class="c-lbl">Fact 1:</b> <b>persistent ID</b> = identifies the device or browser, present on every row: ECID, AA visitor ID, cookie ID.</div>
+  <div class="c-rule"><b class="c-lbl">Fact 2:</b> <b>transient ID</b> = the person ID, present only when the person identifies: CRM ID, loyalty ID, hashed email, login.</div>
+  <div class="c-rule"><b class="c-lbl">Fact 3:</b> stitching works on <b>one event dataset</b> at a time. Joining datasets happens in the connection, through a common Person ID.</div>
+
+  <h2 id="step-by-step"><span class="c-n">3</span>Step by step</h2>
+
+  <div class="c-step">
+    <div class="c-sh"><b class="c-k">1</b><h3>Watch stitching work</h3></div>
+    <span class="c-where">Two passes: live stitching, then replay stitching</span>
+    <figure class="c-viz"><div class="c-hv"><div class="c-cap2">ECID is the persistent ID. The loyalty ID is the person ID.</div><table class="c-mt"><tr><th>#</th><th>Device</th><th>ECID</th><th>Loyalty</th><th>After live</th><th>After replay</th></tr><tr><td>1</td><td>Laptop</td><td>246</td><td class="c-d">-</td><td class="">246</td><td class="c-p">L-77</td></tr><tr><td>2</td><td>Laptop</td><td>246</td><td class="c-d">-</td><td class="">246</td><td class="c-p">L-77</td></tr><tr><td>3</td><td>Laptop</td><td>246</td><td class="c-p">L-77</td><td class="c-p">L-77</td><td class="c-p">L-77</td></tr><tr><td>4</td><td>Laptop</td><td>246</td><td class="c-d">-</td><td class="c-p">L-77</td><td class="c-p">L-77</td></tr><tr><td>5</td><td>Phone</td><td>3579</td><td class="c-d">-</td><td class="">3579</td><td class="c-p">L-77</td></tr><tr><td>6</td><td>Phone</td><td>3579</td><td class="c-p">L-77</td><td class="c-p">L-77</td><td class="c-p">L-77</td></tr><tr><td>7</td><td>Phone</td><td>3579</td><td class="c-d">-</td><td class="c-p">L-77</td><td class="c-p">L-77</td></tr></table><div class="c-cards" style="--n:3;margin-top:8px"><div class="c-card"><div class="c-k">Before stitching</div><p><b>3 people</b> with the store data: 246 and 3579 (web, by ECID), L-77 (store)</p></div><div class="c-card"><div class="c-k">Live stitching</div><p>Events on a device <b>already recognized</b> get L-77 at once (4 and 7). New devices stay unstitched (1, 2, 5). Still <b>3 people</b>: 246, 3579, L-77.</p></div><div class="c-card c-ok"><div class="c-k">Replay stitching</div><p>Within the replay window, earlier events are rekeyed: <b>1 person</b>, L-77, who also matches the store purchases.</p></div></div></div><figcaption>Stitching rekeys rows inside one event dataset. If no person ID can be found, the row keeps its persistent ID.</figcaption></figure>
+    <ul>
+      <li><b>Live stitching</b> works on each event as it arrives. Events from a device that is already known get the person ID at once. Events from a device that has never authenticated stay unstitched for now.</li>
+      <li><b>Replay stitching</b> re-runs past data at a fixed frequency over a <b>lookback window</b>. This is where earlier anonymous events of a now-known device are rekeyed.</li>
+      <li>Data older than the lookback window is not replayed. The person must log in within the window for the anonymous visit to be joined.</li>
+      <li>Weekly replay starts on Saturday night (customer time zone), updated by Monday morning. Daily replay runs around 3 AM.</li>
+    </ul>
+    <ul>
+      <li>Timing, as guardrails rather than SLAs: after you save a connection with stitching, live data first shows up within 14 hours; after that, new data reaches CJA within <b>four hours</b>. Backfilled data appears around the same time but can take days to finish.</li>
+      <li>The backfill status of a stitching-enabled dataset is not reported in the Connections interface (a known limitation). Check it with a record count in Query Service instead.</li>
+      <li>Data with a timestamp over 24 hours old is stitched on a best-effort basis; current data has priority.</li>
+    </ul>
+  </div>
+
+  <div class="c-step">
+    <div class="c-sh"><b class="c-k">2</b><h3>Choose field-based or graph-based</h3></div>
+    <span class="c-where">The difference is where the person ID comes from</span>
+    <figure class="c-viz"><div class="c-hv"><div class="c-two"><div class="c-card c-bar2" style="--tc:var(--c4)"><div class="c-k">Field-based stitching</div><h5>Both IDs are in the dataset</h5><ul><li>Needs a persistent ID column and a person ID column</li><li>The person ID comes from other rows with the same persistent ID</li><li>Works without the identity graph</li><li><b>Select</b> package or higher</li><li>Preview shows Stitching metrics and Bad IDs</li></ul></div><div class="c-card c-bar2" style="--tc:var(--c1)"><div class="c-k">Graph-based stitching</div><h5>The person ID comes from the identity graph</h5><ul><li>Needs only the persistent ID in the dataset</li><li>Choose a person ID namespace (for example Email) from Experience Platform Identity Service</li><li>The graph must be set up at sandbox level first</li><li><b>Prime</b> package or higher (no RTCDP license needed)</li><li>Timestamps are not taken into account in the graph lookup</li></ul></div></div><table class="c-mt" style="margin-top:10px"><tr><th></th><th>Select</th><th>Prime</th><th>Ultimate</th></tr><tr><td>Methods</td><td>Field-based</td><td>Field-based, graph-based</td><td>Field-based, graph-based</td></tr><tr><td>One-time backfill</td><td>13 months</td><td>13 months</td><td>25 months</td></tr><tr><td>Replay window</td><td>1 day daily, or up to 7 days weekly</td><td>1 day daily, or up to 14 days weekly</td><td>1 day daily, or up to 30 days weekly</td></tr><tr><td>Stitched datasets</td><td>5</td><td>15</td><td>50</td></tr></table></div><figcaption>Both methods: event datasets only, live plus replay stitching, case sensitive, and the persistent ID is kept when no person ID is found.</figcaption></figure>
+    <p>Indigo Loom's web dataset has both ECID and the loyalty ID after login, so <b>field-based</b> stitching works. If the loyalty ID were never in the web data, but AEP's identity graph links ECIDs to loyalty IDs (from other datasets), <b>graph-based</b> stitching would be the choice.</p>
+  </div>
+
+  <div class="c-step">
+    <div class="c-sh"><b class="c-k">3</b><h3>Check the data before you enable it</h3></div>
+    <span class="c-where">Preflight checks, with Query Service on 7 days of data</span>
+    <ul>
+      <li>Identities must be marked properly in the schema (if you use XDM fields).</li>
+      <li><b>Persistent ID coverage</b>: rows with a persistent ID divided by all rows. Should be <b>above 95%</b>.</li>
+      <li><b>Person ID coverage</b> for field-based: rows with a person ID divided by all rows. Ideally <b>above 5%</b>.</li>
+      <li>For graph-based: check in the <b>Identity graph viewer</b> that sample persistent IDs link to person IDs.</li>
+    </ul>
+  </div>
+
+  <div class="c-step">
+    <div class="c-sh"><b class="c-k">4</b><h3>Enable it in the connection</h3></div>
+    <span class="c-where">Connection &gt; Add datasets or Edit dataset &gt; event dataset &gt; Enable identity stitching</span>
+    <figure class="c-shotfig c-crop" data-full="/img/cert/cja-identity-stitching-ui.webp" data-w="3020" data-h="1970" data-boxes="[[11.5,7.6,13.5,3.6],[14.2,16.4,42,16.8],[14.2,37.4,42,13],[12.6,53.4,45.6,5.4]]" data-title="Enable identity stitching"><button type="button" class="c-shotbtn" aria-label="Open full screen: Enable identity stitching"><span class="c-frame c-crop" style="aspect-ratio:1.3480;max-width:674px"><img loading="lazy" src="/img/cert/cja-identity-stitching-ui.webp" width="3020" height="1970" alt="Enable identity stitching" style="width:196.078%;height:172.414%;left:-17.647%;top:-6.897%"><span class="c-bx c-glow" style="left:4.901960784313726%;top:6.206896551724137%;width:26.47058823529412%;height:6.206896551724138%"></span><span class="c-bx c-glow" style="left:10.196078431372548%;top:21.379310344827584%;width:82.35294117647058%;height:28.965517241379313%"></span><span class="c-bx c-glow" style="left:10.196078431372548%;top:57.586206896551715%;width:82.35294117647058%;height:22.413793103448278%"></span><span class="c-bx c-glow" style="left:7.0588235294117645%;top:85.17241379310344%;width:89.41176470588236%;height:9.310344827586208%"></span></span></button><figcaption><b>Look at:</b> Tick Enable identity stitching. Persistent ID: Identity Map, Namespace ECID. Person ID: Identity Graph, Namespace Email (this makes it graph-based; a field would make it field-based). Replay window: 30 days.<span class="c-src">Part of the Datasets settings step. Adobe Experience League documentation, MIT License, &copy; Adobe.</span></figcaption></figure>
+    <ol>
+      <li>Tick <b>Enable identity stitching</b>. A dialog explains the consequences; Continue.</li>
+      <li><b>Persistent ID</b>: a field, or Identity Map with Use primary identity namespace or a Namespace.</li>
+      <li><b>Person ID</b>: a field, or Identity Map with a namespace (field-based), or <b>Identity Graph</b> with a namespace (graph-based).</li>
+      <li><b>Replay window</b>: options depend on your package.</li>
+      <li>Next: the <b>Datasets preview</b>. For field-based, it adds <b>Stitching metrics</b> (person ID and persistent ID coverage, from the last 7 days) and <b>Bad IDs</b>.</li>
+    </ol>
+    <p>Only <b>person-based</b> connections offer this. The older way, a stitching request to Adobe that created a duplicate dataset with a stitched ID column, is deprecated.</p>
+    <div class="c-was"><span class="c-wl">April 2023 documentation</span>The feature was <b>Cross-Channel Analytics</b>, field-based only (the private device graph was not supported). You sent a request to Adobe Customer Support with the dataset, the persistent and transient ID columns and the replay choice: <b>weekly with a 7-day lookback</b> or <b>daily with a 1-day lookback</b>. Adobe then created a <b>new rekeyed dataset</b> with a new person ID column, which you added to the connection. Any change to the source event dataset's schema had to be applied to the stitched dataset's schema too. The initial stitched backfill went back to the beginning of the previous month (up to 60 days).</div>
+  </div>
+
+  <div class="c-step">
+    <div class="c-sh"><b class="c-k">5</b><h3>Know the traps</h3></div>
+    <span class="c-where">Limitations that appear in scenario questions</span>
+    <ul>
+      <li><b>Event datasets only</b>. Lookup and profile datasets cannot be stitched.</li>
+      <li><b>Case sensitive</b>: <code>Bob</code> and <code>BOB</code> are two people. Stitching does not transform the field.</li>
+      <li><b>Placeholder values</b> like <code>Undefined</code> as person ID cause "person collapse": many people become one.</li>
+      <li><b>Shared devices, field-based</b>: the person ID overrides the persistent ID, so two people logging in on one device are two people. Field-based stops stitching a device after more than 50,000 transitions between users.</li>
+      <li><b>Shared devices, graph-based</b>: the graph returns several person IDs for the device, and CJA uses the <b>first one in alphabetical (lexicographic) order</b>. Replay applies it to every event inside the lookback window; older events keep the ID they got at live stitching. Only when graph linking rules with namespace priorities are configured does the last authenticated user win. (Adobe's Shared devices use-case page describes last-auth attribution for graph-based stitching; the graph-based stitching page itself gives the first lexicographic ID unless graph linking rules are configured.) See the picture below.</li>
+      <li>Field-based rekeys <b>one step</b> only (persistent ID to person ID). The person ID field should hold <b>one kind of ID</b>. Persistent and person ID namespaces must differ.</li>
+      <li>Blank persistent ID: the person ID is used if present; if both are blank, the row is dropped.</li>
+      <li><b>Bad IDs</b>: an ID value on more than 1 million events in a month. Future events with it are discarded.</li>
+      <li>Graph-based: timestamps are not considered in the graph lookup; identities can be backfilled into the graph for at most 3 months.</li>
+    </ul>
+    <figure class="c-viz"><div class="c-hv"><div class="c-cap2">One shared browser, cookie <b>12345</b>, graph-based stitching. Two people log in on it.</div><div class="c-ev" style="grid-template-columns:repeat(auto-fit,minmax(140px,1fr))"><div class="c-e" style="overflow-wrap:anywhere;min-width:0"><b>Event 1</b>18 Nov 11:50<span class="c-none">cookie 12345</span><span class="c-none" style="font-family:inherit">undefined</span></div><div class="c-e" style="overflow-wrap:anywhere;min-width:0"><b>Event 2</b>18 Nov 18:24<span class="c-none">cookie 12345</span><span class="c-tid" style="font-family:inherit">tom.smith@gmail.com</span></div><div class="c-e" style="overflow-wrap:anywhere;min-width:0"><b>Event 3</b>19 Nov 09:10<span class="c-none">cookie 12345</span><span class="c-tid" style="font-family:inherit">jane.doe@gmail.com</span></div><div class="c-e" style="overflow-wrap:anywhere;min-width:0"><b>Event 4</b>19 Nov 13:10<span class="c-none">cookie 12345</span><span class="c-tid" style="font-family:inherit">tom.smith@gmail.com</span></div></div><div class="c-cards" style="--n:2;margin-top:10px"><div class="c-card"><div class="c-k">Identity graph for cookie 12345</div><p>jane.doe@gmail.com<br>tom.smith@gmail.com</p><p style="font-size:13px;color:var(--muted)">Several person IDs in the same namespace</p></div><div class="c-card c-ok"><div class="c-k">Stitched ID on all 4 events (inside the replay window)</div><p class="c-big">jane.doe@gmail.com</p><p style="font-size:13px">The first ID in alphabetical (lexicographic) order: j comes before t. Timestamps and the last login do not matter.</p></div></div><p style="font-size:13px;margin:8px 0 0">Exception: when <b>graph linking rules</b> with namespace limits and priorities are configured, the <b>last authenticated</b> user's ID is used instead.</p></div><figcaption>Graph-based stitching on a shared device: one stitched ID for the whole device, picked alphabetically.</figcaption></figure>
+    <p>One more number to know: the guardrails page lists a stitching <b>backfill length of 6 to 25 months</b> by package, while the stitching overview table lists 13, 13 and 25 months for Select, Prime and Ultimate. Know both: the range 6 to 25 months on the guardrails page, and 13 / 13 / 25 months per package.</p>
+  </div>
+
+  <div class="c-step">
+    <div class="c-sh"><b class="c-k">6</b><h3>Validate the result</h3></div>
+    <span class="c-where">A test connection, a data view, a Workspace project</span>
+    <ul>
+      <li>Create a <b>test connection</b> with a short backfill, for example one week.</li>
+      <li>In its data view, add the <b>Identity Namespace</b> dimension and the person ID field as a dimension and as a metric (for example "Email set").</li>
+      <li>In Workspace, compare events with the person ID before stitching and events with the stitched namespace after stitching. Calculated metrics for the authentication rate before and after show the <b>lift</b>.</li>
+    </ul>
+  </div>
+
+  <h3>The result</h3>
+  <table class="c-t">
+    <tr><th>Dataset</th><th>Persistent ID</th><th>Transient (person) ID</th><th>Stitching</th></tr>
+    <tr><td>Web and app events</td><td>ECID</td><td>Loyalty ID after login</td><td>Field-based, weekly replay</td></tr>
+    <tr><td>Store purchases</td><td>none</td><td>Loyalty ID on every row</td><td>Not needed</td></tr>
+    <tr><td>Call center calls</td><td>none</td><td>Loyalty ID on every row</td><td>Not needed</td></tr>
+  </table>
+  <p>All three datasets then use the loyalty ID as Person ID in the connection, and CJA sees one person.</p>
+
+  <h2 id="unlearn-from-aa"><span class="c-n">4</span>Unlearn from AA</h2>
+  <div class="c-unlearn">
+    <div class="c-h c-aa">AA habit</div><div class="c-h c-cja">CJA reality</div>
+    <div class="c-aa">Cross-Device Analytics stitches inside a virtual report suite.</div>
+    <div class="c-cja">Stitching is a dataset setting in the connection. Cross-channel analysis then joins datasets by Person ID.</div>
+    <div class="c-aa">The visitor is the cookie unless CDA is on.</div>
+    <div class="c-cja">The Person ID is whatever you choose. Unstitched rows fall back to the persistent ID.</div>
+    <div class="c-aa">Cross-Device Analytics links devices with field-based stitching or a device graph.</div>
+    <div class="c-cja">Graph-based stitching uses the AEP identity graph (Identity Service), included with Prime and above.</div>
+  </div>
+  <div class="c-trap"><b class="c-lbl">Exam warning:</b> "stitch the lookup dataset" and "stitching merges two datasets" are both wrong. Stitching rekeys rows inside one event dataset.</div>
+
+  <h2 id="exact-details"><span class="c-n">5</span>Exact details</h2>
+  <table class="c-t">
+    <tr><th>Item</th><th>Detail</th></tr>
+    <tr><td>Field-based</td><td>Persistent ID and person ID both in the dataset. Select package or higher.</td></tr>
+    <tr><td>Graph-based</td><td>Persistent ID in the dataset, person ID namespace from the identity graph. Graph set up at sandbox level. Prime package or higher.</td></tr>
+    <tr><td>Packages</td><td>Select: field-based, backfill 13 months, 1 day daily or up to 7 days weekly, 5 datasets. Prime: both, 13 months, 1 day daily or up to 14 days weekly, 15 datasets. Ultimate: both, 25 months, 1 day daily or up to 30 days weekly, 50 datasets.</td></tr>
+    <tr><td>Passes</td><td>Live stitching on arrival. Replay stitching on a frequency with a lookback window. Privacy requests undo stitching.</td></tr>
+    <tr><td>Preflight</td><td>Persistent ID coverage above 95%. Field-based person ID coverage ideally above 5%. 7 days of data.</td></tr>
+    <tr><td>Enable</td><td>Enable identity stitching, Persistent ID, Person ID (field, Identity Map, or Identity Graph), Replay window. Person-based connections only.</td></tr>
+    <tr><td>Limits</td><td>Event datasets only. Case sensitive. One-step rekey. Over 50,000 user transitions on one device stops field-based stitching. Bad ID: over 1 million events per month.</td></tr>
+    <tr><td>Latency</td><td>Ingestion with stitching up to 4 hours.</td></tr>
+  </table>
+  
+
+  <h2 id="check-yourself"><span class="c-n">6</span>Check yourself</h2>
+  <p>Answer in your head first. Then open the answer.</p>
+  <details class="c-qa"><summary>1. A web dataset has ECID on all rows and hashed email on rows after login. Which is persistent and which is transient?</summary>
+    <div class="c-ans"><b class="c-r">ECID is persistent</b> (every row). <b>Hashed email is transient</b> (only some rows).</div></details>
+  <details class="c-qa"><summary>2. Same dataset. Which stitching method fits without the identity graph?</summary>
+    <div class="c-ans"><b class="c-r">Field-based stitching</b>: persistent ID ECID, person ID hashed email.</div></details>
+  <details class="c-qa"><summary>3. A dataset has only ECID. The identity graph links ECIDs to CRM IDs from other datasets. Which method?</summary>
+    <div class="c-ans"><b class="c-r">Graph-based stitching</b>, person ID namespace CRM ID from the identity graph. Needs Prime or higher.</div></details>
+  <details class="c-qa"><summary>4. A visitor browses anonymously on Monday and logs in on Thursday. Replay is daily with a 1 day lookback. Are Monday's events stitched?</summary>
+    <div class="c-ans"><b class="c-r">No.</b> Data older than the lookback window is not replayed. A weekly replay with a 7 day lookback would catch it.</div></details>
+  <details class="c-qa"><summary>5. After stitching, thousands of people seem to have become one person. The CRM sends "Undefined" when the ID is unknown. What happened?</summary>
+    <div class="c-ans"><b class="c-r">Person collapse</b>, caused by a placeholder value in the person ID field.</div></details>
+  <details class="c-qa"><summary>6. Can you enable stitching on the product lookup dataset?</summary>
+    <div class="c-ans"><b class="c-r">No.</b> Only event datasets can be stitched.</div></details>
+  <details class="c-qa"><summary>7. Two family members log in on the same tablet. With field-based stitching, how does stitching count them?</summary>
+    <div class="c-ans"><b class="c-r">As two people.</b> The person ID overrides the persistent ID on shared devices.</div></details>
+  <details class="c-qa"><summary>8. Before enabling field-based stitching, what persistent ID coverage should you see over 7 days?</summary>
+    <div class="c-ans"><b class="c-r">Above 95%.</b> And person ID coverage ideally above 5%.</div></details>
+
+    <details class="c-qa"><summary>9. Graph-based stitching. One browser cookie shows logins by tom.smith@gmail.com, then jane.doe@gmail.com, then tom.smith@gmail.com again, all within the replay lookback window. No graph linking rules. What is the stitched ID after replay?</summary>
+    <div class="c-ans"><b class="c-r">jane.doe@gmail.com</b> on every event: the first ID in alphabetical order. Not the last login, not both, not the cookie.</div></details>
+
+  <h2 id="takeaway"><span class="c-n">7</span>Takeaway</h2>
+  <div class="c-take"><b>Persistent ID</b> = on every row, a device (ECID, AA visitor ID, cookie). <b>Transient ID</b> = only some rows, the person (CRM ID, loyalty ID, hashed email). Stitching rekeys <b>one event dataset</b> so more rows carry the person ID; otherwise the persistent ID stays. <b>Field-based</b>: both IDs in the dataset, Select+. <b>Graph-based</b>: person ID namespace from the AEP identity graph, Prime+. <b>Live</b> then <b>replay</b> stitching within a lookback window. Enable in the connection's event dataset settings. Case sensitive, event datasets only, beware placeholders like "Undefined".</div>

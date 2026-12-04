@@ -1,0 +1,196 @@
+---
+title: "Permissions and access control"
+seotitle: "CJA Permissions and Access Control: AD0-E604"
+slug: "permissions-and-access"
+description: "Three CJA roles in Admin Console, Experience Platform roles for admins, and the data view to narrow rows and values. Who can do what, and where it is set."
+published: 2026-12-04
+lastmod: 2026-12-04
+type: certlesson
+exam: "AD0-E604"
+lessonnum: "1.6"
+examsection: 1
+objective: 2
+weight: 6
+official:
+  - t: "Access control"
+    u: "https://experienceleague.adobe.com/en/docs/analytics-platform/using/technotes/access-control"
+---
+<h2 id="the-problem"><span class="c-n">1</span>The problem</h2>
+  <div class="c-story">
+    <p style="margin-top:0">Indigo Loom's CJA is about to open to more people. The access requests pile up.</p>
+  </div>
+  <div class="c-say"><span class="c-who">Ravi, BI</span>"I'm a product admin, but I can't create a connection. And I need the BI extension for Power BI."</div>
+  <div class="c-say"><span class="c-who">Priya, Marketing</span>"Our media agency needs to see the campaign data view only, and their lead wants to add his own people."</div>
+  <div class="c-say"><span class="c-who">Dan, Finance</span>"Store managers may see only their own region's data. And nobody outside finance should see individual order values above ₹1 lakh, only ranges."</div>
+  <div class="c-say"><span class="c-who">Meera, Mobile app</span>"A new analyst on my team can open projects but cannot save a segment."</div>
+  <p>Each request is answered in one of three places: <b>Admin Console</b> (CJA roles and product profiles), <b>Experience Platform</b> (roles for the platform objects CJA touches), or <b>inside the data view</b> (which rows and values exist for its users).</p>
+
+  <h2 id="the-idea"><span class="c-n">2</span>The idea</h2>
+  <p>Remember this: <b>three CJA roles in Admin Console, Experience Platform roles on top for admins, and the data view to narrow rows and values.</b></p>
+  <figure class="c-viz"><div class="c-hv"><div class="c-cards" style="--n:2"><div class="c-card" style="border-color:var(--c1)"><div class="c-k">Admin Console: CJA product</div><p><b>Product administrator</b></p><ul style="margin:4px 0 0 18px;padding:0"><li>Most CJA tasks by default: edit others' projects, segments, calculated metrics; share to all; Reporting Activity Manager; full table export</li></ul></div><div class="c-card" style="border-color:var(--c4)"><div class="c-k">Admin Console: CJA product</div><p><b>Product profile administrator</b></p><ul style="margin:4px 0 0 18px;padding:0"><li>Manages assigned product profiles: users, groups, permissions</li><li>Edits data views in those profiles; cannot create data views</li></ul></div><div class="c-card" style="border-color:var(--c3)"><div class="c-k">Admin Console: product profiles</div><p><b>Users</b></p><ul style="margin:4px 0 0 18px;padding:0"><li>Data views they may use (Auto-Include or a list)</li><li>Reporting tools: segment, calculated metric, audience creation, and more</li></ul></div><div class="c-card" style="border-color:var(--c2)"><div class="c-k">Experience Platform roles</div><p><b>Extra for admins</b></p><ul style="margin:4px 0 0 18px;padding:0"><li>Connections and data views: sandbox, schemas, datasets, identity namespaces</li><li>Shared Metrics &amp; Dimensions: all sandboxes, data usage policies</li><li>BI extension: Query Service permissions</li></ul></div></div><div class="c-cards" style="--n:3;margin-top:10px"><div class="c-card"><div class="c-k">Rows</div><p>Data view segment + a product profile with only that data view</p></div><div class="c-card"><div class="c-k">Values</div><p>Include exclude values or value bucketing in the data view</p></div><div class="c-card"><div class="c-k">Components in a project</div><p>Workspace project curation</p></div></div></div><figcaption>Who may do what. The top four boxes are roles and permissions; the bottom three are how you narrow what a user can see inside CJA.</figcaption></figure>
+  <div class="c-rule"><b class="c-lbl">Fact 1:</b> being a CJA <b>Product administrator</b> is not enough to create connections or data views: you also need an <b>Experience Platform role</b> with the right permissions.</div>
+  <div class="c-rule"><b class="c-lbl">Fact 2:</b> users get access through <b>product profiles</b>: which data views, and which reporting tools.</div>
+  <div class="c-rule"><b class="c-lbl">Fact 3:</b> you <b>cannot</b> grant or deny permission for individual metrics or dimensions, as you could in Adobe Analytics. Control what the data view contains instead.</div>
+
+  <h2 id="step-by-step"><span class="c-n">3</span>Step by step</h2>
+
+  <div class="c-step">
+    <div class="c-sh"><b class="c-k">1</b><h3>Product administrator</h3></div>
+    <span class="c-where">Admin Console &gt; Customer Journey Analytics &gt; Admins &gt; Add Admin</span>
+    <p>By default, a Product administrator can:</p>
+    <ul>
+      <li>Update and delete projects, segments, calculated metrics, audiences and annotations created by <b>other</b> users.</li>
+      <li>Share Workspace projects to all users.</li>
+      <li>Manage reporting activity in the <b>Reporting Activity Manager</b>.</li>
+      <li><b>Export full tables</b> from Analysis Workspace.</li>
+    </ul>
+  </div>
+
+  <div class="c-step">
+    <div class="c-sh"><b class="c-k">2</b><h3>Extra permissions from Experience Platform roles</h3></div>
+    <span class="c-where">Experience Platform &gt; Permissions &gt; Roles</span>
+    <table class="c-t">
+      <tr><th>Task in CJA</th><th>Experience Platform role needs</th></tr>
+      <tr><td>Create, update, delete <b>connections</b> and <b>data views</b></td><td>At least one sandbox; View Schemas; Manage Schemas; View Datasets; View Identity Namespaces</td></tr>
+      <tr><td>Manage <b>Shared Metrics &amp; Dimensions</b></td><td>All sandboxes; View Data Usage Policies; Manage Data Usage Policies</td></tr>
+      <tr><td>Connections when <b>Journey Optimizer</b> connections exist</td><td>Journeys: View and Manage Journeys Events, Data Sources and Actions; View and Manage Journeys</td></tr>
+      <tr><td>Export datasets to <b>destinations</b></td><td>Manage Destinations; Activate Destinations (with View Destinations)</td></tr>
+      <tr><td>Use the <b>BI extension</b></td><td>Query Service: Manage Queries and Manage Query Service Integration; plus CJA access to the data views and the CJA BI Extension permission</td></tr>
+    </table>
+    <p>Ravi's answer: his Experience Platform role is missing these permissions. The Components tab error "Something went wrong retrieving DULE policies ... Forbidden" is the same kind of problem.</p>
+    <div class="c-was"><span class="c-wl">April 2023 documentation</span>Product admins were granted "create/update/delete connections or data views" as a CJA permission. For connections they also needed an <b>Experience Platform product profile</b> with View Schemas, Manage Schemas, View Datasets, <b>Manage Datasets</b>, Data Ingestion: <b>Manage Sources</b>, and View Identity Namespaces. The Segment Creation user permission was called <b>Filter Creation</b>.</div>
+    <details class="c-predict">
+      <summary>A product admin can open Data views but gets errors when creating a connection. Which two places do you check?</summary>
+      <div class="c-ans"><b>Admin Console</b> (is the user a CJA Product administrator?) and the user's <b>Experience Platform role</b> (sandbox, schemas, datasets, identity namespaces).</div>
+      <span class="c-reveal">Think first, then click.</span>
+    </details>
+  </div>
+
+  <div class="c-step">
+    <div class="c-sh"><b class="c-k">3</b><h3>Product profile administrator</h3></div>
+    <span class="c-where">Admin Console &gt; a product profile &gt; Admins</span>
+    <ul>
+      <li>A <b>product profile</b> is a set of permissions. Product administrators create product profiles and can assign Product profile administrators to them.</li>
+      <li>A Product profile administrator manages the assigned profiles: adds or removes users and user groups, and changes the profile's permissions.</li>
+      <li>In CJA, a Product profile administrator can <b>edit</b> data views that are part of an assigned profile, but <b>cannot create</b> new data views.</li>
+    </ul>
+    <p>Priya's agency: create a product profile with only the campaign data view, and make the agency's team lead its <b>Product profile administrator</b>. He adds his own people; he cannot reach other data views.</p>
+  </div>
+
+  <div class="c-step">
+    <div class="c-sh"><b class="c-k">4</b><h3>User-level access: the Permissions tab</h3></div>
+    <span class="c-where">Admin Console &gt; a product profile &gt; Permissions</span>
+    <table class="c-t">
+      <tr><th>Category</th><th>Permission</th><th>Effect</th></tr>
+      <tr><td>Data Views</td><td>Each data view, or Auto-Include</td><td>Auto-Include On: all existing and new data views. Off: only the data views you select.</td></tr>
+      <tr><td>Reporting Tools</td><td>Segment Creation, Calculated Metrics Creation, Annotation Creation</td><td>Create them; users manage only their own or ones shared with them.</td></tr>
+      <tr><td></td><td>Audience View, Audience Creation</td><td>Audience Creation also requires <b>Manage Segments</b> in Experience Platform.</td></tr>
+      <tr><td></td><td>Guided Analysis, Labs, Forecasting, Data storytelling, Intelligent Captions</td><td>Access to those features.</td></tr>
+      <tr><td></td><td>Share Project Links With Anyone, Audit Logs Access</td><td>Public links; permission check on the audit logs UI and API.</td></tr>
+      <tr><td></td><td>AI Assistant: Product Knowledge, Data Insights Agent, MCP Access</td><td>The AI features and the CJA MCP server.</td></tr>
+      <tr><td>Data View Tools</td><td>Full Table Export, CJA BI Extension</td><td>Export full tables to the cloud; use the BI extension.</td></tr>
+    </table>
+    <p>Meera's analyst: her product profile lacks <b>Segment Creation</b>.</p>
+  </div>
+
+  <div class="c-step">
+    <div class="c-sh"><b class="c-k">5</b><h3>No permissions per component</h3></div>
+    <span class="c-where">Data views and Workspace curation</span>
+    <ul>
+      <li>CJA cannot grant or deny individual metrics or dimensions. Components live in data views and can change, and a change applies retroactively.</li>
+      <li>So you control access with <b>which data views</b> a profile includes, and <b>what each data view contains</b>.</li>
+      <li><b>Workspace project curation</b> limits the components (dimensions, metrics, segments, date ranges) shown in a shared project.</li>
+      <li><b>Hide component in reporting</b> hides helper components from non-admins; it is curation, not security.</li>
+    </ul>
+  </div>
+
+  <div class="c-step">
+    <div class="c-sh"><b class="c-k">6</b><h3>Row-level access control</h3></div>
+    <span class="c-where">Data view segment + product profile</span>
+    <ol>
+      <li>In the data view's <b>Settings</b>, add a segment that keeps only the allowed rows. Adobe's example: Day equals one date. Dan's case: Region equals North.</li>
+      <li>Save. Rows outside the segment are excluded from the data view and not available in Workspace through it.</li>
+      <li>Create a <b>product profile</b> that includes only this data view, and add the users.</li>
+    </ol>
+    <details class="c-predict">
+      <summary>North store managers must see only North data. They already have the main data view through Auto-Include. Is the North data view enough?</summary>
+      <div class="c-ans"><b>No.</b> Auto-Include gives them every data view, including the main one. Their profile must include <b>only</b> the North data view.</div>
+      <span class="c-reveal">Think first, then click.</span>
+    </details>
+  </div>
+
+  <div class="c-step">
+    <div class="c-sh"><b class="c-k">7</b><h3>Value-level access control</h3></div>
+    <span class="c-where">Component settings in the data view</span>
+    <ul>
+      <li>Users of a data view can only work with the components the administrator included.</li>
+      <li><b>Include exclude values</b> remove specific values from a component; <b>value bucketing</b> shows ranges instead of individual values.</li>
+      <li>Adobe's example: a Hypertension metric built from patient data, bucketed so users see grouped values, not individual patients. Dan's order values: a dimension with value bucketing, and no unbucketed copy in that data view.</li>
+    </ul>
+    <div class="c-was"><span class="c-wl">April 2023 documentation</span>Value-level access control named only <b>Include/Exclude</b>; value bucketing was not mentioned. The Hypertension example relied on it being a metric, so users saw the aggregate, not the patients.</div>
+  </div>
+
+  <h3>The result</h3>
+  <table class="c-t">
+    <tr><th>Request</th><th>Answer</th></tr>
+    <tr><td>Ravi can't create a connection</td><td>Experience Platform role: sandbox, View and Manage Schemas, View Datasets, View Identity Namespaces</td></tr>
+    <tr><td>Ravi's BI extension</td><td>Query Service: Manage Queries, Manage Query Service Integration; CJA BI Extension permission and data view access</td></tr>
+    <tr><td>Agency sees one data view, lead adds people</td><td>Product profile with that data view; agency lead as Product profile administrator</td></tr>
+    <tr><td>Managers see only their region</td><td>Region data view segment; profile with only that data view</td></tr>
+    <tr><td>Order values only as ranges</td><td>Value bucketing in the data view</td></tr>
+    <tr><td>Analyst cannot save a segment</td><td>Segment Creation in the product profile</td></tr>
+  </table>
+
+  <h2 id="unlearn-from-aa"><span class="c-n">4</span>Unlearn from AA</h2>
+  <div class="c-unlearn">
+    <div class="c-h c-aa">AA habit</div><div class="c-h c-cja">CJA reality</div>
+    <div class="c-aa">Product profiles grant access to report suites, and to individual metrics and dimensions.</div>
+    <div class="c-cja">Product profiles grant access to data views; individual components cannot be permissioned.</div>
+    <div class="c-aa">An Analytics admin can configure everything in the report suite.</div>
+    <div class="c-cja">A CJA Product administrator also needs Experience Platform roles for connections, data views, shared components and the BI extension.</div>
+    <div class="c-aa">Virtual report suites restrict rows.</div>
+    <div class="c-cja">A data view segment restricts rows, paired with a product profile.</div>
+  </div>
+  <div class="c-trap"><b class="c-lbl">Exam warning:</b> "give the user product admin rights" does not fix a connection creation error on its own; the Experience Platform role is the missing piece. And "Hide component in reporting" only curates a component out for non-admins (admins can still show it); product profiles and data view contents are the primary control, project curation a secondary one.</div>
+
+  <h2 id="exact-details"><span class="c-n">5</span>Exact details</h2>
+  <table class="c-t">
+    <tr><th>Role or feature</th><th>Detail</th></tr>
+    <tr><td>Product administrator</td><td>Admin Console &gt; CJA &gt; Admins. Others' components, share to all, Reporting Activity Manager, full table export</td></tr>
+    <tr><td>Connections, data views</td><td>Plus Experience Platform role: sandbox, View and Manage Schemas, View Datasets, View Identity Namespaces</td></tr>
+    <tr><td>Shared Metrics &amp; Dimensions</td><td>All sandboxes; View and Manage Data Usage Policies</td></tr>
+    <tr><td>BI extension</td><td>Manage Queries, Manage Query Service Integration; CJA BI Extension; data view access</td></tr>
+    <tr><td>Product profile administrator</td><td>Manages assigned profiles; edits their data views; cannot create data views</td></tr>
+    <tr><td>Users</td><td>Data views (Auto-Include or list); Reporting Tools; Data View Tools</td></tr>
+    <tr><td>Audience Creation</td><td>Also needs Manage Segments in Experience Platform</td></tr>
+    <tr><td>Rows</td><td>Data view segment + product profile with only that data view</td></tr>
+    <tr><td>Values</td><td>Include exclude values, value bucketing</td></tr>
+    <tr><td>Components</td><td>No per-component permissions; Workspace curation</td></tr>
+  </table>
+  
+
+  <h2 id="check-yourself"><span class="c-n">6</span>Check yourself</h2>
+  <p>Answer in your head first. Then open the answer.</p>
+  <details class="c-qa"><summary>1. A user is CJA Product administrator but cannot create a connection. What is missing?</summary>
+    <div class="c-ans"><b class="c-r">An Experience Platform role</b> with a sandbox, View and Manage Schemas, View Datasets and View Identity Namespaces.</div></details>
+  <details class="c-qa"><summary>2. Who can edit a data view in an assigned product profile, but cannot create data views?</summary>
+    <div class="c-ans"><b class="c-r">A Product profile administrator.</b></div></details>
+  <details class="c-qa"><summary>3. A third-party team lead must add his own people to a limited CJA access. Which role?</summary>
+    <div class="c-ans"><b class="c-r">Product profile administrator</b> of a profile that includes only the allowed data views.</div></details>
+  <details class="c-qa"><summary>4. Can you deny one user access to a single dimension in a data view?</summary>
+    <div class="c-ans"><b class="c-r">No.</b> Use a data view without it, in a product profile limited to that data view; project curation is only a secondary limit.</div></details>
+  <details class="c-qa"><summary>5. Users must see data from one region only. How?</summary>
+    <div class="c-ans"><b class="c-r">A data view segment for that region, and a product profile with only that data view.</b></div></details>
+  <details class="c-qa"><summary>6. Users must see order values only as ranges. Which setting?</summary>
+    <div class="c-ans"><b class="c-r">Value bucketing</b> (value-level access control).</div></details>
+  <details class="c-qa"><summary>7. An analyst cannot create audiences although Audience Creation is in her profile. What else?</summary>
+    <div class="c-ans"><b class="c-r">Manage Segments in Experience Platform.</b></div></details>
+  <details class="c-qa"><summary>8. What does a user need for the BI extension?</summary>
+    <div class="c-ans"><b class="c-r">Query Service: Manage Queries and Manage Query Service Integration; the CJA BI Extension permission; access to the data views.</b></div></details>
+  <details class="c-qa"><summary>9. What does Auto-Include do on a product profile's Data Views?</summary>
+    <div class="c-ans"><b class="c-r">Gives access to all existing and newly created data views.</b></div></details>
+  <details class="c-qa"><summary>10. Which permissions does Shared Metrics &amp; Dimensions need beyond Product administrator?</summary>
+    <div class="c-ans"><b class="c-r">All sandboxes, and View and Manage Data Usage Policies</b> in Experience Platform.</div></details>
+
+  <h2 id="takeaway"><span class="c-n">7</span>Takeaway</h2>
+  <div class="c-take">Three CJA roles: <b>Product administrator</b> (others' components, share to all, Reporting Activity Manager, full table export), <b>Product profile administrator</b> (manages assigned profiles, edits but cannot create data views), <b>users</b> (data views and tools in product profiles). Connections, data views, shared components, destinations and the BI extension also need <b>Experience Platform roles</b>. No per-component permissions. Rows: <b>data view segment + profile</b>. Values: <b>include exclude or value bucketing</b>. Projects: curation.</div>

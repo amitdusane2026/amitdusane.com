@@ -1,0 +1,205 @@
+---
+title: "People and session counts are wrong"
+seotitle: "Wrong People or Session Counts in CJA: AD0-E604"
+slug: "wrong-people-and-session-counts"
+description: "People come from the Person ID in the connection, and Sessions come from the data view settings. How to find which one is making a count wrong."
+published: 2026-12-04
+lastmod: 2026-12-04
+type: certlesson
+exam: "AD0-E604"
+lessonnum: "3.4"
+examsection: 3
+objective: 6
+weight: 18
+official:
+  - t: "Session settings"
+    u: "https://experienceleague.adobe.com/en/docs/analytics-platform/using/cja-dataviews/session-settings"
+  - t: "Combined event dataset"
+    u: "https://experienceleague.adobe.com/en/docs/analytics-platform/using/cja-connections/combined-dataset"
+  - t: "Field-based stitching"
+    u: "https://experienceleague.adobe.com/en/docs/analytics-platform/using/stitching/fbs"
+  - t: "CJA FAQ"
+    u: "https://experienceleague.adobe.com/en/docs/analytics-platform/using/cja-overview/cja-b2c-overview/cja-faq"
+---
+<h2 id="the-problem"><span class="c-n">1</span>The problem</h2>
+  <div class="c-story">
+    <p style="margin-top:0">Three complaints in one week, all about counting.</p>
+  </div>
+  <div class="c-say"><span class="c-who">Dan, Finance</span>"We added the store dataset and People jumped 40%. Most store customers also shop online. Did we really gain that many?"</div>
+  <div class="c-say"><span class="c-who">Meera, Mobile app</span>"My app data view shows twice the sessions of the main data view, for the same events."</div>
+  <div class="c-say"><span class="c-who">Priya, Marketing</span>"A customer who browsed on her tablet yesterday and logged in today still counts as two people."</div>
+  <p>Each count comes from a different place. Fix the place, not the report.</p>
+
+  <h2 id="the-idea"><span class="c-n">2</span>The idea</h2>
+  <p>Remember this: <b>People come from the Person ID in the connection. Sessions come from the data view's session settings.</b></p>
+  <figure class="c-viz"><div class="c-hv"><div class="c-cards" style="--n:3"><div class="c-card c-bar2" style="--tc:var(--c1)"><span class="c-tt2" style="--tc:var(--c1)">Events</span><p style="margin:6px 0 4px">The number of rows from all event datasets in a connection.</p><div class="c-k">Decided in the</div><p style="margin:0 0 4px;font-weight:700">Connection</p><div class="c-k">Changes when</div><ul style="margin:2px 0 0;padding-left:18px"><li>A dataset added or removed</li><li>Records skipped or deleted</li><li>A data view segment that drops events</li></ul></div><div class="c-card c-bar2" style="--tc:var(--c4)"><span class="c-tt2" style="--tc:var(--c4)">People</span><p style="margin:6px 0 4px">Based on the Person ID specified in the connection.</p><div class="c-k">Decided in the</div><p style="margin:0 0 4px;font-weight:700">Connection</p><div class="c-k">Changes when</div><ul style="margin:2px 0 0;padding-left:18px"><li>Different Person IDs in different datasets</li><li>Case or format differences in the ID</li><li>Stitching on or off, replay not yet run</li><li>Placeholder IDs, Bad IDs, shared devices</li></ul></div><div class="c-card c-bar2" style="--tc:var(--c3)"><span class="c-tt2" style="--tc:var(--c3)">Sessions</span><p style="margin:6px 0 4px">Based on the data view's session settings.</p><div class="c-k">Decided in the</div><p style="margin:0 0 4px;font-weight:700">Data view</p><div class="c-k">Changes when</div><ul style="margin:2px 0 0;padding-left:18px"><li>Session timeout</li><li>Start new session with a metric</li><li>Which events count (segments, datasets)</li><li>Report time zone</li></ul></div></div></div><figcaption>Adobe's definitions of the three standard counting metrics. A wrong People count is fixed in the connection; a wrong Sessions count in the data view.</figcaption></figure>
+  <div class="c-rule"><b class="c-lbl">Fact 1:</b> CJA merges the Person ID columns of all datasets into one. <b>The same value means the same person</b>, whatever the field is called. Different values mean different people.</div>
+  <div class="c-rule"><b class="c-lbl">Fact 2:</b> the Person ID is <b>case sensitive</b>. <code>abc123</code> and <code>ABC123</code> are two people.</div>
+  <div class="c-rule"><b class="c-lbl">Fact 3:</b> sessions are calculated <b>at report time</b> from each data view's settings. Two data views on one connection can show different sessions for the same events.</div>
+
+  <h2 id="step-by-step"><span class="c-n">3</span>Step by step</h2>
+
+  <div class="c-step">
+    <div class="c-sh"><b class="c-k">1</b><h3>How CJA decides who is one person</h3></div>
+    <span class="c-where">Connection &gt; each dataset's Person ID</span>
+    <figure class="c-viz"><div class="c-hv"><div class="c-two"><div class="c-card"><div class="c-k"><span class="c-tt2" style="--tc:var(--c1)">Event</span> Web and app events · Person ID field: loyaltyId</div><table class="c-mt"><tr><th>Time</th><th>Person ID</th><th>Page</th></tr><tr><td>10:02</td><td class="c-p">L-77</td><td>Rugs</td></tr><tr><td>10:05</td><td class="c-p">L-77</td><td>Cart</td></tr></table></div><div class="c-card"><div class="c-k"><span class="c-tt2" style="--tc:var(--c1)">Event</span> Store purchases · Person ID field: memberNo</div><table class="c-mt"><tr><th>Time</th><th>Person ID</th><th>Revenue</th></tr><tr><td>10:20</td><td class="c-p">L-77</td><td>₹4,000</td></tr></table></div></div><div class="c-fl"><div class="c-arrow">↓</div><div class="c-card c-hl"><div class="c-k">Combined event dataset used for reporting</div><table class="c-mt"><tr><th>Time</th><th>Person ID</th><th>Page</th><th>Revenue</th></tr><tr><td>10:02</td><td class="c-p">L-77</td><td>Rugs</td><td class="c-d">-</td></tr><tr><td>10:05</td><td class="c-p">L-77</td><td>Cart</td><td class="c-d">-</td></tr><tr><td>10:20</td><td class="c-p">L-77</td><td class="c-d">-</td><td>₹4,000</td></tr></table><p style="font-size:13px;margin:6px 0 0">One person, one session (within 30 minutes), and the web visit can get credit for the store order.</p></div></div></div><figcaption>CJA merges all event datasets: Person ID columns become one column whatever their names, rows are ordered by timestamp, and fields with the same schema path share one column.</figcaption></figure>
+    <ul>
+      <li>Each event and profile dataset has its own Person ID setting. CJA merges those columns into one Person ID column, regardless of the field names.</li>
+      <li>Adobe's note: if a connection includes datasets with different IDs, the reporting reflects that. To merge datasets, you need to use the <b>same Person ID</b>.</li>
+      <li>If a matching Person ID appears in two datasets with timestamps within the session timeout, the events are part of the same session. Adobe's example uses 30 minutes.</li>
+    </ul>
+  </div>
+
+  <div class="c-step">
+    <div class="c-sh"><b class="c-k">2</b><h3>Too many people after adding a dataset</h3></div>
+    <span class="c-where">Compare the Person ID of the new dataset with the others</span>
+    <p>Dan's jump has one usual cause: the store dataset uses a different kind of ID from the web dataset. If the web data is keyed on ECID and the store data on loyalty ID, every store customer is a new person, even if she shops online daily.</p>
+    <ul>
+      <li><b>Fix:</b> give both datasets the same kind of ID. For the web data that usually means <b>stitching</b>, so web events carry the loyalty ID that the store data uses.</li>
+      <li>Also check the <b>format</b>: <code>L-77</code> in one dataset and <code>l77</code> in another are two people. Normalize in the source or in Data Prep.</li>
+      <li>Changing a dataset's Person ID in a saved connection deletes that dataset's data in the connection and <b>re-ingests</b> it; reporting on it is delayed until that completes; the in-product help says you may need to start the backfill manually.</li>
+    </ul>
+    <details class="c-predict">
+      <summary>People rose by almost the number of store customers, although most of them shop online too. Is this growth?</summary>
+      <div class="c-ans"><b>No.</b> The store dataset uses a Person ID that does not match the web dataset, so one customer is counted twice. Fix the IDs before reporting the number.</div>
+      <span class="c-reveal">Think first, then click.</span>
+    </details>
+  </div>
+
+  <div class="c-step">
+    <div class="c-sh"><b class="c-k">3</b><h3>Too many people on the web: devices and stitching</h3></div>
+    <span class="c-where">Stitching: live stitching, then replay</span>
+    <figure class="c-viz"><div class="c-hv"><div class="c-cap2">ECID is the persistent ID. The loyalty ID is the person ID.</div><table class="c-mt"><tr><th>#</th><th>Device</th><th>ECID</th><th>Loyalty</th><th>After live</th><th>After replay</th></tr><tr><td>1</td><td>Laptop</td><td>246</td><td class="c-d">-</td><td class="">246</td><td class="c-p">L-77</td></tr><tr><td>2</td><td>Laptop</td><td>246</td><td class="c-d">-</td><td class="">246</td><td class="c-p">L-77</td></tr><tr><td>3</td><td>Laptop</td><td>246</td><td class="c-p">L-77</td><td class="c-p">L-77</td><td class="c-p">L-77</td></tr><tr><td>4</td><td>Laptop</td><td>246</td><td class="c-d">-</td><td class="c-p">L-77</td><td class="c-p">L-77</td></tr><tr><td>5</td><td>Phone</td><td>3579</td><td class="c-d">-</td><td class="">3579</td><td class="c-p">L-77</td></tr><tr><td>6</td><td>Phone</td><td>3579</td><td class="c-p">L-77</td><td class="c-p">L-77</td><td class="c-p">L-77</td></tr><tr><td>7</td><td>Phone</td><td>3579</td><td class="c-d">-</td><td class="c-p">L-77</td><td class="c-p">L-77</td></tr></table><div class="c-cards" style="--n:3;margin-top:8px"><div class="c-card"><div class="c-k">Before stitching</div><p><b>3 people</b> with the store data: 246 and 3579 (web, by ECID), L-77 (store)</p></div><div class="c-card"><div class="c-k">Live stitching</div><p>Events on a device <b>already recognized</b> get L-77 at once (4 and 7). New devices stay unstitched (1, 2, 5). Still <b>3 people</b>: 246, 3579, L-77.</p></div><div class="c-card c-ok"><div class="c-k">Replay stitching</div><p>Within the replay window, earlier events are rekeyed: <b>1 person</b>, L-77, who also matches the store purchases.</p></div></div></div><figcaption>Stitching rekeys rows inside one event dataset. If no person ID can be found, the row keeps its persistent ID.</figcaption></figure>
+    <ul>
+      <li><b>Live stitching</b> stitches each event as it arrives, but only on devices already recognized. Events from a device that has never logged in keep its persistent ID.</li>
+      <li><b>Replay stitching</b> later recalculates the history: events from devices it now recognizes get the person ID. In Adobe's example, 3 devices first count as <b>4 people</b>; after replay, <b>2 people</b>.</li>
+      <li>Until replay runs, both the unauthenticated and the authenticated events on a new device count as <b>separate people, temporarily</b>. Priya's tablet is exactly this.</li>
+      <li>Replay only reaches back as far as its <b>lookback window</b>. A login outside the window never links the earlier visit. Daily replay looks back 1 day; weekly replay up to 7, 14 or 30 days, depending on the package.</li>
+      <li>If no person ID is ever found for a device, its events keep the persistent ID and stay a separate person.</li>
+    </ul>
+    <div class="c-was"><span class="c-wl">April 2023 documentation</span>The feature is Cross-Channel Analytics, with two replay choices: daily with a 24-hour lookback, or weekly with a 7-day lookback.</div>
+  </div>
+
+  <div class="c-step">
+    <div class="c-sh"><b class="c-k">4</b><h3>Too few people: collapse and shared devices</h3></div>
+    <span class="c-where">Top ID values in Query Service; stitching limits</span>
+    <ul>
+      <li><b>Placeholder IDs.</b> A value such as <code>undefined</code>, <code>guest</code> or <code>00000000</code> turns thousands of customers into one "person". Above 1 million events a month it becomes a <b>Bad ID</b> and its future events are discarded.</li>
+      <li><b>Shared devices, field-based stitching.</b> If several people use one device and the transitions between users exceed <b>50,000</b>, CJA stops stitching that device. Events with the same timestamp and different person IDs get the alphabetically first ID.</li>
+      <li><b>Shared devices, graph-based stitching.</b> When the graph holds several IDs of the chosen namespace for one device, the first ID in lexicographic order is used for all of it. With graph linking rules (namespace limits and priorities), the last authenticated user's ID is used instead.</li>
+    </ul>
+    <figure class="c-viz"><div class="c-hv"><div class="c-cap2">One shared browser, cookie <b>12345</b>, graph-based stitching. Two people log in on it.</div><div class="c-ev" style="grid-template-columns:repeat(auto-fit,minmax(140px,1fr))"><div class="c-e" style="overflow-wrap:anywhere;min-width:0"><b>Event 1</b>18 Nov 11:50<span class="c-none">cookie 12345</span><span class="c-none" style="font-family:inherit">undefined</span></div><div class="c-e" style="overflow-wrap:anywhere;min-width:0"><b>Event 2</b>18 Nov 18:24<span class="c-none">cookie 12345</span><span class="c-tid" style="font-family:inherit">tom.smith@gmail.com</span></div><div class="c-e" style="overflow-wrap:anywhere;min-width:0"><b>Event 3</b>19 Nov 09:10<span class="c-none">cookie 12345</span><span class="c-tid" style="font-family:inherit">jane.doe@gmail.com</span></div><div class="c-e" style="overflow-wrap:anywhere;min-width:0"><b>Event 4</b>19 Nov 13:10<span class="c-none">cookie 12345</span><span class="c-tid" style="font-family:inherit">tom.smith@gmail.com</span></div></div><div class="c-cards" style="--n:2;margin-top:10px"><div class="c-card"><div class="c-k">Identity graph for cookie 12345</div><p>jane.doe@gmail.com<br>tom.smith@gmail.com</p><p style="font-size:13px;color:var(--muted)">Several person IDs in the same namespace</p></div><div class="c-card c-ok"><div class="c-k">Stitched ID on all 4 events (inside the replay window)</div><p class="c-big">jane.doe@gmail.com</p><p style="font-size:13px">The first ID in alphabetical (lexicographic) order: j comes before t. Timestamps and the last login do not matter.</p></div></div><p style="font-size:13px;margin:8px 0 0">Exception: when <b>graph linking rules</b> with namespace limits and priorities are configured, the <b>last authenticated</b> user's ID is used instead.</p></div><figcaption>Graph-based stitching on a shared device: one stitched ID for the whole device, picked alphabetically.</figcaption></figure>
+  </div>
+
+  <div class="c-step">
+    <div class="c-sh"><b class="c-k">5</b><h3>One person, two spellings</h3></div>
+    <span class="c-where">Case sensitivity of the Person ID and of stitching</span>
+    <ul>
+      <li>The Person ID is case sensitive, and so is stitching: <code>Bob</code> and <code>BOB</code> are two people.</li>
+      <li>Stitching uses the field value exactly as it is in the data lake; it does not transform it.</li>
+      <li>For data from the Analytics source connector, Adobe recommends reviewing VISTA rules and processing rules, so that none of them lowercases the person ID on only part of the events.</li>
+      <li>The person ID field should hold one type of ID, from one namespace, not a mix of login IDs and email addresses.</li>
+    </ul>
+  </div>
+
+  <div class="c-step">
+    <div class="c-sh"><b class="c-k">6</b><h3>Sessions are defined in the data view</h3></div>
+    <span class="c-where">Data view &gt; Settings &gt; Session settings</span>
+    <figure class="c-viz c-haspho"><div class="c-vwide"><svg viewBox="0 0 760 200" role="img" aria-label="Session timeout and new-session metric"><rect x="30" y="44" width="161.66666666666666" height="22" rx="6" style="fill:var(--c1s);stroke:var(--c1)"/><text x="110.83333333333333" y="59" text-anchor="middle" style="fill:var(--ink);font-size:12px;font-weight:700">Session 1 · web</text><rect x="570.6666666666666" y="44" width="46" height="22" rx="6" style="fill:var(--c2s);stroke:var(--c2)"/><text x="593.6666666666666" y="59" text-anchor="middle" style="fill:var(--ink);font-size:11px;font-weight:700">S 2</text><rect x="629" y="44" width="95" height="22" rx="6" style="fill:var(--c3s);stroke:var(--c3)"/><text x="679.5" y="59" text-anchor="middle" style="fill:var(--ink);font-size:12px;font-weight:700">Session 3 · app</text><path d="M30,120 L730,120" style="stroke:var(--muted);stroke-width:2"/><path d="M40,114 L40,126" style="stroke:var(--muted)"/><text x="40" y="142" text-anchor="middle" class="c-sv-s">10:00</text><path d="M210,114 L210,126" style="stroke:var(--muted)"/><text x="210" y="142" text-anchor="middle" class="c-sv-s">10:30</text><path d="M380,114 L380,126" style="stroke:var(--muted)"/><text x="380" y="142" text-anchor="middle" class="c-sv-s">11:00</text><path d="M550,114 L550,126" style="stroke:var(--muted)"/><text x="550" y="142" text-anchor="middle" class="c-sv-s">11:30</text><path d="M720,114 L720,126" style="stroke:var(--muted)"/><text x="720" y="142" text-anchor="middle" class="c-sv-s">12:00</text><circle cx="40" cy="120" r="7" style="fill:var(--c1)"/><circle cx="108" cy="120" r="7" style="fill:var(--c1)"/><circle cx="181.66666666666666" cy="120" r="7" style="fill:var(--c1)"/><circle cx="606.6666666666666" cy="120" r="7" style="fill:var(--c2)"/><circle cx="635" cy="120" r="7" style="fill:var(--c3)"/><path d="M191.66666666666666,96 L596.6666666666666,96" class="c-sv-a" marker-end="url(#ah)" marker-start="url(#ah)"/><text x="394.16666666666663" y="88" text-anchor="middle" class="c-sv-s">75 minutes with no events, timeout is 30 minutes, so a new session</text><text x="730" y="172" text-anchor="end" class="c-sv-s">11:45 App Launches event: new session at once</text><path d="M635,128 L635,158" class="c-sv-a"/></svg><figcaption>Two ways a new session starts: idle time longer than the timeout, or an event with a "new session" metric.</figcaption></div><div class="c-vpho"><svg viewBox="0 0 360 250" role="img"><rect x="12" y="20" width="82.66666666666667" height="26" rx="7" style="fill:var(--c1s);stroke:var(--c1)"/><text x="53.333333333333336" y="37.5" text-anchor="middle" style="fill:var(--ink);font-size:12.5px;font-weight:700">Session 1</text><rect x="262.6666666666667" y="20" width="30" height="26" rx="7" style="fill:var(--c2s);stroke:var(--c2)"/><text x="277.6666666666667" y="37.5" text-anchor="middle" style="fill:var(--ink);font-size:12.5px;font-weight:700">2</text><rect x="296" y="20" width="45" height="26" rx="7" style="fill:var(--c3s);stroke:var(--c3)"/><text x="318.5" y="37.5" text-anchor="middle" style="fill:var(--ink);font-size:12.5px;font-weight:700">3</text><path d="M12,80 L348,80" style="stroke:var(--muted);stroke-width:2"/><path d="M20,74 L20,86" style="stroke:var(--muted)"/><text x="22" y="104" text-anchor="middle" class="c-sv-s" style="font-size:12.5px">10:00</text><path d="M180,74 L180,86" style="stroke:var(--muted)"/><text x="180" y="104" text-anchor="middle" class="c-sv-s" style="font-size:12.5px">11:00</text><path d="M340,74 L340,86" style="stroke:var(--muted)"/><text x="336" y="104" text-anchor="middle" class="c-sv-s" style="font-size:12.5px">12:00</text><circle cx="20" cy="80" r="6.5" style="fill:var(--c1)"/><circle cx="52" cy="80" r="6.5" style="fill:var(--c1)"/><circle cx="86.66666666666667" cy="80" r="6.5" style="fill:var(--c1)"/><circle cx="286.6666666666667" cy="80" r="6.5" style="fill:var(--c2)"/><circle cx="300" cy="80" r="6.5" style="fill:var(--c3)"/><text x="10" y="134" class="c-sv-s" style="font-size:13px">10:25 to 11:40 is 75 minutes with no events.</text><text x="10" y="154" class="c-sv-s" style="font-size:13px">The timeout is 30 minutes, so session 2 starts.</text><text x="10" y="174" class="c-sv-s" style="font-size:13px">11:45 App Launches event: session 3 starts</text><text x="10" y="194" class="c-sv-s" style="font-size:13px">at once, even inside the timeout.</text></svg><figcaption>Two ways a new session starts: idle time longer than the timeout, or an event with a "new session" metric.</figcaption></div></figure>
+    <figure class="c-shotfig c-crop" data-full="/img/cert/cja-dataview-settings.webp" data-w="2998" data-h="1546" data-boxes="[[22.2,37.4,19,21.4]]" data-title="Settings tab: Session settings"><button type="button" class="c-shotbtn" aria-label="Open full screen: Settings tab: Session settings"><span class="c-frame c-crop" style="aspect-ratio:2.2125;max-width:1106px"><img loading="lazy" src="/img/cert/cja-dataview-settings.webp" width="2998" height="1546" alt="Settings tab: Session settings" style="width:294.118%;height:335.570%;left:-43.235%;top:-111.409%"><span class="c-bx c-glow" style="left:22.058823529411754%;top:14.093959731543611%;width:55.88235294117647%;height:71.81208053691276%"></span></span></button><figcaption><b>Look at:</b> Session timeout has a star (required), a number and a unit drop-down, here 30 Minute(s). Below it: Start new Session with a metric.<span class="c-src">Part of the Settings tab. Adobe Experience League documentation, MIT License, &copy; Adobe.</span></figcaption></figure>
+    <ul>
+      <li><b>Session timeout</b> (required): how long a session can be idle before a new one starts, in minutes, hours, days or weeks.</li>
+      <li><b>Start new session with a metric</b>: any metric, and more than one. Adobe's example is a Launch metric that starts a new session each time the app opens.</li>
+      <li>Adobe's guidance: a <b>short</b> timeout, such as 30 minutes, for mostly online behavior; a <b>long</b> timeout, such as 3 months, to see whether buyers call the contact center in the months after a purchase.</li>
+      <li>Session settings are <b>non-destructive</b>. You can build several data views, each with its own session definition, on one connection.</li>
+    </ul>
+    <figure class="c-shotfig c-crop" data-full="/img/cert/cja-session-settings-launches-metric.webp" data-w="2998" data-h="1672" data-boxes="[[22.2,47.6,13.4,11.6]]" data-title="Settings tab: a new-session metric"><button type="button" class="c-shotbtn" aria-label="Open full screen: Settings tab: a new-session metric"><span class="c-frame c-crop" style="aspect-ratio:3.0482;max-width:1524px"><img loading="lazy" src="/img/cert/cja-session-settings-launches-metric.webp" width="2998" height="1672" alt="Settings tab: a new-session metric" style="width:294.118%;height:500.000%;left:-35.000%;top:-217.000%"><span class="c-bx c-glow" style="left:30.294117647058826%;top:20.99999999999998%;width:39.411764705882355%;height:57.99999999999999%"></span></span></button><figcaption><b>Look at:</b> The Launch metric is dropped into Start new Session with a metric. The empty slot under it shows you can add more than one metric.<span class="c-src">Part of the Settings tab. Adobe Experience League documentation, MIT License, &copy; Adobe.</span></figcaption></figure>
+    <p>Meera's double sessions: her app data view starts a new session on every app Launch, and the app sends Launch each time it returns from the background. The main data view uses only a 30-minute timeout. Both are "correct"; they define a session differently.</p>
+  </div>
+
+  <div class="c-step">
+    <div class="c-sh"><b class="c-k">7</b><h3>Sessions compared with Adobe Analytics visits</h3></div>
+    <span class="c-where">Report time versus processing time</span>
+    <ul>
+      <li>In Adobe Analytics, <b>visits</b> are defined at processing time. In CJA, <b>sessions</b> are calculated at report time, so they can differ with the data view's rules.</li>
+      <li>Visits and sessions as a metric are not in datasets created by the Analytics source connector. To compare in SQL, you have to define the session in your query.</li>
+      <li>Also check the data view <b>time zone</b> against the report suite's, and any data view segment.</li>
+    </ul>
+  </div>
+
+  <div class="c-step">
+    <div class="c-sh"><b class="c-k">8</b><h3>Merged report suites</h3></div>
+    <span class="c-where">Several Analytics source connector datasets in one connection</span>
+    <table class="c-t">
+      <tr><th>Issue</th><th>What happens in CJA</th></tr>
+      <tr><td>Sessions and People</td><td>Deduplicated across report suites, so counts may not match the suites added together.</td></tr>
+      <tr><td>Metric deduplication</td><td>Rows with the same transaction ID are deduplicated, so Orders may not add up.</td></tr>
+      <tr><td>Variables</td><td>eVar1 can mean Page in one suite and Internal Campaign in another, which mixes reporting.</td></tr>
+      <tr><td>Persistence</td><td>Extends across report suites, which affects segments and attribution.</td></tr>
+      <tr><td>Currency</td><td>Report suites with different base currencies can cause problems; use Format &gt; Convert Currency with a currency code dimension.</td></tr>
+      <tr><td>Classifications</td><td>Not deduplicated when several classification files are combined into one lookup dataset.</td></tr>
+    </table>
+  </div>
+
+  <h3>The result</h3>
+  <table class="c-t">
+    <tr><th>Complaint</th><th>Cause</th><th>Fix</th></tr>
+    <tr><td>Dan: People +40%</td><td>Web on ECID, store on loyalty ID</td><td>Stitch the web data to the loyalty ID; same ID in every dataset</td></tr>
+    <tr><td>Meera: double sessions</td><td>Her data view starts a session on every Launch</td><td>Agree one session definition, or label the two data views clearly</td></tr>
+    <tr><td>Priya: two people for one customer</td><td>New device, replay not yet run</td><td>Wait for replay; it merges within the lookback window</td></tr>
+  </table>
+
+  <h2 id="unlearn-from-aa"><span class="c-n">4</span>Unlearn from AA</h2>
+  <div class="c-unlearn">
+    <div class="c-h c-aa">AA habit</div><div class="c-h c-cja">CJA reality</div>
+    <div class="c-aa">Unique Visitors come from the visitor ID that Adobe sets.</div>
+    <div class="c-cja">People come from the Person ID you choose per dataset. Different IDs, different people.</div>
+    <div class="c-aa">A visit is defined once, at processing, for the whole report suite.</div>
+    <div class="c-cja">A session is defined per data view, at report time, and can change retroactively.</div>
+    <div class="c-aa">Cross-device needs a separate feature on the report suite.</div>
+    <div class="c-cja">Stitching rekeys one event dataset; replay merges devices within its lookback window.</div>
+  </div>
+  <div class="c-trap"><b class="c-lbl">Exam warning:</b> a higher People count right after adding a dataset is an ID mismatch, not growth. A session question is answered in the data view, never in the connection.</div>
+
+  <h2 id="exact-details"><span class="c-n">5</span>Exact details</h2>
+  <table class="c-t">
+    <tr><th>Item</th><th>Detail</th></tr>
+    <tr><td>Events</td><td>Rows from all event datasets in a connection</td></tr>
+    <tr><td>People</td><td>Based on the Person ID specified in the connection</td></tr>
+    <tr><td>Sessions</td><td>Based on the data view's session settings</td></tr>
+    <tr><td>Person ID</td><td>Columns merged across datasets; same value = same person; case sensitive</td></tr>
+    <tr><td>Cross-dataset session</td><td>Matching Person ID with timestamps within the timeout (Adobe's example: 30 minutes)</td></tr>
+    <tr><td>Session timeout</td><td>Required; minutes, hours, days or weeks</td></tr>
+    <tr><td>New session metric</td><td>Any metric, one or more</td></tr>
+    <tr><td>Stitching</td><td>Live (known devices) and replay (new devices, within lookback). Adobe's example: 4 people before replay, 2 after.</td></tr>
+    <tr><td>Replay lookback</td><td>Daily: 1 day. Weekly: up to 7, 14 or 30 days by package.</td></tr>
+    <tr><td>Shared device</td><td>Field-based: stops after 50,000 transitions. Graph-based: first lexicographic ID, or last authenticated with linking rules.</td></tr>
+    <tr><td>Merged report suites</td><td>People and Sessions deduplicated; persistence spans suites; eVars may clash; different base currencies need currency conversion</td></tr>
+  </table>
+  
+
+  <h2 id="check-yourself"><span class="c-n">6</span>Check yourself</h2>
+  <p>Answer in your head first. Then open the answer.</p>
+  <details class="c-qa"><summary>1. What is the People metric based on? And Sessions?</summary>
+    <div class="c-ans"><b class="c-r">People: the Person ID specified in the connection. Sessions: the data view's session settings.</b></div></details>
+  <details class="c-qa"><summary>2. Web data uses ECID, store data uses loyalty ID. What happens to a customer who shops in both?</summary>
+    <div class="c-ans"><b class="c-r">She is counted as two people.</b> Datasets merge only through the same Person ID.</div></details>
+  <details class="c-qa"><summary>3. Two datasets call their ID field loyaltyId and memberNo, with the same values. One person or two?</summary>
+    <div class="c-ans"><b class="c-r">One.</b> Person ID columns are merged regardless of field names; matching values mean the same person.</div></details>
+  <details class="c-qa"><summary>4. Why does a new device count as a separate person for a while, even with stitching on?</summary>
+    <div class="c-ans"><b class="c-r">Live stitching only recognizes known devices.</b> The device's events are rekeyed when replay runs, within the lookback window.</div></details>
+  <details class="c-qa"><summary>5. In Adobe's stitching example, how many people before and after replay?</summary>
+    <div class="c-ans"><b class="c-r">4 people after live stitching, 2 after replay</b> (3 devices).</div></details>
+  <details class="c-qa"><summary>6. A device is shared by many family members. When does field-based stitching stop stitching it?</summary>
+    <div class="c-ans"><b class="c-r">When the transitions between users exceed 50,000.</b></div></details>
+  <details class="c-qa"><summary>7. "Bob" and "BOB" are in the person ID field. How many people?</summary>
+    <div class="c-ans"><b class="c-r">Two.</b> Stitching and the Person ID are case sensitive.</div></details>
+  <details class="c-qa"><summary>8. Two data views on one connection report different Sessions for the same week. Name two possible causes.</summary>
+    <div class="c-ans"><b class="c-r">Different session timeouts, or a new-session metric in one of them.</b> Also time zone or a data view segment.</div></details>
+  <details class="c-qa"><summary>9. You want to see whether buyers call the contact center within three months. What session timeout does Adobe suggest?</summary>
+    <div class="c-ans"><b class="c-r">A long one, such as 3 months,</b> in a data view built for that analysis.</div></details>
+  <details class="c-qa"><summary>10. Two report suites are merged in one connection. People is lower than the two suites added together. Defect?</summary>
+    <div class="c-ans"><b class="c-r">No.</b> Sessions and People are deduplicated across report suites.</div></details>
+
+  <h2 id="takeaway"><span class="c-n">7</span>Takeaway</h2>
+  <div class="c-take"><b>People</b> = the Person ID in the connection: columns merged across datasets, same value = same person, case sensitive. Too many people: different IDs per dataset, case or format differences, or devices not yet replayed (live stitching knows only recognized devices; replay merges within its lookback). Too few: placeholder or Bad IDs, shared devices (50,000 transitions; lexicographic ID in graph-based). <b>Sessions</b> = the data view's settings at report time: timeout (required) and new-session metrics; several data views can differ. Merged report suites deduplicate People and Sessions.</div>

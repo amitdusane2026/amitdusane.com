@@ -1,0 +1,190 @@
+---
+title: "Publishing audiences to Real-Time CDP"
+seotitle: "Publishing CJA Audiences to Real-Time CDP: AD0-E604"
+slug: "publishing-audiences"
+description: "Segment, audience builder, publish, Real-Time Customer Profile. How a CJA audience is built and published, and which identity goes over with each person."
+published: 2026-12-04
+lastmod: 2026-12-04
+type: certlesson
+exam: "AD0-E604"
+lessonnum: "4.5"
+examsection: 4
+objective: 10
+weight: 27
+official:
+  - t: "Create and publish audiences"
+    u: "https://experienceleague.adobe.com/en/docs/analytics-platform/using/cja-components/audiences/publish"
+  - t: "Audience publishing overview"
+    u: "https://experienceleague.adobe.com/en/docs/analytics-platform/using/cja-components/audiences/audiences-overview"
+  - t: "Consistency with Real-Time CDP"
+    u: "https://experienceleague.adobe.com/en/docs/analytics-platform/using/troubleshooting/consistency-rcdp-cja"
+---
+<h2 id="the-problem"><span class="c-n">1</span>The problem</h2>
+  <div class="c-story">
+    <p style="margin-top:0">An analyst at Indigo Loom found a valuable group in Workspace: people who viewed rugs online twice in a week and did not buy. Marketing wants to reach them from Journey Optimizer, every day, as new people qualify.</p>
+  </div>
+  <div class="c-say"><span class="c-who">Priya, Marketing</span>"The segment exists in CJA, but nothing shows up in Real-Time CDP. And when it does, will the counts match?"</div>
+  <p>A segment alone is never an audience. To act on it, you <b>publish</b> an audience from CJA to Real-Time Customer Profile in Experience Platform.</p>
+
+  <h2 id="the-idea"><span class="c-n">2</span>The idea</h2>
+  <p>Remember this: <b>segment, audience builder, publish, Real-Time Customer Profile. One identity per person goes over: the Person ID of the connection.</b></p>
+  <figure class="c-viz"><div class="c-hv"><div class="c-chain c-eq"><div class="c-c" style="--tc:var(--c1)"><b>1 Segment</b>rules that narrow data for analysis; stays in CJA</div><span class="c-ar">&#8594;</span><div class="c-c" style="--tc:var(--c2)"><b>2 Audience builder</b>data view, name, refresh, lookback, up to 20 segments</div><span class="c-ar">&#8594;</span><div class="c-c" style="--tc:var(--c3)"><b>3 Publish</b>one identity per person, the Person ID; streamed</div><span class="c-ar">&#8594;</span><div class="c-c" style="--tc:var(--c4)"><b>4 Real-Time Customer Profile</b>an audience in Experience Platform, origin Customer Journey Analytics</div></div>
+ <div class="c-cards" style="--n:4;margin-top:10px"><div class="c-card"><div class="c-k">Size</div><p><b>20 million</b> people at most</p></div><div class="c-card"><div class="c-k">Segments</div><p>Up to <b>20</b>, joined by And or Or</p></div><div class="c-card"><div class="c-k">Scheduled</div><p>75 to 150 refreshing audiences by entitlement</p></div><div class="c-card"><div class="c-k">Lookback</div><p>Refreshing audiences: up to <b>90 days</b></p></div></div>
+ <div class="c-cards" style="--n:2;margin-top:10px"><div class="c-card"><div class="c-k">Then, in Experience Platform</div><p>Journey Optimizer journeys, destinations, profile enrichment</p></div><div class="c-card"><div class="c-k">Never</div><p>No identity graph edges: only one identity per person is sent</p></div></div></div><figcaption>From a CJA segment to an Experience Platform audience. A segment alone is never an audience; publishing is what sends people to Real-Time Customer Profile.</figcaption></figure>
+  <div class="c-rule"><b class="c-lbl">Fact 1:</b> a <b>segment</b> is a set of rules that narrows data in CJA. An <b>audience</b> is a list of identities (namespace plus ID) that other applications can use.</div>
+  <div class="c-rule"><b class="c-lbl">Fact 2:</b> the audience is sent with the <b>Person ID chosen in the connection</b> as its primary identity, one identity per person.</div>
+  <div class="c-rule"><b class="c-lbl">Fact 3:</b> CJA and Real-Time CDP counts are <b>not guaranteed</b> to match: identity, datasets, processing, retention and latency differ.</div>
+
+  <h2 id="step-by-step"><span class="c-n">3</span>Step by step</h2>
+
+  <div class="c-step">
+    <div class="c-sh"><b class="c-k">1</b><h3>Three ways to start an audience</h3></div>
+    <span class="c-where">Components &gt; Published audiences · Workspace · Segment builder</span>
+    <ul>
+      <li><b>Published audiences</b> interface: Create audience opens the Audience builder.</li>
+      <li>From a <b>visualization</b>: Create audience in the context menu of a Freeform table item or a Journey canvas node. The builder is pre-filled with that segment.</li>
+      <li>From the <b>Segment builder</b>: tick <b>Create an audience from this segment</b>.</li>
+    </ul>
+  </div>
+
+  <div class="c-step">
+    <div class="c-sh"><b class="c-k">2</b><h3>The audience builder</h3></div>
+    <span class="c-where">Audience builder</span>
+    <table class="c-t">
+      <tr><th>Setting</th><th>Detail</th></tr>
+      <tr><td>Data view</td><td>The data view used to build the audience</td></tr>
+      <tr><td>Name, Tags, Description</td><td>Name is what Experience Platform shows, with the CJA audience ID appended</td></tr>
+      <tr><td>Refresh frequency</td><td><b>One time</b> (with a one-time date range), or refreshing: <b>Every 4 hours</b>, <b>Daily</b>, <b>Weekly</b>, <b>Monthly</b></td></tr>
+      <tr><td>Refresh lookback window</td><td>For refreshing audiences: days back from today that are evaluated; maximum <b>90 days</b></td></tr>
+      <tr><td>Expiration date</td><td>When refreshing stops; default 1 year; the admin gets an email a month before</td></tr>
+      <tr><td>Segments</td><td>Drag up to <b>20</b> segments, joined with And or Or</td></tr>
+    </table>
+    <ul>
+      <li>Scheduled refresh is available for a limited number of audiences: <b>75 to 150</b>, depending on the entitlement.</li>
+      <li>Refresh time cannot be configured: it anchors to the time (and day) the audience was first published.</li>
+    </ul>
+    <p>Priya's audience: segment Person (two rug product views within 7 days, no order), refresh Daily, lookback 30 days.</p>
+  </div>
+
+  <div class="c-step">
+    <div class="c-sh"><b class="c-k">3</b><h3>Data preview, then publish</h3></div>
+    <span class="c-where">Audience builder &gt; Data preview</span>
+    <ul>
+      <li><b>Total people</b>: an estimate; the maximum is <b>20 million</b>. Above that, reduce the audience before you can publish.</li>
+      <li><b>Estimated audience return</b>: how many may come back in the next 7 days, 2 weeks or month, predicted from the audience's historical churn.</li>
+      <li><b>Preview metrics</b>, <b>Namespaces included</b> (for example ECID, CRM ID, email) and the <b>Sandbox</b>: the audience lives only in that sandbox.</li>
+      <li><b>View sample IDs</b>, then <b>Publish</b>. It shows up in Experience Platform within a minute or two; <b>View audience in AEP</b> opens it.</li>
+    </ul>
+    <details class="c-predict">
+      <summary>An audience has 24 million people. Can you publish it?</summary>
+      <div class="c-ans"><b>No.</b> The limit is 20 million; reduce the audience first.</div>
+      <span class="c-reveal">Think first, then click.</span>
+    </details>
+  </div>
+
+  <div class="c-step">
+    <div class="c-sh"><b class="c-k">4</b><h3>What happens in Experience Platform</h3></div>
+    <span class="c-where">Customer &gt; Audiences &gt; Browse, Origin: Customer Journey Analytics</span>
+    <ul>
+      <li>CJA streams every namespace and ID pair to Real-Time CDP, with the <b>primary identity</b> set from the connection's Person ID. Real-Time CDP finds the profile each ID belongs to and adds the audience membership.</li>
+      <li>If no profile exists, a <b>new profile is created</b>. The data is also collected in a system dataset in the data lake.</li>
+      <li>Only one identity per person is sent, so CJA adds <b>no edges</b> to the identity graph.</li>
+      <li>A person who leaves the audience gets an <b>exit event</b>.</li>
+      <li>Renaming or editing the description in CJA updates it in Experience Platform.</li>
+      <li>Deleting the audience in CJA removes it from the Experience Platform UI, but profiles are not deleted, and membership stays until it expires: <b>420 days</b> for one-time audiences, <b>16 days</b> for recurring ones.</li>
+      <li>A streaming segment is created only if the organization is set up for streaming segmentation.</li>
+      <li>Then use it: Journey Optimizer journeys, destinations, profile enrichment. The datasets used need not be enabled for Profile.</li>
+    </ul>
+  </div>
+
+  <div class="c-step">
+    <div class="c-sh"><b class="c-k">5</b><h3>Permissions and governance</h3></div>
+    <span class="c-where">Admin Console · Experience Platform</span>
+    <ul>
+      <li>Administrators get <b>Audience Publishing</b> automatically. Administrators and product profile administrators can give users <b>Audience View</b> and <b>Audience Creation</b>.</li>
+      <li>Administrators also need <b>Manage Profiles</b> in Experience Platform; the access control page lists <b>Manage Segments</b> for Audience Creation.</li>
+      <li>The data governance labels and policies of the fields used in the audience are recorded when you publish, and enforced when the audience is activated.</li>
+    </ul>
+    <div class="c-was"><span class="c-wl">April 2023 documentation</span>Segments were called <b>filters</b>: "you can add up to 20 filters", and the overview explained that CJA used filters, not segments. One-time was the <b>default</b> refresh, the 75 to 150 limit applied only to audiences on the 4-hour refresh, and permissions mentioned only Audience Publishing.</div>
+  </div>
+
+  <div class="c-step">
+    <div class="c-sh"><b class="c-k">6</b><h3>Latency and why counts differ</h3></div>
+    <span class="c-where">Audience latency table · Consistency page</span>
+    <table class="c-t">
+      <tr><th>Point</th><th>Latency</th></tr>
+      <tr><td>Data into the data lake</td><td>Under 60 minutes from Edge Network and streaming; under 2.25 hours (135 minutes) from the Analytics source connector</td></tr>
+      <tr><td>Data lake into CJA</td><td>Up to 90 minutes</td></tr>
+      <tr><td>Audience publishing to Real-Time Customer Profile</td><td>A few seconds (the guardrails page says about 60 minutes)</td></tr>
+      <tr><td>Refresh</td><td>One time: under 5 minutes; others follow the refresh rate</td></tr>
+      <tr><td>Activating to a destination</td><td>1 to 2 hours</td></tr>
+    </table>
+    <ul>
+      <li>Counts are not guaranteed to match: Real-Time CDP builds people from the <b>identity graph</b> and merge policies; CJA from the Person ID and stitching. Different datasets, history (Real-Time CDP often keeps less), processing (CJA's report-time settings) and latency.</li>
+      <li>CJA's <b>Total people</b> is an estimate; Real-Time CDP counts deterministically when publishing finishes.</li>
+    </ul>
+    <div class="c-was"><span class="c-wl">April 2023 documentation</span>Audience publishing to Real-Time Customer Profile was listed as <b>around 60 minutes</b>.</div>
+  </div>
+
+  <h3>The result</h3>
+  <table class="c-t">
+    <tr><th>Setting</th><th>Priya's audience</th></tr>
+    <tr><td>Start</td><td>Segment builder: Create an audience from this segment</td></tr>
+    <tr><td>Refresh</td><td>Daily, lookback 30 days, expiration 1 year</td></tr>
+    <tr><td>Size check</td><td>Total people under 20 million</td></tr>
+    <tr><td>Identity sent</td><td>The loyalty ID, the connection's Person ID</td></tr>
+    <tr><td>Use</td><td>Journey Optimizer journey on the published audience</td></tr>
+  </table>
+
+  <h2 id="unlearn-from-aa"><span class="c-n">4</span>Unlearn from AA</h2>
+  <div class="c-unlearn">
+    <div class="c-h c-aa">AA habit</div><div class="c-h c-cja">CJA reality</div>
+    <div class="c-aa">Share a segment to the Experience Cloud through Audience Library.</div>
+    <div class="c-cja">Publish an audience to Real-Time Customer Profile in Experience Platform.</div>
+    <div class="c-aa">Shared audiences are keyed on the ECID.</div>
+    <div class="c-cja">One identity per person is sent: the connection's Person ID.</div>
+    <div class="c-aa">An audience is a segment.</div>
+    <div class="c-cja">A segment narrows data; an audience is a list of identities built from up to 20 segments.</div>
+  </div>
+  <div class="c-trap"><b class="c-lbl">Exam warning:</b> "CJA audiences add identities to the identity graph" is false: only one identity per person is sent. And an audience over 20 million people cannot be published.</div>
+
+  <h2 id="exact-details"><span class="c-n">5</span>Exact details</h2>
+  <table class="c-t">
+    <tr><th>Item</th><th>Detail</th></tr>
+    <tr><td>Start</td><td>Published audiences; visualization context menu; Create an audience from this segment</td></tr>
+    <tr><td>Segments</td><td>Up to 20, And or Or</td></tr>
+    <tr><td>Size</td><td>Up to 20 million people</td></tr>
+    <tr><td>Refresh</td><td>One time, every 4 hours, daily, weekly, monthly; 75 to 150 scheduled audiences</td></tr>
+    <tr><td>Lookback</td><td>Up to 90 days for refreshing audiences</td></tr>
+    <tr><td>Expiration</td><td>Default 1 year; email a month before. Guardrail: a refreshing audience stops refreshing at most 13 months after creation, extendable by another 13 months</td></tr>
+    <tr><td>Identity</td><td>One per person: the connection's Person ID as primary identity</td></tr>
+    <tr><td>Deleted in CJA</td><td>Gone from the UI; profiles stay; membership expires after 420 days (one time) or 16 days (recurring)</td></tr>
+    <tr><td>Permissions</td><td>Audience Publishing (admins), Audience View, Audience Creation; Manage Profiles / Manage Segments in Experience Platform</td></tr>
+  </table>
+  
+
+  <h2 id="check-yourself"><span class="c-n">6</span>Check yourself</h2>
+  <p>Answer in your head first. Then open the answer.</p>
+  <details class="c-qa"><summary>1. Name three ways to start an audience.</summary>
+    <div class="c-ans"><b class="c-r">Published audiences &gt; Create audience; Create audience from a visualization; Create an audience from this segment in the Segment builder.</b></div></details>
+  <details class="c-qa"><summary>2. How many segments can one audience combine?</summary>
+    <div class="c-ans"><b class="c-r">20</b>, with And or Or.</div></details>
+  <details class="c-qa"><summary>3. What is the maximum audience size?</summary>
+    <div class="c-ans"><b class="c-r">20 million people.</b></div></details>
+  <details class="c-qa"><summary>4. What is the maximum refresh lookback window?</summary>
+    <div class="c-ans"><b class="c-r">90 days.</b></div></details>
+  <details class="c-qa"><summary>5. Which identity does CJA send for each person?</summary>
+    <div class="c-ans"><b class="c-r">The Person ID chosen in the connection,</b> as the primary identity; one per person.</div></details>
+  <details class="c-qa"><summary>6. Can a CJA audience add edges to the identity graph?</summary>
+    <div class="c-ans"><b class="c-r">No.</b> Only one identity per person is sent.</div></details>
+  <details class="c-qa"><summary>7. A published audience is deleted in CJA. What happens in Experience Platform?</summary>
+    <div class="c-ans"><b class="c-r">It disappears from the UI; profiles are not deleted;</b> membership expires after 420 days (one time) or 16 days (recurring).</div></details>
+  <details class="c-qa"><summary>8. Can you choose the time of day of a daily refresh?</summary>
+    <div class="c-ans"><b class="c-r">No.</b> It anchors to when the audience was first published.</div></details>
+  <details class="c-qa"><summary>9. A person in the audience has no profile in Real-Time CDP. What happens?</summary>
+    <div class="c-ans"><b class="c-r">A new profile is created.</b></div></details>
+  <details class="c-qa"><summary>10. CJA shows 50,000 people, Real-Time CDP 46,000. Defect?</summary>
+    <div class="c-ans"><b class="c-r">Not necessarily.</b> Identity, datasets, processing, retention and latency differ; CJA's count is an estimate.</div></details>
+
+  <h2 id="takeaway"><span class="c-n">7</span>Takeaway</h2>
+  <div class="c-take">Segment ≠ audience. Start from <b>Published audiences</b>, a <b>visualization</b>, or the <b>Segment builder</b>. Builder: data view, name, refresh (one time, 4 hours, daily, weekly, monthly; 75 to 150 scheduled), lookback up to <b>90 days</b>, expiration default 1 year, up to <b>20 segments</b>. Preview: estimated Total people, max <b>20 million</b>. Publish sends <b>one identity per person</b> (the Person ID) to Real-Time Customer Profile; no graph edges; new profiles created if needed; exit events. Deleted: profiles stay, membership expires (420 or 16 days). Counts differ from Real-Time CDP by design.</div>

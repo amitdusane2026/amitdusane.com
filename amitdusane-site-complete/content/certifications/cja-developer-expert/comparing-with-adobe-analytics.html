@@ -1,0 +1,194 @@
+---
+title: "Comparing with Adobe Analytics"
+seotitle: "Comparing CJA with Adobe Analytics Data: AD0-E604"
+slug: "comparing-with-adobe-analytics"
+description: "Compare the settings first, then the raw record counts. If the settings differ the numbers will differ, and that is normal. The comparison, step by step."
+published: 2026-12-04
+lastmod: 2026-12-04
+type: certlesson
+exam: "AD0-E604"
+lessonnum: "3.7"
+examsection: 3
+objective: 5
+weight: 21
+official:
+  - t: "Compare Analytics source connector data"
+    u: "https://experienceleague.adobe.com/en/docs/analytics-platform/using/cja-troubleshooting/compare"
+  - t: "Data processing comparisons"
+    u: "https://experienceleague.adobe.com/en/docs/analytics-platform/using/compare-aa-cja/data-processing-comparisons"
+  - t: "Terminology"
+    u: "https://experienceleague.adobe.com/en/docs/analytics-platform/using/compare-aa-cja/terminology"
+---
+<h2 id="the-problem"><span class="c-n">1</span>The problem</h2>
+  <div class="c-story">
+    <p style="margin-top:0">Indigo Loom still runs Adobe Analytics next to CJA. The web report suite reaches Experience Platform through the Analytics source connector, and the CJA connection reads that dataset. Before the switch-off, Dan wants one reconciliation.</p>
+  </div>
+  <div class="c-say"><span class="c-who">Dan, Finance</span>"For October, Adobe Analytics shows 1.42 million Visits. CJA shows 1.51 million Sessions. People and Unique Visitors differ by 9%. Which one is wrong?"</div>
+  <p>Probably neither. The same rows are read with different rules. Your job is to separate <b>expected</b> differences from real data loss, and to prove the raw counts match.</p>
+
+  <h2 id="the-idea"><span class="c-n">2</span>The idea</h2>
+  <p>Remember this: <b>first compare the settings, then compare the raw record counts.</b> If the settings differ, the numbers will differ, and that is normal.</p>
+  <figure class="c-viz"><div class="c-hv"><div class="c-cards" style="--n:3"><div class="c-card" style="border-color:var(--c1)"><div class="c-k">Same data?</div><p>Report suite = the suite the source connector reads. Data Sources (summary, transaction ID) are not in CJA. Some rows are filtered by the connector.</p></div><div class="c-card" style="border-color:var(--c4)"><div class="c-k">Same people?</div><p>People = distinct Person IDs. Close to Unique Visitors only if the Person ID is the AAID field. ECID or a stitched ID gives other numbers.</p></div><div class="c-card" style="border-color:var(--c3)"><div class="c-k">Same sessions?</div><p>Visits are fixed at processing. Sessions follow the data view: timeout, new-session metrics, time zone and calendar.</p></div><div class="c-card" style="border-color:var(--c2)"><div class="c-k">Same credit?</div><p>AA eVar settings apply from collection forward. CJA persistence and attribution apply retroactively at report time.</p></div><div class="c-card" style="border-color:var(--c1)"><div class="c-k">Same scope?</div><p>A CJA connection can add event, profile, lookup and stitched datasets. A data view segment works like a virtual report suite.</p></div><div class="c-card" style="border-color:var(--c4)"><div class="c-k">Same deduplication?</div><p>AA deduplicates events at processing; CJA at report time. Deduplicated metrics may differ slightly.</p></div></div></div><figcaption>Six questions to answer before calling a difference a defect. Most differences are expected: CJA interprets the same data with report-time settings.</figcaption></figure>
+  <div class="c-rule"><b class="c-lbl">Fact 1:</b> Adobe Analytics does most processing at <b>collection time</b>. CJA does it at <b>report time</b>, through the data view and Workspace, retroactively.</div>
+  <div class="c-rule"><b class="c-lbl">Fact 2:</b> Visits and Sessions are <b>not</b> in Analytics source connector datasets. To compare them in SQL, you define the session in your query.</div>
+  <div class="c-rule"><b class="c-lbl">Fact 3:</b> the record count check compares <b>Query Service</b> rows with <b>data feed</b> rows, after removing the rows the connector never ingests.</div>
+
+  <h2 id="step-by-step"><span class="c-n">3</span>Step by step</h2>
+
+  <div class="c-step">
+    <div class="c-sh"><b class="c-k">1</b><h3>Same report suite, same dates</h3></div>
+    <span class="c-where">Experience Platform &gt; Sources &gt; Adobe Analytics</span>
+    <figure class="c-shotfig c-crop" data-full="/img/cert/aep-add-data.webp" data-w="1885" data-h="1080" data-boxes="[[14.5,9.5,28.5,4.6],[13.3,15.6,8.2,4.4],[13,37.6,46,5]]" data-title="Analytics source: select one report suite"><button type="button" class="c-shotbtn" aria-label="Open full screen: Analytics source: select one report suite"><span class="c-frame c-crop" style="aspect-ratio:2.2690;max-width:1134px"><img loading="lazy" src="/img/cert/aep-add-data.webp" width="1885" height="1080" alt="Analytics source: select one report suite" style="width:192.308%;height:250.000%;left:-23.077%;top:-12.500%"><span class="c-bx c-glow" style="left:4.807692307692308%;top:11.25%;width:54.807692307692314%;height:11.5%"></span><span class="c-bx c-glow" style="left:2.5000000000000013%;top:26.5%;width:15.769230769230768%;height:11.000000000000002%"></span><span class="c-bx c-glow" style="left:1.9230769230769231%;top:81.5%;width:88.46153846153845%;height:12.5%"></span></span></button><figcaption><b>Look at:</b> The steps across the top: Select data, Mapping, Dataflow detail, Review. Filtering for Real-Time Customer Profile is set after mapping, before Dataflow detail; the stepper does not show it as a separate step. Choose Report suite (or Classifications), then select one report suite with its radio button. One dataflow brings one report suite; repeat the flow for the next one.<span class="c-src">Part of the Analytics source, Select data. Adobe Experience League documentation, MIT License, &copy; Adobe.</span></figcaption></figure>
+    <ul>
+      <li>Make sure the report suite in Adobe Analytics is the one the source connector reads. One dataflow brings one report suite.</li>
+      <li>Make sure the dataset in Experience Platform has data for the dates you compare.</li>
+      <li>Analysis across <b>more than one</b> report suite needs the <b>Select</b> package or higher.</li>
+      <li><b>Data Sources</b> uploaded to the report suite, including summary and transaction ID data sources, are not in CJA. Revenue loaded that way exists only in AA.</li>
+    </ul>
+  </div>
+
+  <div class="c-step">
+    <div class="c-sh"><b class="c-k">2</b><h3>Same calendar and time zone</h3></div>
+    <span class="c-where">Data view &gt; Configure &gt; Calendar</span>
+    <figure class="c-shotfig c-crop" data-full="/img/cert/cja-data-view-configure-containers.webp" data-w="3338" data-h="1824" data-boxes="[[38.8,24.6,24.5,6.2]]" data-title="Configure tab: Time zone"><button type="button" class="c-shotbtn" aria-label="Open full screen: Configure tab: Time zone"><span class="c-frame c-crop" style="aspect-ratio:3.8888;max-width:1944px"><img loading="lazy" src="/img/cert/cja-data-view-configure-containers.webp" width="3338" height="1824" alt="Configure tab: Time zone" style="width:294.118%;height:625.000%;left:-100.147%;top:-123.125%"><span class="c-bx c-glow" style="left:13.970588235294118%;top:30.624999999999993%;width:72.05882352941177%;height:38.75%"></span></span></button><figcaption><b>Look at:</b> Right side of the form, Calendar box. Time zone is the first field.<span class="c-src">Part of the Configure tab. Adobe Experience League documentation, MIT License, &copy; Adobe.</span></figcaption></figure>
+    <ul>
+      <li>A report suite has its own time zone and calendar settings. A data view has separate ones. If they differ, every day shifts, and month totals move between months.</li>
+      <li>Set the data view time zone and calendar to the report suite's values when you want parity.</li>
+    </ul>
+    <details class="c-predict">
+      <summary>The report suite is in IST and the data view in UTC. Which daily numbers differ most?</summary>
+      <div class="c-ans"><b>Every day,</b> because 5.5 hours of events move to the neighboring day. Monthly totals differ only at the month's edges.</div>
+      <span class="c-reveal">Think first, then click.</span>
+    </details>
+  </div>
+
+  <div class="c-step">
+    <div class="c-sh"><b class="c-k">3</b><h3>People versus Unique Visitors</h3></div>
+    <span class="c-where">Connection &gt; the dataset's Person ID</span>
+    <ul>
+      <li>The source connector writes three identity fields: <code>endUserIDs._experience.aaid.id</code>, <code>...mcid.id</code> (ECID) and <code>...aacustomid.id</code>.</li>
+      <li><b>AAID</b> is the primary device identifier in Adobe Analytics and exists on <b>every</b> event from the connector. Unique Visitors is based on it.</li>
+      <li>People is roughly equivalent to Unique Visitors only if the AAID field is the <b>Person ID</b>. With ECID, a custom ID or a stitched ID, People counts something else.</li>
+      <li>In identityMap, ECID is marked primary when present; otherwise AAID. AACUSTOMID is never primary. The primary ID matters only if you choose it as the Person ID.</li>
+    </ul>
+    <p>Dan's 9%: the connection uses the stitched dataset, so logged-in customers merge across devices. That is the point of CJA, not an error.</p>
+  </div>
+
+  <div class="c-step">
+    <div class="c-sh"><b class="c-k">4</b><h3>Visits versus Sessions</h3></div>
+    <span class="c-where">Data view &gt; Settings &gt; Session settings</span>
+    <ul>
+      <li>Visits are defined at processing time. Sessions are calculated at report time by the data view's settings: timeout, new-session metrics.</li>
+      <li>A data view segment changes what is counted, like a virtual report suite.</li>
+      <li>Additional datasets in the connection (store, call center, app) add events and sessions that AA never had.</li>
+    </ul>
+    <p>Dan's extra Sessions: the connection includes the app dataset, and the data view starts a new session on each app Launch.</p>
+  </div>
+
+  <div class="c-step">
+    <div class="c-sh"><b class="c-k">5</b><h3>Dimension and metric settings</h3></div>
+    <span class="c-where">AA admin settings versus data view component settings</span>
+    <ul>
+      <li>AA eVar allocation and expiration change how data is <b>collected</b>, from that point forward. CJA component settings apply when the report runs, so they are <b>retroactive</b>.</li>
+      <li>For a dimension you compare, match the persistence and the attribution between the two products.</li>
+      <li>Adobe highly recommends <b>Most recent (last)</b> allocation for dimensions in Adobe Analytics, because it allows much more attribution flexibility in CJA.</li>
+      <li>Event deduplication happens at processing in AA and at report time in CJA, so deduplicated metrics may differ slightly.</li>
+      <li>AA <b>Instances</b> of an eVar has no automatic counterpart. You create one by building a metric from the eVar field.</li>
+    </ul>
+  </div>
+
+  <div class="c-step">
+    <div class="c-sh"><b class="c-k">6</b><h3>What the connector already processed</h3></div>
+    <span class="c-where">Collection time versus report time</span>
+    <table class="c-t">
+      <tr><th>Logic</th><th>In the source connector dataset</th><th>In CJA reporting</th></tr>
+      <tr><td>Processing rules, VISTA rules, hit-level marketing channel rules</td><td>Applied (baked in)</td><td>Already in the data</td></tr>
+      <tr><td>Visit-level marketing channel rules</td><td>Not available</td><td>Not available; rebuild with derived fields</td></tr>
+      <tr><td>Visit logic, attribution logic, segment logic</td><td>Not available</td><td>At report time: session definition, attribution, segments</td></tr>
+      <tr><td>Field-based stitching</td><td>Request-based stitching created a separate stitched dataset (deprecated)</td><td>Today you enable stitching on the dataset in the connection</td></tr>
+    </table>
+    <p>Visit-level marketing channel rules are Is First Page of Visit, Override Last-Touch Channel and Marketing Channel Expiration. Their AA results cannot be reproduced exactly from the connector data, so channel reports may differ.</p>
+  </div>
+
+  <div class="c-step">
+    <div class="c-sh"><b class="c-k">7</b><h3>The record count check</h3></div>
+    <span class="c-where">Query Service and Analytics data feeds</span>
+    <figure class="c-viz"><div class="c-hv"><div class="c-cards" style="--n:4"><div class="c-card" style="border-color:var(--c1)"><div class="c-k">1 Query Service</div><p>Total records by timestamps, per day, for the connector dataset (rows with an AAID).</p></div><div class="c-card" style="border-color:var(--c2)"><div class="c-k">2 Data feed</div><p>Rows per day for the same report suite and dates.</p></div><div class="c-card" style="border-color:var(--c3)"><div class="c-k">3 Remove from the feed count</div><p>exclude_hit not 0 · hit_source 0, 3, 5, 7, 8, 9 or 10 · page_event 53 or 63</p></div><div class="c-card" style="border-color:var(--c4)"><div class="c-k">4 Compare</div><p>The two totals should match.</p></div></div></div><figcaption>The record count check. If the settings look alike and numbers still differ, count raw rows on both sides.</figcaption></figure>
+    <p>Adobe's Total records by timestamps query, run on the source connector dataset:</p>
+<pre class="c-sql">SELECT
+  Substring(from_utc_timestamp(timestamp,'{timeZone}'), 1, 10) AS Day,
+  Count(_id) AS Records
+FROM {dataset}
+WHERE timestamp &gt;= from_utc_timestamp('{fromDate}','UTC')
+  AND timestamp &lt; from_utc_timestamp('{toDate}','UTC')
+  AND timestamp IS NOT NULL
+  AND enduserids._experience.aaid.id IS NOT NULL
+GROUP BY Day
+ORDER BY Day;</pre>
+    <ul>
+      <li>Generate data feed files for the same dates and count the rows, <b>excluding</b>: <code>exclude_hit</code> not 0 (excluded from Workspace in both products), <code>hit_source</code> 0, 3, 5, 7, 8, 9 or 10 (Data Sources and other non-hit data), <code>page_event</code> 53 or 63 (Streaming Media keep-alive hits).</li>
+      <li>The connector does not ingest those rows, so they must not be in the feed count either.</li>
+      <li>The total records in Query Service should then match the data feed rows for the same period.</li>
+      <li>If the counts match and the report still differs, the cause is in the settings (steps 2 to 6) or in the connection (skipped records in Connection details).</li>
+    </ul>
+    <div class="c-was"><span class="c-wl">April 2023 documentation</span>Step 1 was to report the <b>Occurrences</b> metric by day in AA Workspace and compare it with Total records by timestamps; this worked for regular datasets only, not stitched ones. The list of dropped rows also included <code>opt_out</code> y or Y, <code>in_data_only</code> not 0 and <code>bot_id</code> not 0. Subtract dropped rows from Occurrences; the result should match the events in Experience Platform.</div>
+  </div>
+
+  <h3>The result</h3>
+  <table class="c-t">
+    <tr><th>Difference</th><th>Cause</th><th>Verdict</th></tr>
+    <tr><td>Sessions above Visits</td><td>App dataset added; new session on each Launch</td><td>Expected; documented in the data view description</td></tr>
+    <tr><td>People below Unique Visitors</td><td>Stitched Person ID, not AAID</td><td>Expected; the reason to use CJA</td></tr>
+    <tr><td>Daily totals shifted</td><td>Data view time zone UTC, suite IST</td><td>Fixed: data view set to the suite's time zone</td></tr>
+    <tr><td>Raw records</td><td>Query Service total = data feed rows after exclusions</td><td>No data loss</td></tr>
+  </table>
+
+  <h2 id="unlearn-from-aa"><span class="c-n">4</span>Unlearn from AA</h2>
+  <div class="c-unlearn">
+    <div class="c-h c-aa">AA habit</div><div class="c-h c-cja">CJA reality</div>
+    <div class="c-aa">A number that differs from AA is wrong.</div>
+    <div class="c-cja">A difference is expected until the settings match; only then do raw counts prove a defect.</div>
+    <div class="c-aa">Unique Visitors is the person count.</div>
+    <div class="c-cja">People counts the Person ID you chose; it matches Unique Visitors only with the AAID field.</div>
+    <div class="c-aa">Occurrences is the hit count to compare.</div>
+    <div class="c-cja">Today's check counts data feed rows, minus the rows the connector never ingests.</div>
+  </div>
+  <div class="c-trap"><b class="c-lbl">Exam warning:</b> Visits cannot be queried from the connector dataset; the session must be defined in the query. And Data Sources uploads never reach CJA through the connector, so revenue from them explains a gap.</div>
+
+  <h2 id="exact-details"><span class="c-n">5</span>Exact details</h2>
+  <table class="c-t">
+    <tr><th>Item</th><th>Detail</th></tr>
+    <tr><td>Reasons for differences</td><td>Report suite, calendar settings, additional datasets, stitched datasets, Data Sources, dimension and metric settings, visit definition</td></tr>
+    <tr><td>Identity fields</td><td>aaid.id (every event), mcid.id (ECID), aacustomid.id</td></tr>
+    <tr><td>People ≈ Unique Visitors</td><td>Only if the AAID field is the Person ID</td></tr>
+    <tr><td>Visits / Sessions</td><td>Processing time / report time; not in connector datasets</td></tr>
+    <tr><td>Recommended AA allocation</td><td>Most recent (last)</td></tr>
+    <tr><td>Rows excluded from the feed count</td><td>exclude_hit not 0; hit_source 0, 3, 5, 7, 8, 9, 10; page_event 53, 63</td></tr>
+    <tr><td>Query filter</td><td>timestamp not null and aaid.id not null, grouped by day in the time zone</td></tr>
+    <tr><td>Multiple report suites</td><td>Select package needed</td></tr>
+  </table>
+  
+
+  <h2 id="check-yourself"><span class="c-n">6</span>Check yourself</h2>
+  <p>Answer in your head first. Then open the answer.</p>
+  <details class="c-qa"><summary>1. Name four settings to compare before comparing numbers.</summary>
+    <div class="c-ans"><b class="c-r">Report suite, calendar and time zone, Person ID, session definition.</b> Also persistence, attribution and data view segments.</div></details>
+  <details class="c-qa"><summary>2. When is People roughly equal to Unique Visitors?</summary>
+    <div class="c-ans"><b class="c-r">When endUserIDs._experience.aaid.id is the Person ID.</b></div></details>
+  <details class="c-qa"><summary>3. You want Visits per day from the connector dataset in SQL. What do you do?</summary>
+    <div class="c-ans"><b class="c-r">Define the session in the query logic.</b> Visits are not in the dataset.</div></details>
+  <details class="c-qa"><summary>4. Which data feed rows do you exclude before comparing with Query Service?</summary>
+    <div class="c-ans"><b class="c-r">exclude_hit not 0; hit_source 0, 3, 5, 7, 8, 9 or 10; page_event 53 or 63.</b></div></details>
+  <details class="c-qa"><summary>5. AA revenue includes a transaction ID data source upload. Does CJA show it?</summary>
+    <div class="c-ans"><b class="c-r">No.</b> Data Sources are not included in CJA.</div></details>
+  <details class="c-qa"><summary>6. Which AA dimension allocation does Adobe recommend before moving to CJA, and why?</summary>
+    <div class="c-ans"><b class="c-r">Most recent (last),</b> because it allows much more attribution flexibility in CJA.</div></details>
+  <details class="c-qa"><summary>7. Channel numbers differ, and AA uses Override Last-Touch Channel. Why can CJA not match exactly?</summary>
+    <div class="c-ans"><b class="c-r">Visit-level marketing channel rules are not available</b> in the connector dataset or in CJA; rebuild the logic with derived fields.</div></details>
+  <details class="c-qa"><summary>8. Query Service totals match the data feed rows, but a report still differs. Where next?</summary>
+    <div class="c-ans"><b class="c-r">The settings:</b> data view time zone and calendar, Person ID, session settings, component settings, data view segments; then skipped records in the connection.</div></details>
+  <details class="c-qa"><summary>9. Is the deduplicated Orders metric always identical in AA and CJA?</summary>
+    <div class="c-ans"><b class="c-r">No.</b> AA deduplicates at processing, CJA at report time; they may differ slightly.</div></details>
+
+  <h2 id="takeaway"><span class="c-n">7</span>Takeaway</h2>
+  <div class="c-take">Compare <b>settings first</b>: same report suite and dates, calendar and time zone, Person ID (People ≈ Unique Visitors only with the AAID field), session definition (Visits at processing, Sessions at report time, not in the connector dataset), persistence and attribution (AA forward, CJA retroactive; Most recent recommended in AA), extra or stitched datasets, data view segments, no Data Sources. Then <b>count rows</b>: Query Service Total records by timestamps = data feed rows minus exclude_hit not 0, hit_source 0, 3, 5, 7, 8, 9, 10, page_event 53, 63. (2023: Occurrences, and opt_out, in_data_only, bot_id also dropped.)</div>

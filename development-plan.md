@@ -3240,4 +3240,14 @@ reused from E604 and E608 where they suit an E610 step, labelled "2023
 documentation". Rule for all three books: a passing mention of 2023 is fine;
 repeated discussion of the 2023 documentation belongs in gray notes.
 
-Next: Amit reads AD0-E610, then AD0-E604.
+## 4 December 2026: the AD0-E604 book
+
+AD0-E604 is on `develop`: 27 lessons, the four reference pages and the exam
+page, 33 pages, so the count is 372 and 373. 26 pointers to other lessons were
+rewritten, 2023 material was kept to the 40 gray notes, and the exam facts were
+taken from Adobe's public exam page. Details are in `certifications-plan.md`.
+Still open before launch: screening every Check yourself question in all three
+books against the practice tests (Phase 3), and checking AD0-E608 against the
+other two.
+
+Next: Amit reads AD0-E610 and AD0-E604.

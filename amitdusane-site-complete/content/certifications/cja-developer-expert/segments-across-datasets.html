@@ -1,0 +1,180 @@
+---
+title: "Segments across datasets"
+seotitle: "CJA Segments Across Datasets: AD0-E604"
+slug: "segments-across-datasets"
+description: "A segment written on one dataset can keep rows from every dataset, and the container decides how many. Worked examples across web, app and call center data."
+published: 2026-12-04
+lastmod: 2026-12-04
+type: certlesson
+exam: "AD0-E604"
+lessonnum: "4.3"
+examsection: 4
+objective: 11
+weight: 25
+official:
+  - t: "Segments overview"
+    u: "https://experienceleague.adobe.com/en/docs/analytics-platform/using/cja-components/cja-filters/filters-overview"
+  - t: "Segment builder"
+    u: "https://experienceleague.adobe.com/en/docs/analytics-platform/using/cja-components/cja-filters/filter-builder"
+  - t: "Sequential segments"
+    u: "https://experienceleague.adobe.com/en/docs/analytics-platform/using/cja-components/cja-filters/seg-sequential-build"
+---
+<h2 id="the-problem"><span class="c-n">1</span>The problem</h2>
+  <div class="c-story">
+    <p style="margin-top:0">The questions now cross channels. Each one needs a segment that reaches from one dataset into another.</p>
+  </div>
+  <div class="c-say"><span class="c-who">Priya, Marketing</span>"How much do people spend in our stores after they call the call center?"</div>
+  <div class="c-say"><span class="c-who">Dan, Finance</span>"Who added a rug to the web cart and then bought it in a store within 7 days?"</div>
+  <div class="c-say"><span class="c-who">Meera, Mobile app</span>"Customers who bought both online and in a store: how many, and what did they spend?"</div>
+  <p>The call is in the call center dataset, the order in the store dataset, the cart in the web data. One segment must reach across all three. This works because the connection links the datasets through the <b>Person ID</b>.</p>
+
+  <h2 id="the-idea"><span class="c-n">2</span>The idea</h2>
+  <p>Remember this: <b>a segment written on one dataset can keep rows from every dataset; the container decides how many.</b></p>
+  <figure class="c-viz"><div class="c-hv"><div class="c-cap2">Segment rule: <b>Call Reason exists</b>. One person, three datasets, five events, three sessions.</div><div class="c-k" style="margin:6px 0 3px;font-size:12px;font-weight:700;color:var(--muted)">EVENT container · only the call row</div><div class="c-ev" style="grid-template-columns:repeat(5,minmax(0,1fr))"><div class="c-e" style="opacity:.35"><b>Mon 10:02</b>Rugs page<span class="c-none">session 1 · web</span></div><div class="c-e" style="opacity:.35"><b>Mon 10:05</b>Cart<span class="c-none">session 1 · web</span></div><div class="c-e" style="border:2px solid var(--c3);background:var(--card)"><b>Mon 10:20</b>Call: delivery<span class="c-none">session 1 · call</span></div><div class="c-e" style="opacity:.35"><b>Thu 18:40</b>Store order ₹4,000<span class="c-none">session 2 · store</span></div><div class="c-e" style="opacity:.35"><b>Sat 09:10</b>Home page<span class="c-none">session 3 · web</span></div></div><div class="c-k" style="margin:10px 0 3px;font-size:12px;font-weight:700;color:var(--muted)">SESSION container · the whole session with the call, web rows included</div><div class="c-ev" style="grid-template-columns:repeat(5,minmax(0,1fr))"><div class="c-e" style="border:2px solid var(--c1);background:var(--card)"><b>Mon 10:02</b>Rugs page<span class="c-none">session 1 · web</span></div><div class="c-e" style="border:2px solid var(--c1);background:var(--card)"><b>Mon 10:05</b>Cart<span class="c-none">session 1 · web</span></div><div class="c-e" style="border:2px solid var(--c3);background:var(--card)"><b>Mon 10:20</b>Call: delivery<span class="c-none">session 1 · call</span></div><div class="c-e" style="opacity:.35"><b>Thu 18:40</b>Store order ₹4,000<span class="c-none">session 2 · store</span></div><div class="c-e" style="opacity:.35"><b>Sat 09:10</b>Home page<span class="c-none">session 3 · web</span></div></div><div class="c-k" style="margin:10px 0 3px;font-size:12px;font-weight:700;color:var(--muted)">PERSON container · everything this person did, in all datasets</div><div class="c-ev" style="grid-template-columns:repeat(5,minmax(0,1fr))"><div class="c-e" style="border:2px solid var(--c1);background:var(--card)"><b>Mon 10:02</b>Rugs page<span class="c-none">session 1 · web</span></div><div class="c-e" style="border:2px solid var(--c1);background:var(--card)"><b>Mon 10:05</b>Cart<span class="c-none">session 1 · web</span></div><div class="c-e" style="border:2px solid var(--c3);background:var(--card)"><b>Mon 10:20</b>Call: delivery<span class="c-none">session 1 · call</span></div><div class="c-e" style="border:2px solid var(--c2);background:var(--card)"><b>Thu 18:40</b>Store order ₹4,000<span class="c-none">session 2 · store</span></div><div class="c-e" style="border:2px solid var(--c1);background:var(--card)"><b>Sat 09:10</b>Home page<span class="c-none">session 3 · web</span></div></div></div><figcaption>Because all datasets share the Person ID, a segment written on call center data can keep web and store events. The container decides how much comes along.</figcaption></figure>
+  <div class="c-rule"><b class="c-lbl">Fact 1:</b> <b>Event</b> keeps only matching rows, <b>Session</b> keeps the whole session, <b>Person</b> keeps everything the person did, in every dataset. Use the smallest container that answers the question.</div>
+  <div class="c-rule"><b class="c-lbl">Fact 2:</b> a session can contain rows from several datasets when the same person's events fall within the session timeout.</div>
+  <div class="c-rule"><b class="c-lbl">Fact 3:</b> a segment belongs to a <b>data view</b>; it can also be applied to a whole data view.</div>
+
+  <h2 id="step-by-step"><span class="c-n">3</span>Step by step</h2>
+  <div class="c-step">
+    <div class="c-sh"><b class="c-k">1</b><h3>Open the Segment builder</h3></div>
+    <span class="c-where">Components &gt; Segments &gt; Add, or the + in a project's Segments rail</span>
+    <figure class="c-shotfig c-full" data-full="/img/cert/cja-filter-builder.webp" data-w="1499" data-h="778" data-boxes="[[86,1.2,13,3.8],[21.6,13.6,52,4.4],[22,44.4,17.5,4.5],[22.4,50.3,51.5,7],[22.4,62.8,51.5,6.4],[76,9.8,19.5,31]]" data-title="Segment builder"><button type="button" class="c-shotbtn" aria-label="Open full screen: Segment builder"><span class="c-frame" style="aspect-ratio:1.9267"><img loading="lazy" src="/img/cert/cja-filter-builder.webp" width="1499" height="778" alt="Segment builder"><span class="c-bx c-glow" style="left:86%;top:1.2%;width:13%;height:3.8%"></span><span class="c-bx c-glow" style="left:21.6%;top:13.600000000000001%;width:52%;height:4.4%"></span><span class="c-bx c-glow" style="left:22%;top:44.4%;width:17.5%;height:4.5%"></span><span class="c-bx c-glow" style="left:22.4%;top:50.3%;width:51.5%;height:7.000000000000001%"></span><span class="c-bx c-glow" style="left:22.4%;top:62.8%;width:51.5%;height:6.4%"></span><span class="c-bx c-glow" style="left:76%;top:9.8%;width:19.5%;height:31%"></span></span></button><figcaption><b>Look at:</b> Top right: the data view selector. Title (required), Description, Tags. Definition: Include, scope Person, condition Interaction Channel equals Mobile App, And, the date range Last month. Options gear for more. Right: Data Preview of People, Sessions, Events (last 90 days). Below: Create audience from segment.<span class="c-src">Adobe screenshot: Segment builder. Adobe Experience League documentation, MIT License, &copy; Adobe.</span></figcaption></figure>
+    <ul>
+      <li><b>Data view</b> selector: the segment belongs to that data view and can also be used as a data view segment (Settings tab).</li>
+      <li><b>Title</b> (required), Description, Tags. <b>Data Preview</b> shows how many people, sessions and events match.</li>
+      <li><b>Definition</b>: Include or Exclude, and the scope <b>Event</b>, <b>Session</b> or <b>Person</b>. Conditions joined with <b>And</b>, <b>Or</b> or <b>Then</b>.</li>
+      <li>Containers inside containers: <b>Add container</b>, <b>Exclude</b> (red bar), <b>Include</b> (grey bar), Name container. The outer container decides first; inner ones work on what is left.</li>
+    </ul>
+    <p>Priya's segment: <b>Person</b> where Call Reason exists. Put it on a Revenue column and choose the store dataset rows (next steps).</p>    <div class="c-was"><span class="c-wl">April 2023 documentation</span>Segments were called <b>filters</b>: the Filter builder, filter containers, and "Add filters" in the data view. Exam wording can still say filter; it means segment.</div>
+  </div>
+
+  <div class="c-step">
+    <div class="c-sh"><b class="c-k">2</b><h3>Point at one data source</h3></div>
+    <span class="c-where">Ways to say "only store data"</span>
+    <ul>
+      <li>The standard dimension <b>Dataset ID</b> (add it in the data view), for example <code>Dataset ID equals Store purchases</code>.</li>
+      <li>A dimension that only one source has, for example <code>Call Reason exists</code> or <code>Store ID exists</code>.</li>
+      <li>A derived field with readable source names (the <b>Friendly Dataset Name</b> function template).</li>
+    </ul>
+  </div>
+
+  <div class="c-step">
+    <div class="c-sh"><b class="c-k">3</b><h3>Order across sources: sequential segments</h3></div>
+    <span class="c-where">Then, After, Within</span>
+    <figure class="c-viz"><div class="c-hv"><div class="c-chain" style="justify-content:center"><div class="c-c" style="--tc:var(--c1);--ts:var(--c1s)"><b>Session container</b>Page Name = Cart · web</div><span class="c-ar">THEN</span><div class="c-c" style="--tc:var(--muted);--ts:var(--soft)"><b>Within 7 day(s)</b>time constraint</div><span class="c-ar">→</span><div class="c-c" style="--tc:var(--c2);--ts:var(--c2s)"><b>Event</b>Store order exists · POS</div></div><div class="c-cards" style="--n:3;margin-top:12px"><div class="c-card"><div class="c-k">Then</div><p>Turns a segment into a <b>sequential</b> segment. Cross-channel sequences need the <b>Select</b> package.</p></div><div class="c-card"><div class="c-k">After · Within</div><p>Minimum and maximum gap between checkpoints, in time, or in events, sessions or a dimension. Both together run in parallel: after 1 week but within 2 weeks.</p></div><div class="c-card"><div class="c-k">Include</div><p><b>Include Everyone</b> (default), <b>Only Before Sequence</b>, <b>Only After Sequence</b>. Exclude containers and Logic Group are also available.</p></div></div></div><figcaption>"Carted on the web, then bought in a store within 7 days": a sequential segment across two datasets.</figcaption></figure>
+    <figure class="c-shotfig c-full" data-full="/img/cert/cja-then-within-operators.webp" data-w="1000" data-h="82" data-boxes="[[13,6,35,70],[60,6,37.5,70]]" data-title="Then with After and Within"><button type="button" class="c-shotbtn" aria-label="Open full screen: Then with After and Within"><span class="c-frame" style="aspect-ratio:12.1951"><img loading="lazy" src="/img/cert/cja-then-within-operators.webp" width="1000" height="82" alt="Then with After and Within"><span class="c-bx c-glow" style="left:13%;top:6%;width:35%;height:70%"></span><span class="c-bx c-glow" style="left:60%;top:6%;width:37.5%;height:70%"></span></span></button><figcaption><b>Look at:</b> The Then operator with two constraints: After 1 Week(s) but Within 3 Week(s). The next checkpoint must happen between one and three weeks after the previous one.<span class="c-src">Adobe screenshot: Segment builder. Adobe Experience League documentation, MIT License, &copy; Adobe.</span></figcaption></figure>
+    <p>Use <b>Session</b> containers in the sequence when the steps must be in different sessions. <b>Only Before Sequence</b> keeps data up to the first step of the sequence; <b>Only After Sequence</b> keeps data from the last step on.</p>    <ul>
+      <li><b>After</b> sets a minimum time between two checkpoints, <b>Within</b> a maximum; with both, they run in parallel (after two weeks but within one month).</li>
+      <li>Besides time, a constraint can be in events, sessions or dimension values.</li>
+      <li>Cross-channel sequential segments need the <b>Select</b> package or higher.</li>
+    </ul>
+  </div>
+
+  <div class="c-step">
+    <div class="c-sh"><b class="c-k">4</b><h3>Know the dimension attribution in a segment</h3></div>
+    <span class="c-where">Gear on a dimension in the definition</span>
+    <ul>
+      <li><b>Repeating</b> (default): instance and persisted values qualify.</li>
+      <li><b>Instance</b>: only events where the value was actually set.</li>
+      <li><b>Non-repeating instance</b>: only unique instances, not repeated ones.</li>
+    </ul>
+    <p>This matters when the dimension has persistence: with Repeating, events that only carry the persisted value also match.</p>
+  </div>
+
+  <div class="c-step">
+    <div class="c-sh"><b class="c-k">5</b><h3>Below the event: product-level segments</h3></div>
+    <span class="c-where">Segment on a custom container</span>
+    <ul>
+      <li>An Event segment "product category equals Rugs" keeps the whole order, with every other product's revenue. Adobe calls this <b>attribution bleed</b>.</li>
+      <li>On a <b>custom container</b> such as Product Details (from productListItems), the same segment keeps only the rug items.</li>
+      <li><b>Exclude</b> on a custom container returns events that <b>have items</b> in the container but not the excluded ones; events with no items are not returned. Exclude on the Event container drops the whole event.</li>
+    </ul>
+  </div>
+
+  <div class="c-step">
+    <div class="c-sh"><b class="c-k">6</b><h3>Combine segments</h3></div>
+    <span class="c-where">Stack, nest, or compare</span>
+    <ul>
+      <li><b>Stack</b> segments (drop several on a panel or nest one in another) instead of building one segment per combination: "California" + "Tablet".</li>
+      <li>Dragging a saved segment into a definition makes a <b>copy</b> of its definition, not a reference.</li>
+      <li>Compare groups side by side in a Fallout, or as overlap in a Venn.</li>
+      <li>Quick segments are built in a project, for that project, without the builder.</li>
+    </ul>
+  </div>
+
+  <div class="c-step">
+    <div class="c-sh"><b class="c-k">7</b><h3>Limits and management</h3></div>
+    <span class="c-where">Guardrails · Components &gt; Segments</span>
+    <table class="c-t">
+      <tr><th>Guardrail</th><th>Value</th></tr>
+      <tr><td>Containers per segment</td><td>50</td></tr>
+      <tr><td>Nested containers per segment</td><td>10</td></tr>
+      <tr><td>Unique metrics and dimensions per segment</td><td>25</td></tr>
+      <tr><td>Rules per segment</td><td>100</td></tr>
+      <tr><td>String compares per dimension per segment</td><td>100</td></tr>
+      <tr><td>Segments per organization</td><td>50,000</td></tr>
+    </table>
+    <ul>
+      <li>The Segments manager shows where each segment is <b>Used in</b>, before you change or delete it.</li>
+      <li>Creating segments needs the <b>Segment Creation</b> permission in the product profile. Users manage only their own segments or ones shared with them.</li>
+    </ul>
+  </div>
+
+  <h3>The result</h3>
+  <table class="c-t">
+    <tr><th>Need</th><th>Configuration</th></tr>
+    <tr><td>Store spend of people who called</td><td>Segment Person: Call Reason exists, on Revenue; Revenue limited to Dataset ID = Store purchases</td></tr>
+    <tr><td>Carted on web, bought in store within 7 days</td><td>Sequential segment: Event (web cart) Then within 7 days Event (store order); Select package</td></tr>
+    <tr><td>Bought online and in a store</td><td>Person container with two Event containers joined by And: an order in the web dataset, an order in the store dataset; metric People and Revenue</td></tr>
+  </table>
+
+  <h2 id="unlearn-from-aa"><span class="c-n">4</span>Unlearn from AA</h2>
+  <div class="c-unlearn">
+    <div class="c-h c-aa">AA habit</div><div class="c-h c-cja">CJA reality</div>
+    <div class="c-aa">Containers are Visitor, Visit, Hit.</div>
+    <div class="c-cja">Person, Session, Event, renamed per data view, plus custom containers below the event.</div>
+    <div class="c-aa">A visitor segment covers one report suite.</div>
+    <div class="c-cja">A Person segment covers every dataset in the connection.</div>
+    <div class="c-aa">Product-level segments need merchandising eVars.</div>
+    <div class="c-cja">Custom containers allow segments per product line.</div>
+  </div>
+  <div class="c-trap"><b class="c-lbl">Exam warning:</b> "only the matching rows" means Event; "the whole visit" means Session; "everything this customer did" means Person. A cross-dataset sequence needs the Select package.</div>
+
+  <h2 id="exact-details"><span class="c-n">5</span>Exact details</h2>
+  <table class="c-t">
+    <tr><th>Item</th><th>Detail</th></tr>
+    <tr><td>Builder</td><td>Data view selector, Title (required), Description, Tags, Data preview; Include or Exclude; Event, Session or Person</td></tr>
+    <tr><td>One source</td><td>Dataset ID, a source-only dimension, or a Friendly Dataset Name derived field</td></tr>
+    <tr><td>Sequence</td><td>Then; After, Within; Only Before or After Sequence; Select package for cross-channel</td></tr>
+    <tr><td>Dimension attribution</td><td>Repeating (default), Instance, Non-repeating instance</td></tr>
+    <tr><td>Sub-event</td><td>Custom containers; exclude keeps events with other items</td></tr>
+    <tr><td>Limits</td><td>50 containers, 10 nested, 25 unique components, 100 rules</td></tr>
+  </table>
+  
+
+  <h2 id="check-yourself"><span class="c-n">6</span>Check yourself</h2>
+  <p>Answer in your head first. Then open the answer.</p>
+  <details class="c-qa"><summary>1. A Person segment "Call Reason exists" is put on Revenue. Which datasets' revenue is kept?</summary>
+    <div class="c-ans"><b class="c-r">Every dataset's</b> revenue of those people, unless you also limit it to a dataset.</div></details>
+  <details class="c-qa"><summary>2. How do you say "only store data" in a segment?</summary>
+    <div class="c-ans"><b class="c-r">Dataset ID equals the store dataset,</b> or a dimension only the store data has.</div></details>
+  <details class="c-qa"><summary>3. Web cart, then store order within 7 days. Which operators?</summary>
+    <div class="c-ans"><b class="c-r">Then, with Within 7 days.</b></div></details>
+  <details class="c-qa"><summary>4. What package do cross-channel sequential segments need?</summary>
+    <div class="c-ans"><b class="c-r">Select or higher.</b></div></details>
+  <details class="c-qa"><summary>5. A dimension has persistence. With Repeating, which events match?</summary>
+    <div class="c-ans"><b class="c-r">Events where the value was set and events that carry the persisted value.</b></div></details>
+  <details class="c-qa"><summary>6. Customers who bought online and in a store. Structure?</summary>
+    <div class="c-ans"><b class="c-r">Person container with two Event containers joined by And.</b></div></details>
+  <details class="c-qa"><summary>7. You drag a saved segment into a new definition, then edit the saved one. Does the new one change?</summary>
+    <div class="c-ans"><b class="c-r">No.</b> Dragging copies the definition; it is not a reference.</div></details>
+  <details class="c-qa"><summary>8. Revenue of rug items only, without the other products in the same orders. Which container?</summary>
+    <div class="c-ans"><b class="c-r">A custom container</b> on productListItems.</div></details>
+  <details class="c-qa"><summary>9. How many nested containers can a segment have?</summary>
+    <div class="c-ans"><b class="c-r">10</b> (and 50 containers in total).</div></details>
+  <details class="c-qa"><summary>10. The exam says "filter across datasets". What is that today?</summary>
+    <div class="c-ans"><b class="c-r">A segment</b>; filter is the older name.</div></details>
+
+  <h2 id="takeaway"><span class="c-n">7</span>Takeaway</h2>
+  <div class="c-take">A segment on one dataset can keep rows from every dataset: <b>Event</b> = matching rows, <b>Session</b> = whole session, <b>Person</b> = everything. Point at one source with <b>Dataset ID</b> or a source-only dimension. Order with <b>Then</b>, <b>After</b>, <b>Within</b>; cross-channel sequences need <b>Select</b>. Dimension attribution: Repeating, Instance, Non-repeating instance. Custom containers for product-level segments. Limits: 50 containers, 10 nested. "Filter" is the older name.</div>

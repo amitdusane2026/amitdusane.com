@@ -1,0 +1,243 @@
+---
+title: "Query Service and QA/QC scripts"
+seotitle: "Query Service QA Scripts for CJA: AD0-E604"
+slug: "query-service-qa-scripts"
+description: "Every dataset is a table in Query Service, and a few simple queries mirror CJA rules, so they predict what CJA will skip, merge or miss."
+published: 2026-12-04
+lastmod: 2026-12-04
+type: certlesson
+exam: "AD0-E604"
+lessonnum: "3.2"
+examsection: 3
+objective: 5
+weight: 16
+official:
+  - t: "Writing queries"
+    u: "https://experienceleague.adobe.com/en/docs/experience-platform/query/best-practices/writing-queries"
+  - t: "Data exploration"
+    u: "https://experienceleague.adobe.com/en/docs/experience-platform/query/use-cases/data-exploration"
+  - t: "Bad IDs"
+    u: "https://experienceleague.adobe.com/en/docs/analytics-platform/using/technotes/badids"
+  - t: "Enable stitching"
+    u: "https://experienceleague.adobe.com/en/docs/analytics-platform/using/stitching/use-stitching-ui"
+---
+<h2 id="the-problem"><span class="c-n">1</span>The problem</h2>
+  <div class="c-story">
+    <p style="margin-top:0">Meera's team is launching a new app version that sends events to a new dataset. Before it goes into "Indigo Loom All Channels", you want proof that CJA will be able to use every row. After launch, the analytics agency sends its own QA script and says the data "passes".</p>
+  </div>
+  <div class="c-say"><span class="c-who">Ravi, BI</span>"Can we see the raw rows before CJA touches them? And can we trust the agency's checks?"</div>
+  <p>Yes to both. Every dataset in Experience Platform can be queried with SQL. You read the agency's QA script check by check, and you hand the platform engineer a QC script of your own.</p>
+
+  <h2 id="the-idea"><span class="c-n">2</span>The idea</h2>
+  <p>Remember this: <b>every dataset is a table in Query Service; a few simple queries mirror CJA's own rules, so they predict what CJA will skip, merge or miss.</b></p>
+  <figure class="c-viz"><div class="c-hv"><div class="c-fl"><div class="c-card c-bar2" style="--tc:var(--c3)"><div class="c-k">Experience Platform data lake</div><p>Every dataset is a <b>table</b>. <code>SHOW TABLES</code> lists them. Nested XDM fields are reached with dots: <code>web.webPageDetails.name</code></p></div><div class="c-arrow">↓</div><div class="c-card c-hl"><div class="c-k">Queries &gt; Create query &gt; Query Editor</div><p>Write SQL, press Run. Results and Console tabs below. Saved queries are visible to everyone in the organization with Query Service access.</p></div><div class="c-arrow">↓</div><div class="c-cards" style="--n:3"><div class="c-card"><div class="c-k">Interactive limits</div><p>Timeout <b>10 minutes</b> · max <b>50,000</b> rows returned · <b>5</b> concurrent queries</p></div><div class="c-card"><div class="c-k">In the UI console</div><p>Result count 50 to <b>1,000</b> rows. A LIMIT above 1,000 is ignored there.</p></div><div class="c-card c-ok"><div class="c-k">Keep the result</div><p><b>CREATE TABLE … AS SELECT</b> (CTAS) writes a new dataset.</p></div></div></div></div><figcaption>Query Service is SQL on the AEP data lake. It is how you check the data itself, before or beside CJA.</figcaption></figure>
+  <div class="c-rule"><b class="c-lbl">Fact 1:</b> Query Service runs SQL on the Experience Platform <b>data lake</b>, before CJA. From the Query Editor in the UI, a connected client, or the API.</div>
+  <div class="c-rule"><b class="c-lbl">Fact 2:</b> Experience Platform stores timestamps in <b>UTC</b>. Convert them before you compare days with a report.</div>
+  <div class="c-rule"><b class="c-lbl">Fact 3:</b> the rows you query are the ones that were <b>ingested</b>. Failed batches are checked in Dataset activity, not in SQL.</div>
+
+  <h2 id="step-by-step"><span class="c-n">3</span>Step by step</h2>
+
+  <div class="c-step">
+    <div class="c-sh"><b class="c-k">1</b><h3>Open the Query Editor</h3></div>
+    <span class="c-where">Experience Platform &gt; Queries &gt; Create query</span>
+    <figure class="c-shotfig c-full" data-full="/img/cert/aep-editor.webp" data-w="1920" data-h="948" data-boxes="[[12.3,9.8,3.9,6.2],[18,10.3,10.2,5.2],[82,5,16.5,6],[12.2,15.6,69,46.5],[12.5,64.6,8.8,4.6],[81,17.4,9.8,4.8]]" data-title="Query Editor"><button type="button" class="c-shotbtn" aria-label="Open full screen: Query Editor"><span class="c-frame" style="aspect-ratio:2.0253"><img loading="lazy" src="/img/cert/aep-editor.webp" width="1920" height="948" alt="Query Editor"><span class="c-bx c-glow" style="left:12.3%;top:9.8%;width:3.9%;height:6.2%"></span><span class="c-bx c-glow" style="left:18%;top:10.3%;width:10.2%;height:5.2%"></span><span class="c-bx c-glow" style="left:82%;top:5%;width:16.5%;height:6%"></span><span class="c-bx c-glow" style="left:12.2%;top:15.6%;width:69%;height:46.5%"></span><span class="c-bx c-glow" style="left:12.5%;top:64.6%;width:8.8%;height:4.6%"></span><span class="c-bx c-glow" style="left:81%;top:17.4%;width:9.8%;height:4.8%"></span></span></button><figcaption><b>Look at:</b> Top: the Run (play) button, Show 100 results, Undo text, Format text. Top right: the Database selector. The big box is where you type SQL. Below it: Console and Results tabs. Right: Run as CTAS to write the output to a dataset.<span class="c-src">Adobe screenshot: Query Editor. Adobe Experience League documentation, MIT License, &copy; Adobe.</span></figcaption></figure>
+    <ul>
+      <li>Type the SQL, press <b>Run</b>. Results and Console tabs appear below.</li>
+      <li>Interactive queries time out after <b>10 minutes</b> and return at most <b>50,000 rows</b> (<code>LIMIT 0</code> lifts the row limit, not the timeout). Adobe's best practices page lists <b>5</b> concurrent queries; the packaging page lists, for CJA, 5 concurrent users and 1 concurrently running query.</li>
+      <li>The UI console shows <b>50 to 1,000</b> rows; a LIMIT above 1,000 is ignored there. Third-party clients can receive up to 50,000.</li>
+      <li>Results are <b>not stored</b>. To keep them as a dataset, use <b>CREATE TABLE AS SELECT</b> (CTAS), or <b>Run as CTAS</b> in the editor.</li>
+      <li>Queries run or saved in the Query Editor are available to <b>everyone in the organization</b> with Query Service access. Saved queries appear under Templates; every run is in the Log.</li>
+    </ul>
+  </div>
+
+  <div class="c-step">
+    <div class="c-sh"><b class="c-k">2</b><h3>Find table and field names</h3></div>
+    <span class="c-where">SHOW TABLES, or Datasets &gt; a dataset &gt; Preview dataset</span>
+    <ul>
+      <li><code>SHOW TABLES</code> lists every dataset you can query, with more detail than <code>\d</code>.</li>
+      <li><b>Preview dataset</b> shows the schema tree and sample rows; select a field to see its full path.</li>
+      <li>Nested fields: <b>dot notation</b> (<code>web.webPageDetails.name</code>) or <b>bracket notation</b> (<code>endUserIds['_experience']['mcid']</code>).</li>
+      <li>Quotes: <b>single</b> for text (<code>= 'homepage'</code>), <b>double</b> for an identifier with spaces (not with dot notation), <b>back quotes</b> to escape a reserved word in dot notation (<code>commerce.`order`</code>).</li>
+    </ul>
+  </div>
+
+  <div class="c-step">
+    <div class="c-sh"><b class="c-k">3</b><h3>The checks that mirror CJA's rules</h3></div>
+    <span class="c-where">Query Editor</span>
+    <figure class="c-viz"><div class="c-hv"><div class="c-cards"><div class="c-card"><div class="c-k">Check 1</div><p style="font-weight:700;margin:2px 0 6px">Is there any data?</p><pre class="c-sql">SELECT COUNT(1) FROM web_events;</pre></div><div class="c-card"><div class="c-k">Check 2</div><p style="font-weight:700;margin:2px 0 6px">How many rows per day? (compare with CJA)</p><pre class="c-sql">SELECT substring(from_utc_timestamp(timestamp,'Asia/Kolkata'),1,10) AS day,
+       COUNT(_id) AS records
+FROM web_events
+GROUP BY day ORDER BY day;</pre></div><div class="c-card"><div class="c-k">Check 3</div><p style="font-weight:700;margin:2px 0 6px">What share of rows has the ID? (target above 95% for a persistent ID)</p><pre class="c-sql">SELECT COUNT(*) AS total,
+       COUNT(identityMap['ECID'][0].id) AS with_ecid,
+       ROUND(COUNT(identityMap['ECID'][0].id)/COUNT(*),2) AS share
+FROM web_events;</pre></div><div class="c-card"><div class="c-k">Check 4</div><p style="font-weight:700;margin:2px 0 6px">Which person IDs look wrong?</p><pre class="c-sql">SELECT loyaltyId, COUNT(*) AS events
+FROM web_events
+GROUP BY loyaltyId
+ORDER BY events DESC LIMIT 20;</pre></div><div class="c-card"><div class="c-k">Check 5</div><p style="font-weight:700;margin:2px 0 6px">Are there duplicate events?</p><pre class="c-sql">SELECT _id, COUNT(*) AS copies
+FROM web_events
+GROUP BY _id HAVING COUNT(*) > 1;</pre></div><div class="c-card"><div class="c-k">Check 6</div><p style="font-weight:700;margin:2px 0 6px">What arrived in one batch?</p><pre class="c-sql">SET drop_system_columns=false;
+SELECT * FROM web_events
+WHERE _acp_batchid='01H00BKCT...' LIMIT 10;</pre></div></div></div><figcaption>Six checks that answer most data quality questions. Table and field names are Indigo Loom examples; the patterns are Adobe's.</figcaption></figure>
+    <ul>
+      <li><b>Data exists:</b> a simple count. When a query returns nothing, remove WHERE conditions one at a time.</li>
+      <li><b>Rows per day</b>, converted from UTC: the base of every comparison with a report.</li>
+      <li><b>ID coverage</b>: <code>COUNT(field)</code> counts only non-null values, so <code>COUNT(field)/COUNT(*)</code> is the share of rows that carry the ID.</li>
+      <li><b>Top IDs by count</b>: a placeholder or Bad ID stands out at the top.</li>
+      <li><b>Duplicates</b> of the event <code>_id</code>.</li>
+      <li><b>One batch</b>: see what a single batch brought in (step 5).</li>
+    </ul>
+    <p>To count records, Adobe's comparison guide uses <code>COUNT(_id)</code>. Every XDM record has an <code>_id</code>, so <code>COUNT(*)</code> gives the same number; when <code>COUNT(_id)</code> is an option, it is the one Adobe writes.</p>
+  </div>
+
+  <div class="c-step">
+    <div class="c-sh"><b class="c-k">4</b><h3>Adobe's own validation queries</h3></div>
+    <span class="c-where">Four queries that appear in CJA documentation</span>
+    <p><b>Average number of daily events</b> (when you create a connection, run for every dataset):</p>
+    <pre class="c-sql">Select AVG(A.total_events) from (
+  Select DISTINCT COUNT (*) as total_events, date(TIMESTAMP)
+  from analytics_demo_data
+  GROUP BY 2
+  Having total_events&gt;0) A;</pre>
+    <p><b>Total records by timestamps</b> (to compare with Adobe Analytics). The two IS NOT NULL lines leave out rows CJA would skip:</p>
+    <pre class="c-sql">SELECT Substring(from_utc_timestamp(timestamp,'{timeZone}'), 1, 10) AS Day,
+       Count(_id) AS Records
+FROM {dataset}
+WHERE timestamp &gt;= from_utc_timestamp('{fromDate}','UTC')
+  AND timestamp &lt; from_utc_timestamp('{toDate}','UTC')
+  AND timestamp IS NOT NULL
+  AND enduserids._experience.aaid.id IS NOT NULL
+GROUP BY Day
+ORDER BY Day;</pre>
+    <p><b>Bad ID risk</b> (top 20 values of an ID field in 30 days):</p>
+    <pre class="c-sql">SELECT /* field */, COUNT(*) AS occurrences
+FROM /* dataset table */
+WHERE timestamp &gt;= NOW() - INTERVAL '30 days'
+GROUP BY /* field */
+ORDER BY occurrences DESC
+LIMIT 20;</pre>
+    <p>For an Identity Map field, the field is written <code>identityMap['namespace_value'][0].id</code>.</p>
+    <p><b>Stitching preflight</b>: the share of 7 days of events where the persistent ID is not null should be <b>above 95%</b>; for field-based stitching, the share with a person ID should ideally be <b>above 5%</b>. The query has the same <code>COUNT(field)/COUNT(*)</code> shape.</p>
+  </div>
+
+  <div class="c-step">
+    <div class="c-sh"><b class="c-k">5</b><h3>Times, batches and duplicates</h3></div>
+    <span class="c-where">Functions and session settings</span>
+    <ul>
+      <li><code>from_utc_timestamp(timestamp, 'Asia/Kolkata')</code> converts UTC to Pune time; <code>to_utc_timestamp</code> goes the other way. Time zones use the continent/city form.</li>
+      <li>System columns are hidden. Run <code>SET drop_system_columns=false</code> (again after a new session), then <code>SELECT *</code>. Two columns appear: <code>_acp_system_metadata</code> with <code>acp_sourceBatchId</code>, the <b>logical</b> batch from the source, and <code>_ACP_BATCHID</code>, the <b>physical</b> batch in the data lake.</li>
+      <li>Duplicates: <code>ROW_NUMBER() OVER (PARTITION BY id ORDER BY timestamp)</code>, keeping row 1. Adobe notes that many datasets, including those from the Adobe Analytics source connector, already have event-level deduplication; do not apply it again there. Streamed data may need it.</li>
+    </ul>
+    <figure class="c-shotfig c-crop" data-full="/img/cert/aep-movie-data-table-with-metadata-columns.webp" data-w="1920" data-h="687" data-boxes="[[63,13,35.5,86]]" data-title="System columns"><button type="button" class="c-shotbtn" aria-label="Open full screen: System columns"><span class="c-frame c-crop" style="aspect-ratio:1.4709;max-width:735px"><img loading="lazy" src="/img/cert/aep-movie-data-table-with-metadata-columns.webp" width="1920" height="687" alt="System columns" style="width:200.000%;height:105.263%;left:-100.000%;top:-5.263%"><span class="c-bx c-glow" style="left:26%;top:8.421052631578947%;width:71%;height:90.52631578947368%"></span></span></button><figcaption><b>Look at:</b> After SET drop_system_columns=false, two extra columns appear on the right: _acp_system_metadata (the logical batch from the source) and _ACP_BATCHID (the physical batch in the data lake).<span class="c-src">Part of the query result in a SQL client. Adobe Experience League documentation, MIT License, &copy; Adobe.</span></figcaption></figure>
+  </div>
+
+  <div class="c-step">
+    <div class="c-sh"><b class="c-k">6</b><h3>Read a QA script</h3></div>
+    <span class="c-where">A list of checks someone else wrote</span>
+    <figure class="c-viz"><div class="c-hv"><div class="c-two"><div class="c-card c-bar2" style="--tc:var(--c1)"><div class="c-k">QA script · you read it</div><p style="margin:2px 0 6px">Someone else's checks on data that is already flowing. For each check you read: <b>what it tests</b>, <b>which table and dates</b>, <b>the expected result</b>, and <b>what a failure means</b>.</p><p style="margin:0;font-size:13px;color:var(--muted)">Question it answers: is this data fit to report on?</p></div><div class="c-card c-bar2" style="--tc:var(--s1)"><div class="c-k">QC script · you write it</div><p style="margin:2px 0 6px">Checks you hand to the Experience Platform engineer before or during ingestion: <b>the query</b>, <b>the pass rule</b>, <b>the owner</b> and <b>the fix</b> when it fails.</p><p style="margin:0;font-size:13px;color:var(--muted)">Question it answers: will CJA be able to use every row?</p></div></div></div><figcaption>Adobe's exam guide lists both skills. A QA script is read and judged; a QC script is defined and handed off.</figcaption></figure>
+    <p>Read each check with four questions:</p>
+    <ol>
+      <li><b>What does it test?</b> Volume, completeness of a field, validity of values, uniqueness, timeliness, or a join.</li>
+      <li><b>On what?</b> The table, and the date range. A range written in local time against UTC timestamps shifts days.</li>
+      <li><b>What is the expected result,</b> and is the tolerance right? "Persistent ID present on 80% of rows" passes a lax script but fails Adobe's 95% stitching preflight.</li>
+      <li><b>What does a failure mean for CJA?</b> Null timestamps and null Person IDs mean skipped rows; one huge ID value means a Bad ID; unmatched lookup keys mean No value in reports.</li>
+    </ol>
+    <p>Then look for what the script <b>does not</b> check. The agency's script counted rows and checked that values were not empty, but never listed the top Person ID values, so it missed that the app sends <code>guest</code> for logged-out users.</p>
+  </div>
+
+  <div class="c-step">
+    <div class="c-sh"><b class="c-k">7</b><h3>Define a QC script to hand off</h3></div>
+    <span class="c-where">To the Experience Platform engineer, before the dataset joins the connection</span>
+    <figure class="c-viz"><div class="c-hv"><div class="c-cards"><div class="c-card"><div class="c-k">Check 1 · Rows per day for the last 7 days</div><p style="font-weight:700;margin:2px 0 6px">Rows arrive every day</p><pre class="c-sql">SELECT substring(from_utc_timestamp(timestamp,'Asia/Kolkata'),1,10) AS day,
+       COUNT(_id) AS records
+FROM app_events
+GROUP BY day ORDER BY day;</pre><p style="margin:6px 0 0;font-size:13px"><b>Pass if:</b> Every day present; no day far below the others</p></div><div class="c-card"><div class="c-k">Check 2 · Rows CJA would skip</div><p style="font-weight:700;margin:2px 0 6px">Every row has a timestamp</p><pre class="c-sql">SELECT COUNT(*) FROM app_events
+WHERE timestamp IS NULL;</pre><p style="margin:6px 0 0;font-size:13px"><b>Pass if:</b> 0</p></div><div class="c-card"><div class="c-k">Check 3 · Rows CJA would skip</div><p style="font-weight:700;margin:2px 0 6px">Every row has the Person ID</p><pre class="c-sql">SELECT COUNT(*) FROM app_events
+WHERE loyaltyId IS NULL;</pre><p style="margin:6px 0 0;font-size:13px"><b>Pass if:</b> 0 when loyaltyId is the connection's Person ID; blanks for logged-out users are acceptable only if the dataset is stitched with ECID as the persistent ID</p></div><div class="c-card"><div class="c-k">Check 4 · Top 20 values in 30 days</div><p style="font-weight:700;margin:2px 0 6px">No placeholder or Bad ID</p><pre class="c-sql">SELECT loyaltyId, COUNT(*) AS occurrences
+FROM app_events
+WHERE timestamp >= NOW() - INTERVAL '30 days'
+GROUP BY loyaltyId
+ORDER BY occurrences DESC LIMIT 20;</pre><p style="margin:6px 0 0;font-size:13px"><b>Pass if:</b> No value like guest, undefined, 00000000; none near 1 million a month</p></div><div class="c-card"><div class="c-k">Check 5 · Share of rows with ECID, 7 days</div><p style="font-weight:700;margin:2px 0 6px">Persistent ID coverage (before stitching)</p><pre class="c-sql">SELECT ROUND(COUNT(identityMap['ECID'][0].id)/COUNT(*),2)
+FROM app_events
+WHERE timestamp >= NOW() - INTERVAL '7 days';</pre><p style="margin:6px 0 0;font-size:13px"><b>Pass if:</b> Above 0.95</p></div><div class="c-card"><div class="c-k">Check 6 · Event SKUs with no catalog row</div><p style="font-weight:700;margin:2px 0 6px">Lookup keys match</p><pre class="c-sql">SELECT COUNT(*) FROM app_events e
+LEFT JOIN product_catalog p ON e.sku = p.sku
+WHERE e.sku IS NOT NULL AND p.sku IS NULL;</pre><p style="margin:6px 0 0;font-size:13px"><b>Pass if:</b> 0, or a known short list</p></div></div></div><figcaption>A QC script for Indigo Loom's app dataset. Each check maps to a documented CJA rule: rows without a timestamp or Person ID are skipped, placeholder IDs become Bad IDs, stitching wants a persistent ID on more than 95% of rows, and lookups need matching keys. Table and field names are examples.</figcaption></figure>
+    <p>A good QC script states for every check the <b>query</b>, the <b>pass rule</b>, who <b>owns</b> it, and what happens when it fails: fix the source, fix the mapping, or hold the dataset out of the connection. Run it on test data before launch and again after launch, and keep it as a saved query so anyone with access can rerun it.</p>
+    <p>Adobe has no page that defines a "QA script" or a "QC script". The structure here is standard practice; every check in it maps to a rule Adobe documents.</p>
+  </div>
+
+  <div class="c-step">
+    <div class="c-sh"><b class="c-k">8</b><h3>Query Service and the BI extension</h3></div>
+    <span class="c-where">Two kinds of SQL access</span>
+    <ul>
+      <li><b>Query Service on datasets</b>: raw rows in the data lake, before CJA. For validation.</li>
+      <li><b>CJA BI extension</b>: SQL access to <b>data views</b>, so BI tools such as Power BI or Tableau see CJA's interpreted components. It extends Query Service and needs Query Service permissions (Manage Queries, Manage Query Service Integration) plus access to the data views and to the BI extension.</li>
+    </ul>
+    <p>For validation questions, the answer is Query Service on the dataset. The BI extension shows data after the data view has shaped it.</p>
+  </div>
+
+  <h3>The result</h3>
+  <table class="c-t">
+    <tr><th>Check</th><th>Finding</th><th>Action</th></tr>
+    <tr><td>Rows per day</td><td>Steady, every day present</td><td>None</td></tr>
+    <tr><td>Null timestamps</td><td>0</td><td>None</td></tr>
+    <tr><td>Top loyaltyId values</td><td><code>guest</code> on 1.8 million rows a month</td><td>App sends an empty value; stitch on ECID</td></tr>
+    <tr><td>ECID coverage</td><td>0.99</td><td>Ready for stitching</td></tr>
+    <tr><td>Lookup keys</td><td>40 SKUs missing from the catalog</td><td>Catalog team adds them</td></tr>
+  </table>
+
+  <h2 id="unlearn-from-aa"><span class="c-n">4</span>Unlearn from AA</h2>
+  <div class="c-unlearn">
+    <div class="c-h c-aa">AA habit</div><div class="c-h c-cja">CJA reality</div>
+    <div class="c-aa">Raw data means a Data Feed or a Data Warehouse export, analyzed elsewhere.</div>
+    <div class="c-cja">Query Service runs SQL directly on the datasets that CJA reads.</div>
+    <div class="c-aa">Reports are already in the report suite time zone.</div>
+    <div class="c-cja">Experience Platform stores UTC. Convert in SQL; the data view applies its own time zone.</div>
+    <div class="c-aa">Data quality is checked by eye in reports after launch.</div>
+    <div class="c-cja">A QC script checks the dataset before it joins the connection, against the rules CJA applies.</div>
+  </div>
+  <div class="c-trap"><b class="c-lbl">Exam warning:</b> for a question about raw rows or data quality before CJA, "check it in Workspace" is rarely the answer. Query Service, Preview dataset and Dataset activity are.</div>
+
+  <h2 id="exact-details"><span class="c-n">5</span>Exact details</h2>
+  <table class="c-t">
+    <tr><th>Item</th><th>Detail</th></tr>
+    <tr><td>Where</td><td>Experience Platform &gt; Queries &gt; Create query. Also SQL clients and the API.</td></tr>
+    <tr><td>Interactive limits</td><td>Timeout 10 minutes. Up to 50,000 rows (LIMIT 0 overrides). 5 concurrent queries (best practices); CJA packaging: 5 concurrent users, 1 running query.</td></tr>
+    <tr><td>UI console</td><td>50 to 1,000 rows. LIMIT above 1,000 ignored.</td></tr>
+    <tr><td>Keep results</td><td>CREATE TABLE AS SELECT, or Run as CTAS</td></tr>
+    <tr><td>Sharing</td><td>Queries run or saved are available to all Query Service users in the organization</td></tr>
+    <tr><td>Names</td><td>SHOW TABLES; Preview dataset; dot or bracket notation</td></tr>
+    <tr><td>Quotes</td><td>Single: text. Double: identifiers with spaces. Back quotes: reserved words in dot notation.</td></tr>
+    <tr><td>Time</td><td>UTC; from_utc_timestamp, to_utc_timestamp</td></tr>
+    <tr><td>Batches</td><td>SET drop_system_columns=false; _acp_system_metadata (logical), _ACP_BATCHID (physical)</td></tr>
+    <tr><td>Record count</td><td>COUNT(_id)</td></tr>
+    <tr><td>Stitching preflight</td><td>Persistent ID on more than 95% of 7 days of events; person ID ideally more than 5%</td></tr>
+    <tr><td>Bad ID risk</td><td>Top 20 values by count over 30 days</td></tr>
+    <tr><td>BI extension</td><td>SQL on data views, for BI tools</td></tr>
+  </table>
+  
+
+  <h2 id="check-yourself"><span class="c-n">6</span>Check yourself</h2>
+  <p>Answer in your head first. Then open the answer.</p>
+  <details class="c-qa"><summary>1. A query returns no rows. What do you do first?</summary>
+    <div class="c-ans"><b class="c-r">Check the table has data with a simple count,</b> then remove WHERE conditions one at a time.</div></details>
+  <details class="c-qa"><summary>2. Which query shape gives the share of events that carry an ECID?</summary>
+    <div class="c-ans"><b class="c-r">COUNT(field) divided by COUNT(*)</b> over a date range. COUNT(field) counts only non-null values.</div></details>
+  <details class="c-qa"><summary>3. What share of events should have the persistent ID before you enable stitching?</summary>
+    <div class="c-ans"><b class="c-r">Above 95%,</b> measured over 7 days. For field-based stitching, the person ID share should ideally be above 5%.</div></details>
+  <details class="c-qa"><summary>4. You need the batch each row came from, but the columns are missing. Why?</summary>
+    <div class="c-ans"><b class="c-r">System columns are hidden.</b> Run SET drop_system_columns=false first.</div></details>
+  <details class="c-qa"><summary>5. An interactive query keeps stopping. What limit is it hitting, and what is the alternative?</summary>
+    <div class="c-ans"><b class="c-r">The 10-minute interactive timeout.</b> Narrow the query, or run it as a batch query (CTAS), where the 10-minute limit does not apply.</div></details>
+  <details class="c-qa"><summary>6. A field is called commerce.order. The query fails on "order". The fix?</summary>
+    <div class="c-ans"><b class="c-r">Back quotes:</b> commerce.`order`. ORDER is a reserved word.</div></details>
+  <details class="c-qa"><summary>7. Why do Adobe's comparison queries include "timestamp IS NOT NULL" and an ID IS NOT NULL?</summary>
+    <div class="c-ans"><b class="c-r">They leave out the rows CJA would skip,</b> so the count can be compared with what CJA ingests.</div></details>
+  <details class="c-qa"><summary>8. A QA script checks that loyaltyId is never empty and passes. What important check might be missing?</summary>
+    <div class="c-ans"><b class="c-r">The top values by count.</b> A placeholder like "guest" is never empty but becomes a Bad ID.</div></details>
+  <details class="c-qa"><summary>9. Name four things every check in a QC script should state.</summary>
+    <div class="c-ans"><b class="c-r">The query, the pass rule, the owner, and the action on failure.</b></div></details>
+  <details class="c-qa"><summary>10. Analysts want SQL access from Power BI to CJA components. Query Service on the dataset, or the BI extension?</summary>
+    <div class="c-ans"><b class="c-r">The BI extension,</b> which exposes data views. Query Service on datasets is for raw rows.</div></details>
+
+  <h2 id="takeaway"><span class="c-n">7</span>Takeaway</h2>
+  <div class="c-take">Query Service = SQL on the Experience Platform data lake, before CJA; each dataset is a table (<b>SHOW TABLES</b>). Interactive: <b>10 minutes</b>, <b>50,000 rows</b>; the UI shows up to <b>1,000</b>; CTAS keeps results. Timestamps are <b>UTC</b>. Checks that mirror CJA's rules: rows per day, null timestamps, null Person IDs, top ID values (Bad IDs), ID coverage (<b>95%</b> persistent ID for stitching), duplicates, lookup key matches. A <b>QA script</b> is read check by check (what, on what, expected, meaning); a <b>QC script</b> is handed off with query, pass rule, owner and fix. The BI extension is SQL on data views, not on raw data.</div>

@@ -1,0 +1,243 @@
+---
+title: "The Components tab and the Component ID"
+seotitle: "The CJA Components Tab and Component ID: AD0-E604"
+slug: "components-tab-and-component-id"
+description: "A schema field is raw material and a component is a field plus instructions. How to add, duplicate and name components, and why the Component ID matters."
+published: 2026-12-04
+lastmod: 2026-12-04
+type: certlesson
+exam: "AD0-E604"
+lessonnum: "2.2"
+examsection: 2
+objective: 3
+weight: 8
+official:
+  - t: "Component settings"
+    u: "https://experienceleague.adobe.com/en/docs/analytics-platform/using/cja-dataviews/component-settings/overview"
+  - t: "Standard components"
+    u: "https://experienceleague.adobe.com/en/docs/analytics-platform/using/cja-dataviews/component-reference"
+  - t: "Components tab"
+    u: "https://experienceleague.adobe.com/en/docs/analytics-platform/using/cja-dataviews/create-dataview#components"
+---
+<h2 id="the-problem"><span class="c-n">1</span>The problem</h2>
+  <div class="c-story">
+    <p style="margin-top:0">The two data views exist, but they are still empty. Nobody can report on anything until fields become dimensions and metrics. A new round of requests arrives.</p>
+  </div>
+  <div class="c-say"><span class="c-who">Priya, Marketing</span>"I need Revenue and Orders. Our schema has only one field for this: the order total."</div>
+  <div class="c-say"><span class="c-who">Meera, Mobile app</span>"The app sends errors as page names, like 'error: payment failed'. I need an Errors metric. There is no error field."</div>
+  <div class="c-say"><span class="c-who">Dan, Finance</span>"In my data view, Revenue must be called Net Sales. Marketing can keep calling it Revenue."</div>
+  <div class="c-say"><span class="c-who">Ravi, BI</span>"I built one Workspace project. It must work on both Marketing India and Finance US. And the Map visualization says it has no location."</div>
+  <p>Notice what nobody is asking for: a schema change, a new field, or a new implementation. Every one of these requests is solved inside the data view. This lesson shows you where.</p>
+
+  <h2 id="the-idea"><span class="c-n">2</span>The idea</h2>
+  <p>Remember this: <b>a schema field is raw material. A component is a field plus instructions.</b></p>
+  <figure class="c-viz c-haspho"><div class="c-vwide"><svg viewBox="0 0 760 150" role="img" aria-label="Schema field plus settings equals component">
+  <rect x="10" y="22" width="220" height="96" rx="12" class="c-sv-bg"/><text x="120" y="52" text-anchor="middle" class="c-sv-s">IN AEP</text><text x="120" y="76" text-anchor="middle" class="c-sv-t">Schema field</text><text x="120" y="98" text-anchor="middle" class="c-sv-m">order total</text>
+  <text x="255" y="80" text-anchor="middle" style="fill:var(--muted);font-size:30px;font-weight:700">+</text>
+  <rect x="280" y="22" width="220" height="96" rx="12" class="c-sv-box"/><text x="390" y="52" text-anchor="middle" class="c-sv-s">IN THE DATA VIEW</text><text x="390" y="76" text-anchor="middle" class="c-sv-t">Settings</text><text x="390" y="98" text-anchor="middle" class="c-sv-s">name, type, behavior, format...</text>
+  <text x="525" y="80" text-anchor="middle" style="fill:var(--muted);font-size:30px;font-weight:700">=</text>
+  <rect x="550" y="22" width="200" height="96" rx="12" class="c-sv-hl"/><text x="650" y="52" text-anchor="middle" class="c-sv-s">IN WORKSPACE</text><text x="650" y="76" text-anchor="middle" class="c-sv-big">Component</text><text x="650" y="98" text-anchor="middle" class="c-sv-s">a dimension or a metric</text>
+  <text x="380" y="144" text-anchor="middle" class="c-sv-s">The settings belong to the component, not to the field. So one field can make many components.</text>
+</svg></div><div class="c-vpho"><svg viewBox="0 0 360 399" role="img"><rect x="10" y="8" width="340" height="83" rx="12" class="c-sv-bg" /><text x="180" y="32" text-anchor="middle" class="c-sv-s" style="font-size:11.5px;letter-spacing:.6px">IN AEP</text><text x="180" y="56" text-anchor="middle" class="c-sv-t" style="font-size:15px">Schema field</text><text x="180" y="77" text-anchor="middle" class="c-sv-m" style="font-size:13px">order total</text><text x="180" y="121" text-anchor="middle" style="fill:var(--muted);font-size:28px;font-weight:700">+</text><rect x="10" y="131" width="340" height="83" rx="12" class="c-sv-box" /><text x="180" y="155" text-anchor="middle" class="c-sv-s" style="font-size:11.5px;letter-spacing:.6px">IN THE DATA VIEW</text><text x="180" y="179" text-anchor="middle" class="c-sv-t" style="font-size:15px">Settings</text><text x="180" y="200" text-anchor="middle" class="c-sv-s" style="font-size:13px">name, type, behavior, format...</text><text x="180" y="244" text-anchor="middle" style="fill:var(--muted);font-size:28px;font-weight:700">=</text><rect x="10" y="254" width="340" height="83" rx="12" class="c-sv-hl" /><text x="180" y="278" text-anchor="middle" class="c-sv-s" style="font-size:11.5px;letter-spacing:.6px">IN WORKSPACE</text><text x="180" y="302" text-anchor="middle" class="c-sv-big" style="font-size:15px">Component</text><text x="180" y="323" text-anchor="middle" class="c-sv-s" style="font-size:13px">a dimension or a metric</text><text x="180" y="365" text-anchor="middle" class="c-sv-s" style="font-size:13px">The settings belong to the component, not to the</text><text x="180" y="383" text-anchor="middle" class="c-sv-s" style="font-size:13px">field. So one field can make many components.</text></svg></div></figure>
+  <p>A component is anything people use in Workspace: a dimension or a metric. You make one by taking a schema field and giving it settings. Because the settings belong to the component, not to the field, you can make many components from one field, each with different settings.</p>
+  <figure class="c-viz c-haspho"><div class="c-vwide"><svg viewBox="0 0 760 240" role="img" aria-label="One schema field becomes three components">
+  <rect x="10" y="82" width="220" height="76" rx="10" class="c-sv-bg"/><text x="120" y="112" text-anchor="middle" class="c-sv-t">1 schema field</text><text x="120" y="136" text-anchor="middle" class="c-sv-m">order total = 2,400</text>
+  <path d="M230,120 C285,120 280,38 326,38" class="c-sv-a" marker-end="url(#ah)"/><path d="M230,120 L326,120" class="c-sv-a" marker-end="url(#ah)"/><path d="M230,120 C285,120 280,202 326,202" class="c-sv-a" marker-end="url(#ah)"/>
+  <rect x="330" y="10" width="420" height="56" rx="10" class="c-sv-hl"/><text x="348" y="34" class="c-sv-t">Metric: Revenue</text><text x="348" y="54" class="c-sv-s">Behavior: Count values</text><text x="734" y="45" text-anchor="end" class="c-sv-big">+2,400</text>
+  <rect x="330" y="92" width="420" height="56" rx="10" class="c-sv-hl"/><text x="348" y="116" class="c-sv-t">Metric: Orders</text><text x="348" y="136" class="c-sv-s">Behavior: Count instances</text><text x="734" y="127" text-anchor="end" class="c-sv-big">+1</text>
+  <rect x="330" y="174" width="420" height="56" rx="10" class="c-sv-box"/><text x="348" y="198" class="c-sv-t">Dimension: Order size</text><text x="348" y="218" class="c-sv-s">Value bucketing</text><text x="734" y="209" text-anchor="end" class="c-sv-big">"2,000 to 5,000"</text>
+</svg><figcaption>Drag the same field in three times. Each copy has its own settings.</figcaption></div><div class="c-vpho"><svg viewBox="0 0 360 392" role="img"><rect x="10" y="8" width="340" height="65" rx="12" class="c-sv-bg" /><text x="180" y="38" text-anchor="middle" class="c-sv-t" style="font-size:15px">1 schema field</text><text x="180" y="59" text-anchor="middle" class="c-sv-m" style="font-size:13px">order total = 2,400</text><text x="180" y="101" text-anchor="middle" class="c-sv-s" style="font-size:13px">becomes three components</text><rect x="10" y="109" width="340" height="85" rx="12" class="c-sv-hl" /><text x="24" y="139" text-anchor="start" class="c-sv-t" style="font-size:15px">Metric: Revenue</text><text x="24" y="160" text-anchor="start" class="c-sv-s" style="font-size:13px">Behavior: Count values</text><text x="24" y="180" text-anchor="start" class="c-sv-big" style="font-size:15px">+2,400</text><rect x="10" y="204" width="340" height="85" rx="12" class="c-sv-hl" /><text x="24" y="234" text-anchor="start" class="c-sv-t" style="font-size:15px">Metric: Orders</text><text x="24" y="255" text-anchor="start" class="c-sv-s" style="font-size:13px">Behavior: Count instances</text><text x="24" y="275" text-anchor="start" class="c-sv-big" style="font-size:15px">+1</text><rect x="10" y="299" width="340" height="85" rx="12" class="c-sv-box" /><text x="24" y="329" text-anchor="start" class="c-sv-t" style="font-size:15px">Dimension: Order size</text><text x="24" y="350" text-anchor="start" class="c-sv-s" style="font-size:13px">Value bucketing</text><text x="24" y="370" text-anchor="start" class="c-sv-big" style="font-size:15px">"2,000 to 5,000"</text></svg><figcaption>Drag the same field in three times. Each copy has its own settings.</figcaption></div></figure>
+  <p>Two more ideas complete the picture:</p>
+  <ul>
+    <li>A field's data type does not decide its job. A text field can be a <b>metric</b> (it counts how often a value appears) and a number field can be a <b>dimension</b> (each number becomes a row).</li>
+    <li>Some components have no schema field at all. People, Sessions and Events are calculated by CJA itself. These are <b>standard components</b>.</li>
+  </ul>
+  <p>And as with everything in a data view: components work at report time, so a new component immediately covers all historical data in the connection.</p>
+
+  <h2 id="step-by-step"><span class="c-n">3</span>Step by step</h2>
+  <div class="c-step">
+    <div class="c-sh"><b class="c-k">1</b><h3>Find the field in the left rail</h3></div>
+    <span class="c-where">Data view &gt; Components tab &gt; left rail</span>
+    <p>The left rail shows the connection at the top and two tabs: <b>Schema fields</b> and <b>Standard components</b>. Under Schema fields, fields are grouped in folders such as <b>Event datasets</b>, <b>Lookup datasets</b> and <b>Derived fields</b>. Event datasets show two sub-folders: XDM fields, and Adhoc and relational fields.</p>
+    <p>A big schema has hundreds of fields, so use the search box and the <b>filter</b>. You can filter by <b>Data type</b>, <b>Datasets</b>, <b>Data governance</b> labels, and <b>Other</b>: Contains data, Is identity, Is not deprecated. Out of the box, "Is not deprecated" is applied, so retired fields stay hidden.</p>
+    <figure class="c-shotfig c-crop" data-full="/img/cert/cja-dataview-components-filter.webp" data-w="3360" data-h="1844" data-boxes="[[15,25,2.2,3.8],[3.9,29.4,7.3,6.6],[35.7,20.8,28.6,49]]" data-title="Components tab: Filter fields by"><button type="button" class="c-shotbtn" aria-label="Open full screen: Components tab: Filter fields by"><span class="c-frame c-crop" style="aspect-ratio:2.1596;max-width:1080px"><img loading="lazy" src="/img/cert/cja-dataview-components-filter.webp" width="3360" height="1844" alt="Components tab: Filter fields by" style="width:156.250%;height:185.185%;left:-3.125%;top:-33.333%"><span class="c-bx c-glow" style="left:20.3125%;top:12.962962962962962%;width:3.4375000000000004%;height:7.037037037037036%"></span><span class="c-bx c-glow" style="left:2.96875%;top:21.111111111111107%;width:11.40625%;height:12.222222222222221%"></span><span class="c-bx c-glow" style="left:52.65625000000001%;top:5.185185185185186%;width:44.6875%;height:90.74074074074075%"></span></span></button><figcaption><b>Look at:</b> The filter icon next to the schema field search opens Filter fields by: Data type, Datasets, Data governance, Other. In this older screenshot both Contains data and Is not deprecated are applied under the search box; today only Is not deprecated is applied by default.<span class="c-src">Part of the Components tab. Adobe Experience League documentation, MIT License, &copy; Adobe.</span></figcaption></figure>
+      <div class="c-was"><span class="c-wl">April 2023 documentation</span>By default, Adobe applied the <b>Contains data</b> filter, so a field without data stayed hidden until you removed the filter. There was no Is not deprecated filter.</div>
+  </div>
+
+  <div class="c-step">
+    <div class="c-sh"><b class="c-k">2</b><h3>Drag it in</h3></div>
+    <span class="c-where">Left rail &gt; drag &gt; Included components &gt; Metrics or Dimensions</span>
+    <p>Drag the field into the <b>Metrics</b> or the <b>Dimensions</b> section under <b>Included components</b>. Click it, and its settings open in the panel on the right.</p>
+    <figure class="c-shotfig c-full" data-full="/img/cert/cja-dataview-component-pagename.webp" data-w="3360" data-h="1844" data-boxes="[[4,78.9,13,4.8],[19.2,65.7,61.4,5],[82.3,11,14.7,11]]" data-title="Components tab: drag a field in"><button type="button" class="c-shotbtn" aria-label="Open full screen: Components tab: drag a field in"><span class="c-frame" style="aspect-ratio:1.8221"><img loading="lazy" src="/img/cert/cja-dataview-component-pagename.webp" width="3360" height="1844" alt="Components tab: drag a field in"><span class="c-bx c-glow" style="left:4%;top:78.9%;width:13%;height:4.8%"></span><span class="c-bx c-glow" style="left:19.2%;top:65.7%;width:61.4%;height:5%"></span><span class="c-bx c-glow" style="left:82.3%;top:11%;width:14.7%;height:11%"></span></span></button><figcaption><b>Look at:</b> Page Name (a string) is dragged from the left rail into Dimensions. Its settings open in the right panel: Remove, Duplicate, then Component settings. Adobe's red arrows show the same movement.<span class="c-src">Adobe screenshot: Components tab. Adobe Experience League documentation, MIT License, &copy; Adobe.</span></figcaption></figure>
+    <p>If you drag a whole <b>folder</b>, CJA sorts the fields for you: <b>text fields go to Dimensions, number fields go to Metrics</b>. <b>Add all</b> does the same for every field in the rail.</p>
+    <details class="c-predict">
+      <summary>You drag a folder holding two fields: page name (a string) and order total (a double). Where does each land? And can you change it afterwards?</summary>
+      <div class="c-ans">Page name goes to <b>Dimensions</b>, order total goes to <b>Metrics</b>. Yes, you can change it: the <b>Component type</b> drop-down switches any component between Metric and Dimension, and the component moves to the other list.</div>
+      <span class="c-reveal">Think first, then click.</span>
+    </details>
+  </div>
+
+  <div class="c-step">
+    <div class="c-sh"><b class="c-k">3</b><h3>One field, several components</h3></div>
+    <span class="c-where">Drag the same field again, or use Duplicate in the right panel</span>
+    <p>Priya's request: Revenue and Orders from one order total field. Drag the field into Metrics <b>twice</b>.</p>
+    <ul>
+      <li>Name the first one <b>Revenue</b> and set its Behavior to <b>Count values</b>: an order of ₹2,400 adds 2,400.</li>
+      <li>Name the second one <b>Orders</b> and set its Behavior to <b>Count instances</b>: any order adds 1, whatever its value.</li>
+    </ul>
+    <p>Instead of dragging twice, you can also click <b>Duplicate</b> at the top of the right panel. The copy keeps all settings, so you change only what differs. The settings offered depend on the component type.</p>
+    <p>The same trick works for dimensions: one page name field can become a "Product pages" dimension and an "Error pages" dimension, each with different include rules.</p>
+  </div>
+
+  <div class="c-step">
+    <div class="c-sh"><b class="c-k">4</b><h3>A text field as a metric</h3></div>
+    <span class="c-where">Drag a string field into Metrics</span>
+    <p>Meera's request: an Errors metric, but there is no error field. You drag the <b>page name</b> field into <b>Metrics</b>, name it <b>Errors</b>, and add an include rule: page name <b>contains</b> "error". Each event whose page name contains "error" now adds 1.</p>
+    <figure class="c-viz c-haspho"><div class="c-vwide"><svg viewBox="0 0 760 220" role="img" aria-label="A text field used as a metric"><rect x="10" y="14" width="176" height="74" rx="10" class="c-sv-bg"/><text x="98" y="38" text-anchor="middle" class="c-sv-s">Event 1 · page name</text><text x="98" y="64" text-anchor="middle" class="c-sv-m" style="font-size:11.5px">home</text><rect x="197" y="14" width="176" height="74" rx="10" class="c-sv-bad" style="stroke:var(--bad);stroke-width:1.5"/><text x="285" y="38" text-anchor="middle" class="c-sv-s">Event 2 · page name</text><text x="285" y="64" text-anchor="middle" class="c-sv-m" style="font-size:11.5px">error: payment failed</text><rect x="384" y="14" width="176" height="74" rx="10" class="c-sv-bg"/><text x="472" y="38" text-anchor="middle" class="c-sv-s">Event 3 · page name</text><text x="472" y="64" text-anchor="middle" class="c-sv-m" style="font-size:11.5px">product: jute rug</text><rect x="571" y="14" width="176" height="74" rx="10" class="c-sv-bad" style="stroke:var(--bad);stroke-width:1.5"/><text x="659" y="38" text-anchor="middle" class="c-sv-s">Event 4 · page name</text><text x="659" y="64" text-anchor="middle" class="c-sv-m" style="font-size:11.5px">error: card declined</text><rect x="10" y="114" width="360" height="92" rx="12" class="c-sv-box"/><text x="28" y="142" class="c-sv-t">Metric: Page Views</text><text x="28" y="164" class="c-sv-s">from page name, no rule</text><text x="350" y="178" text-anchor="end" class="c-sv-big">4</text>
+  <rect x="390" y="114" width="360" height="92" rx="12" class="c-sv-hl"/><text x="408" y="142" class="c-sv-t">Metric: Errors</text><text x="408" y="164" class="c-sv-s">from page name, include: contains "error"</text><text x="730" y="178" text-anchor="end" class="c-sv-big">2</text></svg><figcaption>Same text field, two metrics. A string used as a metric counts instances. Include rules choose which instances count.</figcaption></div><div class="c-vpho"><svg viewBox="0 0 360 368" role="img"><rect x="10" y="10" width="165" height="68" rx="10" class="c-sv-bg"/><text x="92" y="36" text-anchor="middle" class="c-sv-s" style="font-size:12px">Event 1 · page name</text><text x="92" y="60" text-anchor="middle" class="c-sv-m" style="font-size:11.5px">home</text><rect x="185" y="10" width="165" height="68" rx="10" class="c-sv-bad" style="stroke:var(--bad);stroke-width:1.5"/><text x="267" y="36" text-anchor="middle" class="c-sv-s" style="font-size:12px">Event 2 · page name</text><text x="267" y="60" text-anchor="middle" class="c-sv-m" style="font-size:11.5px">error: payment failed</text><rect x="10" y="88" width="165" height="68" rx="10" class="c-sv-bg"/><text x="92" y="114" text-anchor="middle" class="c-sv-s" style="font-size:12px">Event 3 · page name</text><text x="92" y="138" text-anchor="middle" class="c-sv-m" style="font-size:11.5px">product: jute rug</text><rect x="185" y="88" width="165" height="68" rx="10" class="c-sv-bad" style="stroke:var(--bad);stroke-width:1.5"/><text x="267" y="114" text-anchor="middle" class="c-sv-s" style="font-size:12px">Event 4 · page name</text><text x="267" y="138" text-anchor="middle" class="c-sv-m" style="font-size:11.5px">error: card declined</text><rect x="10" y="178" width="340" height="86" rx="12" class="c-sv-box" /><text x="24" y="208" text-anchor="start" class="c-sv-t" style="font-size:15px">Metric: Page Views</text><text x="24" y="229" text-anchor="start" class="c-sv-s" style="font-size:13px">from page name, no rule</text><text x="24" y="250" text-anchor="start" class="c-sv-big" style="font-size:16px">4</text><rect x="10" y="274" width="340" height="86" rx="12" class="c-sv-hl" /><text x="24" y="304" text-anchor="start" class="c-sv-t" style="font-size:15px">Metric: Errors</text><text x="24" y="325" text-anchor="start" class="c-sv-s" style="font-size:13px">from page name, include: contains "error"</text><text x="24" y="346" text-anchor="start" class="c-sv-big" style="font-size:16px">2</text></svg><figcaption>Same text field, two metrics. A string used as a metric counts instances. Include rules choose which instances count.</figcaption></div></figure>
+    <p>This is a full metric. It works in segments, in calculated metrics, with attribution, and in flow and fallout visualizations. No developer was involved.</p>
+    <p>The reverse also works: a <b>number field as a dimension</b>. Each distinct number becomes a dimension item, which is useful with value bucketing to report order sizes as ranges.</p>
+  </div>
+
+  <div class="c-step">
+    <div class="c-sh"><b class="c-k">5</b><h3>Name it for this data view</h3></div>
+    <span class="c-where">Right panel &gt; Component settings &gt; Component name</span>
+    <p><b>Component type</b> and <b>Component name</b> are required. The name is what people see in Workspace, and it belongs to this data view only. So Dan's Finance US data view can show <b>Net Sales</b> while Priya's Marketing India shows <b>Revenue</b>, both built from the same order total field.</p>
+    <p>Add a <b>Description</b> (optional, recommended) and <b>Tags</b> (optional). The Description is where definitions for people go: it describes the intended function of the component and appears in the <b>Data Dictionary</b>. Adobe's release of 28 October 2026 adds automatic generation of descriptions. Tags group and filter components for searching; context labels (step 7) are for CJA features, not for people.</p>
+    <figure class="c-shotfig c-crop" data-full="/img/cert/cja-component-settings.webp" data-w="3354" data-h="2378" data-boxes="[[82.6,21.2,11.9,4.8],[82.6,26.7,11.9,4.8],[82.6,40,11.9,4.6]]" data-title="Component settings: top part"><button type="button" class="c-shotbtn" aria-label="Open full screen: Component settings: top part"><span class="c-frame c-crop" style="aspect-ratio:0.8754;max-width:438px"><img loading="lazy" src="/img/cert/cja-component-settings.webp" width="3354" height="2378" alt="Component settings: top part" style="width:555.556%;height:344.828%;left:-447.222%;top:-58.621%"><span class="c-bx c-glow" style="left:11.666666666666634%;top:14.482758620689653%;width:66.11111111111111%;height:16.551724137931036%"></span><span class="c-bx c-glow" style="left:11.666666666666634%;top:33.44827586206897%;width:66.11111111111111%;height:16.551724137931036%"></span><span class="c-bx c-glow" style="left:11.666666666666634%;top:79.3103448275862%;width:66.11111111111111%;height:15.86206896551724%"></span></span></button><figcaption><b>Look at:</b> Component type (here Metric) and Component name both have a star: required. Then Description, and Context labels as a drop-down of system labels.<span class="c-src">Part of the Components tab. Adobe Experience League documentation, MIT License, &copy; Adobe.</span></figcaption></figure>
+  </div>
+
+  <div class="c-step">
+    <div class="c-sh"><b class="c-k">6</b><h3>Component ID: the hidden key</h3></div>
+    <span class="c-where">Right panel &gt; Component ID (edit icon)</span>
+    <p>Every component has a <b>Component ID</b>. Workspace projects and the CJA API refer to components by this ID, not by the name. CJA generates it, and you can edit it.</p>
+    <p>This solves Ravi's request. If Revenue in Marketing India and Net Sales in Finance US have the <b>same Component ID</b>, Ravi's project works on both data views, even though the names differ.</p>
+    <figure class="c-viz c-haspho"><div class="c-vwide"><svg viewBox="0 0 760 250" role="img" aria-label="Component ID keeps projects working across data views">
+  <rect x="10" y="80" width="200" height="90" rx="12" class="c-sv-bg"/><text x="110" y="108" text-anchor="middle" class="c-sv-t">Ravi's project</text><text x="110" y="130" text-anchor="middle" class="c-sv-s">column uses</text><text x="110" y="150" text-anchor="middle" class="c-sv-m">ID: revenue</text>
+  <path d="M210,110 C250,110 250,52 290,52" class="c-sv-a" marker-end="url(#ah)"/><path d="M210,140 C250,140 250,198 290,198" class="c-sv-a" marker-end="url(#ah)"/>
+  <rect x="294" y="14" width="456" height="76" rx="12" class="c-sv-box"/><text x="312" y="40" class="c-sv-t">Data view: Marketing India</text><text x="312" y="62" class="c-sv-s">name "Revenue" · Component ID <tspan class="c-sv-m">revenue</tspan></text><text x="730" y="52" text-anchor="end" class="c-sv-okt">works</text>
+  <rect x="294" y="160" width="456" height="76" rx="12" class="c-sv-box"/><text x="312" y="186" class="c-sv-t">Data view: Finance US</text><text x="312" y="208" class="c-sv-s">name "Net Sales" · Component ID <tspan class="c-sv-m">revenue</tspan></text><text x="730" y="198" text-anchor="end" class="c-sv-okt">works</text>
+  <text x="522" y="126" text-anchor="middle" class="c-sv-s">Different names, same ID: one project serves both data views.</text>
+  <text x="522" y="144" text-anchor="middle" class="c-sv-badt">Change an ID later, and projects using it break.</text>
+</svg></div><div class="c-vpho"><svg viewBox="0 0 360 418" role="img"><rect x="10" y="8" width="340" height="83" rx="12" class="c-sv-bg" /><text x="180" y="38" text-anchor="middle" class="c-sv-t" style="font-size:15px">Ravi's project</text><text x="180" y="59" text-anchor="middle" class="c-sv-s" style="font-size:13px">column uses</text><text x="180" y="77" text-anchor="middle" class="c-sv-m" style="font-size:13px">ID: revenue</text><path d="M180,94 L180,114" class="c-sv-a" marker-end="url(#ah)"/><rect x="10" y="119" width="340" height="100.5" rx="12" class="c-sv-box" /><text x="24" y="149" text-anchor="start" class="c-sv-t" style="font-size:15px">Data view: Marketing India</text><text x="24" y="170" text-anchor="start" class="c-sv-s" style="font-size:13px">name "Revenue"</text><text x="24" y="187.5" text-anchor="start" class="c-sv-m" style="font-size:12.5px">Component ID: revenue</text><text x="24" y="205.5" text-anchor="start" class="c-sv-okt" style="font-size:13px">works</text><rect x="10" y="229.5" width="340" height="100.5" rx="12" class="c-sv-box" /><text x="24" y="259.5" text-anchor="start" class="c-sv-t" style="font-size:15px">Data view: Finance US</text><text x="24" y="280.5" text-anchor="start" class="c-sv-s" style="font-size:13px">name "Net Sales"</text><text x="24" y="298" text-anchor="start" class="c-sv-m" style="font-size:12.5px">Component ID: revenue</text><text x="24" y="316" text-anchor="start" class="c-sv-okt" style="font-size:13px">works</text><text x="180" y="358" text-anchor="middle" class="c-sv-s" style="font-size:13px">Different names, same ID: one project serves</text><text x="180" y="376" text-anchor="middle" class="c-sv-s" style="font-size:13px">both data views.</text><text x="180" y="402" text-anchor="middle" class="c-sv-badt" style="font-size:13px">Change an ID later, and projects using it break.</text></svg></div></figure>
+    <details class="c-predict">
+      <summary>Ravi's project is working fine. Someone edits the Component ID of Revenue in Marketing India "to make it cleaner". What happens to Ravi's project?</summary>
+      <div class="c-ans">The project <b>breaks</b> for that component. Changing a Component ID breaks every existing Workspace project that uses it. Edit IDs early, before projects depend on them.</div>
+      <span class="c-reveal">Think first, then click.</span>
+    </details>
+    <p>One special case: components from <b>profile</b> and <b>lookup</b> datasets get the dataset ID as a prefix in their Component ID. If you reuse such a component in several data views and want projects to work across them, give it the same unique Component ID in each data view.</p>
+    <figure class="c-shotfig c-crop" data-full="/img/cert/cja-component-settings.webp" data-w="3354" data-h="2378" data-boxes="[[82.6,72.6,13,8.4],[82.6,90,10,4.6],[82.6,95.6,14,3]]" data-title="Component settings: lower part"><button type="button" class="c-shotbtn" aria-label="Open full screen: Component settings: lower part"><span class="c-frame c-crop" style="aspect-ratio:0.5460;max-width:273px"><img loading="lazy" src="/img/cert/cja-component-settings.webp" width="3354" height="2378" alt="Component settings: lower part" style="width:555.556%;height:215.054%;left:-447.222%;top:-115.054%"><span class="c-bx c-glow" style="left:11.666666666666634%;top:41.07526881720429%;width:72.22222222222221%;height:18.06451612903226%"></span><span class="c-bx c-glow" style="left:11.666666666666634%;top:78.49462365591397%;width:55.55555555555556%;height:9.89247311827957%"></span><span class="c-bx c-glow" style="left:11.666666666666634%;top:90.53763440860214%;width:77.77777777777779%;height:6.451612903225806%"></span></span></button><figcaption><b>Look at:</b> Read-only facts (Dataset type, Dataset, Schema data type), then Component ID and Schema path, Data Usage Labels, and the Hide component in reporting checkbox at the bottom.<span class="c-src">Part of the Components tab. Adobe Experience League documentation, MIT License, &copy; Adobe.</span></figcaption></figure>
+      <ul>
+      <li>Each Component ID must be <b>unique within a data view</b>; the same ID can be used in other data views.</li>
+      <li>Workspace projects and the CJA API both refer to components by this ID.</li>
+    </ul>
+  </div>
+
+  <div class="c-step">
+    <div class="c-sh"><b class="c-k">7</b><h3>Context labels: tell CJA what it means</h3></div>
+    <span class="c-where">Right panel &gt; Context labels</span>
+    <p>Most of the time CJA does not need to know what a component means. Some features do. A <b>context label</b> is a system-defined tag that tells CJA "this dimension is the product category" or "this metric is revenue".</p>
+    <ul>
+      <li>Adobe <b>project templates</b> appear only when the data view has the labels they need. Missing templates usually mean missing labels.</li>
+      <li>The <b>Map</b> visualization needs to know which components are latitude and longitude.</li>
+      <li>The <b>Experimentation</b> panel needs to know the experiment and the variant.</li>
+    </ul>
+    <p>CJA applies <b>smart defaults</b> for known XDM paths. For example, a dimension from <code>productListItems.productCategories.categoryName</code> gets the Product Category label automatically. You can move a label to another component.</p>
+    <div class="c-rule"><b class="c-lbl">The rule to remember:</b> one component can have several context labels, but one context label can be on only one component in a data view.</div>
+      <p>Integrations such as Journey Optimizer and Content Analytics build data views with ready-made components that already carry their context labels. You can move any of those labels to your own component, and then your component is used instead.</p>
+  </div>
+
+  <div class="c-step">
+    <div class="c-sh"><b class="c-k">8</b><h3>Read-only facts, governance, and hiding</h3></div>
+    <span class="c-where">Right panel, lower part</span>
+    <p>The panel also shows facts you cannot edit: <b>Dataset type</b> (event, lookup or profile), <b>Dataset</b>, <b>Schema data type</b> and <b>Schema path</b>. Use them to check that you picked the right field.</p>
+    <p>Supported schema types are Integer, Int, Long, Double, Float, Number, Short, Byte, String and Boolean. Lookup datasets: the component settings page says only String is allowed, but the connection documentation supports <b>numeric</b> lookup keys and values (such as cost or margin), added as metrics or dimensions. Go with the newer, specific rule: numeric lookup values work.</p>
+    <p><b>Data Usage Labels</b> show the governance labels set in Experience Platform. With a policy enabled, a field carrying certain labels cannot be added to the data view.</p>
+    <p><b>Hide component in reporting</b> removes the component from the component list for non-admins. Admins can still see it with Show All Components. Use it for helper components that only feed another setting, such as an Order ID used as a deduplication ID.</p>
+  </div>
+
+  <div class="c-step">
+    <div class="c-sh"><b class="c-k">9</b><h3>Standard components</h3></div>
+    <span class="c-where">Left rail &gt; Standard components tab</span>
+    <p>Standard components are made by CJA, not from schema fields. Some are <b>required</b> and are in every data view automatically:</p>
+    <ul>
+      <li>Metrics: <b>Events</b> (rows from all event datasets in the connection), <b>People</b> (based on the Person ID set in the connection), <b>Sessions</b> (based on this data view's session settings), <b>Session Starts</b>, <b>Session Ends</b>, <b>Time Spent (seconds)</b>.</li>
+      <li>Dimensions: time dimensions such as Day, Week, Month, Quarter, Year, Hour and Minute, plus <b>Event Depth</b> (1, 2, 3 for each event in a session).</li>
+    </ul>
+    <p>Others are <b>optional</b>, and you add them from the Standard components tab: <b>Person ID</b>, <b>Person ID namespace</b>, <b>Dataset ID</b>, <b>Batch ID</b>, <b>Session Type</b>, <b>First-time Sessions</b>, <b>Return Sessions</b>, Time Spent per Event, Session or Person, AM/PM, Weekend/Weekday, Day of Year.</p>
+    <p>Some default calculated metrics need a standard component in the data view: Session Start Rate needs Session Starts, Session End Rate needs Session Ends, and Time Spent per Person or per Session needs Time Spent (seconds). Adobe now lists these three as required; if an older data view lacks one (as in the screenshot), add it from the Standard components tab.</p>
+    <figure class="c-shotfig c-crop" data-full="/img/cert/cja-dataview-standard-components.webp" data-w="3360" data-h="1842" data-boxes="[[10.1,18.6,7.6,4.8],[4.2,50,13,49],[19.1,29.1,61.8,10.6]]" data-title="Components tab: Standard components"><button type="button" class="c-shotbtn" aria-label="Open full screen: Components tab: Standard components"><span class="c-frame c-crop" style="aspect-ratio:1.7168;max-width:858px"><img loading="lazy" src="/img/cert/cja-dataview-standard-components.webp" width="3360" height="1842" alt="Components tab: Standard components" style="width:125.000%;height:117.647%;left:-2.500%;top:-17.647%"><span class="c-bx c-glow" style="left:10.125%;top:4.235294117647061%;width:9.5%;height:5.647058823529411%"></span><span class="c-bx c-glow" style="left:2.7500000000000004%;top:41.17647058823529%;width:16.25%;height:57.647058823529406%"></span><span class="c-bx c-glow" style="left:21.375000000000004%;top:16.58823529411765%;width:77.25%;height:12.470588235294116%"></span></span></button><figcaption><b>Look at:</b> Left rail: the Standard components tab lists system components such as First-time Sessions, Return Sessions, Session Starts and AM/PM. Middle: First-time Sessions and Return Sessions are added as metrics. They have no dataset or schema path (n/a).<span class="c-src">Part of the Components tab. Adobe Experience League documentation, MIT License, &copy; Adobe.</span></figcaption></figure>
+      <div class="c-was"><span class="c-wl">April 2023 documentation</span>Required standard components were only People, Sessions, Events and the time dimensions (Minute, Hour, Day, Week, Month, Quarter, Year). Session Starts, Session Ends and Time Spent (seconds) were <b>optional</b>, and First-time Sessions was called <b>New session</b>.</div>
+  </div>
+
+  <h3>The result</h3>
+  <table class="c-t">
+    <tr><th>Request</th><th>Solved with</th><th>Where</th></tr>
+    <tr><td>Revenue and Orders from one field</td><td>Same field twice: Count values and Count instances</td><td>Components tab, Behavior</td></tr>
+    <tr><td>Errors metric without an error field</td><td>Page name as a metric, include "contains error"</td><td>Components tab, Include exclude values</td></tr>
+    <tr><td>Net Sales name for Finance only</td><td>Component name in the Finance US data view</td><td>Component settings</td></tr>
+    <tr><td>One project on two data views</td><td>Same Component ID in both</td><td>Component settings</td></tr>
+    <tr><td>Map has no location</td><td>Latitude and Longitude context labels</td><td>Component settings</td></tr>
+  </table>
+
+  <h2 id="unlearn-from-aa"><span class="c-n">4</span>Unlearn from AA</h2>
+  <div class="c-unlearn">
+    <div class="c-h c-aa">AA habit</div><div class="c-h c-cja">CJA reality</div>
+    <div class="c-aa">Variables are numbered slots (eVars, props, events) set up in Report Suite Admin before data is collected.</div>
+    <div class="c-cja">There are no slots. Any schema field becomes a dimension or metric in the data view, at report time, also for old data.</div>
+    <div class="c-aa">A metric must be a success event. A text value cannot be counted without implementation or processing rules.</div>
+    <div class="c-cja">Any string field can be a metric that counts instances, with include rules to choose which values count.</div>
+    <div class="c-aa">Renaming a variable renames it for the whole report suite.</div>
+    <div class="c-cja">Names belong to the data view. One field can carry different names in different data views.</div>
+    <div class="c-aa">A project works on any report suite with the same variable numbers.</div>
+    <div class="c-cja">A project works on another data view when the Component IDs match.</div>
+  </div>
+  <div class="c-trap"><b class="c-lbl">Exam warning:</b> "Add a new field to the schema", "create a new event in the implementation" or "ask developers to send a new variable" are usually wrong in Data Views questions. If a data view setting can do it, the data view is the answer. And "define each component for other users" means <b>Description</b>, not tags or context labels.</div>
+
+  <h2 id="exact-details"><span class="c-n">5</span>Exact details</h2>
+  <table class="c-t">
+    <tr><th>Setting</th><th>Editable?</th><th>Detail</th></tr>
+    <tr><td>Component type</td><td>Yes, required</td><td>Metric or Dimension. Switching moves the component to the other list.</td></tr>
+    <tr><td>Component name</td><td>Yes, required</td><td>Friendly name in Workspace, per data view.</td></tr>
+    <tr><td>Description</td><td>Yes, optional</td><td>Recommended. Describes the intended function of the component; shown in the Data Dictionary.</td></tr>
+    <tr><td>Tags</td><td>Yes, optional</td><td>Custom or out-of-the-box tags for searching in Workspace.</td></tr>
+    <tr><td>Context labels</td><td>Yes, optional</td><td>System-defined. Many labels per component, one component per label in a data view. Used by templates, Map, Experimentation.</td></tr>
+    <tr><td>Schema field name, Dataset type, Dataset, Schema type, Path</td><td>No</td><td>Dataset type is event, lookup or profile. Supported types: Integer, Int, Long, Double, Float, Number, Short, Byte, String, Boolean. Numeric lookup keys and values are supported.</td></tr>
+    <tr><td>Component ID</td><td>Yes, required</td><td>Used by the API and projects. Unique in a data view. Same ID across data views makes projects compatible. Changing it breaks projects. Profile and lookup components carry a dataset ID prefix.</td></tr>
+    <tr><td>Data Usage Labels</td><td>No (set in Experience Platform)</td><td>Governance labels.</td></tr>
+    <tr><td>Hide component in reporting</td><td>Yes</td><td>Hidden for non-admins. Admins use Show All Components.</td></tr>
+  </table>
+  <ul>
+    <li>Limit: 5,000 metrics and 5,000 dimensions per data view.</li>
+    <li>Dragging a folder or using Add all: strings go to Dimensions, numbers go to Metrics.</li>
+    <li>Left rail filter: Data type, Datasets, Data governance, Other (Contains data, Is identity, Is not deprecated). "Is not deprecated" is on by default.</li>
+    <li>Required standard metrics: Events, People, Sessions, Session Starts, Session Ends, Time Spent (seconds). Required standard dimensions: time dimensions and Event Depth.</li>
+    <li>Optional standard components include Person ID, Person ID namespace, Dataset ID, Batch ID, Session Type, First-time Sessions, Return Sessions, Repeat session, Time Spent per Event, Session or Person, AM/PM, Weekend/Weekday, Day of Year.</li>
+  </ul>
+  
+
+  <h2 id="check-yourself"><span class="c-n">6</span>Check yourself</h2>
+  <p>Answer in your head first. Then open the answer.</p>
+  <details class="c-qa"><summary>1. There is one numeric field, order total. The business wants Orders and Revenue metrics, and schema changes are not allowed. What do you do?</summary>
+    <div class="c-ans"><b class="c-r">Add the field twice (or Duplicate).</b> One with Behavior Count instances (Orders), one with Count values (Revenue).</div></details>
+  <details class="c-qa"><summary>2. Finance wants Revenue called "Net Sales", but only in their data view. How?</summary>
+    <div class="c-ans"><b class="c-r">Change the Component name in the Finance data view.</b> Names belong to each data view.</div></details>
+  <details class="c-qa"><summary>3. A Workspace project must work on two data views whose components have different names. What makes this possible?</summary>
+    <div class="c-ans"><b class="c-r">The same Component ID</b> for the matching components in both data views.</div></details>
+  <details class="c-qa"><summary>4. Someone edits a Component ID "to make it cleaner". What happens?</summary>
+    <div class="c-ans"><b class="c-r">Every existing Workspace project that uses the component breaks.</b></div></details>
+  <details class="c-qa"><summary>5. A lookup component must work across data views in one project. What do you do with its Component ID?</summary>
+    <div class="c-ans"><b class="c-r">Rename it to the same unique ID in each data view</b>, replacing the dataset ID prefix (for example myUniqueID.person.name.firstName).</div></details>
+  <details class="c-qa"><summary>6. The Map visualization cannot find latitude and longitude, although both fields are in the data view. What is missing?</summary>
+    <div class="c-ans"><b class="c-r">Context labels</b> (Latitude and Longitude) on those components.</div></details>
+  <details class="c-qa"><summary>7. Can one context label sit on two components in the same data view?</summary>
+    <div class="c-ans"><b class="c-r">No.</b> One component can have several labels, but one label only one component per data view.</div></details>
+  <details class="c-qa"><summary>8. The organization wants every component explained for business users. Which setting?</summary>
+    <div class="c-ans"><b class="c-r">Description.</b> Tags are for searching; context labels are for CJA features.</div></details>
+  <details class="c-qa"><summary>9. A lookup dataset holds the product margin as a number. Can you report it as a metric?</summary>
+    <div class="c-ans"><b class="c-r">Yes.</b> Numeric fields can be lookup keys or values, and numeric lookup values can be added to the data view as metrics or dimensions.</div></details>
+  <details class="c-qa"><summary>10. An Order ID dimension is needed only as a deduplication key. How do you keep it out of analysts' component lists?</summary>
+    <div class="c-ans"><b class="c-r">Hide component in reporting.</b> Admins still see it with Show All Components.</div></details>
+
+  <h2 id="takeaway"><span class="c-n">7</span>Takeaway</h2>
+  <div class="c-take">A component is a schema field plus settings, so one field can become many components (drag twice or Duplicate). Text can be a metric, numbers can be a dimension. Names belong to each data view, but projects and the API follow the <b>Component ID</b>: unique per data view, reusable across data views, never changed once projects depend on it; profile and lookup IDs carry a dataset prefix. <b>Description</b> explains, <b>Tags</b> find, <b>Context labels</b> tell CJA features what a component means. Standard components need no schema field.</div>

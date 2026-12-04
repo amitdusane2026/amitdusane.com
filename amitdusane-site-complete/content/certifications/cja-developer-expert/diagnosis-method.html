@@ -1,0 +1,190 @@
+---
+title: "The diagnosis method"
+seotitle: "A Method for Diagnosing CJA Data: AD0-E604"
+slug: "diagnosis-method"
+description: "A number passes five layers: source, Experience Platform, connection, data view and Workspace. Find the first layer where it is already wrong."
+published: 2026-12-04
+lastmod: 2026-12-04
+type: certlesson
+exam: "AD0-E604"
+lessonnum: "3.1"
+examsection: 3
+objective: 6
+weight: 15
+official:
+  - t: "Create or edit a data view"
+    u: "https://experienceleague.adobe.com/en/docs/analytics-platform/using/cja-dataviews/create-dataview"
+  - t: "Manage connections"
+    u: "https://experienceleague.adobe.com/en/docs/analytics-platform/using/cja-connections/manage-connections"
+  - t: "Lack of permissions"
+    u: "https://experienceleague.adobe.com/en/docs/analytics-platform/using/troubleshooting/lack-of-permissions"
+---
+<h2 id="the-problem"><span class="c-n">1</span>The problem</h2>
+  <div class="c-story">
+    <p style="margin-top:0">A ticket arrives with one line: "Revenue in the India dashboard is wrong." Nobody says how wrong, since when, or compared with what.</p>
+  </div>
+  <div class="c-say"><span class="c-who">Priya, Marketing</span>"Online revenue last week looks about 20% lower than the finance figure."</div>
+  <div class="c-say"><span class="c-who">Dan, Finance</span>"The US dashboard on the same connection looks fine to me."</div>
+  <p>You could open every setting you know and hope. Or you can follow a method: find the <b>first place</b> where the number is already wrong, and look only there. Section 3 of the exam is built on this skill, and every other lesson in this section uses it.</p>
+
+  <h2 id="the-idea"><span class="c-n">2</span>The idea</h2>
+  <p>Remember this: <b>a number passes five layers: source, Experience Platform, connection, data view, Workspace. Find the first layer where it is already wrong.</b></p>
+  <figure class="c-viz"><div class="c-hv"><div class="c-fl"><div class="c-card c-bar2" style="--tc:var(--muted)"><h5 style="margin:0">1 Source<small style="font-weight:500;color:var(--muted);margin-left:6px">Web SDK, Mobile SDK, a source connector, a file</small></h5><div class="c-two" style="margin-top:4px"><div><div class="c-k">Typical faults</div><ul style="margin:2px 0 0;padding-left:18px"><li>Wrong or missing values sent</li><li>A placeholder instead of an empty ID</li></ul></div><div><div class="c-k">Where you check</div><p style="margin:2px 0 0">The implementation, the file, the source dataflow</p></div></div></div><div class="c-arrow">↓</div><div class="c-card c-bar2" style="--tc:var(--c1)"><h5 style="margin:0">2 Experience Platform dataset<small style="font-weight:500;color:var(--muted);margin-left:6px">Rows in the data lake</small></h5><div class="c-two" style="margin-top:4px"><div><div class="c-k">Typical faults</div><ul style="margin:2px 0 0;padding-left:18px"><li>Batch failed, rows rejected</li><li>Data Prep error: attribute null</li></ul></div><div><div class="c-k">Where you check</div><p style="margin:2px 0 0">Dataset activity, Monitoring, Preview dataset, Query Service</p></div></div></div><div class="c-arrow">↓</div><div class="c-card c-bar2" style="--tc:var(--s1)"><h5 style="margin:0">3 Connection<small style="font-weight:500;color:var(--muted);margin-left:6px">What CJA ingests</small></h5><div class="c-two" style="margin-top:4px"><div><div class="c-k">Typical faults</div><ul style="margin:2px 0 0;padding-left:18px"><li>Dataset not added, Import new data off, backfill not done</li><li>Records skipped, deleted; wrong Person ID or key</li></ul></div><div><div class="c-k">Where you check</div><p style="margin:2px 0 0">Connection details, dataset settings, Connection map</p></div></div></div><div class="c-arrow">↓</div><div class="c-card c-bar2" style="--tc:var(--s2)"><h5 style="margin:0">4 Data view<small style="font-weight:500;color:var(--muted);margin-left:6px">How CJA interprets it, at report time</small></h5><div class="c-two" style="margin-top:4px"><div><div class="c-k">Typical faults</div><ul style="margin:2px 0 0;padding-left:18px"><li>A data view segment, session settings, time zone</li><li>Component settings, derived fields, hidden component</li></ul></div><div><div class="c-k">Where you check</div><p style="margin:2px 0 0">Data preview, component settings, Settings tab</p></div></div></div><div class="c-arrow">↓</div><div class="c-card c-bar2" style="--tc:var(--c2)"><h5 style="margin:0">5 Workspace<small style="font-weight:500;color:var(--muted);margin-left:6px">One project, one panel, one column</small></h5><div class="c-two" style="margin-top:4px"><div><div class="c-k">Typical faults</div><ul style="margin:2px 0 0;padding-left:18px"><li>Panel date range or segment, a column date range</li><li>Non-default attribution, calculated metric, other data view</li></ul></div><div><div class="c-k">Where you check</div><p style="margin:2px 0 0">Panel and column settings, breakdown by Platform Dataset ID</p></div></div></div></div></div><figcaption>Every number passes five layers. Each layer only reads what the layer above gives it, so the first layer where the number is wrong holds the cause.</figcaption></figure>
+  <div class="c-rule"><b class="c-lbl">Fact 1:</b> each layer only reads what the layer above it delivers. If a count is right in the dataset and wrong in the connection, the cause sits between those two, in the connection.</div>
+  <div class="c-rule"><b class="c-lbl">Fact 2:</b> data view settings are <b>retroactive and non-destructive</b>. Changing them, or building a second data view, never changes or deletes the stored data. That makes the data view a safe place to test.</div>
+  <div class="c-rule"><b class="c-lbl">Fact 3:</b> a number missing in <b>every</b> data view and project points <b>upstream</b> (connection, Experience Platform, source). A number wrong in <b>one</b> report points <b>downstream</b> (data view, Workspace).</div>
+
+  <h2 id="step-by-step"><span class="c-n">3</span>Step by step</h2>
+
+  <div class="c-step">
+    <div class="c-sh"><b class="c-k">1</b><h3>Read the symptom for its layer</h3></div>
+    <span class="c-where">The words of the ticket, or of the exam question</span>
+    <figure class="c-viz"><div class="c-hv"><table class="c-mt"><tr><th>The question says</th><th>Start at layer</th></tr><tr><td>"fewer events than the dataset has rows", "records skipped"</td><td class="c-p">3 Connection</td></tr><tr><td>"the batch failed", "the file never arrived"</td><td class="c-p">2 Experience Platform</td></tr><tr><td>"too many people", "sessions look wrong"</td><td class="c-p">3 Connection, then 4 Data view</td></tr><tr><td>"shows No value", "is zero", "is greyed out", "cannot find the component"</td><td class="c-p">4 Data view</td></tr><tr><td>"credit goes to the wrong channel or product"</td><td class="c-p">4 Data view, then 5 Workspace</td></tr><tr><td>"numbers differ from Adobe Analytics"</td><td class="c-p">2 Experience Platform and 3 Connection</td></tr><tr><td>"are we over the contract"</td><td class="c-p">3 Connection: Usage</td></tr><tr><td>"the segment returns too much"</td><td class="c-p">5 Workspace, the container</td></tr></table></div><figcaption>The words of a scenario usually name the layer. Start there, then move one layer up or down.</figcaption></figure>
+    <p>Exam scenarios are short. One phrase usually decides the layer: "records skipped" is always the connection; "greyed out" is always a data usage label seen in the data view; "the segment returns other datasets" is always the container. Name the layer before you read the options.</p>
+  </div>
+
+  <div class="c-step">
+    <div class="c-sh"><b class="c-k">2</b><h3>Test 1: one report, or every report?</h3></div>
+    <span class="c-where">Another project, another data view on the same connection</span>
+    <ul>
+      <li>Open the same metric in a <b>second project</b>. If it is right there, the fault is in the first project: a panel segment, a date range, a column setting.</li>
+      <li>Compare a <b>second data view</b> on the same connection. Dan's US data view is right, so the data reached CJA. The fault is in the India data view or the India project, not in the connection or Experience Platform.</li>
+      <li>If every data view and every project shows the same wrong number, move upstream to the connection.</li>
+    </ul>
+    <details class="c-predict">
+      <summary>A metric is right in the US data view and too low in the India data view. Both use one connection. Which two layers can you rule out at once?</summary>
+      <div class="c-ans"><b>Experience Platform and the connection.</b> Both data views read the same connection, and one of them is right. Look at the India data view first (its segment, time zone, component settings), then at the India project.</div>
+      <span class="c-reveal">Think first, then click.</span>
+    </details>
+  </div>
+
+  <div class="c-step">
+    <div class="c-sh"><b class="c-k">3</b><h3>Layers 1 and 2: is the data in the dataset?</h3></div>
+    <span class="c-where">Experience Platform &gt; Datasets &gt; a dataset; Monitoring; Queries</span>
+    <figure class="c-shotfig c-full" data-full="/img/cert/aep-preview-dataset.webp" data-w="1920" data-h="980" data-boxes="[[14.6,25,18,62],[32,16.8,25,5],[32.5,46,62,40],[87,10.4,9.6,5]]" data-title="Preview dataset"><button type="button" class="c-shotbtn" aria-label="Open full screen: Preview dataset"><span class="c-frame" style="aspect-ratio:1.9592"><img loading="lazy" src="/img/cert/aep-preview-dataset.webp" width="1920" height="980" alt="Preview dataset"><span class="c-bx c-glow" style="left:14.6%;top:25%;width:18%;height:62%"></span><span class="c-bx c-glow" style="left:32%;top:16.8%;width:25%;height:5%"></span><span class="c-bx c-glow" style="left:32.5%;top:46%;width:62%;height:40%"></span><span class="c-bx c-glow" style="left:87%;top:10.4%;width:9.6%;height:5%"></span></span></button><figcaption><b>Look at:</b> Left: the schema structure as a tree. Middle: a SQL line (select * from the dataset limit 100) and the Results table with sample rows. Top right: Advanced query editor, shown only with a Data Distiller license.<span class="c-src">Adobe screenshot: dataset preview window. Adobe Experience League documentation, MIT License, &copy; Adobe.</span></figcaption></figure>
+    <ul>
+      <li><b>Preview dataset</b> shows the schema as a tree and sample rows. It answers "does this field hold values at all?"</li>
+      <li><b>Dataset activity</b> lists batches with records ingested, records failed and status. A failed batch never reached the dataset.</li>
+      <li><b>Query Service</b> counts rows per day, finds empty IDs and odd values. Each check is a short SQL query.</li>
+      <li>If the value is wrong already in the dataset, the cause is in the source or in Data Prep mapping. Nothing in CJA can correct stored data; at most a derived field or component setting can reshape it at report time.</li>
+    </ul>
+  </div>
+
+  <div class="c-step">
+    <div class="c-sh"><b class="c-k">4</b><h3>Layer 3: did the connection ingest it?</h3></div>
+    <span class="c-where">Connections &gt; the connection &gt; Connection details; Edit connection</span>
+    <figure class="c-shotfig c-crop" data-full="/img/cert/cja-conn-details.webp" data-w="3262" data-h="1836" data-boxes="[[38.5,22,12,10.5],[29.5,37,26,26]]" data-title="Connection details: metrics"><button type="button" class="c-shotbtn" aria-label="Open full screen: Connection details: metrics"><span class="c-frame c-crop" style="aspect-ratio:1.0250;max-width:513px"><img loading="lazy" src="/img/cert/cja-conn-details.webp" width="3262" height="1836" alt="Connection details: metrics" style="width:333.333%;height:192.308%;left:-93.333%;top:-25.000%"><span class="c-bx c-glow" style="left:35%;top:17.307692307692307%;width:40%;height:20.192307692307693%"></span><span class="c-bx c-glow" style="left:5%;top:46.15384615384615%;width:86.66666666666667%;height:50%"></span></span></button><figcaption><b>Look at:</b> Metrics: Records added, Records skipped (with Check details), and below the Records skipped chart per day. A spike in this chart is the anomaly to explain.<span class="c-src">Part of the Connection details screen. Adobe Experience League documentation, MIT License, &copy; Adobe.</span></figcaption></figure>
+    <table class="c-t">
+      <tr><th>Check</th><th>What a fault looks like</th></tr>
+      <tr><td>Is the dataset in the connection?</td><td>It is missing from the datasets table. Only datasets added to the connection exist in CJA.</td></tr>
+      <tr><td>Import new data</td><td>Off for the dataset, so new batches stop arriving.</td></tr>
+      <tr><td>Backfill data</td><td>No backfill requested, or backfills failed or still processing.</td></tr>
+      <tr><td>Records skipped, Check detail</td><td>Rows without a timestamp or a valid Person ID.</td></tr>
+      <tr><td>Records deleted</td><td>A dataset, batch or records deleted in Experience Platform.</td></tr>
+      <tr><td>Dataset settings</td><td>A Person ID that does not match the other datasets; a lookup Key or Matching key that shares no values.</td></tr>
+      <tr><td>Connection map</td><td>A lookup joined to the wrong field.</td></tr>
+    </table>
+    <p>The connection sees every row; it does not know about data views. If Connection details shows the rows arriving and the report does not, the cause is further down.</p>
+  </div>
+
+  <div class="c-step">
+    <div class="c-sh"><b class="c-k">5</b><h3>Layer 4: how does the data view interpret it?</h3></div>
+    <span class="c-where">Data views &gt; the data view &gt; Configure, Containers, Components, Settings</span>
+    <figure class="c-shotfig c-crop" data-full="/img/cert/cja-dataview-settings.webp" data-w="2998" data-h="1546" data-boxes="[[79.6,14.6,15.2,30]]" data-title="Settings tab: Data preview"><button type="button" class="c-shotbtn" aria-label="Open full screen: Settings tab: Data preview"><span class="c-frame c-crop" style="aspect-ratio:1.7170;max-width:858px"><img loading="lazy" src="/img/cert/cja-dataview-settings.webp" width="2998" height="1546" alt="Settings tab: Data preview" style="width:294.118%;height:260.417%;left:-194.118%;top:-27.083%"><span class="c-bx c-glow" style="left:39.999999999999986%;top:10.937499999999998%;width:44.705882352941174%;height:78.125%"></span></span></button><figcaption><b>Look at:</b> Right side: Data preview shows People, Sessions and Events as a share of the connection.<span class="c-src">Part of the Settings tab. Adobe Experience League documentation, MIT License, &copy; Adobe.</span></figcaption></figure>
+    <ul>
+      <li><b>Data preview</b> (Settings tab) compares the data view with the connection for people, sessions and events, as a share of the connection over the last <b>90 days</b>. A share well under 100% means the data view itself removes data. If the preview does not load, the connection is still backfilling.</li>
+      <li><b>Data view segments</b> (Settings tab, Add segments) apply to every report on the data view. A forgotten segment is the classic "one data view is low" cause.</li>
+      <li><b>Session settings</b> and <b>time zone</b> belong to the data view. Two data views on one connection can show different sessions and different days for the same events.</li>
+      <li><b>Component settings</b> decide what a metric or dimension shows: Include exclude values, No value options, Behavior, Format, Value bucketing, Substring, Persistence, Attribution, Metric deduplication. A derived field adds its own rules.</li>
+      <li><b>Hide component in reporting</b> removes a component for non-admins. Admins can still find it with Show all components.</li>
+      <li>The <b>Dataset</b> field in a component's settings lists every dataset that feeds it.</li>
+    </ul>
+    <figure class="c-shotfig c-full" data-full="/img/cert/cja-dataview-settings.webp" data-w="2998" data-h="1546" data-boxes="[[22.2,25.4,13.5,7.8]]" data-title="Settings tab: Add segments"><button type="button" class="c-shotbtn" aria-label="Open full screen: Settings tab: Add segments"><span class="c-frame" style="aspect-ratio:1.9392"><img loading="lazy" src="/img/cert/cja-dataview-settings.webp" width="2998" height="1546" alt="Settings tab: Add segments"><span class="c-bx c-single" style="left:22.2%;top:25.4%;width:13.5%;height:7.8%"></span></span></button><figcaption><b>Look at:</b> Middle area, Settings box: Add segments with "Drop a segment here". The left rail lists segments you can drag in.<span class="c-src">Adobe screenshot: Settings tab. Adobe Experience League documentation, MIT License, &copy; Adobe.</span></figcaption></figure>
+    <figure class="c-shotfig c-crop" data-full="/img/cert/cja-component-settings.webp" data-w="3354" data-h="2378" data-boxes="[[82.6,72.6,13,8.4],[82.6,90,10,4.6],[82.6,95.6,14,3]]" data-title="Component settings: lower part"><button type="button" class="c-shotbtn" aria-label="Open full screen: Component settings: lower part"><span class="c-frame c-crop" style="aspect-ratio:0.5460;max-width:273px"><img loading="lazy" src="/img/cert/cja-component-settings.webp" width="3354" height="2378" alt="Component settings: lower part" style="width:555.556%;height:215.054%;left:-447.222%;top:-115.054%"><span class="c-bx c-glow" style="left:11.666666666666634%;top:41.07526881720429%;width:72.22222222222221%;height:18.06451612903226%"></span><span class="c-bx c-glow" style="left:11.666666666666634%;top:78.49462365591397%;width:55.55555555555556%;height:9.89247311827957%"></span><span class="c-bx c-glow" style="left:11.666666666666634%;top:90.53763440860214%;width:77.77777777777779%;height:6.451612903225806%"></span></span></button><figcaption><b>Look at:</b> Read-only facts (Dataset type, Dataset, Schema data type), then Component ID and Schema path, Data Usage Labels, and the Hide component in reporting checkbox at the bottom.<span class="c-src">Part of the Components tab. Adobe Experience League documentation, MIT License, &copy; Adobe.</span></figcaption></figure>
+    <p><b>One error to recognize.</b> If the Components tab shows "Something went wrong retrieving DULE policies. Please verify account permissions, policies, or labels. Message: Forbidden.", the user lacks Experience Platform permissions. The fix: the user needs system or product administrator privileges for an organization with Experience Platform, membership of the <b>AEP-Default-All-Users</b> product profile, and an Experience Platform role whose Data Governance permissions include <b>Manage Data Usage Policies</b> and <b>View Data Usage Policies</b>.</p>
+    <div class="c-was"><span class="c-wl">April 2023 documentation</span>Segments were called filters: the Settings tab had a Global filter and Session settings.</div>
+  </div>
+
+  <div class="c-step">
+    <div class="c-sh"><b class="c-k">6</b><h3>Layer 5: what does the project add?</h3></div>
+    <span class="c-where">Workspace &gt; the panel, the visualization, the column</span>
+    <figure class="c-shotfig c-full" data-full="/img/cert/cja-create-metric-from-selection.webp" data-w="3362" data-h="1846" data-boxes="[[50.5,20.4,17,5.2],[50.5,39,17,15.5],[71.4,12,11,5],[20.5,77,36,4],[60,73,38,27]]" data-title="Workspace: a freeform table and its context menu"><button type="button" class="c-shotbtn" aria-label="Open full screen: Workspace: a freeform table and its context menu"><span class="c-frame" style="aspect-ratio:1.8212"><img loading="lazy" src="/img/cert/cja-create-metric-from-selection.webp" width="3362" height="1846" alt="Workspace: a freeform table and its context menu"><span class="c-bx c-glow" style="left:50.5%;top:20.4%;width:17%;height:5.2%"></span><span class="c-bx c-glow" style="left:50.5%;top:39%;width:17%;height:15.5%"></span><span class="c-bx c-glow" style="left:71.4%;top:12%;width:11%;height:5%"></span><span class="c-bx c-glow" style="left:20.5%;top:77%;width:36%;height:4%"></span><span class="c-bx c-glow" style="left:60%;top:73%;width:38%;height:27%"></span></span></button><figcaption><b>Look at:</b> Rows: Marketing Channel items. Columns: Sessions and Orders (Orders shows Last Touch | 30 Days). Right-click on selected columns: Create metric from selection, Compare time periods, Modify attribution model. Below: a Flow (Contains email, Flow container People) and a Venn of channel overlap.<span class="c-src">Adobe screenshot: Workspace project. Adobe Experience League documentation, MIT License, &copy; Adobe.</span></figcaption></figure>
+    <ul>
+      <li><b>The panel's data view.</b> Each panel names its data view at the top right. A project copied from the US team may still point at the US data view, or a component may be missing after switching.</li>
+      <li><b>The panel calendar and segments.</b> A segment dropped on the panel narrows everything below it.</li>
+      <li><b>A date range used in a Freeform table</b>, for example in a column, overrides the calendar of its panel.</li>
+      <li><b>Column settings</b>: a non-default attribution model or lookback on one column.</li>
+      <li><b>Calculated metrics</b>: the formula, and the data view they belong to.</li>
+      <li><b>Breakdown by Platform Dataset ID</b> shows which datasets the events come from.</li>
+    </ul>
+  </div>
+
+  <div class="c-step">
+    <div class="c-sh"><b class="c-k">7</b><h3>Know what is not a defect</h3></div>
+    <span class="c-where">Differences that come from design, not from errors</span>
+    <ul>
+      <li><b>Report time.</b> Component and data view settings apply when a report runs, to all history. Change a setting today and last year's numbers change too.</li>
+      <li><b>Different products.</b> CJA and Adobe Analytics differ for documented reasons: time zones, extra datasets, data sources not ingested, session rules.</li>
+      <li><b>Real-Time CDP.</b> Adobe states that metrics and audience counts cannot be guaranteed to match between Real-Time CDP and CJA: different identity logic, datasets, processing, retention and latency.</li>
+      <li><b>Not arrived yet.</b> Live data needs up to 90 minutes after it lands in Experience Platform, up to 4 hours with stitching.</li>
+    </ul>
+  </div>
+
+  <h3>The result</h3>
+  <table class="c-t">
+    <tr><th>Test</th><th>Finding</th><th>Conclusion</th></tr>
+    <tr><td>Other data view on the same connection</td><td>US data view correct</td><td>Data reached CJA; skip Experience Platform and the connection</td></tr>
+    <tr><td>India data view, Data preview</td><td>Events at 80% of the connection</td><td>The data view removes data</td></tr>
+    <tr><td>India data view, Settings tab</td><td>A segment "Exclude test orders" matches every order with coupon code TEST, including a real campaign</td><td>Cause found</td></tr>
+    <tr><td>Fix</td><td>Narrow the segment rule</td><td>Retroactive: last week's revenue corrects itself</td></tr>
+  </table>
+
+  <h2 id="unlearn-from-aa"><span class="c-n">4</span>Unlearn from AA</h2>
+  <div class="c-unlearn">
+    <div class="c-h c-aa">AA habit</div><div class="c-h c-cja">CJA reality</div>
+    <div class="c-aa">Collection and processing are one black box; you check the report suite.</div>
+    <div class="c-cja">Five separate layers, each with its own screen. Find the first one where the number is wrong.</div>
+    <div class="c-aa">A processing rule fixes data from now on only.</div>
+    <div class="c-cja">A data view or component setting fixes the report for all history, without changing stored data.</div>
+    <div class="c-aa">A virtual report suite is a filtered copy for one team.</div>
+    <div class="c-cja">A data view with a segment does the same. When one team's numbers are low, check that segment first.</div>
+  </div>
+  <div class="c-trap"><b class="c-lbl">Exam warning:</b> when the data is missing in every data view, an option that changes a component setting or a Workspace column is wrong. Start at the connection. When only one report is wrong, an option about the dataset or the connection is wrong.</div>
+
+  <h2 id="exact-details"><span class="c-n">5</span>Exact details</h2>
+  <table class="c-t">
+    <tr><th>Layer</th><th>Tools</th><th>Typical causes</th></tr>
+    <tr><td>Source</td><td>Implementation, files, dataflows</td><td>Wrong values, placeholder IDs</td></tr>
+    <tr><td>Experience Platform</td><td>Preview dataset, Dataset activity, Monitoring, Query Service</td><td>Failed batch, Data Prep error (attribute null)</td></tr>
+    <tr><td>Connection</td><td>Connection details, Check detail, dataset settings, Connection map, Usage</td><td>Dataset not added, import off, backfill missing, skipped or deleted records, ID mismatch</td></tr>
+    <tr><td>Data view</td><td>Data preview (90 days), Settings tab, component settings, Dataset field</td><td>Data view segment, session settings, time zone, include exclude, hidden component</td></tr>
+    <tr><td>Workspace</td><td>Panel data view, calendar, segments, column settings, Platform Dataset ID breakdown</td><td>Panel segment, column date range, non-default attribution, wrong data view</td></tr>
+    <tr><td>DULE error in Components</td><td>Experience Platform role</td><td>Missing View and Manage Data Usage Policies</td></tr>
+  </table>
+  
+
+  <h2 id="check-yourself"><span class="c-n">6</span>Check yourself</h2>
+  <p>Answer in your head first. Then open the answer.</p>
+  <details class="c-qa"><summary>1. Name the five layers in order.</summary>
+    <div class="c-ans"><b class="c-r">Source, Experience Platform, connection, data view, Workspace.</b></div></details>
+  <details class="c-qa"><summary>2. A metric is wrong in one project only. Which layers do you check first?</summary>
+    <div class="c-ans"><b class="c-r">Workspace, then the data view.</b> Other projects are right, so the data arrived.</div></details>
+  <details class="c-qa"><summary>3. Events are missing in every data view on a connection. Where do you start?</summary>
+    <div class="c-ans"><b class="c-r">The connection:</b> Connection details, Records skipped and deleted, Import new data, backfill status. Then Experience Platform.</div></details>
+  <details class="c-qa"><summary>4. Which screen shows how much of the connection a data view keeps, and over what period?</summary>
+    <div class="c-ans"><b class="c-r">Data preview on the data view's Settings tab</b>, over the last 90 days.</div></details>
+  <details class="c-qa"><summary>5. The Data preview does not load for a new connection. What does it usually mean?</summary>
+    <div class="c-ans"><b class="c-r">The connection is still backfilling.</b></div></details>
+  <details class="c-qa"><summary>6. One data view reports 20% fewer orders than another on the same connection. First setting to check?</summary>
+    <div class="c-ans"><b class="c-r">The data view segments on the Settings tab.</b> Then time zone, session settings and the Orders metric's component settings.</div></details>
+  <details class="c-qa"><summary>7. An analyst cannot find a dimension that an admin sees with Show all components. Why?</summary>
+    <div class="c-ans"><b class="c-r">Hide component in reporting</b> is checked in its component settings.</div></details>
+  <details class="c-qa"><summary>8. The Components tab shows "Something went wrong retrieving DULE policies ... Forbidden". What is missing?</summary>
+    <div class="c-ans"><b class="c-r">Experience Platform permissions:</b> admin privileges, the AEP-Default-All-Users product profile, and View and Manage Data Usage Policies in the user's role.</div></details>
+  <details class="c-qa"><summary>9. A value is already wrong in the Experience Platform dataset preview. Can a CJA setting fix the stored data?</summary>
+    <div class="c-ans"><b class="c-r">No.</b> Fix the source or the Data Prep mapping. CJA can only reshape it at report time, with a derived field or component setting.</div></details>
+  <details class="c-qa"><summary>10. A date range is dropped into one column of a table. The panel says Last 30 days. What does that column show?</summary>
+    <div class="c-ans"><b class="c-r">The column's own date range.</b> A date range used in a freeform table overrides the calendar of its panel.</div></details>
+
+  <h2 id="takeaway"><span class="c-n">7</span>Takeaway</h2>
+  <div class="c-take">Five layers: <b>source → Experience Platform → connection → data view → Workspace</b>. Find the first layer where the number is wrong. Wrong in <b>one</b> report: look <b>down</b> (data view segment, time zone, sessions, component settings, then panel, column and calculated metric). Missing <b>everywhere</b>: look <b>up</b> (Connection details: skipped, deleted, import, backfill; then Preview dataset, Dataset activity, Query Service). Data view settings are retroactive and non-destructive. Data preview compares a data view with its connection over 90 days.</div>

@@ -1,0 +1,195 @@
+---
+title: "Calculated metrics"
+seotitle: "CJA Calculated Metrics for Developers: AD0-E604"
+slug: "calculated-metrics"
+description: "A calculated metric is a formula tied to one data view, and every metric inside it can carry its own segment, metric type and attribution model."
+published: 2026-12-04
+lastmod: 2026-12-04
+type: certlesson
+exam: "AD0-E604"
+lessonnum: "4.4"
+examsection: 4
+objective: 9
+weight: 26
+official:
+  - t: "Build calculated metrics"
+    u: "https://experienceleague.adobe.com/en/docs/analytics-platform/using/cja-components/cja-calcmetrics/cm-workflow/cm-build-metrics"
+  - t: "Metric type and attribution"
+    u: "https://experienceleague.adobe.com/en/docs/analytics-platform/using/cja-components/cja-calcmetrics/cm-workflow/m-metric-type-alloc"
+  - t: "Advanced functions"
+    u: "https://experienceleague.adobe.com/en/docs/analytics-platform/using/cja-components/cja-calcmetrics/cm-adv-functions"
+---
+<h2 id="the-problem"><span class="c-n">1</span>The problem</h2>
+  <div class="c-story">
+    <p style="margin-top:0">Every rate, average and share in a business question is a formula. Four formulas are on the list this week.</p>
+  </div>
+  <div class="c-say"><span class="c-who">Priya, Marketing</span>"Conversion rate per visit, by channel, for Friday's deck."</div>
+  <div class="c-say"><span class="c-who">Dan, Finance</span>"Store orders per web session, as one metric. And each channel's share of total revenue."</div>
+  <div class="c-say"><span class="c-who">Meera, Mobile app</span>"How many different customers bought? An approximate number is fine."</div>
+  <div class="c-say"><span class="c-who">Ravi, BI</span>"The conversion rate must have a stable name in Power BI."</div>
+  <p>All four are <b>calculated metrics</b>: formulas built from metrics, segments, functions and numbers, on top of a data view.</p>
+
+  <h2 id="the-idea"><span class="c-n">2</span>The idea</h2>
+  <p>Remember this: <b>a calculated metric is a formula tied to one data view; every metric inside it can carry its own segment, metric type and attribution.</b></p>
+  <figure class="c-viz"><div class="c-hv"><div class="c-two"><div class="c-card"><div class="c-k">Segmented metric</div><p>Revenue <b>with segment</b> "Called the call center"</p><pre class="c-sql">Revenue  [segment: Person · Call Reason exists]</pre><p style="font-size:13px">Store and web revenue of people who also called. Change the segment once, every metric using it updates.</p></div><div class="c-card"><div class="c-k">Ratio across sources</div><p>Store orders per web session</p><pre class="c-sql">Orders [segment: Dataset ID = Store purchases]
+÷ Sessions [segment: Dataset ID = Web and app events]</pre><p style="font-size:13px">Each part can carry its own segment, metric type and attribution.</p></div></div><div class="c-cards" style="--n:3;margin-top:10px"><div class="c-card"><div class="c-k">Metric type</div><p><b>Standard</b> (per row) or <b>Grand total</b> (the total on every row, for share-of-total).</p></div><div class="c-card"><div class="c-k">Attribution per metric</div><p>Gear on the metric: Use non-default attribution model.</p></div><div class="c-card"><div class="c-k">Adobe templates</div><p>Multi-channel session rate, Multi-channel person rate, Web+app cross-channel sessions, Sessions per person, Average call duration.</p></div></div></div><figcaption>A calculated metric can mix data sources, because segments inside it can point at any dataset of the connection.</figcaption></figure>
+  <div class="c-rule"><b class="c-lbl">Fact 1:</b> the builder's <b>Data view</b> selector decides where the metric is available: projects based on that data view.</div>
+  <div class="c-rule"><b class="c-lbl">Fact 2:</b> Flow, Fallout, Cohort table, Histogram, the Attribution panel and Combo charts <b>do not accept</b> calculated metrics. Journey canvas accepts them as its primary or secondary metric.</div>
+  <div class="c-rule"><b class="c-lbl">Fact 3:</b> a calculated metric changes nothing in the data; a data view metric is the governed alternative when a value must work everywhere.</div>
+
+  <h2 id="step-by-step"><span class="c-n">3</span>Step by step</h2>
+  <div class="c-step">
+    <div class="c-sh"><b class="c-k">1</b><h3>Five ways to start, one builder</h3></div>
+    <span class="c-where">Components &gt; Calculated metrics · Workspace</span>
+    <ul>
+      <li>From the <b>Calculated metrics</b> manager (Components &gt; Calculated metrics): <b>Add</b>.</li>
+      <li>In a project: the <b>+</b> next to Metrics in the left rail.</li>
+      <li>In a Freeform table: select columns, right-click the header, <b>Create metric from selection</b>. Pick a function and the metric is a <b>project-only metric</b>, or choose Open in calculated metric builder.</li>
+      <li>In a project: <b>Components &gt; Create metric</b> in the menu, or the shortcut <b>shift+cmd+c</b> (macOS) or <b>shift+ctrl+c</b> (Windows).</li>
+      <li>A project-only metric shows an info box when you edit it; you can make it available to all projects from there.</li>
+    </ul>
+    <figure class="c-shotfig c-full" data-full="/img/cert/cja-calculated-metric-builder.webp" data-w="2864" data-h="1918" data-boxes="[[84.5,6.8,14.5,3.4],[22,13.8,49,4.4],[22,36.8,48,5.8],[22.5,66.5,75.5,17.5]]" data-title="Calculated metric builder"><button type="button" class="c-shotbtn" aria-label="Open full screen: Calculated metric builder"><span class="c-frame" style="aspect-ratio:1.4932"><img loading="lazy" src="/img/cert/cja-calculated-metric-builder.webp" width="2864" height="1918" alt="Calculated metric builder"><span class="c-bx c-glow" style="left:84.5%;top:6.800000000000001%;width:14.499999999999998%;height:3.4000000000000004%"></span><span class="c-bx c-glow" style="left:22%;top:13.8%;width:49%;height:4.4%"></span><span class="c-bx c-glow" style="left:22%;top:36.8%;width:48%;height:5.8%"></span><span class="c-bx c-glow" style="left:22.5%;top:66.5%;width:75.5%;height:17.5%"></span></span></button><figcaption><b>Look at:</b> Top right: the data view selector (here Omni-Channel - Multi-Industry). The metric is available in projects that use this data view. Middle: Title, External ID, Format. Bottom: the Definition, Total Orders divided by Sessions.<span class="c-src">Adobe screenshot: Calculated metric builder. Adobe Experience League documentation, MIT License, &copy; Adobe.</span></figcaption></figure>
+  </div>
+
+  <div class="c-step">
+    <div class="c-sh"><b class="c-k">2</b><h3>The builder's fields</h3></div>
+    <span class="c-where">Calculated metric builder</span>
+    <table class="c-t">
+      <tr><th>Field</th><th>Detail</th></tr>
+      <tr><td>Data view</td><td>The metric is available in projects based on this data view</td></tr>
+      <tr><td>Title</td><td>Required</td></tr>
+      <tr><td>External ID</td><td>Required; the name used by BI tools through the BI extension; <code>undefined_xxx</code> unless you set it</td></tr>
+      <tr><td>Description, Tags</td><td>Optional; the formula is summarized automatically</td></tr>
+      <tr><td>Format</td><td>Decimal, Time, Percent or Currency; Decimal places; Show upward trend as Good (Green) or Bad (Red); Currency</td></tr>
+      <tr><td>Preview</td><td>The last 90 days</td></tr>
+      <tr><td>Product compatibility</td><td>Whether it can be used in experimentation and full table export</td></tr>
+      <tr><td>Definition</td><td>Required: metrics, segments, functions, static numbers, operators</td></tr>
+    </table>
+    <p>Ravi's stable name: set the <b>External ID</b> on purpose, for example <code>conversion_rate_session</code>.</p>
+  </div>
+
+  <div class="c-step">
+    <div class="c-sh"><b class="c-k">3</b><h3>Build the cross-source calculated metric</h3></div>
+    <span class="c-where">A segment on each metric in the Definition</span>
+    <figure class="c-viz"><div class="c-hv"><div class="c-two"><div class="c-card"><div class="c-k">Segmented metric</div><p>Revenue <b>with segment</b> "Called the call center"</p><pre class="c-sql">Revenue  [segment: Person · Call Reason exists]</pre><p style="font-size:13px">Store and web revenue of people who also called. Change the segment once, every metric using it updates.</p></div><div class="c-card"><div class="c-k">Ratio across sources</div><p>Store orders per web session</p><pre class="c-sql">Orders [segment: Dataset ID = Store purchases]
+÷ Sessions [segment: Dataset ID = Web and app events]</pre><p style="font-size:13px">Each part can carry its own segment, metric type and attribution.</p></div></div><div class="c-cards" style="--n:3;margin-top:10px"><div class="c-card"><div class="c-k">Metric type</div><p><b>Standard</b> (per row) or <b>Grand total</b> (the total on every row, for share-of-total).</p></div><div class="c-card"><div class="c-k">Attribution per metric</div><p>Gear on the metric: Use non-default attribution model.</p></div><div class="c-card"><div class="c-k">Adobe templates</div><p>Multi-channel session rate, Multi-channel person rate, Web+app cross-channel sessions, Sessions per person, Average call duration.</p></div></div></div><figcaption>A calculated metric can mix data sources, because segments inside it can point at any dataset of the connection.</figcaption></figure>
+    <ul>
+      <li>Drag a segment into the definition to make a <b>segmented metric</b>; it updates automatically when the segment changes.</li>
+      <li>Combine containers and metrics with divide, multiply, add, subtract; the gear on a metric sets <b>Metric type</b> (Standard or Grand total) and attribution.</li>
+      <li>Calculated metrics are not supported in Flow, Fallout, Cohort tables or Histograms.</li>
+    </ul>
+    <p>Dan's metric: Orders with segment Dataset ID = Store purchases, divided by Sessions with segment Dataset ID = Web and app events.</p>
+  </div>
+
+  <div class="c-step">
+    <div class="c-sh"><b class="c-k">4</b><h3>Build the ratio</h3></div>
+    <span class="c-where">Components &gt; Calculated metrics, or select two columns &gt; Create metric from selection</span>
+    <table class="c-t">
+      <tr><th>Question</th><th>Formula</th></tr>
+      <tr><td>Conversion rate per visit</td><td>Orders ÷ Sessions</td></tr>
+      <tr><td>Share of people who bought</td><td>People [Person: Orders exists] ÷ People</td></tr>
+      <tr><td>Average order value</td><td>Revenue ÷ Orders</td></tr>
+      <tr><td>Revenue per customer</td><td>Revenue ÷ People</td></tr>
+      <tr><td>Visits per customer</td><td>Sessions ÷ People (Adobe template Sessions per person)</td></tr>
+      <tr><td>Share of total revenue</td><td>Revenue ÷ Revenue with metric type <b>Grand total</b></td></tr>
+      <tr><td>Repeat buyer rate</td><td>People [Person: Orders ≥ 2] ÷ People [Person: Orders exists]</td></tr>
+    </table>    <ul>
+      <li>Approximate Count Distinct returns the approximated number of distinct items of a dimension; Adobe's example is an approximate number of customers. Meera's metric: APPROXIMATE COUNT DISTINCT(Person ID).</li>
+    </ul>
+  </div>
+
+  <div class="c-step">
+    <div class="c-sh"><b class="c-k">5</b><h3>Metric type and attribution inside the formula</h3></div>
+    <span class="c-where">Gear on a metric in the Definition</span>
+    <ul>
+      <li><b>Metric type Standard</b>: each line item uses its own value.</li>
+      <li><b>Metric type Grand total</b>: every line item uses the total for the reporting period. Dan's share of total revenue: Revenue ÷ Revenue (Grand total).</li>
+      <li><b>Attribution</b>: without a non-default model, the default column model applies, <b>Last Touch with a 30-day lookback</b>. With Use non-default attribution model you choose Model, Container and Lookback window.</li>
+    </ul>
+    <figure class="c-shotfig c-crop" data-full="/img/cert/cja-calculated-metric-builder.webp" data-w="2864" data-h="1918" data-boxes="[[23.5,67.5,22,4.5],[91.8,67.6,2.6,3.6]]" data-title="Calculated metric builder: a metric with its attribution"><button type="button" class="c-shotbtn" aria-label="Open full screen: Calculated metric builder: a metric with its attribution"><span class="c-frame c-crop" style="aspect-ratio:4.4797;max-width:2240px"><img loading="lazy" src="/img/cert/cja-calculated-metric-builder.webp" width="2864" height="1918" alt="Calculated metric builder: a metric with its attribution" style="width:333.333%;height:1000.000%;left:-73.333%;top:-630.000%"><span class="c-bx c-glow" style="left:5%;top:45%;width:73.33333333333333%;height:45%"></span><span class="c-bx c-glow" style="left:232.66666666666666%;top:45.99999999999994%;width:8.666666666666668%;height:36%"></span></span></button><figcaption><b>Look at:</b> In the Definition, the metric shows its attribution in brackets: Total Orders (Last Touch | Session). The gear on the right of that row opens Metric type and Attribution.<span class="c-src">Part of the Calculated metric builder. Adobe Experience League documentation, MIT License, &copy; Adobe.</span></figcaption></figure>
+  </div>
+
+  <div class="c-step">
+    <div class="c-sh"><b class="c-k">6</b><h3>Functions: row and table</h3></div>
+    <span class="c-where">Definition &gt; Functions</span>
+    <ul>
+      <li>A <b>row function</b> gives a different result per row (Absolute Value, Row Sum, Square Root). A <b>table function</b> gives the same result on every row (Column Sum, Mean, Median, Percentile).</li>
+      <li>Basic functions include Absolute Value, Column Maximum and Minimum, Column Sum, Count, Exponent, Mean, Median, Modulo, Percentile, Quartile, Round, Row Count, Row Max and Min, Row Sum, Square Root, Standard Deviation, Variance.</li>
+      <li>Advanced functions include And, Or, Not, If, comparisons, Approximate Count Distinct, Cumulative, Confidence, Lift, regressions, logarithms and trigonometry.</li>
+      <li>Some functions have an include-zeros parameter.</li>
+    </ul>
+  </div>
+
+  <div class="c-step">
+    <div class="c-sh"><b class="c-k">7</b><h3>Where they work, and their limits</h3></div>
+    <span class="c-where">Workspace and guardrails</span>
+    <ul>
+      <li>Not accepted by <b>Flow</b>, <b>Fallout</b>, <b>Cohort table</b>, <b>Histogram</b>, the <b>Attribution panel</b> or <b>Combo charts</b>. Study tip (not Adobe documentation): if a count or a filtered metric is needed there, a data view metric (for example with Include exclude values) may do the job; a ratio cannot be a data view metric.</li>
+      <li>Up to <b>25 metrics</b> per calculated metric; up to 50,000 calculated metrics per organization.</li>
+      <li>Creating them needs the <b>Calculated Metrics Creation</b> permission. Users manage the ones they created or that were shared with them; product admins can manage all.</li>
+      <li>The Calculated metrics manager lets you tag, approve, share, copy and filter them.</li>
+      <li>Adobe ships default calculated metrics, such as Session start rate, Sessions per person, Time spent per person, Multi-channel session rate and Multi-channel person rate. Some need standard components such as Session Starts or Time Spent (seconds).</li>
+    </ul>
+  </div>
+
+  <h3>The result</h3>
+  <table class="c-t">
+    <tr><th>Request</th><th>Calculated metric</th></tr>
+    <tr><td>Priya: conversion rate per visit</td><td>Orders ÷ Sessions; Percent; created from selection for the deck, or saved for all</td></tr>
+    <tr><td>Dan: store orders per web session</td><td>Orders [Dataset ID = Store] ÷ Sessions [Dataset ID = Web and app]</td></tr>
+    <tr><td>Dan: share of total revenue</td><td>Revenue ÷ Revenue (Grand total)</td></tr>
+    <tr><td>Meera: distinct buyers</td><td>APPROXIMATE COUNT DISTINCT(Person ID) with a segment Orders exists</td></tr>
+    <tr><td>Ravi: stable name</td><td>External ID set in the builder</td></tr>
+  </table>
+
+  <h2 id="unlearn-from-aa"><span class="c-n">4</span>Unlearn from AA</h2>
+  <div class="c-unlearn">
+    <div class="c-h c-aa">AA habit</div><div class="c-h c-cja">CJA reality</div>
+    <div class="c-aa">Calculated metrics belong to the company, across report suites.</div>
+    <div class="c-cja">Each calculated metric is tied to the data view selected in the builder.</div>
+    <div class="c-aa">Calculated metrics work in every visualization.</div>
+    <div class="c-cja">Not in Flow, Fallout, Cohort or Histogram; Journey canvas accepts them.</div>
+    <div class="c-aa">A metric from another data source needs a merged report suite.</div>
+    <div class="c-cja">A segment on each metric in the formula points at a different dataset of the same connection.</div>
+  </div>
+  <div class="c-trap"><b class="c-lbl">Exam warning:</b> "share of total" needs Metric type Grand total. "How many different X" (stores, products, coupons) is Approximate Count Distinct; distinct customers is People unless an approximate count is asked for. "Needed in a Fallout" rules out a calculated metric.</div>
+
+  <h2 id="exact-details"><span class="c-n">5</span>Exact details</h2>
+  <table class="c-t">
+    <tr><th>Item</th><th>Detail</th></tr>
+    <tr><td>Start</td><td>Manager, project left rail, Create metric from selection (project-only with a function)</td></tr>
+    <tr><td>Required</td><td>Title, External ID, Definition; Data view selected</td></tr>
+    <tr><td>Preview</td><td>Last 90 days</td></tr>
+    <tr><td>Metric type</td><td>Standard or Grand total</td></tr>
+    <tr><td>Default attribution</td><td>Last Touch, 30-day lookback</td></tr>
+    <tr><td>Not accepted by</td><td>Flow, Fallout, Cohort table, Histogram, Attribution panel, Combo charts</td></tr>
+    <tr><td>Limits</td><td>25 metrics per calculated metric; 50,000 per organization</td></tr>
+    <tr><td>Permission</td><td>Calculated Metrics Creation</td></tr>
+  </table>
+  
+
+  <h2 id="check-yourself"><span class="c-n">6</span>Check yourself</h2>
+  <p>Answer in your head first. Then open the answer.</p>
+  <details class="c-qa"><summary>1. Where is a new calculated metric available?</summary>
+    <div class="c-ans"><b class="c-r">In projects based on the data view selected in the builder.</b></div></details>
+  <details class="c-qa"><summary>2. You select two columns and choose a function from Create metric from selection. What kind of metric is it?</summary>
+    <div class="c-ans"><b class="c-r">A project-only metric.</b></div></details>
+  <details class="c-qa"><summary>3. Which builder field gives Power BI a stable name?</summary>
+    <div class="c-ans"><b class="c-r">External ID.</b></div></details>
+  <details class="c-qa"><summary>4. Each channel's share of total revenue. Formula?</summary>
+    <div class="c-ans"><b class="c-r">Revenue ÷ Revenue with Metric type Grand total.</b></div></details>
+  <details class="c-qa"><summary>5. Store orders per web session, in one metric. How?</summary>
+    <div class="c-ans"><b class="c-r">Orders with a store dataset segment ÷ Sessions with a web dataset segment.</b></div></details>
+  <details class="c-qa"><summary>6. What attribution does a metric in a calculated metric use by default?</summary>
+    <div class="c-ans"><b class="c-r">Last Touch with a 30-day lookback.</b></div></details>
+  <details class="c-qa"><summary>7. A calculated metric must appear in a Fallout. Possible?</summary>
+    <div class="c-ans"><b class="c-r">No.</b> Fallout, Flow, Cohort table and Histogram cannot accept calculated metrics.</div></details>
+  <details class="c-qa"><summary>8. How many different products were sold? Which function?</summary>
+    <div class="c-ans"><b class="c-r">Approximate Count Distinct</b> on the product dimension.</div></details>
+  <details class="c-qa"><summary>9. How many metrics can one calculated metric contain?</summary>
+    <div class="c-ans"><b class="c-r">25.</b></div></details>
+  <details class="c-qa"><summary>10. How far back does the builder's preview go?</summary>
+    <div class="c-ans"><b class="c-r">90 days.</b></div></details>
+
+  <h2 id="takeaway"><span class="c-n">7</span>Takeaway</h2>
+  <div class="c-take">Calculated metric = formula on one <b>data view</b> (builder selector). Start from the manager, the project rail, or <b>Create metric from selection</b> (project-only with a function). Required: Title, <b>External ID</b>, Definition; preview 90 days. Each metric in the formula can have a <b>segment</b> (cross-dataset), a <b>metric type</b> (Standard or Grand total) and <b>attribution</b> (default Last Touch, 30 days). Approximate Count Distinct for "how many different". Not in Flow, Fallout, Cohort or Histogram. 25 metrics per calculated metric.</div>

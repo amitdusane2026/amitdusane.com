@@ -1,0 +1,246 @@
+---
+title: "Data missing, skipped or deleted"
+seotitle: "Missing, Skipped or Deleted CJA Data: AD0-E604"
+slug: "missing-skipped-deleted-data"
+description: "A missing row never reached Experience Platform, was skipped by CJA, was deleted later, or has not arrived yet. How to tell which, and what to do."
+published: 2026-12-04
+lastmod: 2026-12-04
+type: certlesson
+exam: "AD0-E604"
+lessonnum: "3.3"
+examsection: 3
+objective: 5
+weight: 17
+official:
+  - t: "Manage connections"
+    u: "https://experienceleague.adobe.com/en/docs/analytics-platform/using/cja-connections/manage-connections"
+  - t: "Bad IDs"
+    u: "https://experienceleague.adobe.com/en/docs/analytics-platform/using/technotes/badids"
+  - t: "Deletion implications"
+    u: "https://experienceleague.adobe.com/en/docs/analytics-platform/using/technotes/deletion"
+  - t: "Batch ingestion troubleshooting"
+    u: "https://experienceleague.adobe.com/en/docs/experience-platform/ingestion/batch/troubleshooting"
+---
+<h2 id="the-problem"><span class="c-n">1</span>The problem</h2>
+  <div class="c-story">
+    <p style="margin-top:0">Monday morning. "Indigo Loom All Channels" has been live for a month, and four messages arrive before ten o'clock.</p>
+  </div>
+  <div class="c-say"><span class="c-who">Dan, Finance</span>"Weekend store revenue is missing from every report. Is it lost?"</div>
+  <div class="c-say"><span class="c-who">Meera, Mobile app</span>"One 'person' in the app data has two million events this month. That can't be right."</div>
+  <div class="c-say"><span class="c-who">Ravi, BI</span>"CJA shows twice as many call center events as the dataset has rows."</div>
+  <div class="c-say"><span class="c-who">Priya, Marketing</span>"My test data view on the Dev connection has vanished. Someone reset the Dev sandbox on Friday."</div>
+  <p>Four symptoms, four different places where data goes missing or goes wrong. The skill is to name the place first, then look at the one screen that shows it.</p>
+
+  <h2 id="the-idea"><span class="c-n">2</span>The idea</h2>
+  <p>Remember this: <b>a missing row never reached Experience Platform, was skipped by CJA, was deleted later, or has not arrived yet.</b></p>
+  <figure class="c-viz"><div class="c-hv"><div class="c-chain" style="justify-content:center;margin-bottom:10px"><div class="c-c" style="--tc:var(--line);--ts:var(--card)"><b>Source</b>file, SDK, connector</div><span class="c-ar">→</span><div class="c-c" style="--tc:var(--c1);--ts:var(--card)"><b>Experience Platform</b>dataset</div><span class="c-ar">→</span><div class="c-c" style="--tc:var(--s1);--ts:var(--card)"><b>CJA</b>connection</div><span class="c-ar">→</span><div class="c-c" style="--tc:var(--s2);--ts:var(--card)"><b>Workspace</b>data view, report</div></div><div class="c-cards" style="--n:2"><div class="c-card c-bar2" style="--tc:var(--bad)"><h5 style="margin:0 0 4px">1 Never reached Experience Platform</h5><p style="margin:0 0 6px">The batch failed validation, or rows were rejected.</p><div class="c-k" style="margin:0">Look at</div><p style="margin:0">Experience Platform: Monitoring, Dataset activity, the batch error</p></div><div class="c-card c-bar2" style="--tc:var(--c2)"><h5 style="margin:0 0 4px">2 Skipped by CJA</h5><p style="margin:0 0 6px">The rows are in the dataset, but CJA cannot use them: no timestamp, no valid Person ID, no lookup key.</p><div class="c-k" style="margin:0">Look at</div><p style="margin:0">CJA: Connection details, Records skipped, Check detail</p></div><div class="c-card c-bar2" style="--tc:var(--c3)"><h5 style="margin:0 0 4px">3 Deleted later</h5><p style="margin:0 0 6px">A record, batch, dataset or sandbox was deleted, or the rolling data window removed old data.</p><div class="c-k" style="margin:0">Look at</div><p style="margin:0">CJA: Records deleted; the deletion rules</p></div><div class="c-card c-bar2" style="--tc:var(--c4)"><h5 style="margin:0 0 4px">4 Not arrived yet</h5><p style="margin:0 0 6px">Ingestion takes time. Older data comes as backfill, at lower priority.</p><div class="c-k" style="margin:0">Look at</div><p style="margin:0">CJA: Import new data and Backfill data status; latency</p></div></div></div><figcaption>Four ways a row goes missing between the source and a report. Each one has its own screen to check.</figcaption></figure>
+  <div class="c-rule"><b class="c-lbl">Fact 1:</b> a <b>failed batch</b> never reaches the dataset. Nothing downstream can show it. Fix the data or the mapping and ingest it again.</div>
+  <div class="c-rule"><b class="c-lbl">Fact 2:</b> <b>skipped records</b> are in the dataset, but CJA cannot use them: no timestamp, no valid Person ID, no lookup key. The fix is in the data or in the connection's ID choice, <b>never in the data view</b>.</div>
+  <div class="c-rule"><b class="c-lbl">Fact 3:</b> CJA keeps <b>no private copy</b>. Delete a record, batch, dataset or sandbox in Experience Platform, and it is gone from CJA too.</div>
+
+  <h2 id="step-by-step"><span class="c-n">3</span>Step by step</h2>
+
+  <div class="c-step">
+    <div class="c-sh"><b class="c-k">1</b><h3>Start at Connection details</h3></div>
+    <span class="c-where">CJA &gt; Connections &gt; select the connection's name</span>
+    <figure class="c-shotfig c-full" data-full="/img/cert/cja-conn-details.webp" data-w="3262" data-h="1836" data-boxes="[[1.5,15.5,26.5,17.5],[29,15.5,53,17.5],[84.6,22,13,3.5],[84.6,37.5,14,25.5]]" data-title="Connection details"><button type="button" class="c-shotbtn" aria-label="Open full screen: Connection details"><span class="c-frame" style="aspect-ratio:1.7767"><img loading="lazy" src="/img/cert/cja-conn-details.webp" width="3262" height="1836" alt="Connection details"><span class="c-bx c-glow" style="left:1.5%;top:15.5%;width:26.5%;height:17.5%"></span><span class="c-bx c-glow" style="left:28.999999999999996%;top:15.5%;width:53%;height:17.5%"></span><span class="c-bx c-glow" style="left:84.6%;top:22%;width:13%;height:3.5000000000000004%"></span><span class="c-bx c-glow" style="left:84.6%;top:37.5%;width:14.000000000000002%;height:25.5%"></span></span></button><figcaption><b>Look at:</b> Top left: Records of event data available. Metrics: Records added, Records skipped (with Check details), Records deleted, Batches added. Charts per day below. Right panel: Sandbox, Connection ID, Data views using connection, Import new data and Backfill data status, and Create data view.<span class="c-src">Adobe screenshot: Connection details screen. Adobe Experience League documentation, MIT License, &copy; Adobe.</span></figcaption></figure>
+    <p>Adobe describes this screen as the place to check the status of a connection's datasets and ingestion, to identify configuration problems that cause skipped or deleted records, and to see when data is available for reporting.</p>
+    <table class="c-t">
+      <tr><th>Part of the screen</th><th>What it tells you</th></tr>
+      <tr><td><b>Records of event data available</b></td><td>All event rows available for reporting, for the <b>entire connection</b>. Independent of the date range and the dataset you select.</td></tr>
+      <tr><td><b>Metrics</b>: Records added, Records skipped, Records deleted, Batches added</td><td>For the <b>dataset and date range you selected</b>. Covers event, profile, lookup and summary datasets. Check detail opens the skipped reasons.</td></tr>
+      <tr><td>Charts: Records added, skipped, deleted</td><td>Per day, for the selected dataset and dates. They <b>update every 10 minutes</b>.</td></tr>
+      <tr><td>Dataset selector, date range</td><td>One dataset or all datasets (no multi-select; default All datasets), and the period.</td></tr>
+      <tr><td>Datasets table</td><td>Per dataset: Records added, skipped, deleted, Batches added, Last added, Data source type, Dataset type, Stitched, Import new data, Backfill data. Select a row to see that dataset only.</td></tr>
+      <tr><td>Right panel</td><td>Refresh (shows recently added records), Delete, Create data view; Sandbox, Connection ID, Data views using connection, Import new data and Backfill data status.</td></tr>
+    </table>
+    <div class="c-was"><span class="c-wl">April 2023 documentation</span>The Metrics widget summarized <b>event</b> records only. Records skipped "includes only event data at this time, not profile or lookup data."</div>
+    <p>With a dataset row selected, the panel shows that dataset's <b>Person ID</b>, <b>Key</b>, <b>Matching Key</b> and <b>Timestamp</b>, and <b>Records available</b> for the chosen period. Adobe notes that once records are added, they appear in reporting without further delay. A brand new connection does have latency, in ingestion.</p>
+  </div>
+
+  <div class="c-step">
+    <div class="c-sh"><b class="c-k">2</b><h3>Open Check detail for skipped records</h3></div>
+    <span class="c-where">Connection details &gt; Metrics &gt; Records skipped &gt; Check detail</span>
+    <figure class="c-shotfig c-crop" data-full="/img/cert/cja-skipped-records.webp" data-w="1421" data-h="761" data-boxes="[[32,40.8,41.6,5.5],[60.1,45.5,21.6,29.6]]" data-title="Check skipped detail"><button type="button" class="c-shotbtn" aria-label="Open full screen: Check skipped detail"><span class="c-frame c-crop" style="aspect-ratio:1.7167;max-width:858px"><img loading="lazy" src="/img/cert/cja-skipped-records.webp" width="1421" height="761" alt="Check skipped detail" style="width:175.439%;height:161.290%;left:-47.368%;top:-27.419%"><span class="c-bx c-glow" style="left:8.771929824561402%;top:38.387096774193544%;width:72.98245614035088%;height:8.870967741935484%"></span><span class="c-bx c-glow" style="left:58.07017543859649%;top:45.96774193548387%;width:37.89473684210527%;height:47.74193548387097%"></span></span></button><figcaption><b>Look at:</b> Opened from Check detail under Records skipped. One row per reason and event dataset: the number skipped, the reason (here Empty visitor ID) and the Event Dataset ID. The help icon offers a sample SQL query to find those rows with Query Service.<span class="c-src">Part of the Connection details screen. Adobe Experience League documentation, MIT License, &copy; Adobe.</span></figcaption></figure>
+    <p>The <b>Check skipped detail</b> popup lists, for all event datasets or the dataset you selected, the <b>number of skipped records</b>, the <b>reason</b> and the <b>event dataset ID</b>. In Adobe's screenshot the reason is "Empty visitor ID". For some reasons, such as Empty visitor ID, the info popup offers <b>Sample PSQL for EQS</b>, which you can copy into Query Service to find the affected rows.</p>
+    <details class="c-predict">
+      <summary>Records skipped is high for the app dataset. Can you recover those rows with a filter or a component setting in the data view?</summary>
+      <div class="c-ans"><b>No.</b> Skipped rows never entered the connection, so no data view setting can reach them. Fix the data (or the Person ID choice) and let it ingest again.</div>
+      <span class="c-reveal">Think first, then click.</span>
+    </details>
+  </div>
+
+  <div class="c-step">
+    <div class="c-sh"><b class="c-k">3</b><h3>Know every reason a row is skipped</h3></div>
+    <span class="c-where">Adobe: "missing timestamps, missing or invalid Person ID, and so forth"</span>
+    <figure class="c-viz"><div class="c-hv"><div class="c-cards" style="--n:2"><div class="c-card c-bar2" style="--tc:var(--c1)"><span class="c-tt2" style="--tc:var(--c1)">Event dataset</span><ul style="margin:6px 0 0;padding-left:18px"><li>No timestamp</li><li>No value in the field chosen as Person ID</li><li>An invalid Person ID: <code>undefined</code>, <code>00000000</code>, or a value on more than 1 million events in a month (a Bad ID)</li><li>A timestamp before the year 1900</li><li>Identity Map as Person ID: no IDs in the map, or no primary ID while Use primary identity namespace is on</li></ul></div><div class="c-card c-bar2" style="--tc:var(--c4)"><span class="c-tt2" style="--tc:var(--c4)">Profile dataset</span><ul style="margin:6px 0 0;padding-left:18px"><li>No value in the field chosen as Person ID</li></ul></div><div class="c-card c-bar2" style="--tc:var(--c3)"><span class="c-tt2" style="--tc:var(--c3)">Lookup dataset</span><ul style="margin:6px 0 0;padding-left:18px"><li>No value in the field chosen as Key</li></ul></div><div class="c-card c-bar2" style="--tc:var(--c2)"><span class="c-tt2" style="--tc:var(--c2)">Stitched event dataset</span><ul style="margin:6px 0 0;padding-left:18px"><li>No persistent ID and no person ID on the event</li></ul></div></div><div class="c-card" style="margin-top:10px"><div class="c-k">Changed, not skipped</div><p style="margin:2px 0 0">A Date or Date-time value before 1900 in any dataset becomes <b>null</b>, and the rest of the row is ingested.</p></div></div><figcaption>The reasons a row is skipped or dropped, per dataset type. Adobe's list for event data is the one the Records skipped widget names: missing timestamps, missing or invalid Person IDs.</figcaption></figure>
+    <ul>
+      <li><b>Missing timestamp</b>: an event row without one is skipped.</li>
+      <li><b>Missing Person ID</b>: the field chosen as Person ID has no value on that row. Profile rows follow the same rule.</li>
+      <li><b>Invalid Person ID</b>: a value that cannot belong to one person. Step 4.</li>
+      <li><b>Identity Map</b> as Person ID: a row with no IDs in the map is dropped; with Use primary identity namespace, a row with several IDs and none marked primary is dropped too. A single ID is used even if it is not marked primary.</li>
+      <li><b>Lookup</b>: a record with no value in the Key is skipped.</li>
+      <li><b>Very old or future events</b>: CJA ingests event data up to ten years old and up to one month in the future. Event or summary rows with a timestamp before 1900 are dropped.</li>
+    </ul>
+  </div>
+
+  <div class="c-step">
+    <div class="c-sh"><b class="c-k">4</b><h3>Invalid Person IDs and Bad IDs</h3></div>
+    <span class="c-where">Records skipped, Check detail, and Query Service</span>
+    <p>An <b>invalid Person ID</b> is one that cannot be attributed to a specific person: <code>undefined</code>, <code>00000000</code>, or any combination of numbers and letters that appears in an event <b>more than 1 million times in a given month</b>. These rows cannot be ingested.</p>
+    <p>Today Adobe calls such a value a <b>Bad ID</b> (shown as BAVID in parts of the interface): an ID value in the Person ID field (or, for a stitched dataset, the persistent ID or person ID field) that is on more than one million events in the connection data, counted across all datasets, within a month. Once a value is marked as a Bad ID, <b>future events with that value are discarded</b>.</p>
+    <ul>
+      <li><b>Where you see it</b>: as a reason in Check skipped detail, and, for a dataset with field-based stitching, in the Stitching metrics of the dataset preview.</li>
+      <li><b>How to find the risk</b>: a Query Service query that lists the top 20 values of an ID field by number of events, over an interval such as the last 30 days. Placeholders like <code>Undefined</code> stand out at once.</li>
+    </ul>
+    <p>Adobe's three fixes:</p>
+    <ol>
+      <li><b>Use stitching</b> to fill the undefined or all-zero IDs with valid IDs.</li>
+      <li><b>Blank out</b> the invalid IDs, so those rows are skipped during ingestion. Adobe prefers this to placeholder values.</li>
+      <li><b>Fix</b> the invalid IDs in your system before ingesting.</li>
+    </ol>
+    <p>Meera's answer: the app sends <code>guest</code> for every logged-out user. That one value collects two million events in a month, so CJA treats it as invalid and discards its events. The app team sends an empty value instead, and stitching on ECID covers the logged-out users.</p>
+    <div class="c-was"><span class="c-wl">April 2023 documentation</span>The same rule, without the name: "invalid or large Person IDs" are skipped, and the first fix reads "use Cross-Channel Analytics" (the older name of stitching) to fill the undefined or all-zero IDs.</div>
+  </div>
+
+  <div class="c-step">
+    <div class="c-sh"><b class="c-k">5</b><h3>Read Records deleted, and what each deletion does</h3></div>
+    <span class="c-where">Connection details &gt; Records deleted</span>
+    <p><b>Records deleted</b> counts rows removed from the connection in the selected period, for example because someone deleted a dataset in Experience Platform. It can also include <b>replaced</b> records, as with stitching or some lookup updates. Adobe's example: the same profile record is loaded twice. CJA keeps only the most recent profile data per Person ID, so it deletes the earlier version and adds the new one. Connection details shows <b>2 records added and 1 record deleted</b>.</p>
+    <figure class="c-viz"><div class="c-hv"><div class="c-two"><div class="c-card c-bar2" style="--tc:var(--c1)"><div class="c-k">In Experience Platform</div><p style="margin:6px 0 0"><b>Delete records from a dataset</b><br>The records are deleted from every connection that uses the dataset.</p><p style="margin:6px 0 0"><b>Delete a batch</b><br>The same batch is removed from the connections. CJA is notified of the deletion.</p><p style="margin:6px 0 0"><b>Delete a batch while it is being ingested</b><br>The ingestion is rolled back. Batches already ingested stay.</p><p style="margin:6px 0 0"><b>Delete a dataset</b><br>The data flow stops, and the dataset's data is automatically deleted from the connections.</p><p style="margin:6px 0 0"><b>Delete or reset a sandbox</b><br>Its connections are deleted, then the data views on them, then the segments, calculated metrics, audiences and other components on those data views.</p></div><div class="c-card c-bar2" style="--tc:var(--s1)"><div class="c-k">In CJA</div><p style="margin:6px 0 0"><b>Delete a dataset from a connection</b><br>Data views and projects that rely on the dataset no longer work.</p><p style="margin:6px 0 0"><b>Delete a connection</b><br>Its data views no longer work, and neither do the projects on them.</p><p style="margin:6px 0 0"><b>Delete a data view</b><br>Panels in projects that rely on it no longer work properly.</p><p style="margin:6px 0 0"><b>Rolling data window</b><br>Event data older than the window is removed from the connection.</p></div></div></div><figcaption>CJA keeps no private copy. A deletion in Experience Platform flows through to every connection, and a deletion in CJA breaks everything built on top of the deleted object.</figcaption></figure>
+    <ul>
+      <li>A batch deleted <b>while it is being ingested</b>: if it is the only batch, no or partial data appears and the ingestion is rolled back. Batches already ingested stay in CJA.</li>
+      <li>A deleted dataset's data does not survive in CJA, even after a complete backfill.</li>
+      <li>Deleting an <b>Analytics Classifications</b> source connector dataset is not supported. If it happens by mistake, contact Customer Care.</li>
+    </ul>
+    <details class="c-predict">
+      <summary>The platform team deletes an old point of sale dataset that was fully backfilled into a connection. Does the backfilled data stay in CJA?</summary>
+      <div class="c-ans"><b>No.</b> Deleting a dataset in Experience Platform stops the data flow, and its data is automatically deleted from every connection that includes it.</div>
+      <span class="c-reveal">Think first, then click.</span>
+    </details>
+    <div class="c-was"><span class="c-wl">April 2023 documentation</span>The FAQ said to contact your Adobe Account Team to delete a dataset from a saved connection, while the Create connection page already offered Remove for a dataset.</div>
+  </div>
+
+  <div class="c-step">
+    <div class="c-sh"><b class="c-k">6</b><h3>A sandbox deleted or reset</h3></div>
+    <span class="c-where">Experience Platform &gt; Sandboxes, and the CJA objects built on it</span>
+    <p>Deleting a sandbox deletes everything in it: schemas, datasets, batches, policies. Resetting a sandbox deletes the same content but keeps the sandbox's name and permissions, and gives it a <b>new sandbox identifier</b>. CJA links a connection to a sandbox by identifier and name, so in both cases:</p>
+    <ol>
+      <li>The <b>connections</b> on that sandbox are deleted.</li>
+      <li>The <b>data views</b> on those connections are deleted, with all their component definitions, derived fields included.</li>
+      <li><b>Components</b> on those data views are deleted: segments, calculated metrics, annotations, alerts, published audiences, exports.</li>
+      <li>Workspace panels that used those data views show <b>Unknown data view</b>. Remove them, or point them at an existing data view.</li>
+      <li>Do not query the deleted connection's historical data with Query Service or BI extension tools any more. Adobe eventually deletes it.</li>
+    </ol>
+    <p>Adobe's advice before a reset or deletion: list the connections per sandbox, the data views per connection, and the important projects and the data views they use. Priya's answer: the Dev reset deleted the Dev connection and her data view with it. Both have to be built again, on a new connection.</p>
+    <div class="c-was"><span class="c-wl">April 2023 documentation</span>Deleting a sandbox stops the data flow to its connections, and "Connections in CJA tied to the deleted sandbox will <b>not</b> automatically be deleted." Reset is not described.</div>
+  </div>
+
+  <div class="c-step">
+    <div class="c-sh"><b class="c-k">7</b><h3>Twice the rows: break down by Platform Dataset ID</h3></div>
+    <span class="c-where">Workspace &gt; freeform table &gt; Platform Dataset ID dimension</span>
+    <p>When the events in a connection do not match the rows of the dataset in Experience Platform, Adobe's FAQ gives one diagnosis: break the events down by <b>Platform Dataset ID</b>.</p>
+    <figure class="c-viz"><div class="c-hv"><div class="c-two"><div class="c-card"><div class="c-k">Experience Platform</div><h5 style="margin:2px 0">Dataset "B2B Impression"</h5><p style="margin:0"><b>3,830</b> rows</p></div><div class="c-card"><div class="c-k">CJA connection</div><h5 style="margin:2px 0">Events from that dataset</h5><p style="margin:0"><b>7,650</b> events, about twice as many</p></div></div><div class="c-fl"><div class="c-arrow">↓</div><div class="c-card c-hl"><div class="c-k">Workspace: break the events down by Platform Dataset ID</div><table class="c-mt"><tr><th>Platform Dataset ID</th><th>Events</th><th>Status in Experience Platform</th></tr><tr><td class="c-p">5f21c12b732044194bffc1d0</td><td>3,825</td><td>No longer exists: deleted</td></tr><tr><td class="c-p">A second, different ID</td><td>3,825</td><td>The same data, added again</td></tr></table><p style="font-size:13px;margin:6px 0 0">Two IDs: the dataset was deleted and created again, so it got a new ID and both copies are in the connection. 3,830 rows minus 3,825 events: <b>5 rows skipped</b> for a missing Person ID or timestamp.</p></div></div></div><figcaption>Adobe's own example from the CJA FAQ, older than today's deletion rule. One breakdown explains both differences: the double count and the small gap.</figcaption></figure>
+    <p>This FAQ example is older than today's deletion rule (step 5). Today, data from a dataset deleted in Experience Platform is removed from the connection automatically, so a double count now usually means the <b>same data sits in two datasets</b> in the connection. The diagnosis is the same: break down by Platform Dataset ID.</p>
+    <p>Ravi's answer: the call center data was loaded into a second dataset, and both datasets are in the connection, each with its own Platform Dataset ID. The small gap that remains is skipped records.</p>
+  </div>
+
+  <div class="c-step">
+    <div class="c-sh"><b class="c-k">8</b><h3>Never reached Experience Platform: the batch</h3></div>
+    <span class="c-where">Experience Platform &gt; Monitoring &gt; Batch end-to-end, or Datasets &gt; a dataset &gt; Dataset activity</span>
+    <figure class="c-viz"><div class="c-hv"><div class="c-lrow"><div class="c-ll">The happy path</div><div class="c-chain"><div class="c-c" style="--tc:var(--line);--ts:var(--card)"><b>Loading</b>client writing</div><span class="c-ar">→</span><div class="c-c" style="--tc:var(--line);--ts:var(--card)"><b>Loaded</b>ready</div><span class="c-ar">→</span><div class="c-c" style="--tc:var(--line);--ts:var(--card)"><b>Staging</b>being staged</div><span class="c-ar">→</span><div class="c-c" style="--tc:var(--ok);--ts:var(--card)"><b>Active / Success</b>data available</div></div></div><div class="c-lrow"><div class="c-ll">Trouble</div><div class="c-chain"><div class="c-c" style="--tc:var(--c2);--ts:var(--card)"><b>Retrying</b>may be delayed</div><span class="c-ar">→</span><div class="c-c" style="--tc:var(--c2);--ts:var(--card)"><b>Stalled</b>retries exhausted</div><div class="c-c" style="--tc:var(--bad);--ts:var(--card)"><b>Failed / Failure</b>bad data or configuration, error recorded</div></div></div><div class="c-lrow"><div class="c-ll">Ended by the client</div><div class="c-chain"><div class="c-c" style="--tc:var(--muted);--ts:var(--card)"><b>Abandoned</b>not completed in time</div><div class="c-c" style="--tc:var(--muted);--ts:var(--card)"><b>Aborted</b>abort called</div></div></div><div class="c-lrow"><div class="c-ll">Later life</div><div class="c-chain"><div class="c-c" style="--tc:var(--muted);--ts:var(--card)"><b>Inactive</b>reverted or expired</div><div class="c-c" style="--tc:var(--muted);--ts:var(--card)"><b>Archived</b>cold storage</div><div class="c-c" style="--tc:var(--muted);--ts:var(--card)"><b>Retained</b>out of master</div></div></div><div class="c-cards" style="--n:3;margin-top:10px"><div class="c-card"><div class="c-k">Validation levels</div><p>Schema · Data type · Constraints (required, enum, format)</p></div><div class="c-card"><div class="c-k">Partial ingestion</div><p>Good rows ingest, bad rows set aside. <b>Error threshold</b> default <b>5%</b>: more errors and the whole batch fails.</p></div><div class="c-card"><div class="c-k">Row errors</div><p>A row with errors is kept unless the result is invalid XDM. Data Prep errors set the attribute to null.</p></div></div></div><figcaption>Batch states in Experience Platform. Only Active (Success) and Inactive batches have data written to master.</figcaption></figure>
+    <figure class="c-shotfig c-full" data-full="/img/cert/aep-batch-id.webp" data-w="1920" data-h="942" data-boxes="[[12.8,16.2,71,13.5],[84.5,20.8,11.3,6.8],[12,90.2,71,5.2],[90.3,5.6,7.7,2.9]]" data-title="Dataset activity"><button type="button" class="c-shotbtn" aria-label="Open full screen: Dataset activity"><span class="c-frame" style="aspect-ratio:2.0382"><img loading="lazy" src="/img/cert/aep-batch-id.webp" width="1920" height="942" alt="Dataset activity"><span class="c-bx c-glow" style="left:12.8%;top:16.2%;width:71%;height:13.5%"></span><span class="c-bx c-glow" style="left:84.5%;top:20.8%;width:11.3%;height:6.800000000000001%"></span><span class="c-bx c-glow" style="left:12%;top:90.2%;width:71%;height:5.2%"></span><span class="c-bx c-glow" style="left:90.3%;top:5.6%;width:7.7%;height:2.9%"></span></span></button><figcaption><b>Look at:</b> Top: Total records, Ingested records in the last 30 days, Ingested batches today, Failed batches today. The chart shows Ingested batches and Failed batches. Bottom: each batch with Batch ID, Records ingested, Records failed, Status. Top right: Preview dataset. Right panel: the Batch ID to use in SQL.<span class="c-src">Adobe screenshot: Dataset activity screen. Adobe Experience League documentation, MIT License, &copy; Adobe.</span></figcaption></figure>
+    <ul>
+      <li><b>Failed</b> (or Failure) is a terminal state, caused by bad configuration or bad data. An error is recorded with the batch so you can <b>correct the data and resubmit</b>.</li>
+      <li><b>Retrying</b>: ingestion is temporarily halted by intermittent issues and is retried; it needs no action, but data may be delayed. <b>Stalled</b>: all retries are exhausted.</li>
+      <li><b>Partial ingestion</b>: good rows are ingested and bad rows are set aside with the reason. The batch fails only when errors pass the <b>error threshold, 5% by default</b>. Error diagnostics are kept for up to 30 days.</li>
+      <li><b>Data Prep</b> transformation errors set the attribute to <b>null</b> and ingest the rest of the row. Only a row that resolves to <b>invalid XDM</b> is not ingested.</li>
+    </ul>
+    <figure class="c-shotfig c-full" data-full="/img/cert/aep-failed-batch-error.webp" data-w="2876" data-h="1396" data-boxes="[[15,39.5,9,7],[27.5,29,9,8],[13,63,86,22]]" data-title="A failed batch"><button type="button" class="c-shotbtn" aria-label="Open full screen: A failed batch"><span class="c-frame" style="aspect-ratio:2.0602"><img loading="lazy" src="/img/cert/aep-failed-batch-error.webp" width="2876" height="1396" alt="A failed batch"><span class="c-bx c-glow" style="left:15%;top:39.5%;width:9%;height:7.000000000000001%"></span><span class="c-bx c-glow" style="left:27.500000000000004%;top:28.999999999999996%;width:9%;height:8%"></span><span class="c-bx c-glow" style="left:13%;top:63%;width:86%;height:22%"></span></span></button><figcaption><b>Look at:</b> Records ingested, Records failed, Status Failed, Dataset, Dataflow run ID. Bottom: the error table with Error code (for example INGEST-1212-400), Description and Details: parsing errors when converting or validating the data.<span class="c-src">Adobe screenshot: batch overview. Adobe Experience League documentation, MIT License, &copy; Adobe.</span></figcaption></figure>
+    <p>Dan's answer: the weekend store file failed validation in Experience Platform. The revenue is not lost; it never arrived. The team corrects the file and ingests it again, and CJA picks it up through Import new data.</p>
+  </div>
+
+  <div class="c-step">
+    <div class="c-sh"><b class="c-k">9</b><h3>Not missing, just not there yet</h3></div>
+    <span class="c-where">Latency, backfill status and the data view's Data preview</span>
+    <ul>
+      <li>Live data is processed within <b>90 minutes</b> once it is in Experience Platform. Batches over 50 million rows take longer. With stitching, up to <b>4 hours</b>.</li>
+      <li>Event data more than 24 hours old is treated as <b>backfill</b>, at lower priority, even in the same batch as new data. Small backfills arrive within 7 days, large ones within 30 days.</li>
+      <li>Connection details shows <b>Backfill data</b> per dataset: backfills failed, processing or completed.</li>
+      <li>In the data view, the Settings tab has a <b>Data preview</b> that compares the data view with the connection over the last 90 days. If it does not load, the connection is still backfilling.</li>
+    </ul>
+  </div>
+
+  <h3>The result</h3>
+  <table class="c-t">
+    <tr><th>Message</th><th>Where the data went</th><th>What fixes it</th></tr>
+    <tr><td>Dan: weekend store revenue missing</td><td>Never reached Experience Platform: the batch failed</td><td>Correct the file, ingest again</td></tr>
+    <tr><td>Meera: one person, two million events</td><td>A placeholder ID ("guest") became a Bad ID; its events are discarded</td><td>Send an empty value; stitch logged-out users</td></tr>
+    <tr><td>Ravi: twice the call center events</td><td>The same data in two datasets in the connection; two Platform Dataset IDs</td><td>Confirm with the breakdown, then remove the duplicate dataset from the connection; the small gap is skipped records</td></tr>
+    <tr><td>Priya: Dev data view gone</td><td>The sandbox reset deleted the connection and its data views</td><td>Rebuild on a new connection; check before any future reset</td></tr>
+  </table>
+
+  <h2 id="unlearn-from-aa"><span class="c-n">4</span>Unlearn from AA</h2>
+  <div class="c-unlearn">
+    <div class="c-h c-aa">AA habit</div><div class="c-h c-cja">CJA reality</div>
+    <div class="c-aa">If a hit was sent, it is in the report suite.</div>
+    <div class="c-cja">A row can stop at two gates: Experience Platform validation (failed batch) and CJA ingestion (skipped record).</div>
+    <div class="c-aa">Bad values are cleaned with processing rules for future hits.</div>
+    <div class="c-cja">Skipped rows are fixed in the data or the Person ID choice, then ingested again.</div>
+    <div class="c-aa">Removing data needs a special request, and the report suite keeps the rest.</div>
+    <div class="c-cja">Deleting a record, batch or dataset in Experience Platform removes it from CJA automatically.</div>
+    <div class="c-aa">A report suite and its projects stay until someone deletes them on purpose.</div>
+    <div class="c-cja">Resetting a sandbox deletes its connections, data views and their components.</div>
+  </div>
+  <div class="c-trap"><b class="c-lbl">Exam warning:</b> "filter them out in the data view" never fixes skipped records, and "backfilled data is retained" is wrong after a dataset is deleted in Experience Platform.</div>
+
+  <h2 id="exact-details"><span class="c-n">5</span>Exact details</h2>
+  <table class="c-t">
+    <tr><th>Item</th><th>Detail</th></tr>
+    <tr><td>Records of event data available</td><td>Whole connection, event rows, independent of date range and dataset</td></tr>
+    <tr><td>Records added, skipped, deleted; Batches added</td><td>Selected dataset and dates; charts update every 10 minutes</td></tr>
+    <tr><td>Skipped reasons</td><td>Missing timestamp; missing or invalid Person ID; no lookup Key; Identity Map with no usable ID</td></tr>
+    <tr><td>Invalid Person ID, Bad ID</td><td><code>undefined</code>, <code>00000000</code>, or a value on more than 1 million events in a month. Future events discarded.</td></tr>
+    <tr><td>Fixes for invalid IDs</td><td>Stitching; blank out (skipped); fix in the source</td></tr>
+    <tr><td>Records deleted</td><td>Deletions in Experience Platform; can include replaced records (profile reload: 2 added, 1 deleted)</td></tr>
+    <tr><td>Dataset deleted in Experience Platform</td><td>Data flow stops; its data is deleted from all connections</td></tr>
+    <tr><td>Batch deleted</td><td>Removed from connections; during ingestion: rolled back</td></tr>
+    <tr><td>Sandbox deleted or reset</td><td>Connections, data views and their components deleted; panels show Unknown data view</td></tr>
+    <tr><td>Twice the rows</td><td>Break down by Platform Dataset ID: the same data in two datasets of the connection (Adobe's older FAQ example: a deleted and re-added dataset)</td></tr>
+    <tr><td>Failed batch</td><td>Terminal; correct and resubmit. Partial ingestion threshold 5% by default.</td></tr>
+    <tr><td>Data Prep error</td><td>Attribute set to null, row kept; invalid XDM: row not ingested</td></tr>
+    <tr><td>Timestamps</td><td>Up to 10 years old, 1 month ahead; before 1900 dropped (event, summary)</td></tr>
+    <tr><td>Latency</td><td>90 minutes after Experience Platform; 4 hours with stitching; backfill 7 or 30 days</td></tr>
+    <tr><td>Connections screen history</td><td>Data ingested before 13 August 2021 is not reflected</td></tr>
+  </table>
+  
+
+  <h2 id="check-yourself"><span class="c-n">6</span>Check yourself</h2>
+  <p>Answer in your head first. Then open the answer.</p>
+  <details class="c-qa"><summary>1. Which widget shows the total rows available for reporting for the whole connection, whatever dates you pick?</summary>
+    <div class="c-ans"><b class="c-r">Records of event data available.</b></div></details>
+  <details class="c-qa"><summary>2. Name the two reasons Adobe gives first for skipped records.</summary>
+    <div class="c-ans"><b class="c-r">Missing timestamps, and missing or invalid Person IDs.</b></div></details>
+  <details class="c-qa"><summary>3. Where do you see the reason and the count for each skipped dataset?</summary>
+    <div class="c-ans"><b class="c-r">Check detail under Records skipped</b>, which opens Check skipped detail.</div></details>
+  <details class="c-qa"><summary>4. An integration writes 00000000 as the Person ID for unknown customers. What does Adobe prefer?</summary>
+    <div class="c-ans"><b class="c-r">Blank out the ID</b>, so those rows are skipped, or fix it in the source, or use stitching to fill it.</div></details>
+  <details class="c-qa"><summary>5. What makes a value a Bad ID, and what happens to it?</summary>
+    <div class="c-ans"><b class="c-r">It is on more than one million events in the connection within a month.</b> Future events with that value are discarded.</div></details>
+  <details class="c-qa"><summary>6. A profile dataset is loaded twice with the same record. What does Connection details show?</summary>
+    <div class="c-ans"><b class="c-r">2 records added, 1 record deleted.</b> CJA keeps only the most recent profile data per Person ID.</div></details>
+  <details class="c-qa"><summary>7. A dataset in a connection is deleted in Experience Platform. What happens in CJA?</summary>
+    <div class="c-ans"><b class="c-r">The data flow stops and its data is automatically deleted</b> from every connection that includes it.</div></details>
+  <details class="c-qa"><summary>8. A sandbox is reset. What happens to its connections and data views today?</summary>
+    <div class="c-ans"><b class="c-r">They are deleted</b>, with the components on those data views.</div></details>
+  <details class="c-qa"><summary>9. CJA shows about twice the events of a dataset. What is your first breakdown, and what does it usually reveal?</summary>
+    <div class="c-ans"><b class="c-r">Platform Dataset ID.</b> Two IDs mean the same data entered the connection through two datasets.</div></details>
+  <details class="c-qa"><summary>10. A batch has the status Failed. Did any of its rows reach the dataset?</summary>
+    <div class="c-ans"><b class="c-r">No.</b> Failed is terminal. With partial ingestion, good rows are ingested only while errors stay under the threshold (5% by default); above it, the whole batch fails.</div></details>
+  <details class="c-qa"><summary>11. A Data Prep function fails on one field of a row. Is the row lost?</summary>
+    <div class="c-ans"><b class="c-r">No.</b> That attribute becomes null and the rest of the row is ingested, unless the result is invalid XDM.</div></details>
+  <details class="c-qa"><summary>12. A new connection shows nothing in the data view's Data preview. What does it usually mean?</summary>
+    <div class="c-ans"><b class="c-r">The connection is still backfilling.</b></div></details>
+
+  <h2 id="takeaway"><span class="c-n">7</span>Takeaway</h2>
+  <div class="c-take">A missing row <b>never reached Experience Platform</b> (failed batch: Monitoring, Dataset activity; partial ingestion threshold 5%; Data Prep errors become null), was <b>skipped by CJA</b> (Connection details, Records skipped, Check detail: missing timestamp, missing or invalid Person ID, no lookup Key; IDs on more than 1 million events a month are Bad IDs, fixed by stitching, blanking out or fixing at source), was <b>deleted later</b> (record, batch, dataset or sandbox deleted in Experience Platform flows into CJA; a sandbox reset deletes connections and data views), or has <b>not arrived yet</b> (90 minutes, 4 hours with stitching, backfill 7 to 30 days). Twice the rows: break down by <b>Platform Dataset ID</b>.</div>

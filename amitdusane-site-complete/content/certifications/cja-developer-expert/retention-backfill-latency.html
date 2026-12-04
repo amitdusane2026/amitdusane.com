@@ -1,0 +1,161 @@
+---
+title: "Retention, backfill and latency"
+seotitle: "CJA Retention, Backfill and Latency: AD0-E604"
+slug: "retention-backfill-latency"
+description: "Live data takes two hops, and you add them up. End-to-end latency by source, how backfill works, and how long a connection keeps its data."
+published: 2026-12-04
+lastmod: 2026-12-04
+type: certlesson
+exam: "AD0-E604"
+lessonnum: "1.4"
+examsection: 1
+objective: 1
+weight: 4
+official:
+  - t: "Guardrails"
+    u: "https://experienceleague.adobe.com/en/docs/analytics-platform/using/technotes/guardrails"
+  - t: "CJA FAQ (latency)"
+    u: "https://experienceleague.adobe.com/en/docs/analytics-platform/using/cja-overview/cja-b2c-overview/cja-faq"
+---
+<h2 id="the-problem"><span class="c-n">1</span>The problem</h2>
+  <div class="c-story">
+    <p style="margin-top:0">The connection is saved at 10:00 on a Monday. By 10:30 nobody sees data.</p>
+  </div>
+  <div class="c-say"><span class="c-who">Priya, Marketing</span>"The sale started this morning. When can I see today's orders?"</div>
+  <div class="c-say"><span class="c-who">Dan, Finance</span>"And when will last year's data be there for the year-on-year report?"</div>
+  <p>Two different clocks are running: <b>live data</b>, which arrives in minutes to hours, and <b>backfill</b> of older data, which takes days to weeks.</p>
+
+  <h2 id="the-idea"><span class="c-n">2</span>The idea</h2>
+  <p>Remember this: <b>live data takes two hops, and you add them up: first into the Experience Platform data lake, then up to 90 minutes from the data lake into CJA. End to end: up to 150 minutes (2.5 hours) from the Web SDK or streaming, up to 225 minutes (3.75 hours) from the Analytics source connector. History arrives as backfill, in days or weeks.</b></p>
+  <figure class="c-viz"><div class="c-hv"><div class="c-lrow"><div class="c-ll">Web SDK, Mobile SDK, streaming<small>live data</small></div><div class="c-chain"><div class="c-c" style="--tc:var(--c1);--ts:var(--card)"><b>Into the data lake</b>&lt; 60 min</div><span class="c-ar">+</span><div class="c-c" style="--tc:var(--s1);--ts:var(--card)"><b>Data lake into CJA</b>&lt; 90 min</div><span class="c-ar">=</span><div class="c-c" style="--tc:var(--c4);--ts:var(--card)"><b>Total</b>up to 150 min (2.5 hours)</div></div></div><div class="c-lrow"><div class="c-ll">Same, dataset stitched<small>live data</small></div><div class="c-chain"><div class="c-c" style="--tc:var(--c1);--ts:var(--card)"><b>Into the data lake</b>&lt; 60 min</div><span class="c-ar">+</span><div class="c-c" style="--tc:var(--c2);--ts:var(--card)"><b>Data lake into CJA, stitching</b>&lt; 240 min (4 hours)</div><span class="c-ar">=</span><div class="c-c" style="--tc:var(--c4);--ts:var(--card)"><b>Total</b>up to 300 min (5 hours)</div></div></div><div class="c-lrow"><div class="c-ll">Analytics source connector<small>live data</small></div><div class="c-chain"><div class="c-c" style="--tc:var(--c3);--ts:var(--card)"><b>Into the data lake</b>&lt; 135 min (2.25 hours)</div><span class="c-ar">+</span><div class="c-c" style="--tc:var(--s1);--ts:var(--card)"><b>Data lake into CJA</b>&lt; 90 min</div><span class="c-ar">=</span><div class="c-c" style="--tc:var(--c4);--ts:var(--card)"><b>Total</b>up to 225 min (3.75 hours)</div></div></div><div class="c-lrow"><div class="c-ll">Batch<small>a daily file</small></div><div class="c-chain"><div class="c-c" style="--tc:var(--c4);--ts:var(--card)"><b>Batch lands in the data lake</b></div><span class="c-ar">→</span><div class="c-c" style="--tc:var(--s1);--ts:var(--card)"><b>Into CJA</b>within 90 min</div><span class="c-ar">·</span><div class="c-c" style="--tc:var(--c2);--ts:var(--card)"><b>Batch over 50 million rows</b>longer</div></div></div><div class="c-lrow"><div class="c-ll">Backfill<small>older data</small></div><div class="c-chain"><div class="c-c" style="--tc:var(--c2);--ts:var(--card)"><b>Small backfill</b>within 7 days</div><span class="c-ar">·</span><div class="c-c" style="--tc:var(--c2);--ts:var(--card)"><b>Large backfill</b>within 30 days</div><span class="c-ar">·</span><div class="c-c" style="--tc:var(--c3);--ts:var(--card)"><b>AA connector history</b>up to 13 months, &lt; 4 weeks</div></div></div><div class="c-cards" style="--n:3;margin-top:10px"><div class="c-card"><div class="c-k">Priority Ingestion Basic</div><p>Foundation, Select</p><p><b>24-hour-old</b> data within 90 min</p></div><div class="c-card"><div class="c-k">Priority Ingestion Intermediate</div><p>Prime</p><p><b>72-hour-old</b> data within 90 min</p></div><div class="c-card"><div class="c-k">Priority Ingestion Advanced</div><p>Ultimate</p><p><b>1-week-old</b> data within 90 min</p></div></div></div><figcaption>Two hops, added together. The 90 minutes is only the second hop, counted from the moment data is in the data lake. Adobe calls these guardrails, not contractual SLAs; real times are often faster. Event data with a timestamp more than 24 hours old is backfill, at lower priority, unless Priority Ingestion for the package covers its age.</figcaption></figure>
+  <div class="c-rule"><b class="c-lbl">Fact 1:</b> the <b>90 minutes</b> is only the second hop: from the moment data is in the data lake to CJA. Batches over <b>50 million rows</b> take longer. With <b>stitching</b>, this hop takes up to <b>4 hours (240 minutes)</b>.</div>
+  <div class="c-rule"><b class="c-lbl">Fact 2:</b> backfills: <b>small within 7 days</b>, <b>large within 30 days</b>.</div>
+  <div class="c-rule"><b class="c-lbl">Fact 3:</b> event data for the current day streams in as live data. Event data with a timestamp more than <b>24 hours</b> old is treated as backfill, at lower priority, even if it is in the same batch as new data.</div>
+
+  <h2 id="step-by-step"><span class="c-n">3</span>Step by step</h2>
+
+  <div class="c-step">
+    <div class="c-sh"><b class="c-k">1</b><h3>Add up the path</h3></div>
+    <span class="c-where">The guardrail times, per hop</span>
+    <table class="c-t">
+      <tr><th>Hop</th><th>Expected latency</th></tr>
+      <tr><td>Edge Network or streaming ingestion into the data lake</td><td>under 60 minutes</td></tr>
+      <tr><td>Analytics source connector into the data lake</td><td>under 2.25 hours (135 minutes)</td></tr>
+      <tr><td>Data lake into CJA</td><td>under 90 minutes</td></tr>
+      <tr><td>Data lake into CJA, with stitching (optional)</td><td>under 4 hours (240 minutes)</td></tr>
+      <tr><td>Analytics source connector backfill (under 10 billion events, up to 13 months)</td><td>under 4 weeks</td></tr>
+    </table>
+    <p>Add the hops to get the time from the event to CJA:</p>
+    <table class="c-t">
+      <tr><th>Data comes from</th><th>Into the data lake</th><th>Into CJA</th><th>Total, at most</th></tr>
+      <tr><td>Web SDK, Mobile SDK or streaming</td><td>60 minutes</td><td>90 minutes</td><td><b>150 minutes</b> (2.5 hours)</td></tr>
+      <tr><td>Analytics source connector</td><td>135 minutes</td><td>90 minutes</td><td><b>225 minutes</b> (3.75 hours)</td></tr>
+      <tr><td>Web SDK or streaming, dataset stitched</td><td>60 minutes</td><td>240 minutes</td><td><b>300 minutes</b> (5 hours)</td></tr>
+    </table>
+    <p><i>These totals add up Adobe's per-hop guardrails; Adobe does not publish an end-to-end figure.</i></p>
+    <p>Priya's answer: today's web orders appear within 150 minutes (2.5 hours) at most: up to 60 minutes into the data lake, then up to 90 minutes into CJA. Adobe calls these guardrails, not contractual SLAs, and real times are often faster.</p>
+    <div class="c-was"><span class="c-wl">April 2023 documentation</span>Two hops of up to <b>90 minutes</b> each: data ingestion into the data lake (from the Analytics source connector or other sources), then from the data lake into CJA. No guardrails page gave separate times for Edge Network or streaming (under 60 minutes) or the Analytics source connector (under 2.25 hours, 135 minutes). There were no Priority Ingestion tiers and no "older than 24 hours is backfill" rule; the FAQ's backfill examples were a 10-million-row lookup dataset within 7 days and 500 billion rows within 30 days. Today's audience-publishing page still shows the old 90 and 90 minute table.</div>
+  </div>
+
+  <div class="c-step">
+    <div class="c-sh"><b class="c-k">2</b><h3>Know what priority ingestion buys</h3></div>
+    <span class="c-where">Depends on the CJA package</span>
+    <ul>
+      <li><b>Basic</b> (Foundation and Select): 24-hour-old data within the 90-minute SLT.</li>
+      <li><b>Intermediate</b> (Prime): 72-hour-old data within 90 minutes.</li>
+      <li><b>Advanced</b> (Ultimate): one-week-old data within 90 minutes.</li>
+    </ul>
+    <p>This matters for late data, like store tills that upload two days late.</p>
+  </div>
+
+  <div class="c-step">
+    <div class="c-sh"><b class="c-k">3</b><h3>Control history per dataset</h3></div>
+    <span class="c-where">Datasets settings &gt; Import new data · Dataset backfill</span>
+    <figure class="c-shotfig c-crop" data-full="/img/cert/cja-event-dataset-settings-b2c.webp" data-w="2340" data-h="1552" data-boxes="[[1.5,61.5,17.2,4],[1.5,68.8,33.5,10.5],[1.5,80.3,15.6,3.8],[1.8,85,12.2,4]]" data-title="Import new data and Dataset backfill"><button type="button" class="c-shotbtn" aria-label="Open full screen: Import new data and Dataset backfill"><span class="c-frame c-crop" style="aspect-ratio:2.1017;max-width:1051px"><img loading="lazy" src="/img/cert/cja-event-dataset-settings-b2c.webp" width="2340" height="1552" alt="Import new data and Dataset backfill" style="width:217.391%;height:303.030%;left:0.000%;top:-175.758%"><span class="c-bx c-glow" style="left:3.260869565217391%;top:10.606060606060606%;width:37.391304347826086%;height:12.121212121212121%"></span><span class="c-bx c-glow" style="left:3.260869565217391%;top:32.72727272727272%;width:72.82608695652173%;height:31.818181818181817%"></span><span class="c-bx c-glow" style="left:3.260869565217391%;top:67.57575757575756%;width:33.91304347826087%;height:11.515151515151514%"></span><span class="c-bx c-glow" style="left:3.91304347826087%;top:81.81818181818183%;width:26.521739130434778%;height:12.121212121212121%"></span></span></button><figcaption><b>Look at:</b> Import all new data keeps the connection ongoing. Dataset backfill: Backfill all existing data, or Request backfill for a period (up to 10 periods). Here one backfill of all existing data is in queue and starts at save.<span class="c-src">Part of the Datasets settings step. Adobe Experience League documentation, MIT License, &copy; Adobe.</span></figcaption></figure>
+    <ul>
+      <li><b>Import all new data</b>: an ongoing connection, new batches flow in automatically.</li>
+      <li><b>Backfill all existing data</b>: bring everything already in the dataset.</li>
+      <li><b>Request backfill</b>: a start and end date, then <b>Queue backfill</b>. Up to <b>10</b> backfill periods per dataset. <b>Past backfills</b> shows recent ones.</li>
+      <li>How far back you can go is limited by what is in AEP, and by the <b>rolling data window</b> if you set one.</li>
+    </ul>
+    <p>Dan's answer: last year's data arrives as a backfill, within 7 days if small and within 30 days if large.</p>
+  </div>
+
+  <div class="c-step">
+    <div class="c-sh"><b class="c-k">4</b><h3>Check what has arrived</h3></div>
+    <span class="c-where">Connections &gt; select a connection &gt; Connection details</span>
+    <figure class="c-shotfig c-full" data-full="/img/cert/cja-conn-details.webp" data-w="3262" data-h="1836" data-boxes="[[1.5,15.5,26.5,17.5],[29,15.5,53,17.5],[84.6,22,13,3.5],[84.6,37.5,14,25.5]]" data-title="Connection details"><button type="button" class="c-shotbtn" aria-label="Open full screen: Connection details"><span class="c-frame" style="aspect-ratio:1.7767"><img loading="lazy" src="/img/cert/cja-conn-details.webp" width="3262" height="1836" alt="Connection details"><span class="c-bx c-glow" style="left:1.5%;top:15.5%;width:26.5%;height:17.5%"></span><span class="c-bx c-glow" style="left:28.999999999999996%;top:15.5%;width:53%;height:17.5%"></span><span class="c-bx c-glow" style="left:84.6%;top:22%;width:13%;height:3.5000000000000004%"></span><span class="c-bx c-glow" style="left:84.6%;top:37.5%;width:14.000000000000002%;height:25.5%"></span></span></button><figcaption><b>Look at:</b> Top left: Records of event data available. Metrics: Records added, Records skipped (with Check details), Records deleted, Batches added. Charts per day below. Right panel: Sandbox, Connection ID, Data views using connection, Import new data and Backfill data status, and Create data view.<span class="c-src">Adobe screenshot: Connection details screen. Adobe Experience League documentation, MIT License, &copy; Adobe.</span></figcaption></figure>
+    <ul>
+      <li><b>Records of event data available</b>: all event rows available for reporting, for the whole connection.</li>
+      <li><b>Records added</b>, <b>Records skipped</b>, <b>Records deleted</b>, <b>Batches added</b>: for the selected dataset and dates. The charts update every <b>10 minutes</b>.</li>
+      <li>Rows are <b>skipped</b> for reasons like a missing timestamp or a missing or invalid Person ID. Invalid IDs include <code>undefined</code>, <code>00000000</code>, or any ID that appears on more than 1 million events in a month.</li>
+      <li>The <b>Usage</b> tab counts rows: Core reportable rows (last 13 months), Historical reportable rows (older), Ingested rows, Reportable rows.</li>
+    </ul>
+  </div>
+
+  <div class="c-step">
+    <div class="c-sh"><b class="c-k">5</b><h3>Decide the data retention</h3></div>
+    <span class="c-where">Data settings &gt; Enable rolling data window &gt; Select number of months</span>
+    <ul>
+      <li>A rolling window in <b>months</b> (1, 3, 6 and so on), set at the <b>connection</b> level, not per dataset.</li>
+      <li>Based on <b>timestamps</b>: the create-connection page names event datasets, the usage page also names summary datasets. Profile and lookup data have no timestamps, but are kept for the same period.</li>
+      <li>Unchecked (the default): Experience Platform's own retention decides. 25 months in AEP means 25 months in CJA through backfill.</li>
+      <li><b>No rolling data window setting exists for profile or lookup datasets.</b> There is nothing to set per dataset: the one connection setting covers them.</li>
+      <li>Why: report only on useful data, stay under contract limits, avoid overage cost.</li>
+    </ul>
+  </div>
+
+  <h3>The result</h3>
+  <table class="c-t">
+    <tr><th>Question</th><th>Answer</th></tr>
+    <tr><td>Today's web orders</td><td>Up to 150 minutes (2.5 hours): under 60 minutes to the data lake, then under 90 minutes into CJA</td></tr>
+    <tr><td>Same, with stitching on the web dataset</td><td>Up to 300 minutes (5 hours): under 60 minutes to the data lake, then up to 4 hours (240 minutes) into CJA with stitching</td></tr>
+    <tr><td>Last year's orders</td><td>Backfill: within 7 days (small) or 30 days (large)</td></tr>
+    <tr><td>Old report suite history</td><td>Up to 13 months, in under 4 weeks</td></tr>
+  </table>
+
+  <h2 id="unlearn-from-aa"><span class="c-n">4</span>Unlearn from AA</h2>
+  <div class="c-unlearn">
+    <div class="c-h c-aa">AA habit</div><div class="c-h c-cja">CJA reality</div>
+    <div class="c-aa">Collected hits go straight into report suite processing.</div>
+    <div class="c-cja">Two hops, added together: into the data lake (60 or 135 minutes), then into CJA (90 minutes, or 240 with stitching).</div>
+    <div class="c-aa">History stays in the report suite for the contract period.</div>
+    <div class="c-cja">History must be backfilled into the connection, and a rolling data window can limit it.</div>
+    <div class="c-aa">Late-arriving hits are just more hits.</div>
+    <div class="c-cja">Events older than 24 hours count as backfill, unless priority ingestion covers them.</div>
+  </div>
+  <div class="c-trap"><b class="c-lbl">Exam warning:</b> the 90 minutes starts when data is <b>in the data lake</b>, not when the user clicked. For the total, add the first hop: 150 minutes from the Web SDK, 225 minutes from the Analytics source connector.</div>
+
+  <h2 id="exact-details"><span class="c-n">5</span>Exact details</h2>
+  <table class="c-t">
+    <tr><th>Item</th><th>Value</th></tr>
+    <tr><td>Data lake into CJA</td><td>Within 90 minutes once in the data lake. Batch over 50 million rows: longer. With stitching: up to 4 hours (240 minutes).</td></tr>
+    <tr><td>Backfill</td><td>Small within 7 days, large within 30 days. Older than 24 hours = backfill, lower priority.</td></tr>
+    <tr><td>Priority ingestion</td><td>Basic 24 hours (Foundation, Select), Intermediate 72 hours (Prime), Advanced 1 week (Ultimate), within 90 min.</td></tr>
+    <tr><td>Into the data lake</td><td>Edge Network or streaming under 60 minutes. Analytics source connector under 2.25 hours (135 minutes).</td></tr>
+    <tr><td>End to end, at most</td><td>Web SDK or streaming 150 minutes (2.5 hours). Analytics source connector 225 minutes (3.75 hours). Web SDK with stitching 300 minutes (5 hours). These totals add up Adobe's per-hop guardrails; Adobe does not publish an end-to-end figure.</td></tr>
+    <tr><td>Analytics source connector history</td><td>13 months (production), 3 months (non-production). Backfill under 4 weeks.</td></tr>
+    <tr><td>Backfill requests</td><td>Up to 10 periods per dataset. Backfill all existing data, or Request backfill with dates.</td></tr>
+    <tr><td>Connection details</td><td>Records added, skipped, deleted, batches; update every 10 minutes.</td></tr>
+  </table>
+  
+
+  <h2 id="check-yourself"><span class="c-n">6</span>Check yourself</h2>
+  <p>Answer in your head first. Then open the answer.</p>
+  <details class="c-qa"><summary>1. Once an event is in the data lake, how soon is it typically in CJA?</summary>
+    <div class="c-ans"><b class="c-r">Within 90 minutes.</b></div></details>
+  <details class="c-qa"><summary>2. A Web SDK event is sent at 09:00, no stitching. Following the guardrails, by when is it in CJA at the latest? And the same event from the Analytics source connector?</summary>
+    <div class="c-ans"><b class="c-r">11:30 (60 + 90 = 150 minutes). From the Analytics source connector: 12:45 (135 + 90 = 225 minutes).</b> These totals add up Adobe's per-hop guardrails; Adobe does not publish an end-to-end figure.</div></details>
+  <details class="c-qa"><summary>3. The same dataset has identity stitching enabled. What changes?</summary>
+    <div class="c-ans"><b class="c-r">Ingestion may take up to 4 hours.</b></div></details>
+  <details class="c-qa"><summary>4. On the CJA Select package, a batch contains today's events and some events from three days ago. How are the old ones treated?</summary>
+    <div class="c-ans"><b class="c-r">As backfill, at lower priority.</b> Select's Priority Ingestion Basic only covers 24-hour-old data. On Prime (72 hours) or Ultimate (one week), three-day-old data can fall inside the priority window.</div></details>
+  <details class="c-qa"><summary>5. How long can a large backfill take?</summary>
+    <div class="c-ans"><b class="c-r">Up to 30 days.</b> Small backfills within 7 days.</div></details>
+  <details class="c-qa"><summary>6. Many rows never appear in reports. Where do you look first, and what is a typical reason?</summary>
+    <div class="c-ans"><b class="c-r">Connection details, Records skipped.</b> Typical reasons: missing timestamp, missing or invalid Person ID.</div></details>
+  <details class="c-qa"><summary>7. How much report suite history does the Analytics source connector bring into a production sandbox?</summary>
+    <div class="c-ans"><b class="c-r">Up to 13 months.</b> 3 months in non-production sandboxes.</div></details>
+
+  <h2 id="takeaway"><span class="c-n">7</span>Takeaway</h2>
+  <div class="c-take">Two hops, added up. Into the data lake: Edge or streaming under <b>60 minutes</b>, Analytics source connector under <b>135 minutes</b> (2.25 hours). Then into CJA: <b>within 90 minutes</b>, or up to <b>240 minutes</b> (4 hours) with stitching; batches over <b>50 million rows</b> longer. Totals: <b>150 minutes</b> (2.5 hours) from the Web SDK, <b>225 minutes</b> (3.75 hours) from the Analytics source connector. Older than <b>24 hours</b> = backfill. Backfills: <b>7 days</b> small, <b>30 days</b> large. Priority ingestion: 24 hours, 72 hours, one week by package. Analytics connector: 13 months history, under 4 weeks. Check arrivals in <b>Connection details</b>: added, skipped, deleted, every 10 minutes.</div>

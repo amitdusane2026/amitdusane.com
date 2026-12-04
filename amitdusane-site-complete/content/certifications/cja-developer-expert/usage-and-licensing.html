@@ -1,0 +1,211 @@
+---
+title: "Usage and licensing"
+seotitle: "CJA Usage and Licensing: AD0-E604"
+slug: "usage-and-licensing"
+description: "Billing follows reportable rows: ingested rows minus skipped and deleted rows, split by the age of the event. How to read the usage screens and what they count."
+published: 2026-12-04
+lastmod: 2026-12-04
+type: certlesson
+exam: "AD0-E604"
+lessonnum: "3.8"
+examsection: 3
+objective: 8
+weight: 22
+official:
+  - t: "Usage"
+    u: "https://experienceleague.adobe.com/en/docs/analytics-platform/using/cja-connections/manage-connections#connections-usage"
+  - t: "Manage your usage"
+    u: "https://experienceleague.adobe.com/en/docs/analytics-platform/using/technotes/estimate-usage"
+  - t: "CJA FAQ: overages"
+    u: "https://experienceleague.adobe.com/en/docs/analytics-platform/using/cja-overview/cja-b2c-overview/cja-faq"
+  - t: "Guardrails"
+    u: "https://experienceleague.adobe.com/en/docs/analytics-platform/using/technotes/guardrails"
+---
+<h2 id="the-problem"><span class="c-n">1</span>The problem</h2>
+  <div class="c-story">
+    <p style="margin-top:0">The renewal meeting is in two months. Indigo Loom's contract allows a fixed number of "rows of data", and Adobe's account team says usage is close to the limit.</p>
+  </div>
+  <div class="c-say"><span class="c-who">Dan, Finance</span>"How many rows do we use, which connections use them, and what can we cut before the renewal?"</div>
+  <p>You need three things: the right screen, the right metric, and the levers that lower it.</p>
+
+  <h2 id="the-idea"><span class="c-n">2</span>The idea</h2>
+  <p>Remember this: <b>billing follows reportable rows: ingested rows minus skipped and deleted rows, split by the age of the event timestamp.</b></p>
+  <figure class="c-viz"><div class="c-hv"><div class="c-chain"><div class="c-c" style="--tc:var(--c1)"><b>Ingested rows</b>added this month</div><span class="c-ar">&#8722;</span><div class="c-c" style="--tc:var(--c3)"><b>Skipped rows</b>e.g. no timestamp</div><span class="c-ar">&#8722;</span><div class="c-c" style="--tc:var(--c3)"><b>Deleted rows</b>e.g. deleted in AEP</div><span class="c-ar">=</span><div class="c-c" style="--tc:var(--c4)"><b>Reportable rows</b>key metric for billing</div></div>
+ <div class="c-cards" style="--n:2;margin-top:12px"><div class="c-card" style="border-color:var(--c4)"><div class="c-k">Core data reportable rows</div><p>Rows with an event timestamp in the <b>last 13 months</b>.</p><p>On 1 February 2024: timestamps from January 2023 to January 2024.</p></div><div class="c-card" style="border-color:var(--c2)"><div class="c-k">Extended Data Capacity rows</div><p>Rows with an event timestamp <b>older than 13 months</b> (Historical reportable rows).</p><p>On 1 February 2024: timestamps older than January 2023.</p></div></div>
+ <div class="c-cards" style="--n:4;margin-top:10px"><div class="c-card"><div class="c-k">Rolling data window</div><p>Keep only the last N months, per connection.</p></div><div class="c-card"><div class="c-k">Unused connections</div><p>Delete them.</p></div><div class="c-card"><div class="c-k">Datasets</div><p>Remove from connections, or delete or expire in Experience Platform.</p></div><div class="c-card"><div class="c-k">Capacity</div><p>License more with the Adobe account team.</p></div></div></div><figcaption>What Adobe counts, how it splits by the age of the event timestamp, and the ways to bring usage back under the contract. Adobe's usage page documents the rolling window; deleting connections or datasets also removes reportable rows.</figcaption></figure>
+  <div class="c-rule"><b class="c-lbl">Fact 1:</b> the <b>Usage</b> tab in Connections shows ingested and reportable rows across <b>all connections</b>. Adobe positions it for checking compliance with the contract and planning the renewal.</div>
+  <div class="c-rule"><b class="c-lbl">Fact 2:</b> "Rows of data" in the contract means the <b>daily average</b> rows of data available for analysis in CJA.</div>
+  <div class="c-rule"><b class="c-lbl">Fact 3:</b> Adobe documents one lever at the <b>connection</b>: the rolling data window. Deleting unused connections or datasets also lowers usage, because deleted rows leave reportable rows.</div>
+
+  <h2 id="step-by-step"><span class="c-n">3</span>Step by step</h2>
+
+  <div class="c-step">
+    <div class="c-sh"><b class="c-k">1</b><h3>Open the Usage interface</h3></div>
+    <span class="c-where">Customer Journey Analytics &gt; Connections &gt; Usage tab</span>
+    <ul>
+      <li>The Usage interface shows the usage of ingested and reportable rows across all connections.</li>
+      <li>There is a collapsible section for <b>each module you are entitled to</b>: CJA Usage, and where licensed, Content Analytics, B2B Edition and Streaming Media usage.</li>
+      <li>Do not confuse it with <b>Product Usage</b> (Tools &gt; Product Usage): that tracks what users do in Workspace, in a system-owned schema, dataset, connection and data view. Product Usage does <b>not</b> count against licensed reporting rows, but it does use data lake storage.</li>
+    </ul>
+  </div>
+
+  <div class="c-step">
+    <div class="c-sh"><b class="c-k">2</b><h3>The CJA Usage metrics</h3></div>
+    <span class="c-where">Usage &gt; CJA Usage</span>
+    <table class="c-t">
+      <tr><th>Metric</th><th>What it counts</th></tr>
+      <tr><td>Core reportable rows</td><td>Rows over the last 13 months</td></tr>
+      <tr><td>Historical reportable rows</td><td>Rows for the period older than 13 months (shown as Extended Data Capacity rows)</td></tr>
+      <tr><td>Ingested rows</td><td>Rows ingested in the period</td></tr>
+      <tr><td>Reportable rows</td><td>Rows you have in the connection for the period: ingested minus skipped and deleted</td></tr>
+      <tr><td>Cumulative rows</td><td>Rows ingested up to the month</td></tr>
+      <tr><td>Core data volume</td><td>Data stored on disk, timestamped for the month (TB)</td></tr>
+      <tr><td>Average row size</td><td>Storage per ingested row (kB)</td></tr>
+    </table>
+    <details class="c-predict">
+      <summary>On 1 February 2024, which rows count as core reportable rows?</summary>
+      <div class="c-ans"><b>Rows with an event timestamp from January 2023 to January 2024.</b> Older rows are Extended Data Capacity rows.</div>
+      <span class="c-reveal">Think first, then click.</span>
+    </details>
+  </div>
+
+  <div class="c-step">
+    <div class="c-sh"><b class="c-k">3</b><h3>Key usage metrics and the trend</h3></div>
+    <span class="c-where">Usage &gt; CJA Usage &gt; Key usage metrics; Ingested rows; Reportable rows</span>
+    <ul>
+      <li>Summary visualizations: <b>Core data reportable rows</b>, <b>Extended Data Capacity rows</b>, <b>Monthly ingested rows</b>, <b>Core data volume</b>, <b>Average row size</b>, each with the change from the previous month.</li>
+      <li>Two bar charts show core and extended rows for the last 13 months.</li>
+      <li>Core, historical and cumulative values are <b>snapshot values, not aggregated totals</b>. They reflect the last month of the selected date range.</li>
+      <li><b>Reportable rows</b> shows a total up to this month and this month's value. Its time range is shared with Ingested rows.</li>
+      <li>Data is collected from <b>July 2024</b>. For earlier history, contact your account manager.</li>
+    </ul>
+  </div>
+
+  <div class="c-step">
+    <div class="c-sh"><b class="c-k">4</b><h3>Find who uses the rows: Detail breakdown</h3></div>
+    <span class="c-where">Usage &gt; CJA Usage &gt; Detail breakdown</span>
+    <table class="c-t">
+      <tr><th>View by</th><th>Breakdown by</th></tr>
+      <tr><td>Connection</td><td>none, or Dataset</td></tr>
+      <tr><td>Dataset</td><td>none</td></tr>
+      <tr><td>Sandbox</td><td>Connection</td></tr>
+      <tr><td>Tag</td><td>Connection</td></tr>
+    </table>
+    <ul>
+      <li>Pick a <b>Breakdown month</b>. Download the table as CSV.</li>
+      <li>Datasets are shown by <b>ID</b>, not name, because names can change during a period. Unknown datasets or connections also show as IDs.</li>
+      <li>For months before <b>September 2024</b>, dataset detail appears as <b>Other datasets</b>.</li>
+    </ul>
+    <p>Dan's answer: Connection by Dataset shows the old test connection still holds the full web dataset, and the store dataset carries 25 months of history.</p>
+  </div>
+
+  <div class="c-step">
+    <div class="c-sh"><b class="c-k">5</b><h3>The connection's own count</h3></div>
+    <span class="c-where">Connections &gt; a connection &gt; Connection details</span>
+    <figure class="c-shotfig c-crop" data-full="/img/cert/cja-conn-details.webp" data-w="3262" data-h="1836" data-boxes="[[38.5,22,12,10.5],[29.5,37,26,26]]" data-title="Connection details: metrics"><button type="button" class="c-shotbtn" aria-label="Open full screen: Connection details: metrics"><span class="c-frame c-crop" style="aspect-ratio:1.0250;max-width:513px"><img loading="lazy" src="/img/cert/cja-conn-details.webp" width="3262" height="1836" alt="Connection details: metrics" style="width:333.333%;height:192.308%;left:-93.333%;top:-25.000%"><span class="c-bx c-glow" style="left:35%;top:17.307692307692307%;width:40%;height:20.192307692307693%"></span><span class="c-bx c-glow" style="left:5%;top:46.15384615384615%;width:86.66666666666667%;height:50%"></span></span></button><figcaption><b>Look at:</b> Metrics: Records added, Records skipped (with Check details), and below the Records skipped chart per day. A spike in this chart is the anomaly to explain.<span class="c-src">Part of the Connection details screen. Adobe Experience League documentation, MIT License, &copy; Adobe.</span></figcaption></figure>
+    <ul>
+      <li><b>Records of event data available</b>: event dataset rows available for reporting for the <b>entire connection</b>, independent of the date range or dataset selection.</li>
+      <li>Records added, skipped and deleted are shown for the dataset and date range you select.</li>
+      <li>This is a check per connection. For the contract, use the Usage interface, which covers all connections.</li>
+    </ul>
+    <div class="c-was"><span class="c-wl">April 2023 documentation</span>There was no Usage tab. To estimate usage, you <b>added up Records of event data available</b> for every connection, on the first Friday of each month, when Adobe ran its usage report. The count covered event data only, not profile or lookup data. Other ways: Workspace projects with all events per data view, a Report Builder data block per data view, or the reporting API. A warning: do not create a new connection with all your data just to measure usage, as that would double your usage.</div>
+  </div>
+
+  <div class="c-step">
+    <div class="c-sh"><b class="c-k">6</b><h3>How overage is judged</h3></div>
+    <span class="c-where">The contract: "Rows of data"</span>
+    <ul>
+      <li>"Rows of data" means the <b>daily average</b> rows of data available for analysis. Adobe monitors and enforces usage limits regularly.</li>
+      <li>Adobe's example: the entitlement is 1 million rows. On day 1 you load 2 million; on day 2 you delete 1 million and stay at the limit. Depending on the contract, you may still pay <b>prorated over-usage fees for day 1</b>.</li>
+      <li>So deleting later does not undo a peak. Plan backfills and test connections before you load them.</li>
+    </ul>
+  </div>
+
+  <div class="c-step">
+    <div class="c-sh"><b class="c-k">7</b><h3>Bring usage down</h3></div>
+    <span class="c-where">Connection settings · Experience Platform</span>
+    <figure class="c-shotfig c-crop" data-full="/img/cert/cja-create-conn1.webp" data-w="3252" data-h="1730" data-boxes="[[4.2,17.2,20.8,7.6],[53.1,16.7,18.2,9.2],[72.1,17.2,23.4,7.6]]" data-title="Connection settings and Data settings"><button type="button" class="c-shotbtn" aria-label="Open full screen: Connection settings and Data settings"><span class="c-frame c-crop" style="aspect-ratio:3.1553;max-width:1578px"><img loading="lazy" src="/img/cert/cja-create-conn1.webp" width="3252" height="1730" alt="Connection settings and Data settings" style="width:212.766%;height:357.143%;left:-108.511%;top:-32.143%"><span class="c-bx c-glow" style="left:-99.57446808510639%;top:29.28571428571428%;width:44.255319148936174%;height:27.142857142857142%"></span><span class="c-bx c-glow" style="left:4.468085106382982%;top:27.499999999999996%;width:38.72340425531915%;height:32.857142857142854%"></span><span class="c-bx c-glow" style="left:44.89361702127658%;top:29.28571428571428%;width:49.787234042553195%;height:27.142857142857142%"></span></span></button><figcaption><b>Look at:</b> Data settings: Enable rolling data window with Select number of months, and Sandbox (required). This older screenshot also shows Average number of daily events. Click to see Connection settings (name, description, tags) on the left.<span class="c-src">Part of the new connection screen. Adobe Experience League documentation, MIT License, &copy; Adobe.</span></figcaption></figure>
+    <ul>
+      <li><b>Enable rolling data window</b> in the connection: keep the last N months (1, 3, 6 months and so on). It stores and reports only useful data and helps you stay under contract limits.</li>
+      <li>Retention is based on timestamps, so it applies to <b>event</b> datasets (the usage page also names <b>summary</b> datasets). Profile and lookup datasets have no setting; they are retained with the event data they join.</li>
+      <li>Unchecked, the <b>Experience Platform</b> retention applies: 25 months in Platform gives 25 months in CJA by backfill; delete 10 months in Platform, and CJA keeps 15.</li>
+      <li><b>Delete unused connections</b>, and remove datasets that nobody reports on. Removing a dataset deletes its data from the connection.</li>
+      <li>Delete or expire datasets in Experience Platform when they are no longer needed. Or license additional capacity with the Adobe account team.</li>
+      <li>A <b>data view segment</b> only hides rows from reports; the rows stay in the connection and still count.</li>
+    </ul>
+  </div>
+
+  <div class="c-step">
+    <div class="c-sh"><b class="c-k">8</b><h3>Guardrails that look like usage</h3></div>
+    <span class="c-where">Technotes &gt; Guardrails</span>
+    <table class="c-t">
+      <tr><th>Guardrail</th><th>Value</th><th>Type</th></tr>
+      <tr><td>Rows per person</td><td>1 million per unique Person ID per month, per connection</td><td>System-enforced</td></tr>
+      <tr><td>Rows per day</td><td>2.5 billion average per connection</td><td>Performance</td></tr>
+      <tr><td>Row size</td><td>2 kB average per row (soft limit)</td><td>Performance / System-enforced</td></tr>
+      <tr><td>Rows per connection per year</td><td>By data center: U.S. Azure about 500 billion, Amsterdam about 200 billion, U.S. AWS about 30 billion, others 25 billion</td><td>Performance</td></tr>
+    </table>
+    <p>These limit what a connection can hold or how fast it works. They are not the contract count; that is reportable rows.</p>
+  </div>
+
+  <h3>The result</h3>
+  <table class="c-t">
+    <tr><th>Finding</th><th>Action</th><th>Effect</th></tr>
+    <tr><td>Old test connection holds the full web dataset</td><td>Delete the connection</td><td>Its rows leave reportable rows</td></tr>
+    <tr><td>Store dataset carries 25 months</td><td>Rolling data window of 13 months on that connection (applies to all its event datasets)</td><td>No Extended Data Capacity rows from it</td></tr>
+    <tr><td>Next year's backfill plan</td><td>Load after the cleanup, not before</td><td>No peak above the daily average</td></tr>
+  </table>
+
+  <h2 id="unlearn-from-aa"><span class="c-n">4</span>Unlearn from AA</h2>
+  <div class="c-unlearn">
+    <div class="c-h c-aa">AA habit</div><div class="c-h c-cja">CJA reality</div>
+    <div class="c-aa">The contract counts server calls as they are collected.</div>
+    <div class="c-cja">The contract counts rows of data available for analysis, as a daily average.</div>
+    <div class="c-aa">Old data stays, whatever its age.</div>
+    <div class="c-cja">You choose the retention per connection with a rolling data window; older rows are extended capacity.</div>
+    <div class="c-aa">A virtual report suite costs nothing extra.</div>
+    <div class="c-cja">A data view costs nothing extra; every connection that holds a dataset counts its rows.</div>
+  </div>
+  <div class="c-trap"><b class="c-lbl">Exam warning:</b> two "usage" features exist. The <b>Usage</b> tab in Connections is about licensed rows. <b>Product Usage</b> in Tools is about user actions and does not count against licensed rows.</div>
+
+  <h2 id="exact-details"><span class="c-n">5</span>Exact details</h2>
+  <table class="c-t">
+    <tr><th>Item</th><th>Detail</th></tr>
+    <tr><td>Where</td><td>Connections &gt; Usage tab; one section per entitled module</td></tr>
+    <tr><td>Reportable rows</td><td>Ingested minus skipped and deleted; key metric for billing</td></tr>
+    <tr><td>Core / extended</td><td>Last 13 months / older than 13 months</td></tr>
+    <tr><td>Values</td><td>Snapshots for the last month of the range, not totals</td></tr>
+    <tr><td>Data available from</td><td>July 2024 (dataset detail from September 2024; before: Other datasets)</td></tr>
+    <tr><td>Detail breakdown</td><td>View by Connection, Dataset, Sandbox, Tag; dataset IDs; CSV</td></tr>
+    <tr><td>Rows of data</td><td>Daily average rows available for analysis</td></tr>
+    <tr><td>Rolling data window</td><td>Months, per connection; timestamped (event, summary) datasets; off = AEP retention</td></tr>
+    <tr><td>Records of event data available</td><td>Whole connection, independent of date range; event data</td></tr>
+    <tr><td>Product Usage</td><td>Tools; user actions; not counted against licensed rows</td></tr>
+  </table>
+  
+
+  <h2 id="check-yourself"><span class="c-n">6</span>Check yourself</h2>
+  <p>Answer in your head first. Then open the answer.</p>
+  <details class="c-qa"><summary>1. Where do you see usage across all connections today?</summary>
+    <div class="c-ans"><b class="c-r">Connections &gt; Usage tab.</b></div></details>
+  <details class="c-qa"><summary>2. How are reportable rows calculated?</summary>
+    <div class="c-ans"><b class="c-r">Ingested rows minus skipped and deleted rows.</b></div></details>
+  <details class="c-qa"><summary>3. What separates core reportable rows from Extended Data Capacity rows?</summary>
+    <div class="c-ans"><b class="c-r">The age of the event timestamp:</b> last 13 months versus older.</div></details>
+  <details class="c-qa"><summary>4. You select January to June. Is core reportable rows the sum of six months?</summary>
+    <div class="c-ans"><b class="c-r">No.</b> It is a snapshot for the last month of the range, June.</div></details>
+  <details class="c-qa"><summary>5. Which usage view shows rows per sandbox?</summary>
+    <div class="c-ans"><b class="c-r">Detail breakdown, View by Sandbox</b> (Breakdown by Connection).</div></details>
+  <details class="c-qa"><summary>6. What does "rows of data" mean in the contract?</summary>
+    <div class="c-ans"><b class="c-r">The daily average rows of data available for analysis.</b></div></details>
+  <details class="c-qa"><summary>7. You load 2 million rows on a 1 million entitlement, then delete 1 million the next day. Any fee?</summary>
+    <div class="c-ans"><b class="c-r">Possibly prorated over-usage fees for day 1,</b> depending on the contract.</div></details>
+  <details class="c-qa"><summary>8. Name three ways to reduce usage.</summary>
+    <div class="c-ans"><b class="c-r">A rolling data window, deleting unused connections, removing datasets from connections (or deleting them in Experience Platform).</b> Licensing more capacity raises the limit instead.</div></details>
+  <details class="c-qa"><summary>9. Does the rolling data window apply to profile datasets?</summary>
+    <div class="c-ans"><b class="c-r">No.</b> It works on timestamps; profile and lookup data are retained with the event data they join.</div></details>
+  <details class="c-qa"><summary>10. Does enabling Product Usage add to licensed rows?</summary>
+    <div class="c-ans"><b class="c-r">No.</b> It uses data lake storage but does not count against licensed reporting rows.</div></details>
+
+  <h2 id="takeaway"><span class="c-n">7</span>Takeaway</h2>
+  <div class="c-take"><b>Connections &gt; Usage</b>: ingested and <b>reportable rows</b> (ingested minus skipped and deleted) across all connections, one section per module. <b>Core</b> = last 13 months, <b>Extended Data Capacity</b> = older; snapshot values. <b>Detail breakdown</b> by Connection, Dataset (IDs), Sandbox or Tag, CSV. Contract "rows of data" = <b>daily average</b>; a one-day peak can cost. Reduce with a <b>rolling data window</b> (timestamped datasets), deleting unused connections and datasets, or license more. Product Usage does not count.</div>

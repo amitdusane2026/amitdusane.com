@@ -1,0 +1,195 @@
+---
+title: "Sessions, data view segments and labels"
+seotitle: "CJA Sessions, Data View Segments, Labels: AD0-E604"
+slug: "sessions-segments-and-labels"
+description: "The Settings tab shapes every report on a data view: session timeout, data view segments, and the labels and policies that decide which fields may be used."
+published: 2026-12-04
+lastmod: 2026-12-04
+type: certlesson
+exam: "AD0-E604"
+lessonnum: "2.7"
+examsection: 2
+objective: 3
+weight: 13
+official:
+  - t: "Session settings"
+    u: "https://experienceleague.adobe.com/en/docs/analytics-platform/using/cja-dataviews/session-settings"
+  - t: "Labels and policies"
+    u: "https://experienceleague.adobe.com/en/docs/analytics-platform/using/cja-dataviews/data-governance"
+---
+<h2 id="the-problem"><span class="c-n">1</span>The problem</h2>
+  <div class="c-story">
+    <p style="margin-top:0">The components are ready. Three requests remain, and none of them is about a single component. They are about the whole data view.</p>
+  </div>
+  <div class="c-say"><span class="c-who">Priya, Marketing</span>"Remove our own staff's test traffic, and bots, from everything. People keep forgetting to filter it."</div>
+  <div class="c-say"><span class="c-who">Meera, Mobile app</span>"Every time someone opens the app, that should count as a new session."</div>
+  <div class="c-say"><span class="c-who">Ravi, BI</span>"Before I build the Power BI export, I need to know which components carry export restrictions, and which ones a policy already blocks."</div>
+  <p>The first two live in the data view's <b>Settings</b> tab. The third is read in the data view but decided in Experience Platform.</p>
+
+  <h2 id="the-idea"><span class="c-n">2</span>The idea</h2>
+  <p>Remember this: <b>the Settings tab shapes every report on the data view; labels and policies decide which fields may be used at all.</b></p>
+  <figure class="c-shotfig c-full" data-full="/img/cert/cja-data-view-configure-containers.webp" data-w="3338" data-h="1824" data-boxes="[[1.5,5.4,19.6,4.6]]" data-title="The data view editor tabs"><button type="button" class="c-shotbtn" aria-label="Open full screen: The data view editor tabs"><span class="c-frame" style="aspect-ratio:1.8300"><img loading="lazy" src="/img/cert/cja-data-view-configure-containers.webp" width="3338" height="1824" alt="The data view editor tabs"><span class="c-bx c-single" style="left:1.5%;top:5.4%;width:19.6%;height:4.6%"></span></span></button><figcaption><b>Look at:</b> Top left: the four tabs Configure, Containers, Components and Settings. Top right: Cancel, Save, and Save and continue.<span class="c-src">Adobe screenshot: Configure tab. Adobe Experience League documentation, MIT License, &copy; Adobe.</span></figcaption></figure>
+  <div class="c-rule"><b class="c-lbl">Fact 1:</b> a <b>data view segment</b> applies to every report on the data view. Nobody has to remember it.</div>
+  <div class="c-rule"><b class="c-lbl">Fact 2:</b> <b>session settings</b> are per data view, retroactive and non-destructive. Two data views can define sessions differently.</div>
+  <div class="c-rule"><b class="c-lbl">Fact 3:</b> <b>data usage labels</b> are read-only in CJA. They are applied in Experience Platform, and an enabled policy can block a field from the data view.</div>
+
+  <h2 id="step-by-step"><span class="c-n">3</span>Step by step</h2>
+  <div class="c-step">
+    <div class="c-sh"><b class="c-k">1</b><h3>A segment for the whole data view</h3></div>
+    <span class="c-where">Settings tab &gt; Add segments</span>
+    <p>Priya wants staff traffic gone from <b>everything</b>. You could ask everyone to add a "No staff" segment to every project. Someone will forget, and their numbers will be wrong.</p>
+    <p>Instead, add the segment to the data view itself, in the <b>Settings</b> tab. A segment here applies to <b>every</b> report built on this data view. Nobody can forget it, because nobody has to apply it.</p>
+    <figure class="c-shotfig c-full" data-full="/img/cert/cja-dataview-settings.webp" data-w="2998" data-h="1546" data-boxes="[[22.2,25.4,13.5,7.8]]" data-title="Settings tab: Add segments"><button type="button" class="c-shotbtn" aria-label="Open full screen: Settings tab: Add segments"><span class="c-frame" style="aspect-ratio:1.9392"><img loading="lazy" src="/img/cert/cja-dataview-settings.webp" width="2998" height="1546" alt="Settings tab: Add segments"><span class="c-bx c-single" style="left:22.2%;top:25.4%;width:13.5%;height:7.8%"></span></span></button><figcaption><b>Look at:</b> Middle area, Settings box: Add segments with "Drop a segment here". The left rail lists segments you can drag in.<span class="c-src">Adobe screenshot: Settings tab. Adobe Experience League documentation, MIT License, &copy; Adobe.</span></figcaption></figure>
+    <figure class="c-viz c-haspho"><div class="c-vwide"><svg viewBox="0 0 760 230" role="img" aria-label="Data view segment applies to every project">
+  <rect x="10" y="80" width="150" height="70" rx="10" class="c-sv-bg"/><text x="85" y="110" text-anchor="middle" class="c-sv-t">Connection</text><text x="85" y="130" text-anchor="middle" class="c-sv-s">all events</text>
+  <path d="M160,115 L206,115" class="c-sv-a" marker-end="url(#ah)"/>
+  <rect x="210" y="40" width="250" height="150" rx="12" class="c-sv-hl"/><text x="335" y="66" text-anchor="middle" class="c-sv-big">Data view: Marketing India</text>
+  <path d="M285,84 L385,84 L350,122 L350,150 L320,160 L320,122 Z" style="fill:var(--warnsoft);stroke:var(--warn);stroke-width:1.6"/>
+  <text x="335" y="180" text-anchor="middle" style="fill:var(--warn);font-size:12.5px;font-weight:700">segment: exclude staff</text>
+  <path d="M460,115 C495,115 495,47 524,47" class="c-sv-a" marker-end="url(#ah)"/><rect x="528" y="20" width="222" height="54" rx="10" class="c-sv-box"/><text x="544" y="43" class="c-sv-t" style="font-size:13px">Project: Campaigns</text><text x="544" y="62" class="c-sv-okt">staff already removed</text><path d="M460,115 C495,115 495,115 524,115" class="c-sv-a" marker-end="url(#ah)"/><rect x="528" y="88" width="222" height="54" rx="10" class="c-sv-box"/><text x="544" y="111" class="c-sv-t" style="font-size:13px">Project: Product pages</text><text x="544" y="130" class="c-sv-okt">staff already removed</text><path d="M460,115 C495,115 495,183 524,183" class="c-sv-a" marker-end="url(#ah)"/><rect x="528" y="156" width="222" height="54" rx="10" class="c-sv-box"/><text x="544" y="179" class="c-sv-t" style="font-size:13px">Project: Checkout funnel</text><text x="544" y="198" class="c-sv-okt">staff already removed</text>
+</svg><figcaption>Set once in the data view, applied to every report. A segment inside one project filters only that project.</figcaption></div><div class="c-vpho"><svg viewBox="0 0 360 425.5" role="img"><rect x="10" y="8" width="340" height="65" rx="12" class="c-sv-bg" /><text x="180" y="38" text-anchor="middle" class="c-sv-t" style="font-size:15px">Connection</text><text x="180" y="59" text-anchor="middle" class="c-sv-s" style="font-size:13px">all events</text><path d="M180,76 L180,96" class="c-sv-a" marker-end="url(#ah)"/><rect x="10" y="101" width="340" height="65.5" rx="12" class="c-sv-hl" /><text x="180" y="131" text-anchor="middle" class="c-sv-t" style="font-size:15px">Data view: Marketing India</text><text x="180" y="152.5" text-anchor="middle" class="c-sv-badt" style="font-size:13.5px">segment here: exclude staff</text><text x="180" y="194.5" text-anchor="middle" class="c-sv-s" style="font-size:13px">applies to every project on this data view</text><rect x="10" y="202.5" width="340" height="65" rx="12" class="c-sv-box" /><text x="24" y="232.5" text-anchor="start" class="c-sv-t" style="font-size:15px">Project: Campaigns</text><text x="24" y="253.5" text-anchor="start" class="c-sv-okt" style="font-size:13px">staff already removed</text><rect x="10" y="277.5" width="340" height="65" rx="12" class="c-sv-box" /><text x="24" y="307.5" text-anchor="start" class="c-sv-t" style="font-size:15px">Project: Product pages</text><text x="24" y="328.5" text-anchor="start" class="c-sv-okt" style="font-size:13px">staff already removed</text><rect x="10" y="352.5" width="340" height="65" rx="12" class="c-sv-box" /><text x="24" y="382.5" text-anchor="start" class="c-sv-t" style="font-size:15px">Project: Checkout funnel</text><text x="24" y="403.5" text-anchor="start" class="c-sv-okt" style="font-size:13px">staff already removed</text></svg><figcaption>Set once in the data view, applied to every report. A segment inside one project filters only that project.</figcaption></div></figure>
+    <p>Only segments that are <b>shared</b>, that you can access, and that use components from this data view appear in the list.</p>
+    <p><b>Bots</b> are removed the same way. Datastream bot detection only marks events with a bot score of 1; it does not drop them. Study tip (not Adobe documentation): a data view segment excluding bot score 1 keeps bots out of every report on that data view.</p>
+      <div class="c-was"><span class="c-wl">April 2023 documentation</span>Segments were called <b>filters</b>. The Settings tab had an <b>Add filters</b> field, and you dragged a filter from the left rail into it.</div>
+  </div>
+
+  <div class="c-step">
+    <div class="c-sh"><b class="c-k">2</b><h3>Sessions</h3></div>
+    <span class="c-where">Settings tab &gt; Session settings</span>
+    <p><b>Session timeout</b> is required. It is how long a person can be idle, with no events, before their next event starts a new session. You can set it in minutes, hours, days or weeks.</p>
+    <figure class="c-shotfig c-crop" data-full="/img/cert/cja-dataview-settings.webp" data-w="2998" data-h="1546" data-boxes="[[22.2,37.4,19,21.4]]" data-title="Settings tab: Session settings"><button type="button" class="c-shotbtn" aria-label="Open full screen: Settings tab: Session settings"><span class="c-frame c-crop" style="aspect-ratio:2.2125;max-width:1106px"><img loading="lazy" src="/img/cert/cja-dataview-settings.webp" width="2998" height="1546" alt="Settings tab: Session settings" style="width:294.118%;height:335.570%;left:-43.235%;top:-111.409%"><span class="c-bx c-glow" style="left:22.058823529411754%;top:14.093959731543611%;width:55.88235294117647%;height:71.81208053691276%"></span></span></button><figcaption><b>Look at:</b> Session timeout has a star (required), a number and a unit drop-down, here 30 Minute(s). Below it: Start new Session with a metric.<span class="c-src">Part of the Settings tab. Adobe Experience League documentation, MIT License, &copy; Adobe.</span></figcaption></figure>
+    <ul>
+      <li>For web and app behavior, a short timeout such as 30 minutes is typical.</li>
+      <li>For journeys that mix online and offline, use a long timeout. If you want a web visit and a call center call two days later in the same session, the timeout must be longer than two days. Adobe's own example uses 3 months to link a purchase with calls in the months after it.</li>
+    </ul>
+    <p><b>Start new session with a metric</b> lets you choose one or more metrics. When an event has that metric, a new session starts at once, even if the timeout has not passed. This is Meera's request: an <b>App Launches</b> metric goes here.</p>
+    <figure class="c-shotfig c-crop" data-full="/img/cert/cja-session-settings-launches-metric.webp" data-w="2998" data-h="1672" data-boxes="[[22.2,47.6,13.4,11.6]]" data-title="Settings tab: a new-session metric"><button type="button" class="c-shotbtn" aria-label="Open full screen: Settings tab: a new-session metric"><span class="c-frame c-crop" style="aspect-ratio:3.0482;max-width:1524px"><img loading="lazy" src="/img/cert/cja-session-settings-launches-metric.webp" width="2998" height="1672" alt="Settings tab: a new-session metric" style="width:294.118%;height:500.000%;left:-35.000%;top:-217.000%"><span class="c-bx c-glow" style="left:30.294117647058826%;top:20.99999999999998%;width:39.411764705882355%;height:57.99999999999999%"></span></span></button><figcaption><b>Look at:</b> The Launch metric is dropped into Start new Session with a metric. The empty slot under it shows you can add more than one metric.<span class="c-src">Part of the Settings tab. Adobe Experience League documentation, MIT License, &copy; Adobe.</span></figcaption></figure>
+    <figure class="c-viz c-haspho"><div class="c-vwide"><svg viewBox="0 0 760 200" role="img" aria-label="Session timeout and new-session metric"><rect x="30" y="44" width="161.66666666666666" height="22" rx="6" style="fill:var(--c1s);stroke:var(--c1)"/><text x="110.83333333333333" y="59" text-anchor="middle" style="fill:var(--ink);font-size:12px;font-weight:700">Session 1 · web</text><rect x="570.6666666666666" y="44" width="46" height="22" rx="6" style="fill:var(--c2s);stroke:var(--c2)"/><text x="593.6666666666666" y="59" text-anchor="middle" style="fill:var(--ink);font-size:11px;font-weight:700">S 2</text><rect x="629" y="44" width="95" height="22" rx="6" style="fill:var(--c3s);stroke:var(--c3)"/><text x="679.5" y="59" text-anchor="middle" style="fill:var(--ink);font-size:12px;font-weight:700">Session 3 · app</text><path d="M30,120 L730,120" style="stroke:var(--muted);stroke-width:2"/><path d="M40,114 L40,126" style="stroke:var(--muted)"/><text x="40" y="142" text-anchor="middle" class="c-sv-s">10:00</text><path d="M210,114 L210,126" style="stroke:var(--muted)"/><text x="210" y="142" text-anchor="middle" class="c-sv-s">10:30</text><path d="M380,114 L380,126" style="stroke:var(--muted)"/><text x="380" y="142" text-anchor="middle" class="c-sv-s">11:00</text><path d="M550,114 L550,126" style="stroke:var(--muted)"/><text x="550" y="142" text-anchor="middle" class="c-sv-s">11:30</text><path d="M720,114 L720,126" style="stroke:var(--muted)"/><text x="720" y="142" text-anchor="middle" class="c-sv-s">12:00</text><circle cx="40" cy="120" r="7" style="fill:var(--c1)"/><circle cx="108" cy="120" r="7" style="fill:var(--c1)"/><circle cx="181.66666666666666" cy="120" r="7" style="fill:var(--c1)"/><circle cx="606.6666666666666" cy="120" r="7" style="fill:var(--c2)"/><circle cx="635" cy="120" r="7" style="fill:var(--c3)"/><path d="M191.66666666666666,96 L596.6666666666666,96" class="c-sv-a" marker-end="url(#ah)" marker-start="url(#ah)"/><text x="394.16666666666663" y="88" text-anchor="middle" class="c-sv-s">75 minutes with no events, timeout is 30 minutes, so a new session</text><text x="730" y="172" text-anchor="end" class="c-sv-s">11:45 App Launches event: new session at once</text><path d="M635,128 L635,158" class="c-sv-a"/></svg><figcaption>Two ways a new session starts: idle time longer than the timeout, or an event with a "new session" metric.</figcaption></div><div class="c-vpho"><svg viewBox="0 0 360 250" role="img"><rect x="12" y="20" width="82.66666666666667" height="26" rx="7" style="fill:var(--c1s);stroke:var(--c1)"/><text x="53.333333333333336" y="37.5" text-anchor="middle" style="fill:var(--ink);font-size:12.5px;font-weight:700">Session 1</text><rect x="262.6666666666667" y="20" width="30" height="26" rx="7" style="fill:var(--c2s);stroke:var(--c2)"/><text x="277.6666666666667" y="37.5" text-anchor="middle" style="fill:var(--ink);font-size:12.5px;font-weight:700">2</text><rect x="296" y="20" width="45" height="26" rx="7" style="fill:var(--c3s);stroke:var(--c3)"/><text x="318.5" y="37.5" text-anchor="middle" style="fill:var(--ink);font-size:12.5px;font-weight:700">3</text><path d="M12,80 L348,80" style="stroke:var(--muted);stroke-width:2"/><path d="M20,74 L20,86" style="stroke:var(--muted)"/><text x="22" y="104" text-anchor="middle" class="c-sv-s" style="font-size:12.5px">10:00</text><path d="M180,74 L180,86" style="stroke:var(--muted)"/><text x="180" y="104" text-anchor="middle" class="c-sv-s" style="font-size:12.5px">11:00</text><path d="M340,74 L340,86" style="stroke:var(--muted)"/><text x="336" y="104" text-anchor="middle" class="c-sv-s" style="font-size:12.5px">12:00</text><circle cx="20" cy="80" r="6.5" style="fill:var(--c1)"/><circle cx="52" cy="80" r="6.5" style="fill:var(--c1)"/><circle cx="86.66666666666667" cy="80" r="6.5" style="fill:var(--c1)"/><circle cx="286.6666666666667" cy="80" r="6.5" style="fill:var(--c2)"/><circle cx="300" cy="80" r="6.5" style="fill:var(--c3)"/><text x="10" y="134" class="c-sv-s" style="font-size:13px">10:25 to 11:40 is 75 minutes with no events.</text><text x="10" y="154" class="c-sv-s" style="font-size:13px">The timeout is 30 minutes, so session 2 starts.</text><text x="10" y="174" class="c-sv-s" style="font-size:13px">11:45 App Launches event: session 3 starts</text><text x="10" y="194" class="c-sv-s" style="font-size:13px">at once, even inside the timeout.</text></svg><figcaption>Two ways a new session starts: idle time longer than the timeout, or an event with a "new session" metric.</figcaption></div></figure>
+    <details class="c-predict">
+      <summary>A shopper browses the website from 10:00 to 10:25, then opens the app at 10:40. Timeout is 30 minutes. How many sessions? And if "Start new session with a metric: App Launches" is set?</summary>
+      <div class="c-ans">Without the metric: <b>one</b> session, because the 15 minute gap is shorter than 30 minutes. With App Launches as a new-session metric: <b>two</b> sessions, because the launch at 10:40 forces a new one.</div>
+      <span class="c-reveal">Think first, then click.</span>
+    </details>
+    <p>Meera's rule is good for app analysis, but Priya's team may not want every app launch to cut a web journey in two. That is no problem: give Meera her own <b>Mobile App</b> data view with this setting. Session settings, like everything else here, are non-destructive.</p>
+  </div>
+
+  <div class="c-step">
+    <div class="c-sh"><b class="c-k">3</b><h3>Check the data preview, then save</h3></div>
+    <span class="c-where">Settings tab &gt; Data preview · Save and finish</span>
+    <p>The <b>data preview</b> compares how much of the connection's data this data view keeps, for each container (people, sessions, events), based on the <b>last 90 days</b>. With the staff segment on, Priya's numbers should be slightly lower than the connection's. If the preview does not load, the connection is still backfilling.</p>
+    <figure class="c-shotfig c-crop" data-full="/img/cert/cja-dataview-settings.webp" data-w="2998" data-h="1546" data-boxes="[[79.6,14.6,15.2,30]]" data-title="Settings tab: Data preview"><button type="button" class="c-shotbtn" aria-label="Open full screen: Settings tab: Data preview"><span class="c-frame c-crop" style="aspect-ratio:1.7170;max-width:858px"><img loading="lazy" src="/img/cert/cja-dataview-settings.webp" width="2998" height="1546" alt="Settings tab: Data preview" style="width:294.118%;height:260.417%;left:-194.118%;top:-27.083%"><span class="c-bx c-glow" style="left:39.999999999999986%;top:10.937499999999998%;width:44.705882352941174%;height:78.125%"></span></span></button><figcaption><b>Look at:</b> Right side: Data preview shows People, Sessions and Events as a share of the connection.<span class="c-src">Part of the Settings tab. Adobe Experience League documentation, MIT License, &copy; Adobe.</span></figcaption></figure>
+    <p>Select <b>Save and finish</b>.</p>
+  </div>
+
+  <div class="c-step">
+    <div class="c-sh"><b class="c-k">4</b><h3>Read the labels in the data view</h3></div>
+    <span class="c-where">Components tab: info button · right rail · column · filter</span>
+    <figure class="c-viz"><div class="c-hv"><div class="c-two"><div class="c-card c-bar2" style="--tc:var(--s2)"><div class="c-k">In a CJA data view</div><ol style="margin:4px 0 0;padding-left:18px"><li><b>Info button</b> on a schema field in the left rail: Data Usage Labels in the popup</li><li><b>Right rail</b>, component settings: Data Usage Labels</li><li><b>Data Usage Labels column</b> in Included components (column selector)</li><li><b>Filter</b> in the left rail: Data Governance &gt; labels, or &gt; Policies</li></ol></div><div class="c-card c-bar2" style="--tc:var(--c3)"><div class="c-k">In Experience Platform</div><ol style="margin:4px 0 0;padding-left:18px"><li><b>Schemas</b> &gt; a schema &gt; select a field &gt; Apply labels (or the Labels tab)</li><li><b>Datasets</b> &gt; a dataset &gt; <b>Data Governance</b> tab: dataset labels and inherited field labels</li><li><b>Policies</b> &gt; Labels: all core and custom labels</li><li><b>Policies</b> &gt; Browse: which labels each policy uses, and its status</li></ol></div></div><div class="c-fl" style="margin-top:8px"><div class="c-card c-hl" style="text-align:center"><b>Flow of a label:</b> schema field (or whole dataset) → every dataset on that schema → the CJA component built from the field</div></div></div><figcaption>Where to read a label. CJA only shows labels; you create and change them in Experience Platform.</figcaption></figure>
+    <ul>
+      <li><b>Info button</b> on a schema field in the left rail: schema type, dataset type, dataset, path and Data Usage Labels.</li>
+      <li><b>Right rail</b>: Data Usage Labels in the component settings, under the schema path.</li>
+      <li><b>Column</b>: in Included components, the column selector adds a <b>Data Usage Labels</b> column for every component at once.</li>
+      <li><b>Filter</b>: the filter icon &gt; <b>Data governance</b>, by label category (Custom, Contract, Identity, Sensitivity, Partner ecosystem) or by <b>Policies</b>, to see which fields an enabled policy blocks.</li>
+    </ul>
+    <figure class="c-shotfig c-full" data-full="/img/cert/cja-data-label-left.webp" data-w="1038" data-h="776" data-boxes="[[52.5,12.6,5.4,5.4],[52.5,75.5,20,13]]" data-title="Info button on a schema field"><button type="button" class="c-shotbtn" aria-label="Open full screen: Info button on a schema field"><span class="c-frame" style="aspect-ratio:1.3376"><img loading="lazy" src="/img/cert/cja-data-label-left.webp" width="1038" height="776" alt="Info button on a schema field"><span class="c-bx c-glow" style="left:52.5%;top:12.6%;width:5.4%;height:5.4%"></span><span class="c-bx c-glow" style="left:52.5%;top:75.5%;width:20%;height:13%"></span></span></button><figcaption><b>Look at:</b> Hover a schema field in the left rail and select the info button. The popup shows Schema type, Dataset type, Dataset, Path and, at the bottom, Data Usage Labels (here C1, C3, S1).<span class="c-src">Adobe screenshot: Components tab. Adobe Experience League documentation, MIT License, &copy; Adobe.</span></figcaption></figure>
+    <figure class="c-shotfig c-full" data-full="/img/cert/cja-data-label-column.webp" data-w="494" data-h="241" data-boxes="[[0,7.3,31,11],[67.5,45,32.5,9.5]]" data-title="Data Usage Labels column"><button type="button" class="c-shotbtn" aria-label="Open full screen: Data Usage Labels column"><span class="c-frame" style="aspect-ratio:2.0498"><img loading="lazy" src="/img/cert/cja-data-label-column.webp" width="494" height="241" alt="Data Usage Labels column"><span class="c-bx c-glow" style="left:0%;top:7.3%;width:31%;height:11%"></span><span class="c-bx c-glow" style="left:67.5%;top:45%;width:32.5%;height:9.5%"></span></span></button><figcaption><b>Look at:</b> In the column selector of the Included components table, tick Data Usage Labels. A Data Usage Labels column then appears next to the components (n/a, or labels such as core/C12).<span class="c-src">Adobe screenshot: Components tab. Adobe Experience League documentation, MIT License, &copy; Adobe.</span></figcaption></figure>
+    <figure class="c-shotfig c-crop" data-full="/img/cert/cja-filter-labels.webp" data-w="3182" data-h="1646" data-boxes="[[13.3,15.6,2.9,4.6],[31.5,35.8,10.5,3],[32.5,45.6,32,7],[61.3,59.2,5.5,4.2]]" data-title="Filter fields by data governance labels"><button type="button" class="c-shotbtn" aria-label="Open full screen: Filter fields by data governance labels"><span class="c-frame c-crop" style="aspect-ratio:1.9332;max-width:967px"><img loading="lazy" src="/img/cert/cja-filter-labels.webp" width="3182" height="1646" alt="Filter fields by data governance labels" style="width:178.571%;height:178.571%;left:-21.429%;top:-17.857%"><span class="c-bx c-glow" style="left:2.3214285714285725%;top:10%;width:5.178571428571428%;height:8.214285714285714%"></span><span class="c-bx c-glow" style="left:34.82142857142857%;top:46.07142857142857%;width:18.75%;height:5.357142857142857%"></span><span class="c-bx c-glow" style="left:36.607142857142854%;top:63.57142857142858%;width:57.14285714285714%;height:12.5%"></span><span class="c-bx c-glow" style="left:88.03571428571428%;top:87.85714285714286%;width:9.821428571428571%;height:7.5%"></span></span></button><figcaption><b>Look at:</b> The filter icon next to Search schema fields opens Filter fields by. Under Data governance > Contract labels, C8 is ticked. Apply shows only the fields that carry C8.<span class="c-src">Part of the Components tab. Adobe Experience League documentation, MIT License, &copy; Adobe.</span></figcaption></figure>
+    <figure class="c-shotfig c-crop" data-full="/img/cert/cja-filter-policies.webp" data-w="3182" data-h="1646" data-boxes="[[32.4,30.6,7,3.6],[33,43.4,15.5,4.8]]" data-title="Filter fields by policies"><button type="button" class="c-shotbtn" aria-label="Open full screen: Filter fields by policies"><span class="c-frame c-crop" style="aspect-ratio:1.7651;max-width:883px"><img loading="lazy" src="/img/cert/cja-filter-policies.webp" width="3182" height="1646" alt="Filter fields by policies" style="width:238.095%;height:217.391%;left:-66.667%;top:-47.826%"><span class="c-bx c-glow" style="left:10.476190476190473%;top:18.695652173913047%;width:16.666666666666664%;height:7.82608695652174%"></span><span class="c-bx c-glow" style="left:11.904761904761903%;top:46.52173913043478%;width:36.904761904761905%;height:10.434782608695652%"></span></span></button><figcaption><b>Look at:</b> Under Policies, the enabled policy Enforce Analytics is ticked (3P data usage policy and Restrict non-HIPAA-ready actions are not). Apply shows the fields that this policy affects.<span class="c-src">Part of the Components tab. Adobe Experience League documentation, MIT License, &copy; Adobe.</span></figcaption></figure>
+    <details class="c-predict">
+      <summary>Ravi wants every component in Marketing India that carries C12, in one view. Fastest way?</summary>
+      <div class="c-ans"><b>Filter icon &gt; Data governance &gt; Contract labels &gt; C12,</b> or add the Data Usage Labels column and scan it.</div>
+      <span class="c-reveal">Think first, then click.</span>
+    </details>
+  </div>
+
+  <div class="c-step">
+    <div class="c-sh"><b class="c-k">5</b><h3>What an enabled policy does to the data view</h3></div>
+    <span class="c-where">Experience Platform policies, surfaced in CJA</span>
+    <figure class="c-viz"><div class="c-hv"><table class="c-mt"><tr><th>Label</th><th>Adobe policy</th><th>Effect in CJA when the policy is enabled</th></tr><tr><td class="c-p">C2</td><td>Restrict third-party data export</td><td>Data cannot be exported to a third party</td></tr><tr><td class="c-p">C3</td><td>Restrict directly identifiable data combination</td><td>Labeled fields cannot be added to data views (greyed out)</td></tr><tr><td class="c-p">C8</td><td>Restrict usage analytics and user based measurement</td><td>Labeled fields cannot be added to data views (greyed out)</td></tr><tr><td class="c-p">C9</td><td>Restrict data science</td><td>Labeled fields unavailable for Analytics MCP servers</td></tr><tr><td class="c-p">C12</td><td>Restrict data export</td><td>Labeled fields cannot be exported or downloaded from CJA: reporting, export, API</td></tr></table><div class="c-cards" style="--n:2;margin-top:10px"><div class="c-card c-bad"><div class="c-k">Blocked fields</div><p>A data view with blocked fields cannot be saved. Remove the components first.</p></div><div class="c-card"><div class="c-k">Stitched datasets</div><p>Labels are <b>not</b> copied automatically to stitched datasets. Add them by hand.</p></div></div></div><figcaption>The five Adobe-defined policies that surface in CJA. A label alone enforces nothing; a policy must be enabled in Experience Platform.</figcaption></figure>
+    <figure class="c-shotfig c-crop" data-full="/img/cert/cja-component-greyed.webp" data-w="3182" data-h="1646" data-boxes="[[4.5,31.8,7.8,8.4],[1.5,43,14.5,57],[18,57.5,18.5,6]]" data-title="Fields blocked by a policy"><button type="button" class="c-shotbtn" aria-label="Open full screen: Fields blocked by a policy"><span class="c-frame c-crop" style="aspect-ratio:0.8959;max-width:448px"><img loading="lazy" src="/img/cert/cja-component-greyed.webp" width="3182" height="1646" alt="Fields blocked by a policy" style="width:263.158%;height:121.951%;left:0.000%;top:-21.951%"><span class="c-bx c-glow" style="left:11.842105263157894%;top:16.82926829268293%;width:20.526315789473685%;height:10.24390243902439%"></span><span class="c-bx c-glow" style="left:3.9473684210526314%;top:30.48780487804878%;width:38.15789473684211%;height:69.51219512195121%"></span><span class="c-bx c-glow" style="left:47.368421052631575%;top:48.170731707317074%;width:48.68421052631579%;height:7.317073170731707%"></span></span></button><figcaption><b>Look at:</b> Left rail: the advertisingDetails fields are greyed out, with the message "Policies have been applied to this field restricting use of this data". The info popup of Ad Advertiser shows Data Usage Labels: C8.<span class="c-src">Part of the Components tab. Adobe Experience League documentation, MIT License, &copy; Adobe.</span></figcaption></figure>
+    <ul>
+      <li>A label alone enforces nothing. A <b>policy</b>, enabled in Experience Platform, does.</li>
+      <li>With the policy for <b>C3</b> or <b>C8</b> enabled, labeled schema fields are greyed out and <b>cannot be added</b> to data views.</li>
+      <li>With the policy for <b>C12</b> enabled, labeled fields cannot be <b>exported or downloaded</b> from CJA: reporting, export, API.</li>
+      <li>Applying labels and policies to fields that are already components gives a <b>violation</b> dialog; resolve it first, for example by removing the components.</li>
+      <li>Labels are <b>not copied automatically</b> to stitched datasets. Add them by hand.</li>
+    </ul>
+    <div class="c-was"><span class="c-wl">April 2023 documentation</span>Two labels mattered: <b>C8</b> (No measurement) and <b>C12</b> (No General Data Export), with two Adobe-defined policies, <b>Enforce Analytics</b> and <b>Enforce Download</b>. With either policy on, fields with labels such as C8 or C12 could not be added to data views.</div>
+  </div>
+
+  <div class="c-step">
+    <div class="c-sh"><b class="c-k">6</b><h3>The source of truth: Experience Platform</h3></div>
+    <span class="c-where">Schemas · Datasets &gt; Data Governance tab · Policies</span>
+    <ul>
+      <li><b>Schemas</b>: open the schema, select the field, see or apply its labels.</li>
+      <li><b>Datasets &gt; Data Governance</b> tab: labels on the dataset in the first row, inherited labels on each field (Show Inherited Labels toggle, on by default).</li>
+      <li><b>Policies &gt; Labels</b>: every core and custom label. <b>Policies &gt; Browse</b>: each policy's labels, marketing actions and status.</li>
+    </ul>
+    <p>The Shared Metrics &amp; Dimensions manager also has a Data usage labels column.</p>
+  </div>
+
+  <h3>The result</h3>
+  <p>Ravi adds the Data Usage Labels column, filters by C12, finds two email-based components, and removes them from his export design. A filter by Policies shows Restrict data export is enabled.</p>
+
+  <h3>The result</h3>
+  <table class="c-t">
+    <tr><th>Request</th><th>Solved with</th><th>Where</th></tr>
+    <tr><td>No staff or bot traffic, ever</td><td>A shared segment excluding staff and bot score 1</td><td>Settings &gt; Add segments</td></tr>
+    <tr><td>New session on every app open</td><td>Start new session with App Launches, in a Mobile App data view</td><td>Settings &gt; Session settings</td></tr>
+    <tr><td>Export-restricted components</td><td>Filter by Contract labels C12; filter by Policies</td><td>Components tab filter</td></tr>
+  </table>
+
+  <h2 id="unlearn-from-aa"><span class="c-n">4</span>Unlearn from AA</h2>
+  <div class="c-unlearn">
+    <div class="c-h c-aa">AA habit</div><div class="c-h c-cja">CJA reality</div>
+    <div class="c-aa">The visit is decided when data is collected, with the classic 30-minute rule.</div>
+    <div class="c-cja">Each data view defines its own session rules, and a change applies to all data, old and new.</div>
+    <div class="c-aa">A virtual report suite segment filters a team's view.</div>
+    <div class="c-cja">A data view segment does the same, for every report on that data view.</div>
+    <div class="c-aa">Bot rules in Report Suite Admin drop bot hits at processing.</div>
+    <div class="c-cja">Bot events stay in the data; a data view segment keeps them out of reports.</div>
+    <div class="c-aa">Labels are edited next to the variable in report suite settings.</div>
+    <div class="c-cja">The data view only shows labels. Change them on the schema field or dataset in Experience Platform.</div>
+  </div>
+  <div class="c-trap"><b class="c-lbl">Exam warning:</b> "edit the label in the component settings" is wrong: Data Usage Labels are read-only in CJA. And "add the segment to each project" is the weak answer when the requirement says every report.</div>
+
+  <h2 id="exact-details"><span class="c-n">5</span>Exact details</h2>
+  <table class="c-t">
+    <tr><th>Where</th><th>Setting</th><th>Detail</th></tr>
+    <tr><td>Settings</td><td>Segments</td><td>Applied to every report on the data view. Listed only if shared, accessible to you, and evaluable with this data view's components.</td></tr>
+    <tr><td></td><td>Session timeout</td><td>Required. Minutes, hours, days or weeks of inactivity.</td></tr>
+    <tr><td></td><td>Start new session with a metric</td><td>Optional. One or more metrics. A matching event starts a new session.</td></tr>
+    <tr><td></td><td>Data preview</td><td>Data view versus connection per container, last 90 days. Not loading: the connection is still backfilling.</td></tr>
+    <tr><td>Components tab</td><td>Data Usage Labels</td><td>Info button, right rail, column, filter (labels or policies). Read-only.</td></tr>
+    <tr><td>Policies</td><td>C3, C8</td><td>Labeled fields cannot be added to data views.</td></tr>
+    <tr><td></td><td>C12</td><td>No export or download from CJA.</td></tr>
+    <tr><td></td><td>C9</td><td>Not available to Analytics MCP servers.</td></tr>
+    <tr><td></td><td>Stitched datasets</td><td>Labels not copied automatically.</td></tr>
+  </table>
+  
+
+  <h2 id="check-yourself"><span class="c-n">6</span>Check yourself</h2>
+  <p>Answer in your head first. Then open the answer.</p>
+  <details class="c-qa"><summary>1. Staff traffic must be removed from every report in Marketing India, without relying on people. Where?</summary>
+    <div class="c-ans"><b class="c-r">A segment in the data view's Settings tab.</b> A segment in a project only filters that project.</div></details>
+  <details class="c-qa"><summary>2. Your segment does not appear in the data view's segment list. Name two reasons.</summary>
+    <div class="c-ans"><b class="c-r">It is not shared, or it uses components that this data view does not have.</b> Also: you have no access to it.</div></details>
+  <details class="c-qa"><summary>3. Bot events carry a bot score of 1. Where do you remove them so no report shows them?</summary>
+    <div class="c-ans"><b class="c-r">A data view segment that excludes bot score 1</b> (study tip: Adobe documents that bot detection only flags events, and that filtering happens in the datastream or with the Simple Bot Detection derived field).</div></details>
+  <details class="c-qa"><summary>4. Website at 10:00, app opened at 10:20 with App Launches. Timeout 30 minutes, App Launches is a new-session metric. How many sessions?</summary>
+    <div class="c-ans"><b class="c-r">Two.</b> The timeout alone would keep one, but App Launches forces a new session.</div></details>
+  <details class="c-qa"><summary>5. You change the timeout from 30 minutes to 2 hours. What happens to last month's sessions and to the data in Experience Platform?</summary>
+    <div class="c-ans"><b class="c-r">Last month's session counts change (usually drop); the stored data does not.</b></div></details>
+  <details class="c-qa"><summary>6. The data preview does not load. Why?</summary>
+    <div class="c-ans"><b class="c-r">The connection is still backfilling.</b></div></details>
+  <details class="c-qa"><summary>7. Where do you change a component's data usage label?</summary>
+    <div class="c-ans"><b class="c-r">In Experience Platform,</b> on the schema field or the dataset. Not in CJA.</div></details>
+  <details class="c-qa"><summary>8. How do you check whether a policy currently blocks fields in your data view?</summary>
+    <div class="c-ans"><b class="c-r">Filter by Data governance &gt; Policies.</b> Blocked fields are greyed out in the left rail.</div></details>
+  <details class="c-qa"><summary>9. A stitched dataset is added to the connection. Its fields have no labels, although the source dataset has C8. Why?</summary>
+    <div class="c-ans"><b class="c-r">Labels are not copied automatically to stitched datasets.</b> Add them by hand.</div></details>
+  <details class="c-qa"><summary>10. Which labels, with their policy enabled, stop a field from being added to a data view today?</summary>
+    <div class="c-ans"><b class="c-r">C3 or C8.</b> C12 blocks export and download.</div></details>
+
+  <h2 id="takeaway"><span class="c-n">7</span>Takeaway</h2>
+  <div class="c-take"><b>Settings tab</b>: data view segments (shared, accessible, evaluable; apply to every report, the place for staff and bot exclusion), session timeout (required) and new-session metrics, data preview (last 90 days). <b>Labels</b>: read in the data view (info button, right rail, column, filter by label or policy), changed only in Experience Platform. Enabled policies: C3 or C8 block adding the field; C12 blocks export and download; stitched datasets need labels added by hand.</div>

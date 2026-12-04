@@ -1,0 +1,220 @@
+---
+title: "A component shows nothing"
+seotitle: "When a CJA Component Shows Nothing: AD0-E604"
+slug: "component-shows-nothing"
+description: "When the data exists but the component is empty, a rule stands between them: a join, a setting, a label or a visibility choice. How to find it."
+published: 2026-12-04
+lastmod: 2026-12-04
+type: certlesson
+exam: "AD0-E604"
+lessonnum: "3.5"
+examsection: 3
+objective: 7
+weight: 19
+official:
+  - t: "Include exclude values"
+    u: "https://experienceleague.adobe.com/en/docs/analytics-platform/using/cja-dataviews/component-settings/include-exclude-values"
+  - t: "Labels and policies"
+    u: "https://experienceleague.adobe.com/en/docs/analytics-platform/using/cja-dataviews/data-governance"
+  - t: "Summary data"
+    u: "https://experienceleague.adobe.com/en/docs/analytics-platform/using/cja-dataviews/summary-data"
+  - t: "CJA FAQ"
+    u: "https://experienceleague.adobe.com/en/docs/analytics-platform/using/cja-overview/cja-b2c-overview/cja-faq"
+---
+<h2 id="the-problem"><span class="c-n">1</span>The problem</h2>
+  <div class="c-story">
+    <p style="margin-top:0">The data is in Experience Platform and the connection shows no skipped records. Yet four people say a component is empty or gone.</p>
+  </div>
+  <div class="c-say"><span class="c-who">Priya, Marketing</span>"Loyalty tier shows nothing for half of our members."</div>
+  <div class="c-say"><span class="c-who">Ravi, BI</span>"Every product name from the catalog is No value."</div>
+  <div class="c-say"><span class="c-who">Meera, Mobile app</span>"My 'Workshop attended' metric is zero, and I can see the events in the dataset."</div>
+  <div class="c-say"><span class="c-who">Dan, Finance</span>"The customer phone field is greyed out in the data view editor. I can't add it."</div>
+  <p>None of these is a data loss. Each is a rule in the connection or the data view doing exactly what it was set to do.</p>
+
+  <h2 id="the-idea"><span class="c-n">2</span>The idea</h2>
+  <p>Remember this: <b>when the data exists but the component is empty, a rule stands between them: a join, a setting, a label or a visibility choice.</b></p>
+  <figure class="c-viz"><div class="c-hv"><table class="c-mt"><tr><th>Symptom</th><th>Usual cause</th><th>Where to fix</th></tr><tr><td class="c-p">Profile attributes show nothing for some people</td><td>Those Person IDs have no events in the reporting window</td><td>Profile rows are stored but appear only with an event for that ID</td></tr><tr><td class="c-p">Every lookup dimension shows No value</td><td>Key and Matching key share no values (case, spaces, format), or no events in the window</td><td>Lookup dataset settings; normalize the key</td></tr><tr><td class="c-p">A metric is zero, the data exists</td><td>Include exclude values: several rules with If all criteria are met</td><td>Switch to If any criteria are met</td></tr><tr><td class="c-p">A dimension shows only No value on order events</td><td>Persistence is off: the value is on another event</td><td>Set persistence (allocation and expiration)</td></tr><tr><td class="c-p">A schema field is greyed out</td><td>A data usage label (C3 or C8) with its policy enabled</td><td>Labels and policies in Experience Platform</td></tr><tr><td class="c-p">A field is missing from the left rail</td><td>Default filters (Is not deprecated; Contains data is an option), or the dataset is not in the connection</td><td>Filter fields by; the connection</td></tr><tr><td class="c-p">Analysts cannot find a component; admins can</td><td>Hide component in reporting</td><td>Component settings; Show all components</td></tr><tr><td class="c-p">A project on another data view cannot resolve a component</td><td>The Component IDs differ</td><td>Component ID</td></tr><tr><td class="c-p">A shared calculated metric is missing</td><td>The panel uses a different data view</td><td>The panel data view</td></tr><tr><td class="c-p">A summary metric is empty by an event dimension</td><td>No summary data group joins the two dimensions</td><td>Summary data group</td></tr></table></div><figcaption>Ten ways a component can look empty or missing. In all ten the data exists; the connection or the data view stops it from showing.</figcaption></figure>
+  <div class="c-rule"><b class="c-lbl">Fact 1:</b> profile and lookup data only appear <b>through events</b>. No event, no row in the report.</div>
+  <div class="c-rule"><b class="c-lbl">Fact 2:</b> component settings act <b>before</b> reporting: Include exclude values are applied before attribution and segments, as if the excluded values never existed.</div>
+  <div class="c-rule"><b class="c-lbl">Fact 3:</b> a data usage label with an enabled policy <b>blocks the field</b> from the data view. It is fixed in Experience Platform governance, not in CJA.</div>
+
+  <h2 id="step-by-step"><span class="c-n">3</span>Step by step</h2>
+
+  <div class="c-step">
+    <div class="c-sh"><b class="c-k">1</b><h3>Profile attributes that do not appear</h3></div>
+    <span class="c-where">Profile dataset, joined by Person ID</span>
+    <p>Adobe's FAQ example: a web event dataset and a CRM profile dataset share the Person ID <code>CRMid</code>. 40% of the CRM IDs appear in the web events; 60% do not. Profile rows with no events tied to them are <b>stored</b> in CJA, but you <b>cannot see them</b> in Workspace until an event with that ID appears.</p>
+    <ul>
+      <li>Priya's missing tiers belong to members with no events in her reporting window. A wider date range shows more of them.</li>
+      <li>If no member shows a tier, the Person IDs do not match at all: compare the ID fields of the event and profile datasets (format, case, namespace).</li>
+    </ul>
+    <details class="c-predict">
+      <summary>A profile dataset has 100,000 members; 40,000 have events in the connection. What happens to the other 60,000 rows?</summary>
+      <div class="c-ans"><b>They are stored in CJA but not visible</b> in Workspace until an event with their ID appears.</div>
+      <span class="c-reveal">Think first, then click.</span>
+    </details>
+  </div>
+
+  <div class="c-step">
+    <div class="c-sh"><b class="c-k">2</b><h3>Lookup dimensions that show No value</h3></div>
+    <span class="c-where">Connection &gt; lookup dataset settings &gt; Key and Matching key</span>
+    <ul>
+      <li>A lookup value appears only when the event's <b>Matching key</b> value equals the lookup's <b>Key</b> value exactly. <code>SKU-1</code> and <code>sku-1 </code> do not match.</li>
+      <li>A lookup row with no value in the Key is skipped at ingestion.</li>
+      <li>Lookup values appear only on events in the reporting window, like profile data.</li>
+      <li>Adobe's guidelines for derived fields: when you use the <b>Lookup</b> function, normalize the key first with <b>Lowercase</b> and <b>Trim</b>, because casing or whitespace differences give "no match" values. Normalize first, then look up.</li>
+    </ul>
+    <p>Ravi's case: the catalog keys are upper case and the app sends lower case SKUs. The fix is to make both sides the same, in the source or with a derived field that normalizes the key.</p>
+  </div>
+
+  <div class="c-step">
+    <div class="c-sh"><b class="c-k">3</b><h3>A metric that is zero although the data exists</h3></div>
+    <span class="c-where">Component settings &gt; Include exclude values</span>
+    <figure class="c-viz"><div class="c-hv"><div class="c-cards" style="--n:3"><div class="c-card"><div class="c-k">Search terms collected</div><div class="c-lst"><span>silk bedsheet</span><span>test order</span><span>TEST</span><span>jute rug</span></div></div><div class="c-card"><div class="c-k">Rule: Does not contain the phrase "test" · Case sensitive ON (default)</div><div class="c-lst"><span class="c-g">silk bedsheet</span><span class="c-x">test order</span><span class="c-g">TEST</span><span class="c-g">jute rug</span></div></div><div class="c-card c-ok"><div class="c-k">Same rule · Case sensitive OFF</div><div class="c-lst"><span class="c-g">silk bedsheet</span><span class="c-x">test order</span><span class="c-x">TEST</span><span class="c-g">jute rug</span></div></div></div></div><figcaption>Values that fail the rule are treated as if they never existed, before attribution and segments. The data in AEP is untouched.</figcaption></figure>
+    <figure class="c-shotfig c-crop" data-full="/img/cert/cja-include-exclude.webp" data-w="3354" data-h="1844" data-boxes="[[82,60.8,15,34.4]]" data-title="Include exclude values"><button type="button" class="c-shotbtn" aria-label="Open full screen: Include exclude values"><span class="c-frame c-crop" style="aspect-ratio:0.7933;max-width:397px"><img loading="lazy" src="/img/cert/cja-include-exclude.webp" width="3354" height="1844" alt="Include exclude values" style="width:487.805%;height:212.766%;left:-385.366%;top:-110.638%"><span class="c-bx c-glow" style="left:14.634146341463413%;top:18.723404255319142%;width:73.17073170731707%;height:73.19148936170212%"></span></span></button><figcaption><b>Look at:</b> Set include/exclude values and Case sensitive are both ticked. Match: If all criteria are met. Criteria: Contains the phrase, with a value box below, and + Add rule.<span class="c-src">Part of the Components tab. Adobe Experience League documentation, MIT License, &copy; Adobe.</span></figcaption></figure>
+    <ul>
+      <li><b>Match</b> has two choices: <b>If all criteria are met</b> or <b>If any criteria are met</b>.</li>
+      <li>Meera built "Workshop attended" from the Event Type dimension with two rules: equals "attended" and equals "joined workshop". With <b>all criteria</b>, a value must equal both at once, which no value can. The metric is zero. <b>Any criteria</b> fixes it.</li>
+      <li><b>Case sensitive</b> is on by default for strings. It applies to the rule only, not to the resulting value. A rule for "Attended" misses "attended".</li>
+    </ul>
+    <details class="c-predict">
+      <summary>A dimension should keep only "gold" and "platinum". Two Equals rules are added. Which Match setting makes it work?</summary>
+      <div class="c-ans"><b>If any criteria are met.</b> With all criteria, no single value can equal both.</div>
+      <span class="c-reveal">Think first, then click.</span>
+    </details>
+  </div>
+
+  <div class="c-step">
+    <div class="c-sh"><b class="c-k">4</b><h3>No value, and what it hides</h3></div>
+    <span class="c-where">Component settings &gt; No value options; Persistence</span>
+    <figure class="c-viz"><div class="c-hv"><div class="c-cap2">Device type dimension. 300 events have no value. "If shown, call 'No value'" is set to "Not set".</div><div class="c-cards" style="--n:3"><div class="c-card"><div class="c-k">Show "No value" by default</div><div class="c-lst"><span>Mobile · 500</span><span>Tablet · 120</span><span class="c-g">Not set · 300</span></div></div><div class="c-card"><div class="c-k">Don't show "No value" by default</div><div class="c-lst"><span>Mobile · 500</span><span>Tablet · 120</span><span class="c-x">Not set · 300 (hidden)</span></div></div><div class="c-card c-hl"><div class="c-k">Treat "No value" as a value · named "Desktop"</div><div class="c-lst"><span>Mobile · 500</span><span>Tablet · 120</span><span class="c-g">Desktop · 300 (a real value now)</span></div></div></div></div><figcaption>Only the third option changes the data's meaning: "Desktop" becomes a real string that segments can match. Not available for numeric dimensions.</figcaption></figure>
+    <figure class="c-shotfig c-crop" data-full="/img/cert/cja-no-value-options.webp" data-w="3354" data-h="1844" data-boxes="[[82,66,15,25]]" data-title="No value options"><button type="button" class="c-shotbtn" aria-label="Open full screen: No value options"><span class="c-frame c-crop" style="aspect-ratio:0.9322;max-width:466px"><img loading="lazy" src="/img/cert/cja-no-value-options.webp" width="3354" height="1844" alt="No value options" style="width:487.805%;height:250.000%;left:-385.366%;top:-140.000%"><span class="c-bx c-glow" style="left:14.634146341463413%;top:25%;width:73.17073170731707%;height:62.5%"></span></span></button><figcaption><b>Look at:</b> If shown, call "No value" (a text box), then three radio buttons: Don't show "No value" by default, Show "No value" by default (selected), Treat "No value" as a value.<span class="c-src">Part of the Components tab. Adobe Experience League documentation, MIT License, &copy; Adobe.</span></figcaption></figure>
+    <ul>
+      <li><b>Don't show "No value" by default</b>: the No value row is not shown, so metric occurrences not tied to the dimension are not visible in the report.</li>
+      <li><b>Treat "No value" as a value</b> turns the blanks into a real string that segments can match. Numeric dimensions support every No value option except this one.</li>
+      <li>A dimension set on one event and a metric on another: without <b>persistence</b>, the dimension relates only to metrics in the same event, so the metric's events show No value. Set an allocation and an expiration.</li>
+    </ul>
+  </div>
+
+  <div class="c-step">
+    <div class="c-sh"><b class="c-k">5</b><h3>A schema field that is greyed out</h3></div>
+    <span class="c-where">Components tab &gt; Schema fields</span>
+    <figure class="c-shotfig c-crop" data-full="/img/cert/cja-component-greyed.webp" data-w="3182" data-h="1646" data-boxes="[[4.5,31.8,7.8,8.4],[1.5,43,14.5,57],[18,57.5,18.5,6]]" data-title="Fields blocked by a policy"><button type="button" class="c-shotbtn" aria-label="Open full screen: Fields blocked by a policy"><span class="c-frame c-crop" style="aspect-ratio:0.8959;max-width:448px"><img loading="lazy" src="/img/cert/cja-component-greyed.webp" width="3182" height="1646" alt="Fields blocked by a policy" style="width:263.158%;height:121.951%;left:0.000%;top:-21.951%"><span class="c-bx c-glow" style="left:11.842105263157894%;top:16.82926829268293%;width:20.526315789473685%;height:10.24390243902439%"></span><span class="c-bx c-glow" style="left:3.9473684210526314%;top:30.48780487804878%;width:38.15789473684211%;height:69.51219512195121%"></span><span class="c-bx c-glow" style="left:47.368421052631575%;top:48.170731707317074%;width:48.68421052631579%;height:7.317073170731707%"></span></span></button><figcaption><b>Look at:</b> Left rail: the advertisingDetails fields are greyed out, with the message "Policies have been applied to this field restricting use of this data". The info popup of Ad Advertiser shows Data Usage Labels: C8.<span class="c-src">Part of the Components tab. Adobe Experience League documentation, MIT License, &copy; Adobe.</span></figcaption></figure>
+    <figure class="c-viz"><div class="c-hv"><table class="c-mt"><tr><th>Label</th><th>Adobe policy</th><th>Effect in CJA when the policy is enabled</th></tr><tr><td class="c-p">C2</td><td>Restrict third-party data export</td><td>Data cannot be exported to a third party</td></tr><tr><td class="c-p">C3</td><td>Restrict directly identifiable data combination</td><td>Labeled fields cannot be added to data views (greyed out)</td></tr><tr><td class="c-p">C8</td><td>Restrict usage analytics and user based measurement</td><td>Labeled fields cannot be added to data views (greyed out)</td></tr><tr><td class="c-p">C9</td><td>Restrict data science</td><td>Labeled fields unavailable for Analytics MCP servers</td></tr><tr><td class="c-p">C12</td><td>Restrict data export</td><td>Labeled fields cannot be exported or downloaded from CJA: reporting, export, API</td></tr></table><div class="c-cards" style="--n:2;margin-top:10px"><div class="c-card c-bad"><div class="c-k">Blocked fields</div><p>A data view with blocked fields cannot be saved. Remove the components first.</p></div><div class="c-card"><div class="c-k">Stitched datasets</div><p>Labels are <b>not</b> copied automatically to stitched datasets. Add them by hand.</p></div></div></div><figcaption>The five Adobe-defined policies that surface in CJA. A label alone enforces nothing; a policy must be enabled in Experience Platform.</figcaption></figure>
+    <ul>
+      <li>With a policy enabled for <b>C3</b> or <b>C8</b>, schema fields with those labels <b>cannot be added</b> to data views. They are greyed out in the left rail.</li>
+      <li><b>C12</b> does not block the field; it blocks export and download. <b>C9</b> makes fields unavailable to Analytics MCP servers.</li>
+      <li>If labels and policies are applied to fields that are <b>already components</b> in a data view, you see a violation dialog and must resolve it first, for example by removing the components.</li>
+      <li>Greyed-out fields with the policies message point to an enabled policy, not to user permissions.</li>
+    </ul>
+    <p>Dan's phone field carries C8 and the analytics policy is enabled. Using it would need a governance decision in Experience Platform.</p>
+    <div class="c-was"><span class="c-wl">April 2023 documentation</span>Two labels, C8 (No measurement) and C12 (No General Data Export), and two policies, Enforce Analytics and Enforce Download. With either policy on, fields with labels such as C8 or C12 cannot be added to data views.</div>
+  </div>
+
+  <div class="c-step">
+    <div class="c-sh"><b class="c-k">6</b><h3>A field that is not in the left rail</h3></div>
+    <span class="c-where">Components tab &gt; Schema fields &gt; Filter fields by</span>
+    <figure class="c-shotfig c-crop" data-full="/img/cert/cja-dataview-components-filter.webp" data-w="3360" data-h="1844" data-boxes="[[15,25,2.2,3.8],[3.9,29.4,7.3,6.6],[35.7,20.8,28.6,49]]" data-title="Components tab: Filter fields by"><button type="button" class="c-shotbtn" aria-label="Open full screen: Components tab: Filter fields by"><span class="c-frame c-crop" style="aspect-ratio:2.1596;max-width:1080px"><img loading="lazy" src="/img/cert/cja-dataview-components-filter.webp" width="3360" height="1844" alt="Components tab: Filter fields by" style="width:156.250%;height:185.185%;left:-3.125%;top:-33.333%"><span class="c-bx c-glow" style="left:20.3125%;top:12.962962962962962%;width:3.4375000000000004%;height:7.037037037037036%"></span><span class="c-bx c-glow" style="left:2.96875%;top:21.111111111111107%;width:11.40625%;height:12.222222222222221%"></span><span class="c-bx c-glow" style="left:52.65625000000001%;top:5.185185185185186%;width:44.6875%;height:90.74074074074075%"></span></span></button><figcaption><b>Look at:</b> The filter icon next to the schema field search opens Filter fields by: Data type, Datasets, Data governance, Other. In this older screenshot both Contains data and Is not deprecated are applied under the search box; today only Is not deprecated is applied by default.<span class="c-src">Part of the Components tab. Adobe Experience League documentation, MIT License, &copy; Adobe.</span></figcaption></figure>
+    <ul>
+      <li>The system applies <b>Is not deprecated</b> by default, so deprecated schema fields do not appear. <b>Contains data</b> is another filter you can set or remove.</li>
+      <li>The left rail lists fields of the datasets <b>in this connection</b>. A field from a dataset that is not in the connection is never there.</li>
+      <li>Components support these schema types: Integer, Int, Long, Double, Float, Number, Short, Byte, String and Boolean.</li>
+    </ul>
+    <div class="c-was"><span class="c-wl">April 2023 documentation</span>Adobe applies the <b>Contains data</b> filter by default, so a field that has not received data yet is hidden until you remove the filter.</div>
+  </div>
+
+  <div class="c-step">
+    <div class="c-sh"><b class="c-k">7</b><h3>A component one person can see and another cannot</h3></div>
+    <span class="c-where">Component settings; the panel data view</span>
+    <figure class="c-shotfig c-crop" data-full="/img/cert/cja-component-settings.webp" data-w="3354" data-h="2378" data-boxes="[[82.6,72.6,13,8.4],[82.6,90,10,4.6],[82.6,95.6,14,3]]" data-title="Component settings: lower part"><button type="button" class="c-shotbtn" aria-label="Open full screen: Component settings: lower part"><span class="c-frame c-crop" style="aspect-ratio:0.5460;max-width:273px"><img loading="lazy" src="/img/cert/cja-component-settings.webp" width="3354" height="2378" alt="Component settings: lower part" style="width:555.556%;height:215.054%;left:-447.222%;top:-115.054%"><span class="c-bx c-glow" style="left:11.666666666666634%;top:41.07526881720429%;width:72.22222222222221%;height:18.06451612903226%"></span><span class="c-bx c-glow" style="left:11.666666666666634%;top:78.49462365591397%;width:55.55555555555556%;height:9.89247311827957%"></span><span class="c-bx c-glow" style="left:11.666666666666634%;top:90.53763440860214%;width:77.77777777777779%;height:6.451612903225806%"></span></span></button><figcaption><b>Look at:</b> Read-only facts (Dataset type, Dataset, Schema data type), then Component ID and Schema path, Data Usage Labels, and the Hide component in reporting checkbox at the bottom.<span class="c-src">Part of the Components tab. Adobe Experience League documentation, MIT License, &copy; Adobe.</span></figcaption></figure>
+    <ul>
+      <li><b>Hide component in reporting</b> curates the component out of the data view for non-admins. Admins still reach it with <b>Show All Components</b>. Typical use: a helper component such as a purchase ID used for deduplication.</li>
+      <li>A <b>calculated metric</b> belongs to the data view it was built on. In a panel on another data view it is not listed.</li>
+      <li>A project moved to another data view cannot resolve a component when the <b>Component IDs</b> differ, even if the names match.</li>
+    </ul>
+    <figure class="c-viz c-haspho"><div class="c-vwide"><svg viewBox="0 0 760 250" role="img" aria-label="Component ID keeps projects working across data views">
+  <rect x="10" y="80" width="200" height="90" rx="12" class="c-sv-bg"/><text x="110" y="108" text-anchor="middle" class="c-sv-t">Ravi's project</text><text x="110" y="130" text-anchor="middle" class="c-sv-s">column uses</text><text x="110" y="150" text-anchor="middle" class="c-sv-m">ID: revenue</text>
+  <path d="M210,110 C250,110 250,52 290,52" class="c-sv-a" marker-end="url(#ah)"/><path d="M210,140 C250,140 250,198 290,198" class="c-sv-a" marker-end="url(#ah)"/>
+  <rect x="294" y="14" width="456" height="76" rx="12" class="c-sv-box"/><text x="312" y="40" class="c-sv-t">Data view: Marketing India</text><text x="312" y="62" class="c-sv-s">name "Revenue" · Component ID <tspan class="c-sv-m">revenue</tspan></text><text x="730" y="52" text-anchor="end" class="c-sv-okt">works</text>
+  <rect x="294" y="160" width="456" height="76" rx="12" class="c-sv-box"/><text x="312" y="186" class="c-sv-t">Data view: Finance US</text><text x="312" y="208" class="c-sv-s">name "Net Sales" · Component ID <tspan class="c-sv-m">revenue</tspan></text><text x="730" y="198" text-anchor="end" class="c-sv-okt">works</text>
+  <text x="522" y="126" text-anchor="middle" class="c-sv-s">Different names, same ID: one project serves both data views.</text>
+  <text x="522" y="144" text-anchor="middle" class="c-sv-badt">Change an ID later, and projects using it break.</text>
+</svg></div><div class="c-vpho"><svg viewBox="0 0 360 418" role="img"><rect x="10" y="8" width="340" height="83" rx="12" class="c-sv-bg" /><text x="180" y="38" text-anchor="middle" class="c-sv-t" style="font-size:15px">Ravi's project</text><text x="180" y="59" text-anchor="middle" class="c-sv-s" style="font-size:13px">column uses</text><text x="180" y="77" text-anchor="middle" class="c-sv-m" style="font-size:13px">ID: revenue</text><path d="M180,94 L180,114" class="c-sv-a" marker-end="url(#ah)"/><rect x="10" y="119" width="340" height="100.5" rx="12" class="c-sv-box" /><text x="24" y="149" text-anchor="start" class="c-sv-t" style="font-size:15px">Data view: Marketing India</text><text x="24" y="170" text-anchor="start" class="c-sv-s" style="font-size:13px">name "Revenue"</text><text x="24" y="187.5" text-anchor="start" class="c-sv-m" style="font-size:12.5px">Component ID: revenue</text><text x="24" y="205.5" text-anchor="start" class="c-sv-okt" style="font-size:13px">works</text><rect x="10" y="229.5" width="340" height="100.5" rx="12" class="c-sv-box" /><text x="24" y="259.5" text-anchor="start" class="c-sv-t" style="font-size:15px">Data view: Finance US</text><text x="24" y="280.5" text-anchor="start" class="c-sv-s" style="font-size:13px">name "Net Sales"</text><text x="24" y="298" text-anchor="start" class="c-sv-m" style="font-size:12.5px">Component ID: revenue</text><text x="24" y="316" text-anchor="start" class="c-sv-okt" style="font-size:13px">works</text><text x="180" y="358" text-anchor="middle" class="c-sv-s" style="font-size:13px">Different names, same ID: one project serves</text><text x="180" y="376" text-anchor="middle" class="c-sv-s" style="font-size:13px">both data views.</text><text x="180" y="402" text-anchor="middle" class="c-sv-badt" style="font-size:13px">Change an ID later, and projects using it break.</text></svg></div></figure>
+  </div>
+
+  <div class="c-step">
+    <div class="c-sh"><b class="c-k">8</b><h3>Derived fields and summary data that return nothing</h3></div>
+    <span class="c-where">Components tab &gt; derived field; Summary data group</span>
+    <ul>
+      <li>A derived field's <b>last function</b> decides its output (FINAL OUTPUT). An earlier rule that is never used, or rules in the wrong order (look up before normalizing), give empty or "no match" values.</li>
+      <li>Standard components used in a derived field only work against data from <b>event datasets</b>.</li>
+      <li>A derived field can use at most <b>10 schema fields</b>, of which at most 3 lookup or profile fields; functions have their own limits.</li>
+      <li><b>Summary data</b> is not tied to a person. To report a summary metric such as Cost by an event dimension such as Tracking Code, a <b>summary data group</b> must associate the summary dimension (Campaign Code) with the event dimension. Grouped dimensions need the same Substring, Behavior (lower case) and Include exclude settings.</li>
+    </ul>
+  </div>
+
+  <h3>The result</h3>
+  <table class="c-t">
+    <tr><th>Complaint</th><th>Cause</th><th>Fix</th></tr>
+    <tr><td>Priya: tiers missing</td><td>Members without events in the window</td><td>None needed; widen the date range to see more</td></tr>
+    <tr><td>Ravi: No value for products</td><td>Key case differs between catalog and events</td><td>Normalize the key at the source, or Lowercase then Lookup in a derived field</td></tr>
+    <tr><td>Meera: metric is zero</td><td>Include exclude with all criteria</td><td>If any criteria are met</td></tr>
+    <tr><td>Dan: greyed field</td><td>C8 with the analytics policy enabled</td><td>A governance decision in Experience Platform</td></tr>
+  </table>
+
+  <h2 id="unlearn-from-aa"><span class="c-n">4</span>Unlearn from AA</h2>
+  <div class="c-unlearn">
+    <div class="c-h c-aa">AA habit</div><div class="c-h c-cja">CJA reality</div>
+    <div class="c-aa">A classification shows "Unspecified" until the file is uploaded.</div>
+    <div class="c-cja">A lookup shows No value until the Key and Matching key values match exactly.</div>
+    <div class="c-aa">Customer attributes appear for every uploaded visitor ID.</div>
+    <div class="c-cja">Profile rows appear only for people with events in the reporting window.</div>
+    <div class="c-aa">An eVar persists by its admin setting, everywhere.</div>
+    <div class="c-cja">Persistence is a component setting; without it, a dimension relates only to its own event.</div>
+    <div class="c-aa">Access to a variable is controlled per user.</div>
+    <div class="c-cja">Labels and policies in Experience Platform block a field for everyone; Hide component affects non-admins only.</div>
+  </div>
+  <div class="c-trap"><b class="c-lbl">Exam warning:</b> lookup datasets have no timestamps and no Person IDs, so options that blame those for a lookup No value are wrong. A greyed-out field is never a permissions or deprecation question: it is a label with a policy.</div>
+
+  <h2 id="exact-details"><span class="c-n">5</span>Exact details</h2>
+  <table class="c-t">
+    <tr><th>Item</th><th>Detail</th></tr>
+    <tr><td>Profile rows without events</td><td>Stored; visible only once an event with that ID appears</td></tr>
+    <tr><td>Lookup join</td><td>Key = Matching key, exact match; record without Key skipped</td></tr>
+    <tr><td>Include exclude</td><td>If all / If any criteria are met; Case sensitive on by default; applied before attribution and segments</td></tr>
+    <tr><td>No value options</td><td>Rename, don't show, show, treat as a value (not for numeric dimensions)</td></tr>
+    <tr><td>Persistence off</td><td>Dimension relates only to metrics in the same event</td></tr>
+    <tr><td>Labels</td><td>C3 or C8 with policy: cannot be added. C12: no export. C9: no MCP servers.</td></tr>
+    <tr><td>Left rail defaults</td><td>Is not deprecated (default); Contains data available</td></tr>
+    <tr><td>Supported schema types</td><td>Integer, Int, Long, Double, Float, Number, Short, Byte, String, Boolean</td></tr>
+    <tr><td>Hide component in reporting</td><td>Hidden for non-admins; Show All Components for admins</td></tr>
+    <tr><td>Calculated metric</td><td>Tied to the data view it was built on</td></tr>
+    <tr><td>Summary data group</td><td>Associates summary and event dimensions; up to 10 dimensions; same Substring, Behavior and Include exclude</td></tr>
+  </table>
+  
+
+  <h2 id="check-yourself"><span class="c-n">6</span>Check yourself</h2>
+  <p>Answer in your head first. Then open the answer.</p>
+  <details class="c-qa"><summary>1. Profile attributes appear for some members but not others. Events load fine. Most likely cause?</summary>
+    <div class="c-ans"><b class="c-r">Those members have no events in the reporting window.</b> Profile rows show only through events.</div></details>
+  <details class="c-qa"><summary>2. Every lookup dimension shows No value. Name two possible causes.</summary>
+    <div class="c-ans"><b class="c-r">Key and Matching key share no values,</b> or there are no events in the reporting window.</div></details>
+  <details class="c-qa"><summary>3. Why can "the lookup dataset has no valid timestamps" never explain a lookup No value?</summary>
+    <div class="c-ans"><b class="c-r">Lookup datasets have no timestamps at all.</b></div></details>
+  <details class="c-qa"><summary>4. A metric from two Equals rules is zero. Which setting?</summary>
+    <div class="c-ans"><b class="c-r">Match: If any criteria are met.</b></div></details>
+  <details class="c-qa"><summary>5. A search term dimension is set on search events but should show against orders. It shows No value on orders. Why?</summary>
+    <div class="c-ans"><b class="c-r">Persistence is off,</b> so the dimension relates only to metrics in its own event.</div></details>
+  <details class="c-qa"><summary>6. Which labels, with their policy enabled, stop a field from being added to a data view today?</summary>
+    <div class="c-ans"><b class="c-r">C3 and C8.</b> C12 blocks export and download. (April 2023 documentation: C8 or C12.)</div></details>
+  <details class="c-qa"><summary>7. A label is applied to a field that is already a component in a data view. What happens?</summary>
+    <div class="c-ans"><b class="c-r">A violation dialog;</b> you resolve it first, for example by removing the components.</div></details>
+  <details class="c-qa"><summary>8. An analyst cannot see a dimension that an admin sees with Show All Components. Why?</summary>
+    <div class="c-ans"><b class="c-r">Hide component in reporting</b> is checked.</div></details>
+  <details class="c-qa"><summary>9. A shared calculated metric is not in the left rail of a new project. Most likely cause?</summary>
+    <div class="c-ans"><b class="c-r">The panel uses a different data view</b> from the one the metric was built on.</div></details>
+  <details class="c-qa"><summary>10. Cost from a summary dataset is empty when broken down by Tracking Code. What is missing?</summary>
+    <div class="c-ans"><b class="c-r">A summary data group</b> that associates Campaign Code with Tracking Code.</div></details>
+
+  <h2 id="takeaway"><span class="c-n">7</span>Takeaway</h2>
+  <div class="c-take">Data exists, component empty: a rule is in the way. <b>Profile</b> rows show only with events in the window. <b>Lookups</b> need exact Key = Matching key values (normalize case and spaces). <b>Include exclude</b> with several rules: use <b>any</b> criteria. No persistence: the dimension stays on its own event. <b>Greyed out</b>: C3 or C8 label with an enabled policy (2023: C8 or C12). Missing for analysts: <b>Hide component in reporting</b>. Missing in another data view: <b>Component ID</b> or a <b>calculated metric</b> tied to its data view. Summary metrics need a <b>summary data group</b>.</div>

@@ -1,0 +1,214 @@
+---
+title: "Dataset types and how CJA combines them"
+seotitle: "CJA Dataset Types and How They Combine: AD0-E604"
+slug: "dataset-types"
+description: "The class decides the dataset type, the path decides the meaning, and the Person ID decides who is one person. Event, profile, lookup and summary data."
+published: 2026-12-04
+lastmod: 2026-12-04
+type: certlesson
+exam: "AD0-E604"
+lessonnum: "1.2"
+examsection: 1
+objective: 1
+weight: 2
+official:
+  - t: "Create a connection"
+    u: "https://experienceleague.adobe.com/en/docs/analytics-platform/using/cja-connections/create-connection"
+  - t: "Combined event dataset"
+    u: "https://experienceleague.adobe.com/en/docs/analytics-platform/using/cja-connections/combined-dataset"
+  - t: "Summary data"
+    u: "https://experienceleague.adobe.com/en/docs/analytics-platform/using/cja-dataviews/summary-data"
+---
+<h2 id="the-problem"><span class="c-n">1</span>The problem</h2>
+  <div class="c-story">
+    <p style="margin-top:0">Indigo Loom's data now sits in Experience Platform: web and app events, store purchases, call center calls, loyalty profiles, the product catalog and a daily ad spend file. Before anyone builds a connection, three people ask how it will fit together.</p>
+  </div>
+  <div class="c-say"><span class="c-who">Dan, Finance</span>"The ad spend file has date, campaign code, impressions and cost. No customer. Can CJA use it at all?"</div>
+  <div class="c-say"><span class="c-who">Priya, Marketing</span>"In the field list I see three fields called 'name'. Which one is the page name?"</div>
+  <div class="c-say"><span class="c-who">Ravi, BI</span>"Web, store and call center are three datasets. Will a customer who uses all three be one person, with one journey?"</div>
+  <p>The answers depend on two things: the <b>type</b> of each dataset, and the <b>IDs and paths</b> that let CJA put the rows side by side.</p>
+
+  <h2 id="the-idea"><span class="c-n">2</span>The idea</h2>
+  <p>Remember this: <b>the class decides the dataset type, the path decides the meaning, and the Person ID decides who is one person.</b></p>
+  <figure class="c-viz"><div class="c-hv"><div class="c-chain" style="justify-content:center"><div class="c-c" style="--tc:var(--c1);--ts:var(--c1s)"><b>Class</b>sets the behavior: record or time series</div><span class="c-ar">+</span><div class="c-c" style="--tc:var(--c4);--ts:var(--c4s)"><b>Field groups</b>reusable sets of fields, zero or more</div><span class="c-ar">=</span><div class="c-c" style="--tc:var(--s2);--ts:var(--s2soft)"><b>Schema</b>the shape of a dataset</div><span class="c-ar">→</span><div class="c-c" style="--tc:var(--c2);--ts:var(--c2s)"><b>Dataset</b>stores data in that shape</div></div><div class="c-two" style="margin-top:12px"><div class="c-card"><div class="c-k">Time series · events</div><p><b>XDM ExperienceEvent</b>. Required fields <code>_id</code> and <code>timestamp</code>. Becomes an <b>event</b> dataset (or summary with XDM Summary Metrics).</p></div><div class="c-card"><div class="c-k">Record · attributes</div><p><b>XDM Individual Profile</b> becomes a <b>profile</b> dataset. Other record classes become <b>lookup</b> datasets.</p></div></div><div class="c-cards" style="--n:3;margin-top:10px"><div class="c-card"><div class="c-k">Data types</div><p>Reusable multi-field structures used as a field's type, anywhere in a schema.</p></div><div class="c-card"><div class="c-k">Your own fields</div><p>Custom fields sit under your tenant: <code>_indigoloom.loyaltyTier</code>.</p></div><div class="c-card"><div class="c-k">Identities</div><p>Mark fields as Identity with a namespace, or use <code>identityMap</code>. One primary identity for Profile.</p></div></div></div><figcaption>A schema is a class plus field groups. The class decides record or time series, and that decides the CJA dataset type.</figcaption></figure>
+  <div class="c-rule"><b class="c-lbl">Fact 1:</b> CJA sets the dataset type automatically from the schema's class (event, profile, lookup or summary); for ad hoc and relational datasets you select the Dataset type yourself.</div>
+  <div class="c-rule"><b class="c-lbl">Fact 2:</b> all event datasets of a connection become <b>one combined event dataset</b>, ordered by timestamp.</div>
+  <div class="c-rule"><b class="c-lbl">Fact 3:</b> profile and lookup data join to events; summary data joins through dimensions, not through a person.</div>
+
+  <h2 id="step-by-step"><span class="c-n">3</span>Step by step</h2>
+  <div class="c-step">
+    <div class="c-sh"><b class="c-k">1</b><h3>Know the four dataset types</h3></div>
+    <span class="c-where">CJA sets the dataset type automatically, from the schema's class</span>
+    <table class="c-t">
+      <tr><th>Type</th><th>What it holds</th><th>Schema</th><th>Needs</th></tr>
+      <tr><td><b>Event</b></td><td>Things that happened at a time: web visits, app actions, POS sales, calls</td><td>A class with time series behavior, such as XDM ExperienceEvent</td><td>Person ID (you choose) and Timestamp (automatic)</td></tr>
+      <tr><td><b>Profile</b></td><td>Attributes of a person: loyalty tier, home city</td><td>XDM Individual Profile</td><td>Person ID. No timestamp</td></tr>
+      <tr><td><b>Lookup</b></td><td>Attributes of a value: SKU to product name and category</td><td>A class with record behavior, except Individual Profile</td><td>Key and Matching key. No Person ID, no timestamp</td></tr>
+      <tr><td><b>Summary</b></td><td>Aggregated time series not tied to a person: spend per campaign per day</td><td>XDM Summary Metrics</td><td>Timestamp, Timezone. Granularity hour or day. No Person ID</td></tr>
+    </table>
+    <p>Any of these can also be based on an <b>ad hoc</b> schema (fields for one dataset only, often from a CSV) or a <b>relational</b> schema. Adobe advises ad hoc only for record data (lookup, profile), not for events.</p>
+    <p><b>Lookup size:</b> the number of unique keys in one lookup dataset depends on the package: Foundation <b>10 million</b>, Select <b>100 million</b>, Prime <b>250 million</b>, Ultimate <b>1 billion</b>.</p>
+    <details class="c-predict">
+      <summary>Marketing's ad spend file has date, campaign code, impressions and cost, but no customer ID. Which dataset type?</summary>
+      <div class="c-ans"><b>Summary.</b> Time series data at campaign level, not tied to a Person ID. Hourly or daily granularity.</div>
+      <span class="c-reveal">Think first, then click.</span>
+    </details>    <p>Two size and type rules: lookups can be added to event, profile and lookup data, up to <b>three levels</b> deep, and numeric fields can be lookup keys and values. For time series data (event, summary), Adobe advises against ad hoc datasets for performance reasons; relational or generic XDM datasets suit it better.</p>
+    <div class="c-was"><span class="c-wl">April 2023 documentation</span>Three dataset types: <b>Event</b>, <b>Lookup</b> and <b>Profile</b>. There were no summary datasets, and lookup data was used only to look up values in event or profile data.</div>
+  </div>
+
+  <div class="c-step">
+    <div class="c-sh"><b class="c-k">2</b><h3>Pick the dataset by the kind of data</h3></div>
+    <span class="c-where">Events, attributes of a person, attributes of a value</span>
+    <ul>
+      <li>Something that happened at a time (a page view, an order, a call): an <b>event</b> dataset, schema class <b>XDM ExperienceEvent</b>.</li>
+      <li>A fact about a person (tier, home city): a <b>profile</b> dataset, class <b>XDM Individual Profile</b>.</li>
+      <li>A fact about a value (SKU name, store region): a <b>lookup</b> dataset, another record class.</li>
+      <li>Aggregated numbers per day or hour without a person (campaign spend): a <b>summary</b> dataset, class <b>XDM Summary Metrics</b>.</li>
+    </ul>
+    <p>Loyalty points and their expiry date describe a person, so they belong in the <b>profile</b> dataset, even if an event dataset also mentions loyalty.</p>
+    <p><b>Industry field groups</b> are named after the business event they capture: Commerce Details, Card Actions, Deposit Details, Balance Transfers, Quote Request Details and more. Pick the name that matches the event most exactly.</p>
+  </div>
+
+  <div class="c-step">
+    <div class="c-sh"><b class="c-k">3</b><h3>Read a path</h3></div>
+    <span class="c-where">Dots are levels in the tree</span>
+    <ul>
+      <li><code>web.webPageDetails.name</code>: object <code>web</code>, inside it <code>webPageDetails</code>, inside it the field <code>name</code>. That is the page name.</li>
+      <li><code>productListItems</code> is an <b>array of objects</b>, one per product, each with SKU, name, quantity, priceTotal. Arrays become custom containers for sub-event analysis.</li>
+      <li>Fields you add yourself sit under your <b>tenant</b> object, which starts with an underscore: <code>_indigoloom.loyaltyTier</code>.</li>
+      <li>Adobe's own extension fields sit under <code>_experience</code>, for example the Analytics fields.</li>
+    </ul>
+  </div>
+
+  <div class="c-step">
+    <div class="c-sh"><b class="c-k">4</b><h3>Know the common paths</h3></div>
+    <span class="c-where">Standard XDM and Analytics source connector paths</span>
+    <figure class="c-viz"><div class="c-hv"><table class="c-mt"><tr><th>What</th><th>XDM path</th></tr><tr><td>Page name</td><td><code>web.webPageDetails.name</code></td></tr><tr><td>Page URL</td><td><code>web.webPageDetails.URL</code></td></tr><tr><td>Page views (metric)</td><td><code>web.webPageDetails.pageViews.value</code></td></tr><tr><td>Referrer</td><td><code>web.webReferrer.URL</code></td></tr><tr><td>Tracking code (campaign)</td><td><code>marketing.trackingCode</code></td></tr><tr><td>Products (array)</td><td><code>productListItems[] with SKU, quantity, priceTotal</code></td></tr><tr><td>Orders</td><td><code>commerce.purchases.value</code></td></tr><tr><td>Product views</td><td><code>commerce.productViews.value</code></td></tr><tr><td>Order total</td><td><code>commerce.order.priceTotal</code></td></tr><tr><td>Country</td><td><code>placeContext.geo.countryCode</code></td></tr><tr><td>ECID</td><td><code>endUserIDs._experience.mcid.id or identityMap.ECID</code></td></tr><tr><td>AA visitor ID</td><td><code>endUserIDs._experience.aaid.id</code></td></tr><tr><td>eVar1 (AA connector)</td><td><code>_experience.analytics.customDimensions.eVars.eVar1</code></td></tr><tr><td>prop1 (AA connector)</td><td><code>_experience.analytics.customDimensions.props.prop1</code></td></tr><tr><td>event1 (AA connector)</td><td><code>_experience.analytics.event1to100.event1</code></td></tr><tr><td>Custom field</td><td><code>_tenantId.loyaltyTier</code></td></tr></table></div><figcaption>Paths you should recognize on sight. The <code>_experience.analytics</code> paths come from the Analytics source connector; Web SDK data usually uses the standard web and commerce paths.</figcaption></figure>
+    <details class="c-predict">
+      <summary>Priya's three "name" fields have the paths web.webPageDetails.name, productListItems.name and _indigoloom.campaign.name. Which one is the page name?</summary>
+      <div class="c-ans"><b>web.webPageDetails.name.</b> The second is a product name inside the products array; the third is a custom campaign field.</div>
+      <span class="c-reveal">Think first, then click.</span>
+    </details>
+  </div>
+
+  <div class="c-step">
+    <div class="c-sh"><b class="c-k">5</b><h3>Pick the IDs that join everything</h3></div>
+    <span class="c-where">Add datasets &gt; Datasets settings</span>
+    <p>For <b>event and profile</b> datasets you pick a <b>Person ID</b> from the identities defined in the dataset's schema. Use the <b>same kind of value</b> in every dataset (Indigo Loom: the loyalty ID), so CJA can see one person across web, store and call center.</p>
+    <figure class="c-shotfig c-crop" data-full="/img/cert/cja-event-dataset-settings-b2c.webp" data-w="2340" data-h="1552" data-boxes="[[1.5,15,33.5,7.5],[1.5,23.6,19,3.4],[1.5,37,18,3.8],[1.5,42.4,33.5,7.4],[1.5,50.6,33.5,7.4]]" data-title="Event dataset settings"><button type="button" class="c-shotbtn" aria-label="Open full screen: Event dataset settings"><span class="c-frame c-crop" style="aspect-ratio:1.4449;max-width:722px"><img loading="lazy" src="/img/cert/cja-event-dataset-settings-b2c.webp" width="2340" height="1552" alt="Event dataset settings" style="width:217.391%;height:208.333%;left:0.000%;top:-25.000%"><span class="c-bx c-glow" style="left:3.260869565217391%;top:6.25%;width:72.82608695652173%;height:15.625%"></span><span class="c-bx c-glow" style="left:3.260869565217391%;top:24.16666666666667%;width:41.30434782608695%;height:7.083333333333333%"></span><span class="c-bx c-glow" style="left:3.260869565217391%;top:52.083333333333336%;width:39.130434782608695%;height:7.916666666666666%"></span><span class="c-bx c-glow" style="left:3.260869565217391%;top:63.33333333333333%;width:72.82608695652173%;height:15.416666666666668%"></span><span class="c-bx c-glow" style="left:3.260869565217391%;top:80.41666666666667%;width:72.82608695652173%;height:15.416666666666668%"></span></span></button><figcaption><b>Look at:</b> Person ID (here Identity Map with Use primary identity namespace), Enable identity stitching, Timestamp (automatic), Data source type. Below: Import all new data, Dataset backfill with Backfill all existing data and Request backfill.<span class="c-src">Part of the Datasets settings step. Adobe Experience League documentation, MIT License, &copy; Adobe.</span></figcaption></figure>
+    <ul>
+      <li>If no Person ID is offered, the schema defines no identity. Fix the schema in Experience Platform.</li>
+      <li>The Person ID is <b>case sensitive</b>: <code>abc123</code> and <code>ABC123</code> are two people.</li>
+      <li>A record without a value for the selected Person ID is <b>skipped</b>.</li>
+      <li><b>Identity Map</b> can be the Person ID: either <b>Use primary identity namespace</b> (the identity marked primary=true) or a specific <b>Namespace</b>. With primary namespace, a row with several IDs and none marked primary is dropped; a single ID is used even if not marked primary.</li>
+    </ul>
+    <p>For a <b>lookup</b> dataset you pick a <b>Key</b> (the field in the lookup data) and a <b>Matching key</b> (the field in the event data it joins to).</p>
+    <figure class="c-shotfig c-crop" data-full="/img/cert/cja-lookup-dataset-settings-b2c.webp" data-w="1306" data-h="616" data-boxes="[[0.1,11.8,40.5,10.3],[0.1,22.4,40.5,10.3]]" data-title="Lookup dataset settings"><button type="button" class="c-shotbtn" aria-label="Open full screen: Lookup dataset settings"><span class="c-frame c-crop" style="aspect-ratio:1.7415;max-width:871px"><img loading="lazy" src="/img/cert/cja-lookup-dataset-settings-b2c.webp" width="1306" height="616" alt="Lookup dataset settings" style="width:217.391%;height:178.571%;left:0.000%;top:0.000%"><span class="c-bx c-glow" style="left:0.21739130434782608%;top:21.071428571428573%;width:88.04347826086956%;height:18.392857142857146%"></span><span class="c-bx c-glow" style="left:0.21739130434782608%;top:40%;width:88.04347826086956%;height:18.392857142857146%"></span></span></button><figcaption><b>Look at:</b> Key: the field in the lookup dataset (ProductID). Matching key: the field in the event data to join on (SKU, from the event datasets). Then Data source type and Import new data, like any dataset.<span class="c-src">Part of the Datasets settings step. Adobe Experience League documentation, MIT License, &copy; Adobe.</span></figcaption></figure>
+    <p>Lookups can be used on event, profile and lookup data, up to <b>three levels</b> deep. A <b>derived field cannot be a matching key</b> in a connection. Numeric fields can be lookup keys and values.</p>
+  </div>
+
+  <div class="c-step">
+    <div class="c-sh"><b class="c-k">6</b><h3>See how event datasets combine</h3></div>
+    <span class="c-where">What CJA does with all the event datasets of a connection</span>
+    <figure class="c-viz"><div class="c-hv"><div class="c-two"><div class="c-card"><div class="c-k"><span class="c-tt2" style="--tc:var(--c1)">Event</span> Web and app events · Person ID field: loyaltyId</div><table class="c-mt"><tr><th>Time</th><th>Person ID</th><th>Page</th></tr><tr><td>10:02</td><td class="c-p">L-77</td><td>Rugs</td></tr><tr><td>10:05</td><td class="c-p">L-77</td><td>Cart</td></tr></table></div><div class="c-card"><div class="c-k"><span class="c-tt2" style="--tc:var(--c1)">Event</span> Store purchases · Person ID field: memberNo</div><table class="c-mt"><tr><th>Time</th><th>Person ID</th><th>Revenue</th></tr><tr><td>10:20</td><td class="c-p">L-77</td><td>₹4,000</td></tr></table></div></div><div class="c-fl"><div class="c-arrow">↓</div><div class="c-card c-hl"><div class="c-k">Combined event dataset used for reporting</div><table class="c-mt"><tr><th>Time</th><th>Person ID</th><th>Page</th><th>Revenue</th></tr><tr><td>10:02</td><td class="c-p">L-77</td><td>Rugs</td><td class="c-d">-</td></tr><tr><td>10:05</td><td class="c-p">L-77</td><td>Cart</td><td class="c-d">-</td></tr><tr><td>10:20</td><td class="c-p">L-77</td><td class="c-d">-</td><td>₹4,000</td></tr></table><p style="font-size:13px;margin:6px 0 0">One person, one session (within 30 minutes), and the web visit can get credit for the store order.</p></div></div></div><figcaption>CJA merges all event datasets: Person ID columns become one column whatever their names, rows are ordered by timestamp, and fields with the same schema path share one column.</figcaption></figure>
+    <ul>
+      <li>All event datasets become <b>one combined event dataset</b>. It does not matter which dataset a row came from.</li>
+      <li>The Person ID columns are merged into one, <b>whatever their field names</b>.</li>
+      <li>Rows are processed by <b>timestamp</b>, to the millisecond.</li>
+      <li>Fields with the <b>same schema path</b> share one column. Same name but a different path means two columns.</li>
+      <li>Matching Person ID within 30 minutes: same session. Attribution works across datasets as if they were one.</li>
+    </ul>
+  </div>
+
+  <div class="c-step">
+    <div class="c-sh"><b class="c-k">7</b><h3>Check the path in CJA</h3></div>
+    <span class="c-where">Components tab</span>
+    <ul>
+      <li>The <b>Schema path</b> column in Included components, and <b>Schema path</b> in the component settings.</li>
+      <li>The info button on a schema field shows the path and the dataset.</li>
+      <li>Remember step 6: event datasets merge fields with the <b>same path</b> into one column. Same name with a different path stays two columns.</li>
+    </ul>
+  </div>
+
+  <div class="c-step">
+    <div class="c-sh"><b class="c-k">8</b><h3>Summary datasets: numbers without people</h3></div>
+    <span class="c-where">Schema class XDM Summary Metrics</span>
+    <ul>
+      <li>Summary data is time series data <b>not tied to a person ID</b>: ad impressions, email opens, ad spend, cost of goods sold, or targets and goals. Dan's ad spend file is summary data.</li>
+      <li>Only <b>hourly</b> or <b>daily</b> granularity. You cannot mix the two in one dataset, or across datasets with one schema: daily and hourly data need two schemas.</li>
+      <li>Granularity and time zone are set on the schema, through an API call (there is no user interface for it). In the connection, Timestamp and Timezone are derived and greyed out.</li>
+      <li>Daily data: the day in the timestamp is respected. Hourly data: the schema's time zone is used. For time zones with a 30-minute offset, such as IST, the 30 minutes are dropped: 12:30 is reported as 12:00.</li>
+      <li>A connection can hold <b>only</b> summary data; event, profile or lookup data are not required.</li>
+      <li>To report Cost by Tracking Code, a <b>summary data group</b> in the data view associates the summary dimension with the event dimension.</li>
+    </ul>
+    <details class="c-predict">
+      <summary>Suppose the ad spend were loaded hourly, with an IST time zone on the schema. A campaign spend row is stamped 12:30. Where does it appear in an hourly report?</summary>
+      <div class="c-ans"><b>At 12:00.</b> For 30-minute offset time zones, the 30 minutes are dropped for summary data.</div>
+      <span class="c-reveal">Think first, then click.</span>
+    </details>
+  </div>
+
+  <h3>The result</h3>
+  <table class="c-t">
+    <tr><th>Dataset</th><th>Type</th><th>Key settings</th></tr>
+    <tr><td>Web and app events</td><td>Event</td><td>Person ID loyalty ID (stitched)</td></tr>
+    <tr><td>Store purchases</td><td>Event</td><td>Person ID loyalty ID</td></tr>
+    <tr><td>Call center calls</td><td>Event</td><td>Person ID loyalty ID</td></tr>
+    <tr><td>Loyalty profiles</td><td>Profile</td><td>Person ID loyalty ID</td></tr>
+    <tr><td>Product catalog</td><td>Lookup</td><td>Key SKU, Matching key SKU</td></tr>
+    <tr><td>Ad spend</td><td>Summary</td><td>Daily granularity; summary data group with Tracking Code</td></tr>
+  </table>
+
+  <h2 id="unlearn-from-aa"><span class="c-n">4</span>Unlearn from AA</h2>
+  <div class="c-unlearn">
+    <div class="c-h c-aa">AA habit</div><div class="c-h c-cja">CJA reality</div>
+    <div class="c-aa">One report suite holds one stream of hits.</div>
+    <div class="c-cja">One connection combines many event datasets into one, by timestamp, with one merged Person ID column.</div>
+    <div class="c-aa">Classifications enrich a variable.</div>
+    <div class="c-cja">Lookup datasets enrich events, profiles and other lookups, up to three levels.</div>
+    <div class="c-aa">Customer attributes join on the visitor ID.</div>
+    <div class="c-cja">Profile datasets join on the Person ID you choose.</div>
+    <div class="c-aa">Summary data sources upload aggregated metrics into the report suite.</div>
+    <div class="c-cja">Summary datasets (XDM Summary Metrics) join through dimensions, hourly or daily.</div>
+  </div>
+  <div class="c-trap"><b class="c-lbl">Exam warning:</b> a fact about a person (tier, points balance, expiry date) belongs in a <b>profile</b> dataset, even when the question also talks about activity. Data without any person, at day or hour level, is <b>summary</b>.</div>
+
+  <h2 id="exact-details"><span class="c-n">5</span>Exact details</h2>
+  <table class="c-t">
+    <tr><th>Item</th><th>Detail</th></tr>
+    <tr><td>Event</td><td>Time series class (XDM ExperienceEvent); Person ID and Timestamp</td></tr>
+    <tr><td>Profile</td><td>XDM Individual Profile; Person ID; no timestamp</td></tr>
+    <tr><td>Lookup</td><td>Record class other than Individual Profile; Key and Matching key; up to 10 million (Foundation), 100 million (Select), 250 million (Prime), 1 billion (Ultimate) unique keys</td></tr>
+    <tr><td>Summary</td><td>XDM Summary Metrics; hourly or daily; no Person ID; timezone on the schema</td></tr>
+    <tr><td>Ad hoc, relational</td><td>Any type can be based on them; avoid ad hoc for time series</td></tr>
+    <tr><td>Lookups</td><td>On event, profile and lookup data; three levels; derived fields cannot be matching keys</td></tr>
+    <tr><td>Combined event dataset</td><td>Union by timestamp; Person ID columns merged; same path = same column</td></tr>
+    <tr><td>Session across datasets</td><td>Matching Person ID within the timeout (Adobe's example: 30 minutes)</td></tr>
+  </table>
+  
+
+  <h2 id="check-yourself"><span class="c-n">6</span>Check yourself</h2>
+  <p>Answer in your head first. Then open the answer.</p>
+  <details class="c-qa"><summary>1. Ad spend per campaign per day, no customer ID. Which dataset type?</summary>
+    <div class="c-ans"><b class="c-r">Summary.</b></div></details>
+  <details class="c-qa"><summary>2. Loyalty points balance and expiry date per member. Which dataset type?</summary>
+    <div class="c-ans"><b class="c-r">Profile.</b> They describe the person now.</div></details>
+  <details class="c-qa"><summary>3. SKU to product name and category. Which type, and what two settings join it?</summary>
+    <div class="c-ans"><b class="c-r">Lookup; Key (in the lookup) and Matching key (in the event data).</b></div></details>
+  <details class="c-qa"><summary>4. Can a derived field be the matching key of a lookup in the connection?</summary>
+    <div class="c-ans"><b class="c-r">No.</b></div></details>
+  <details class="c-qa"><summary>5. Web data calls the field loyaltyId, store data memberNo, both with the same values, both chosen as Person ID. One person or two?</summary>
+    <div class="c-ans"><b class="c-r">One.</b> Person ID columns are merged regardless of field names.</div></details>
+  <details class="c-qa"><summary>6. Two datasets have a field called "name" at different paths. One column or two in the combined dataset?</summary>
+    <div class="c-ans"><b class="c-r">Two.</b> Only the same schema path shares a column.</div></details>
+  <details class="c-qa"><summary>7. Which path is the page name: web.webPageDetails.name or productListItems.name?</summary>
+    <div class="c-ans"><b class="c-r">web.webPageDetails.name.</b> The other is a product name in the products array.</div></details>
+  <details class="c-qa"><summary>8. How many unique keys can a lookup dataset have on the Prime package?</summary>
+    <div class="c-ans"><b class="c-r">250 million.</b></div></details>
+  <details class="c-qa"><summary>9. Can one summary dataset hold both daily and hourly rows?</summary>
+    <div class="c-ans"><b class="c-r">No.</b> One granularity per schema; daily and hourly need two schemas.</div></details>
+  <details class="c-qa"><summary>10. Can a connection contain only summary datasets?</summary>
+    <div class="c-ans"><b class="c-r">Yes.</b> No event, profile or lookup data is required.</div></details>
+
+  <h2 id="takeaway"><span class="c-n">7</span>Takeaway</h2>
+  <div class="c-take">Class decides type: <b>event</b> (time series, Person ID, timestamp), <b>profile</b> (Individual Profile, Person ID), <b>lookup</b> (record class, Key and Matching key; up to three levels; key limits by package), <b>summary</b> (Summary Metrics, hourly or daily, no person; IST loses its 30 minutes). Path decides meaning (web.webPageDetails.name is the page name; tenant fields under _yourtenant). All event datasets become <b>one combined dataset</b> by timestamp, with Person ID columns merged and same paths sharing a column.</div>

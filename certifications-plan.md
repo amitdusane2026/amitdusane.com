@@ -140,7 +140,15 @@ All on 3 December 2026, on Amit's calls. These supersede anything above that dis
 - **E610 says AEP, spelled out once per lesson** (Amit, 4 December 2026). Adobe's own E610 page uses "AEP" in its objectives and section names, so E610 keeps the short form, and each lesson spells it out as "Adobe Experience Platform (AEP)" at its first mention in prose. Page titles, Google descriptions, screenshot credits, drawings and the reference pages are left as they are. E604 and E608 keep "Experience Platform".
 - **The exam facts are checked against Adobe's public exam page** (4 December 2026; the page has tabs but needs no sign-in): the pass mark 36 of 50 is right; the audience line now lists Adobe's job titles, and sections 3 and 5 carry Adobe's names, Data Validation and Troubleshooting, and AEP or Platform Administration. The same pages give AD0-E604's facts: 50 questions, 33 to pass, 100 minutes, Expert level, US$225 or US$150 in India.
 
-**A Documentation section is planned and deferred.** Amit named it on 3 December 2026 and asked that nothing be done about it yet.
+**The AD0-E604 book is on `develop`** (4 December 2026): 27 lessons and the four reference pages, through the same tools, 33 pages, so the count is 372 and 373. What was different:
+
+- **The app needed the least removing.** The E604 Lessons app has no Updated boxes and no notes addressed to Amit, so `capture.js` dropped nothing. The check questions are still unscreened against the practice test, with the other two books, in Phase 3.
+- **Pointers to other lessons were rewritten**, 26 of them, as in the other books. The diagnosis table in 3.1 lost its Lesson column; the 2.1 drawing names the Components and Settings tabs instead of lesson numbers; 1.3's line sending the reader to 1.4 now gives the two latency hops itself.
+- **The 2023 rule was applied the way E610 applies it.** The April 2023 notes stay gray, 40 of them. Takeaways that ended on a 2023 sentence lost it, two check questions that only quizzed the April 2023 documentation were removed and the rest renumbered, and one question that asked "today and in April 2023" now asks about today. On Numbers to know, fourteen "(April 2023: ...)" asides inside table cells moved into one gray note under each section's table, so that page too carries hand edits on top of `support.js` output. Exam day keeps its five short April 2023 asides: each is a few words, and the page is read the night before.
+- **The exam facts come from Adobe's public exam page**: Expert level, 50 questions, 100 minutes, 33 to pass, online proctored, US$225 or US$150 in India, and Adobe's audience list. The four section names and weights (22, 30, 34, 14) match Adobe's.
+- **Shared facts were checked against E610**, which was brought in line with E604 the same day. The one difference left was the 53-week year in the 4-5-4 caption, now worded the same in both books. E608 has still not been checked against either.
+- **E604 keeps "Experience Platform" and the label "April 2023 documentation"**; E610's AEP spelling is E610's alone.
+ Amit named it on 3 December 2026 and asked that nothing be done about it yet.
 
 ---
 

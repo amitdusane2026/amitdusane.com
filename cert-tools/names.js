@@ -108,6 +108,8 @@ exams: [
   seotitle: 'AD0-E604 Study Guide: CJA Developer Expert',
   desc: 'A complete study guide for the AD0-E604 exam: 27 lessons on connections, data views, diagnosing wrong numbers, usage and licensing, and reporting.',
   facts: '50 questions · 100 minutes · pass at 33',
+  // From Adobe's public AD0-E604 page, read 4 December 2026.
+  examfacts: { level: 'Expert, 1 to 3 years of experience', questions: '50', minutes: '100', pass: '33 of 50', delivery: 'Online proctored, with camera access', language: 'English', cost: 'US$225, or US$150 in India', audience: 'Technical architects, technical managers, data analysts, data architects and engineers, solution architects, enterprise architects, implementation experts and marketing technology leads' },
   support: {
     glossary: ['Glossary', 'AD0-E604 Glossary: CJA Developer Expert Terms', 'Every term the AD0-E604 exam expects you to know, from stitching and backfill to reportable rows, derived fields and audiences, in one or two lines.'],
     numbers: ['Numbers to know', 'AD0-E604 Numbers to Know: CJA Limits and Latency', 'The limits, latencies and defaults worth memorizing for AD0-E604: retention, backfill, end-to-end latency, stitching, licensing rows and more.'],
