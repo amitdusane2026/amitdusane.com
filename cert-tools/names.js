@@ -68,7 +68,7 @@ exams: [
   // The E610 app records none of these. Questions, minutes, level, delivery and cost follow
   // Adobe's Professional exams, as E608. The pass mark (36) and the audience line are
   // UNVERIFIED: Adobe's guide sits behind a sign-in. Check both before launch.
-  examfacts: { level: 'Professional, 0 to 12 months of experience', questions: '50', minutes: '100', pass: '36 of 50', delivery: 'Online proctored, with camera access', language: 'English', cost: 'US$125, or US$95 in India', audience: 'Developers, implementation consultants and technical analysts who set up connections and data views in Customer Journey Analytics' },
+  examfacts: { level: 'Professional, 0 to 12 months of experience', questions: '50', minutes: '100', pass: '36 of 50', delivery: 'Online proctored, with camera access', language: 'English', cost: 'US$125, or US$95 in India', audience: 'Analysts, product owners, developers, data architects and data engineers' },
   support: {
     glossary: ['Glossary', 'AD0-E610 Glossary: CJA Developer Professional Terms', 'Every term the AD0-E610 exam expects you to know, from sandboxes and dataset types to persistence, derived fields and DULE labels, in one or two lines.'],
     numbers: ['Numbers to know', 'AD0-E610 Numbers to Know: CJA Limits and Latency', 'The limits, latencies and defaults worth memorizing for AD0-E610: ingestion times, backfill, stitching windows, persistence, derived fields and more.'],
