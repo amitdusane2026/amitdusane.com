@@ -133,7 +133,7 @@ All on 3 December 2026, on Amit's calls. These supersede anything above that dis
 **The AD0-E610 book is on `develop`** (4 December 2026): 23 lessons and the four reference pages, through the same tools. What was different:
 
 - **Practice-test material came out of the lessons, not only the bank.** The E610 Lessons app was revised after Amit's second Adobe practice test. Its twelve "Updated 13 Nov" boxes each retell a practice-test question and the answer Adobe marked, so `capture.js` drops them whole; `support.js` drops the same tag on the reference pages. By hand: four check questions that copy a practice-test question with its options were removed, two (retention, loyalty data) were rewritten as new questions on the same concept, and two facts that exist only as practice-exam answers, Algorithmic Pruning and Service Payment Details, were removed from the lessons and the glossary. Concepts stay; scenarios, wording and options do not.
-- **The check questions are not yet screened against the exclusion list**, in either book. The app marks only what Amit noted after each test, and the practice tests are screenshots in Word files. The Phase 3 screen therefore covers every lesson's Check yourself questions as well as the bank, before launch.
+- **The check questions were screened in Phase 3** (4 December 2026), with the other two books; section 4 has the results.
 - **Exam wording is one gray note, labelled "Exam wording"**, the component E608 calls by its date. E610's objectives say "filter" (4.2 and the exam page) and "DULE" (5.1).
 - **The objectives are Adobe's full wording**, read from each lesson's objective box; `exam-meta.json` held short labels. Every lesson shows its objective, as in E608. There is no separate objectives page in either book.
 - **E610 carries the corrections Amit made while preparing for E604** (4 December 2026). The apps were built in the order E610, E604, E608, and facts the three exams share were corrected in E604 without going back to E610. Ported by hand from the E604 capture: lesson 1.3 takes E604's latency lesson whole (two hops added up: 150, 225 and 300 minutes), less E604's April 2023 note and its retention step, which E610 teaches in 1.1. Elsewhere: the replay window, numeric lookup values, the 53-week 4-5-4 year, the filter chips, the template packaging exception, the binding metric, attribution with one item, the current dataset and sandbox deletion rules and the double-count diagnosis, `COUNT(_id)`, the two concurrency figures, connection name limits, the Data source description, calculated metric and segment limits, and the full list of where calculated metrics are refused. Not ported: Expert-only scope (permissions, usage and licensing, audiences, data view management) and the April 2023 notes. **The four reference pages now carry hand edits on top of `support.js` output**, so regenerating them from the app undoes those. When E604 is carried over, shared facts must read the same in both books; E608, built last, has not been checked against either.
@@ -142,7 +142,7 @@ All on 3 December 2026, on Amit's calls. These supersede anything above that dis
 
 **The AD0-E604 book is on `develop`** (4 December 2026): 27 lessons and the four reference pages, through the same tools, 33 pages, so the count is 372 and 373. What was different:
 
-- **The app needed the least removing.** The E604 Lessons app has no Updated boxes and no notes addressed to Amit, so `capture.js` dropped nothing. The check questions are still unscreened against the practice test, with the other two books, in Phase 3.
+- **The app needed the least removing.** The E604 Lessons app has no Updated boxes and no notes addressed to Amit, so `capture.js` dropped nothing. Its check questions were screened in Phase 3 with the other two books, and 13 were rewritten.
 - **Pointers to other lessons were rewritten**, 26 of them, as in the other books. The diagnosis table in 3.1 lost its Lesson column; the 2.1 drawing names the Components and Settings tabs instead of lesson numbers; 1.3's line sending the reader to 1.4 now gives the two latency hops itself.
 - **The 2023 rule was applied the way E610 applies it.** The April 2023 notes stay gray, 40 of them. Takeaways that ended on a 2023 sentence lost it, two check questions that only quizzed the April 2023 documentation were removed and the rest renumbered, and one question that asked "today and in April 2023" now asks about today. On Numbers to know, fourteen "(April 2023: ...)" asides inside table cells moved into one gray note under each section's table, so that page too carries hand edits on top of `support.js` output. Exam day keeps its five short April 2023 asides: each is a few words, and the page is read the night before.
 - **The exam facts come from Adobe's public exam page**: Expert level, 50 questions, 100 minutes, 33 to pass, online proctored, US$225 or US$150 in India, and Adobe's audience list. The four section names and weights (22, 30, 34, 14) match Adobe's.
@@ -233,7 +233,9 @@ Everything Amit listed already exists in the apps.
 | `explanation` | Why the correct answer is correct |
 | `whyWrong` | One line per wrong option |
 | `checked` | Date it was last checked against Adobe's documentation |
-| `status` | `active` or `retired` |
+| `status` | `active` or `retired` (`replace` while a failed question waits for its replacement) |
+
+The bank's own README lists the fields added during screening: `screen`, `replaces`, `replacedBy`, `previous`.
 
 Exam settings (count, minutes, pass mark, section weights) sit in one small file per exam, checked against Adobe's published exam guide.
 
@@ -246,6 +248,15 @@ Exam settings (count, minutes, pass mark, section weights) sit in one small file
 5. **Rewrite for the public.** "Priya asks" style scenarios stay. Anything addressed to Amit goes.
 6. **Check balance.** Every section must have enough questions for its share of a 50-question exam, with room to spare, so two attempts do not repeat most of the paper.
 7. **Separate from the lessons.** No mock-test question may also appear in a lesson's "Check yourself".
+
+### Phase 3, done 4 December 2026, awaiting Amit's review
+
+- **Where things are.** The bank is `amitdusane2026/mock-test-bank`, **private**, at `5320711`. The practice-test transcription (200 questions, by Windows OCR, then read) is `Adobe Certifications Preparation/practice-tests-transcribed.json` in Amit's local preparation folder, and is in no repository. Screening reports quote Adobe's questions, so they stay outside every repository; the bank keeps only IDs and reasons in `screening/`.
+- **Bank against the practice tests.** 44 questions failed: E604 36, E608 7, E610 1. **The E604 bank mirrors the practice test far more than the app admits**: it marks no question as modelled on it, yet 36 share an option set. Those 44, plus the 30 E610 questions the app already marked as modelled on the practice test, 74 in all, are retired and replaced with new questions on the same objectives. E610 questions built on facts that exist only as practice-exam answers were replaced with other facts from the same objective, not with the same fact reworded.
+- **Lessons against the practice tests.** 47 Check yourself questions failed and were rewritten on the site: E608 23, E604 13, E610 11.
+- **Bank against the lessons.** This was the large one. Both were built from the same objectives in the same apps, so **185 active bank questions asked what a lesson question asks**, often in nearly the same words. Each keeps its fact and options and has a new scenario and wording, with the old stem kept under `previous`. Same fact, new question passes, as with the practice tests. The line was drawn by hand from a word-overlap ranking, and below it questions share facts with lessons by design.
+- **Balance.** Active: E604 198, E608 170, E610 117. Against a 50-question paper every section has at least twice its share; E610 section 4 is the thinnest, 15 against 8 needed per paper.
+- **Every rewritten or new question carries `checked: null`**: written from the lessons, which were checked against Adobe's documentation, but not itself checked yet.
 
 ---
 

@@ -181,7 +181,7 @@ official:
     <div class="c-ans"><b class="c-r">Metric deduplication</b> on the order metrics, Deduplication ID = the order ID dimension, Keep first instance. Scope Session or Person as needed.</div></details>
   <details class="c-qa"><summary>2. One field holds the order total. You need both Orders and Revenue metrics. How?</summary>
     <div class="c-ans"><b class="c-r">Add the field twice.</b> Behavior Count instances for Orders, Count values for Revenue.</div></details>
-  <details class="c-qa"><summary>3. A dimension has "Paris", "paris" and "PARIS". The report should show one row. Which setting?</summary>
+  <details class="c-qa"><summary>3. Coupon codes arrive as "SAVE10", "Save10" and "save10". The report should list one code. Which setting?</summary>
     <div class="c-ans"><b class="c-r">Behavior: Lower case.</b> Not Include exclude values, which removes values instead of merging them.</div></details>
   <details class="c-qa"><summary>4. You want to report hotel stay length (a number) as 1 to 3 nights, 4 to 7 nights, 8 or more. Which setting, and on what component type?</summary>
     <div class="c-ans"><b class="c-r">Value bucketing on a dimension</b> built from the numeric field (Integer or Double).</div></details>
@@ -192,8 +192,8 @@ official:
   <details class="c-qa"><summary>7. Revenue is collected in INR, EUR and USD. Leadership wants all of it in USD in Workspace. What is needed?</summary>
     <div class="c-ans"><b class="c-r">Format Currency with Convert Currency</b> on the revenue metric, a currency code dimension with ISO 4217 uppercase codes on every event with revenue, and USD as the display currency.</div></details>
 
-    <details class="c-qa"><summary>8. Company Name arrives as "Acme" from one source and "acme" from another. Which setting makes them one row?</summary>
-    <div class="c-ans"><b class="c-r">Behavior &gt; Lower case.</b> Format controls display; it cannot merge "Acme" and "acme" into one row.</div></details>
+    <details class="c-qa"><summary>8. Does Behavior: Lower case change the values stored in Experience Platform?</summary>
+    <div class="c-ans"><b class="c-r">No.</b> Component settings apply in the data view, at report time. The dataset does not change.</div></details>
 
   <h2 id="takeaway"><span class="c-n">7</span>Takeaway</h2>
   <div class="c-take"><b>Only dimensions:</b> Substring, No value options, Value bucketing (numeric), Persistence, Summary data group. <b>Only metrics:</b> Metric deduplication, Attribution. <b>Both:</b> Behavior (Lower case, or Count values / Count instances), Include exclude values (case sensitive by default), Format. Dedup: Session or Person, optional Deduplication ID, keep first or last. Up to 20 buckets. Treat No value as a value is not for numbers. Currency converts through USD with daily rates kept 4 years. All retroactive, nothing changes in Experience Platform.</div>

@@ -169,8 +169,8 @@ official:
   <details class="c-qa"><summary>8. Before enabling field-based stitching, what persistent ID coverage should you see over 7 days?</summary>
     <div class="c-ans"><b class="c-r">Above 95%.</b> And person ID coverage ideally above 5%.</div></details>
 
-    <details class="c-qa"><summary>9. Graph-based stitching. One browser cookie shows logins by tom.smith@gmail.com, then jane.doe@gmail.com, then tom.smith@gmail.com again, all within the replay lookback window. No graph linking rules. What is the stitched ID after replay?</summary>
-    <div class="c-ans"><b class="c-r">jane.doe@gmail.com</b> on every event: the first ID in alphabetical order. Not the last login, not both, not the cookie.</div></details>
+    <details class="c-qa"><summary>9. Graph-based stitching, no graph linking rules. Within the replay lookback window, one browser logs in as zoe@example.com and later as adam@example.com. Which ID does replay give that browser's events?</summary>
+    <div class="c-ans"><b class="c-r">adam@example.com</b> on every event: the first ID in alphabetical order. Not the latest login, not both, not the cookie.</div></details>
 
   <h2 id="takeaway"><span class="c-n">7</span>Takeaway</h2>
   <div class="c-take"><b>Persistent ID</b> = on every row, a device (ECID, AA visitor ID, cookie). <b>Transient ID</b> = only some rows, the person (CRM ID, loyalty ID, hashed email). Stitching rekeys <b>one event dataset</b> so more rows carry the person ID; otherwise the persistent ID stays. <b>Field-based</b>: both IDs in the dataset, Select+. <b>Graph-based</b>: person ID namespace from the AEP identity graph, Prime+. <b>Live</b> then <b>replay</b> stitching within a lookback window. Enable in the connection's event dataset settings. Case sensitive, event datasets only, beware placeholders like "Undefined".</div>

@@ -153,10 +153,10 @@ official:
   <details class="c-qa"><summary>7. A small CSV of store regions should become a lookup dataset without building an XDM schema. How?</summary>
     <div class="c-ans"><b class="c-r">Create dataset from CSV file</b>, which makes an ad hoc schema and dataset automatically.</div></details>
 
-  <details class="c-qa"><summary>8. Three brands each have their own report suite. How do you bring all three into AEP with the Analytics source?</summary>
-    <div class="c-ans"><b class="c-r">One flow per report suite, three times</b>: select one report suite, choose the AA ExperienceEvent Template schema, set filtering rules, give dataflow details, review and finish.</div></details>
-  <details class="c-qa"><summary>9. Bot detection is on in the datastream and the field group is in the schema, but bots still show in Workspace. Why?</summary>
-    <div class="c-ans"><b class="c-r">Bot detection only marks events.</b> Nobody excluded them: add a data view segment that removes events with bot score 1.</div></details>
+  <details class="c-qa"><summary>8. A company has four report suites. How many Analytics source dataflows does it need to bring them all into AEP?</summary>
+    <div class="c-ans"><b class="c-r">Four: one per report suite.</b> Each flow is select one report suite, choose the AA ExperienceEvent Template schema, set filtering rules, give dataflow details, review and finish.</div></details>
+  <details class="c-qa"><summary>9. Datastream bot detection is switched on. What happens to the events it identifies as bots?</summary>
+    <div class="c-ans"><b class="c-r">They are still collected, marked with a bot score of 1.</b> Exclude them with a data view segment.</div></details>
 
   <h2 id="takeaway"><span class="c-n">7</span>Takeaway</h2>
   <div class="c-take">All data reaches CJA through <b>AEP datasets</b>. Website: <b>Web SDK</b>. App: <b>Mobile SDK</b>. Console, TV, IoT, desktop app: <b>Edge Network Server API</b>. All three use a <b>datastream</b>. Existing report suite: <b>Analytics source connector</b> (13 months history in production, 3 in non-production). Supported system: <b>source connector</b>. Files without a connector: <b>batch</b>. HTTP push without a connector: <b>streaming</b> via HTTP API. One CSV, no schema: <b>ad hoc</b>, for lookups and profiles.</div>

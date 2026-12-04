@@ -3251,3 +3251,18 @@ books against the practice tests (Phase 3), and checking AD0-E608 against the
 other two.
 
 Next: Amit reads AD0-E610 and AD0-E604.
+
+## 4 December 2026: Phase 3, the question bank
+
+The three banks are in `amitdusane2026/mock-test-bank`, a private repository,
+and the 200 practice-test questions are transcribed into Amit's local
+preparation folder, outside every repository. Screening against them failed 44
+bank questions; with the 30 E610 questions already modelled on the practice
+test, 74 were retired and replaced on the same objectives. 47 lesson Check
+yourself questions failed and were rewritten on the site. 185 bank questions
+asked what a lesson question asks and were given new scenarios and wording.
+Active: E604 198, E608 170, E610 117, enough for two papers per exam. Details
+are in `certifications-plan.md`, section 4. Page count unchanged.
+
+Next: Amit reviews the replaced questions and the screening results, and reads
+AD0-E610 and AD0-E604. Then Phase 4, Mock Tests.

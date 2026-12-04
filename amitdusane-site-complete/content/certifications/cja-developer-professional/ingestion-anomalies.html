@@ -164,12 +164,12 @@ official:
   <details class="c-qa"><summary>7. Events with a timestamp two months in the future are not in CJA. Why?</summary>
     <div class="c-ans"><b class="c-r">CJA accepts future event data only up to one month ahead.</b></div></details>
 
-    <details class="c-qa"><summary>8. The event count in CJA differs from the number of rows in the AEP dataset. Which two do you check?</summary>
-    <div class="c-ans"><b class="c-r">Records skipped in Connection details</b> (missing person ID or timestamp) <b>and a breakdown by Platform Dataset ID.</b> Skipped records lower the CJA count; the same data in two datasets of the connection raises it.</div></details>
-  <details class="c-qa"><summary>9. A dataset shows about double the rows in CJA, and a breakdown by Platform Dataset ID shows two IDs. What happened?</summary>
-    <div class="c-ans"><b class="c-r">The same data entered the connection through two datasets</b>, each with its own Platform Dataset ID.</div></details>
-  <details class="c-qa"><summary>10. A dataset in a connection is deleted in AEP. What happens in CJA?</summary>
-    <div class="c-ans"><b class="c-r">The data flow stops and its data is automatically deleted</b> from every connection that includes it.</div></details>
+    <details class="c-qa"><summary>8. Which way does each of these move CJA's event count against the AEP row count: skipped records, and the same data in two datasets of the connection?</summary>
+    <div class="c-ans"><b class="c-r">Skipped records lower CJA's count; the same data in two datasets raises it.</b> Records skipped are in Connection details; a breakdown by Platform Dataset ID shows the second.</div></details>
+  <details class="c-qa"><summary>9. Which standard dimension tells you which dataset each event came from?</summary>
+    <div class="c-ans"><b class="c-r">Platform Dataset ID.</b> Break any count down by it.</div></details>
+  <details class="c-qa"><summary>10. Before an old dataset is deleted in AEP, what should the team know about the CJA connections that include it?</summary>
+    <div class="c-ans"><b class="c-r">Its data will be deleted automatically</b> from every connection that includes it, and its data flow stops.</div></details>
 
   <h2 id="takeaway"><span class="c-n">7</span>Takeaway</h2>
   <div class="c-take">Three places: <b>AEP</b> (Monitoring, Dataset activity: batches and error codes), <b>CJA Connection details</b> (records added, <b>skipped</b>, deleted), <b>Query Service</b> (values). Batch validation: schema, data type, constraints; partial ingestion threshold <b>5%</b>. Skipped = missing timestamp or missing or invalid Person ID; IDs on more than <b>1 million</b> events a month are invalid. Watch UTC vs data view time zone, case-sensitive IDs, placeholder IDs, lookup key mismatches. Event dates: up to <b>10 years</b> back, <b>1 month</b> ahead.</div>
