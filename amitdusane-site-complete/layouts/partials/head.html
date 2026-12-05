@@ -137,9 +137,12 @@
        at the site. Somebody reading Adobe Analytics wants to hear about Adobe
        Analytics, not about a migration guide they have already finished, and
        the same argument that sharded the search index applies here. A page with
-       no world, the home page and About, offers the site-wide feed instead. */ -}}
+       no world, the home page and About, offers the site-wide feed instead.
+       So does a world that has no feed of its own: Certification Guides is a
+       set of books, not a stream, and until 5 December 2026 its 95 pages
+       advertised a /certifications/index.xml that was never built. */ -}}
   {{- $feed := "index.xml" -}}
-  {{- with index .Site.Params.worlds .Section }}{{ $feed = printf "%s/index.xml" .root }}{{ end -}}
+  {{- with index .Site.Params.worlds .Section }}{{ $root := .root }}{{ with site.GetPage $root }}{{ with .OutputFormats.Get "rss" }}{{ $feed = printf "%s/index.xml" $root }}{{ end }}{{ end }}{{ end -}}
   <link rel="alternate" type="application/rss+xml" title="{{ .Site.Title }}" href="{{ $feed | relURL }}">
   {{ partial "schema.html" . }}
   {{/* Asset URLs carry a content hash. Without it the browser keeps a stale
