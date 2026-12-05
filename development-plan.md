@@ -3282,9 +3282,9 @@ review work, so:
    `amitdusane-stage.pages.dev`, which deploys from `develop` on every push.
    No interim launches.
 2. **That includes the parked work**: Web SDK Implementation, and the second
-   item Amit named, which needs confirming (the Web SDK Migration rewrite or a
-   new mobile migration guide). Also Mock Tests (Phase 4) and the Basics
-   sections.
+   item Amit named, confirmed the same day: **a new guide for moving apps from
+   the old Adobe mobile SDKs to the AEP Mobile SDK**. Also Mock Tests (Phase 4)
+   and the Basics sections. The Web SDK Migration rewrite is not on the list.
 3. **Amit then reviews everything on staging, in his own time.**
 4. **If it all looks good, everything goes to production in one shot.** main
    still moves only on his word, in that session.
