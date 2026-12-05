@@ -3301,4 +3301,6 @@ every correct answer was stored first and served in that order, so the Worker
 now shuffles options per attempt (bank repo 3073dc7). Tested locally against
 the Node copy of the Worker. Mock Tests will not work on staging until the
 Workers are deployed, which needs Amit's Cloudflare sign-in;
-certifications-plan.md section 4 has the details.
+certifications-plan.md section 4 has the details. Later the same day: no
+search on Mock Tests pages (Amit), and both Workers deployed and wired in,
+so Mock Tests works on staging.
