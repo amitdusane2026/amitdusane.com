@@ -275,4 +275,6 @@ Each phase ends at a point where Amit reads or judges something. Nothing launche
 
 Phase 3 depends on nothing in phases 1 and 2 and could run alongside them.
 
+**Changed 5 December 2026, by Amit: one review, at the end, on staging.** The "Ends when" column above no longer gates each phase. Every phase is built on `develop` and lands on `amitdusane-stage.pages.dev`; Amit reviews the whole site there in his own time, after all of it is built, together with the other unlaunched work. Production follows in one launch, on his word. Phase 4 therefore goes ahead without waiting for the Phase 3 review, and Amit sits the mock tests on staging. The pre-launch checks run on 5 December passed and are worth repeating before that launch.
+
 **Launch is tied to the rest of `develop`.** Website Basics, the Mobile SDK rail rebuild, the Why? panel fix and Basics search are already waiting on `develop`. A normal launch ships all of them together. Shipping Certifications alone would mean the hotfix route CLAUDE.md describes. That choice belongs to phase 5.

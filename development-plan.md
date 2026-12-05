@@ -3266,3 +3266,28 @@ are in `certifications-plan.md`, section 4. Page count unchanged.
 
 Next: Amit reviews the replaced questions and the screening results, and reads
 AD0-E610 and AD0-E604. Then Phase 4, Mock Tests.
+
+## 5 December 2026: the plan changes, staging first and one launch
+
+Amit asked for Phase 5 (launch), and the pre-launch checks passed: 372 pages,
+56,954 internal links with none broken, guards correct on both builds. One
+fault was fixed: the 95 Certification Guides pages advertised an RSS feed the
+section never had. main was merged into develop (the merge changes no file),
+so main can fast-forward. Nothing was pushed to main.
+
+**Then Amit changed the plan.** Auditing each piece as it lands is too much
+review work, so:
+
+1. **Everything is built on `develop` and lands on staging**,
+   `amitdusane-stage.pages.dev`, which deploys from `develop` on every push.
+   No interim launches.
+2. **That includes the parked work**: Web SDK Implementation, and the second
+   item Amit named, which needs confirming (the Web SDK Migration rewrite or a
+   new mobile migration guide). Also Mock Tests (Phase 4) and the Basics
+   sections.
+3. **Amit then reviews everything on staging, in his own time.**
+4. **If it all looks good, everything goes to production in one shot.** main
+   still moves only on his word, in that session.
+
+This supersedes the per-phase "Amit reads X" gates in `certifications-plan.md`:
+his review happens once, at the end, on staging.

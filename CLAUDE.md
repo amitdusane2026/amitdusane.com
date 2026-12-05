@@ -30,7 +30,9 @@ GitHub: `amitdusane2026/amitdusane.com`. Two branches, and the difference is loa
 | `develop` | **All work happens here.** Everything: the site, the learning section, the supporting documents. Pushing here publishes nothing. |
 | `main` | **Production.** Every push to `main` triggers `.github/workflows/deploy.yml`, which builds with `hugo --gc --source amitdusane-site-complete` and publishes to amitdusane.com within a couple of minutes. |
 
-**Never push or merge to `main` without Amit saying so explicitly, in that session.** There is no staging environment: `main` is the live site.
+**Never push or merge to `main` without Amit saying so explicitly, in that session.** `main` is the live site. Every push to `develop` deploys the staging copy, `amitdusane-stage.pages.dev` (noindexed, untracked; described below).
+
+**Since 5 December 2026 the working mode is staging first, one launch.** Amit's decision: everything unlaunched (Certification Guides, Mock Tests, both Basics sections, the Mobile SDK guide, Web SDK Implementation and the other parked procedure work) is built on `develop` and lands on staging, with no interim launches. He then reviews the whole site there in his own time, and if it is good it all goes to production in one push. So do not wait for his review between pieces of work, and do not propose a launch until he has finished reviewing.
 
 **The site launched on 4 September 2026 and both branches now share one history.** Until that day they had none: `main` grew from the original GitHub upload with the site at the repo root, `develop` from a `git init` here with the site inside `amitdusane-site-complete/`. `git merge-base` returned nothing, so a merge was impossible without `--allow-unrelated-histories`, and it would have left 72 stale June files at the root and conflicted on `deploy.yml`, the one file both carried. `main` was therefore replaced outright with `git push origin develop:main --force-with-lease`. **That was a one-off. Every launch from here is an ordinary push**, and `main` should never again be force-pushed without a reason as good as that one.
 
