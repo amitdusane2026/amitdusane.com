@@ -258,6 +258,14 @@ Exam settings (count, minutes, pass mark, section weights) sit in one small file
 - **Balance.** Active: E604 198, E608 170, E610 117. Against a 50-question paper every section has at least twice its share; E610 section 4 is the thinnest, 15 against 8 needed per paper.
 - **Every rewritten or new question carries `checked: null`**: written from the lessons, which were checked against Adobe's documentation, but not itself checked yet.
 
+### Phase 4, built 5 December 2026, on `develop`
+
+- **The six pages are built** and sit in the certification shell as a world of their own (`shape = "mocktest"` in `hugo.toml`), borrowing `world-cert.css`, with `world-mock.js` for the test and the result. The front page and the three start pages are indexed. The test and the result carry `noindex`, `_build: list: never` and `sitemap: disable`, so they are out of the sitemap, the home hints and search. Search on these pages reads the Certification Guides index. Each exam page in Certification Guides links its mock test under Start reading, and the home page's fifth column now shows one card per test.
+- **Which Worker a build talks to** is `partials/mockapi.html`: `hugo server` uses `apilocal` (the Node copy, `worker/dev-server.mjs` in the bank repo), a production baseURL uses `api`, and anything else, staging included, uses `apidev`. **Both `api` and `apidev` are empty until the Workers are deployed**, and an empty value makes the start page say mock tests are not switched on in this copy, rather than fail on press.
+- **The first full sitting found a real flaw.** Every correct answer in the bank is stored first, and the Worker served options in stored order, so always picking A scored 43 of 45. The Worker now shuffles each question's options per attempt and carries the order, signed, in the token (bank repo `3073dc7`). Always picking A now scores about chance, and the Worker test asserts it does not pass. **Any future bank tool must keep in mind that stored position means nothing to the reader.**
+- **Checked locally against the Node Worker**: start, 50 questions answered, marked and navigated, the two-answer limit, reload mid-test, finish, the result with filters, the print copy (all questions, no controls), dark mode, the empty test and result pages, and a 375px phone with no sideways scroll.
+- **Still to do: deploy the two Workers** (`mock-tests-dev` for staging, `mock-tests` for production), which needs Amit's Cloudflare sign-in, set each `SIGNING_SECRET`, and fill `apidev` and `api` in `hugo.toml`.
+
 ---
 
 ## 5. Order of work

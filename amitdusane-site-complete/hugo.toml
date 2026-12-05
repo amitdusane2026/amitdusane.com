@@ -305,6 +305,36 @@ disableKinds = ["taxonomy", "term"]
   og        = "og-adobe-analytics-learning.jpg"
 
 # ---------------------------------------------------------------------------
+# MOCK TESTS, built 5 December 2026. The fifth section type: a timed mock exam
+# per certification, served one question at a time by a Cloudflare Worker that
+# holds the bank, so no question is in this public repository.
+# certifications-plan.md section 3 holds the design.
+#
+# shape "mocktest" renders the certification shell (header and one centred
+# column) and borrows world-cert.css, whose part 4 is the mock test UI. Search
+# reads the Certification Guides index: the start pages are short and the test
+# and result pages are kept out of every index.
+#
+# The Worker address is chosen at build time: hugo server talks to the local
+# dev server (mock-test-bank/worker/dev-server.mjs, port 8787), a staging build
+# to the development Worker, and only a build with the production baseURL to
+# the production Worker, which answers amitdusane.com and nothing else.
+# ---------------------------------------------------------------------------
+[params.worlds.mock-tests]
+  css       = "world-cert.css"
+  js        = "world-mock.js"
+  root      = "/mock-tests"
+  shape     = "mocktest"
+  order     = 30
+  bodyclass = "world-cert world-mock"
+  name      = "Mock Tests"
+  fullname  = "Mock Tests"
+  og        = "og-adobe-analytics-learning.jpg"
+  apilocal  = "http://127.0.0.1:8787"
+  apidev    = ""
+  api       = ""
+
+# ---------------------------------------------------------------------------
 # Module downloads, added 30 August 2026 for M19.
 #
 # Most modules teach a topic and the prose is the whole deliverable. A few

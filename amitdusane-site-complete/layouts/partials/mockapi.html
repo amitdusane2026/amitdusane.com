@@ -1,0 +1,11 @@
+{{- /* The Mock Tests Worker this build talks to. 5 December 2026.
+       hugo server       the Node copy of the Worker, run from the bank repo
+       amitdusane.com    the production Worker, which answers that origin only
+       anything else     the development Worker, which answers staging
+       An empty value means the Worker is not deployed for this build, and the
+       start page says so instead of failing on press. */ -}}
+{{- $w := index site.Params.worlds "mock-tests" -}}
+{{- $api := $w.apidev -}}
+{{- if hugo.IsServer -}}{{- $api = $w.apilocal -}}
+{{- else if strings.Contains site.BaseURL "amitdusane.com" -}}{{- $api = $w.api -}}{{- end -}}
+{{- return $api -}}

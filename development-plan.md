@@ -3291,3 +3291,14 @@ review work, so:
 
 This supersedes the per-phase "Amit reads X" gates in `certifications-plan.md`:
 his review happens once, at the end, on staging.
+
+## 5 December 2026: Mock Tests built (Phase 4)
+
+The six /mock-tests/ pages are on develop: front page, three start pages, the
+test and the result, in the certification shell with world-mock.js. 378 pages
+on a production build, 379 on staging. The first full sitting found that
+every correct answer was stored first and served in that order, so the Worker
+now shuffles options per attempt (bank repo 3073dc7). Tested locally against
+the Node copy of the Worker. Mock Tests will not work on staging until the
+Workers are deployed, which needs Amit's Cloudflare sign-in;
+certifications-plan.md section 4 has the details.

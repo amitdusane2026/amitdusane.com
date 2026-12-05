@@ -1,0 +1,70 @@
+{{ define "main" }}
+{{- /* ===========================================================================
+     A MOCK TEST START PAGE, one per exam. 5 December 2026.
+
+     The page search finds for "AD0-E608 practice test", so it carries the
+     exam's facts and section weights, read from the study guide named in
+     front matter `guide`, and how the test behaves before the reader commits
+     100 minutes to it. Start asks the Worker for a paper; world-mock.js does
+     the rest. The page holds no question.
+     =========================================================================== */ -}}
+{{ $w := index .Site.Params.worlds .Section }}
+{{ $g := .Site.GetPage .Params.guide }}
+{{ $f := dict }}{{ with $g }}{{ $f = .Params.facts }}{{ end }}
+<section class="view active k-exam mt-start" data-api="{{ partial "mockapi.html" . }}" data-exam="{{ .Params.exam }}" data-title="{{ with $g }}{{ .Params.official }}{{ end }}" data-test="{{ "mock-tests/test/" | relURL }}" data-guide="{{ with $g }}{{ .RelPermalink }}{{ end }}">
+  <header class="k-head">
+    <div class="k-crumbrow">
+      <p class="crumb"><a href="{{ (printf "%s/" $w.root) | relURL }}">{{ $w.name }}</a> &rsaquo; {{ .Params.exam }}</p>
+    </div>
+    <p class="k-eyebrow">Mock test &middot; {{ .Params.exam }}</p>
+    <h1>{{ with $g }}{{ .Params.official }}{{ end }}: mock test</h1>
+    <p class="k-lead">{{ .Description }}</p>
+    {{ partial "byline.html" (dict "page" . "full" false) }}
+  </header>
+
+  {{ with $f }}
+  <div class="k-facts">
+    <dl>
+      <div><dt>Questions</dt><dd>{{ .questions }}</dd></div>
+      <div><dt>Time</dt><dd>{{ .minutes }} minutes</dd></div>
+      <div><dt>To pass</dt><dd>{{ .pass }}</dd></div>
+    </dl>
+    <p class="k-facts-who">The same settings as the real exam. The clock starts when you press Start, and the test ends by itself when it reaches zero.</p>
+  </div>
+  {{ end }}
+
+  <div class="mt-go">
+    <button class="mt-btn mt-btn-big" id="mtStart" type="button">Start the mock test</button>
+    <p class="mt-msg" id="mtMsg" role="status" aria-live="polite"></p>
+    <noscript><p class="mt-msg">The mock test needs JavaScript switched on.</p></noscript>
+  </div>
+
+  {{ with $g }}{{ with .Params.sections }}
+  <section class="k-covers" aria-labelledby="k-covers-h">
+    <h2 id="k-covers-h">What the test covers</h2>
+    <p class="mt-note">Questions are drawn from each exam section in its official share, so the test is weighted like the real exam.</p>
+    <ol class="k-weights">
+      {{- range . }}
+      <li><span class="k-wn">Section {{ .num }}</span><span class="k-wname">{{ .name }}</span><span class="k-wbar"><i style="width:{{ .weight }}%"></i></span><span class="k-wpc">{{ .weight }}%</span></li>
+      {{- end }}
+    </ol>
+  </section>
+  {{ end }}{{ end }}
+
+  <section class="mt-how" aria-labelledby="mt-how-h">
+    <h2 id="mt-how-h">How the test works</h2>
+    <ul>
+      <li>You see one question at a time. Move back and forth with Previous and Next, or jump to any question from the grid.</li>
+      <li>A question with more than one correct answer tells you how many to pick, as the real exam does.</li>
+      <li>Mark a question for review when you want to come back to it. A marked question still counts if you leave it answered.</li>
+      <li>Finish when you are ready. When the time runs out, the test is marked with the answers you have given.</li>
+      <li>The result shows your score, a score for each section, and every question again with the correct answer, why it is correct, and why each other option is wrong. You can save it as a PDF.</li>
+      <li>Reloading the page keeps the test running. Closing the tab ends it. Nothing is stored after that: no account, no history, no past scores.</li>
+    </ul>
+  </section>
+
+  {{ with $g }}
+  <p class="mt-guide">Not ready yet? <a href="{{ .RelPermalink }}">Read the {{ .Params.exam }} study guide</a>, one lesson per exam objective.</p>
+  {{ end }}
+</section>
+{{ end }}

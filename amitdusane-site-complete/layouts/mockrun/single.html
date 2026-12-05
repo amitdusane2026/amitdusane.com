@@ -1,0 +1,14 @@
+{{ define "main" }}
+{{- /* ===========================================================================
+     THE TEST. 5 December 2026. One page for every exam: the attempt is in
+     this tab's sessionStorage, written by the start page, and every question
+     is fetched from the Worker as the reader reaches it. A crawler sees an
+     empty frame, which is why the page is noindex and out of the sitemap and
+     search. world-mock.js builds everything inside #mtRun.
+     =========================================================================== */ -}}
+{{ $w := index .Site.Params.worlds .Section }}
+<section class="view active mt-run" id="mtRun" data-api="{{ partial "mockapi.html" . }}" data-result="{{ "mock-tests/result/" | relURL }}" data-home="{{ (printf "%s/" $w.root) | relURL }}">
+  <p class="mt-msg">Loading the test&hellip;</p>
+  <noscript><p class="mt-msg">The mock test needs JavaScript switched on.</p></noscript>
+</section>
+{{ end }}

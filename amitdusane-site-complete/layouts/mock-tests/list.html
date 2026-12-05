@@ -1,0 +1,49 @@
+{{ define "main" }}
+{{- /* ===========================================================================
+     THE MOCK TESTS FRONT PAGE. 5 December 2026. The same shape as the
+     Certification Guides front page: a hero, then one card per exam, each the
+     whole link to that exam's start page. Everything on a card comes from the
+     exam's study guide, so the facts are written once.
+     =========================================================================== */ -}}
+{{ $exams := (where .RegularPages "Type" "mockexam").ByWeight }}
+<section class="view active k-shelf">
+  <header class="k-hero">
+    <svg class="k-hero-art" viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="64" r="40" fill="none" stroke="currentColor" stroke-width="6"/><path d="M60 64V38M60 64l18 12" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round"/><path d="M48 14h24M60 14v10" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round"/></svg>
+    <h1>{{ .Title }}</h1>
+    <p class="k-hero-lead">{{ .Description }}</p>
+    <ul class="k-hero-stats">
+      <li><b>{{ len $exams }}</b> exam{{ if ne (len $exams) 1 }}s{{ end }}</li>
+      <li>Timed</li>
+      <li>Full answer review</li>
+    </ul>
+  </header>
+  {{ partial "byline.html" (dict "page" . "full" false) }}
+
+  <div class="k-vendor">
+    <h2 class="k-shelf-h">Adobe mock tests</h2>
+    <span class="k-vendor-n">{{ len $exams }} test{{ if ne (len $exams) 1 }}s{{ end }}</span>
+  </div>
+  <ul class="k-cards">
+    {{- range $exams }}
+    {{- $g := site.GetPage .Params.guide }}
+    <li>
+      <a class="k-card" href="{{ .RelPermalink }}">
+        <span class="k-card-top">
+          <span class="k-book-code">{{ .Params.exam }}</span>
+          {{ with $g }}{{ with .Params.facts }}<span class="k-card-level">{{ index (split .level ",") 0 }}</span>{{ end }}{{ end }}
+        </span>
+        <span class="k-card-name">{{ with $g }}{{ .Params.official }}{{ else }}{{ .Title }}{{ end }}</span>
+        {{ with $g }}{{ with .Params.facts }}
+        <span class="k-card-stats">
+          <span><b>{{ .questions }}</b> questions</span><span><b>{{ .minutes }}</b> minutes</span><span><b>{{ .pass }}</b> to pass</span>
+        </span>
+        {{ end }}{{ end }}
+        <span class="k-card-go">Go to the test <i aria-hidden="true">&rarr;</i></span>
+      </a>
+    </li>
+    {{- end }}
+  </ul>
+
+  {{ with .Content }}<div class="k-intro">{{ . }}</div>{{ end }}
+</section>
+{{ end }}

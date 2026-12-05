@@ -97,7 +97,7 @@
        test passes and nothing is emitted. Third of three protections, after
        the X-Robots-Tag in layouts/index.headers and the robots.txt rule -- this
        one is the fallback for any host that ignores _headers. */}}
-  {{ if not (strings.Contains .Site.BaseURL "amitdusane.com") }}<meta name="robots" content="noindex, nofollow">{{ end }}
+  {{ if not (strings.Contains .Site.BaseURL "amitdusane.com") }}<meta name="robots" content="noindex, nofollow">{{ else if .Params.noindex }}<meta name="robots" content="noindex">{{ end }}
   <link rel="canonical" href="{{ .Permalink }}">
   <link rel="icon" href="{{ "favicon.svg" | relURL }}" type="image/svg+xml">
   <link rel="icon" href="{{ "favicon-32.png" | relURL }}" sizes="32x32" type="image/png">

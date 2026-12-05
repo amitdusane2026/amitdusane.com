@@ -49,6 +49,11 @@
   {{ with index $lessons 0 }}
   <a class="k-start" href="{{ .RelPermalink }}"><span>Start reading</span><b>Lesson {{ .Params.lessonnum }}: {{ .Title }}</b></a>
   {{ end }}
+  {{- /* The exam's mock test, 5 December 2026: the plan's "button to the mock
+         test". Quieter than Start reading, which stays the one push. */}}
+  {{ range first 1 (where (where .Site.RegularPages "Type" "mockexam") "Params.exam" .Params.exam) }}
+  <a class="k-mocklink" href="{{ .RelPermalink }}"><span>Ready to check yourself?</span><b>Take the {{ .Params.exam }} mock test</b></a>
+  {{ end }}
 
   {{- /* QUICK REFERENCE, straight after Start reading. 4 December 2026: these
          four pages are read again and again, while a lesson is read once, so

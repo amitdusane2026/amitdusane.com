@@ -92,6 +92,7 @@
       {{- $sub = printf "%d modules &middot; %d sections" $m $s -}}
     {{- else if eq $v.shape "basics" -}}
       {{- $sub = printf "%d topics" (len (where (where $.Site.RegularPages "Type" "topic") "Section" $k)) -}}
+    {{- else if eq $v.shape "mocktest" -}}
     {{- else -}}
       {{- $t := len (where (where $.Site.RegularPages "Type" "step") "Section" $k) -}}
       {{- $kb := len (where (where $.Site.RegularPages "Type" "kb") "Section" $k) -}}
@@ -113,6 +114,20 @@
           {{- $s := printf "%s &middot; %d lessons" .Params.exam (len (.Params.book | default slice)) -}}
           {{- $worlds = $worlds | append (merge $v (dict "key" $k "homecol" $g "sub" $s "fullname" $name "tilename" $name "href" .RelPermalink "order" (add (mul $v.order 100) .Weight))) -}}
         {{- end -}}
+      {{- end -}}
+    {{- else if eq $v.shape "mocktest" -}}
+      {{- /* ONE CARD PER MOCK TEST, 5 December 2026, for the same reason as one
+           per exam above: a returning reader comes back for "my test". Name
+           and facts come from the study guide the start page names. The tile
+           takes the certification colour; "world-mock" is a body class only. */ -}}
+      {{- range (where (where $.Site.RegularPages "Type" "mockexam") "Section" $k).ByWeight -}}
+        {{- $gd := site.GetPage .Params.guide -}}
+        {{- $name := .Title -}}{{- $s := .Params.exam -}}
+        {{- with $gd -}}
+          {{- $name = .Params.short | default (replaceRE ` *\(.*\)$` "" .Title) -}}
+          {{- with .Params.facts }}{{ $s = printf "%s &middot; %s questions &middot; %s minutes" $s .questions .minutes }}{{ end -}}
+        {{- end -}}
+        {{- $worlds = $worlds | append (merge $v (dict "key" $k "homecol" $g "sub" $s "fullname" $name "tilename" $name "bodyclass" "world-cert" "href" .RelPermalink "order" (add (mul $v.order 100) .Weight))) -}}
       {{- end -}}
     {{- else -}}
       {{- $worlds = $worlds | append (merge $v (dict "key" $k "homecol" $g "sub" $sub "href" (printf "%s/" $v.root | relURL))) -}}
