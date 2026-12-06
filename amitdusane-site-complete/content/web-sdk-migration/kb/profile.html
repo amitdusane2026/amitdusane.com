@@ -1,9 +1,9 @@
 ---
 published: 2026-06-08
-lastmod: 2026-09-04
+lastmod: 2026-12-06
 title: "The Profile lock"
-seotitle: "The Profile Toggle in a Web SDK Datastream"
-description: "Why you don't enable the Profile dataset on your datastream yet when migrating to the Web SDK."
+seotitle: "The Profile Toggle on a Web SDK Schema"
+description: "Why you leave the Profile toggle off on your XDM schema while migrating to the Web SDK, and what happens to a schema once it is on."
 slug: "profile"
 type: kb
 weight: 210
@@ -13,11 +13,21 @@ params:
 ---
 <p class="khook">Think of the schema like wet concrete. While it's wet you can shape it freely. Enable Profile and you've let it set, beautiful if the shape is right, a jackhammer job if it isn't.</p>
 <p>The <b>Profile</b> toggle makes a schema eligible for Real-Time Customer Profile, the unified, cross-source profile that powers RT-CDP and AJO. The moment a Profile-enabled schema ingests data, it <b>locks</b>: you can't remove fields or disable Profile without resetting the entire sandbox.</p>
+<div class="shot-box">
+  <div class="shot-title">Where the Profile toggle is</div>
+  <div class="shot-frame"><img src="/img/guides/adobe-xdm-schema-profile-toggle.webp" width="356" height="560" loading="lazy" alt="The Schema properties panel in the Adobe Experience Platform schema editor, with the Profile toggle switched off."><button type="button" class="shot-zoom-btn" aria-label="Enlarge this screenshot">&#10530;</button></div>
+  <div class="shot-note">It sits in Schema properties, on the right of the schema editor, under Type. Leave it as it is here: off. <span class="shot-src">Adobe screenshot, cropped: XDM schema editor. Adobe Experience League documentation, MIT License, &copy; Adobe. <a href="/certifications/credits/">Credits and license</a>.</span></div>
+</div>
 <p>An Analytics-only migration does not need Profile at all. CJA-readiness comes from clean XDM, not from this toggle, so there is no reason to flip it during the build.</p>
 <p><b>For your migration:</b> leave Profile OFF. Build the cleanest XDM you can, validate for weeks, and only enable Profile later, deliberately, when a profile use-case actually arrives. This is the single most common irreversible mistake in the whole project.</p><div class="arch"><span class="at">⚑ Architect's Decision</span><p>Leave Profile OFF during the Analytics migration. Enable it only when a real-time profile use-case genuinely exists, and treat that as its own signed-off decision.</p></div><section class="kb-full-static"><div class="fulltag">Full detail, the complete reference</div><h3>What Profile is</h3>
 <p>The Profile toggle makes a schema eligible for <b>Real-Time Customer Profile</b>, Adobe's unified, cross-source view of a person that powers Real-Time CDP and Journey Optimizer. It's a genuinely powerful capability, and entirely unnecessary for an Analytics-only migration.</p>
 <h3>Why it's treated like a live wire</h3>
 <p>The moment a Profile-enabled schema ingests data, it <b>locks</b>. You can no longer remove fields, change certain field types, or disable Profile, the only way back is resetting the entire sandbox, which discards everything in it. There is no "undo." This is the single most common irreversible mistake in a Web SDK project, usually made by someone flipping the toggle "to see what it does."</p>
+<div class="shot-box">
+  <div class="shot-title">The warning before it locks</div>
+  <div class="shot-frame"><img src="/img/guides/adobe-xdm-schema-enable-profile-warning.webp" width="669" height="226" loading="lazy" alt="The Enable for Profile dialog, warning that once the schema is enabled and saved, it cannot be disabled."><button type="button" class="shot-zoom-btn" aria-label="Enlarge this screenshot">&#10530;</button></div>
+  <div class="shot-note">This dialog is the last chance to stop. During the migration, the answer is Cancel. <span class="shot-src">Adobe screenshot: Enable for Profile dialog. Adobe Experience League documentation, MIT License, &copy; Adobe. <a href="/certifications/credits/">Credits and license</a>.</span></div>
+</div>
 <h3>When to enable it</h3>
 <table class="mini-tbl">
 <tbody><tr><td>AA only</td><td>Leave OFF, never needed.</td></tr>
