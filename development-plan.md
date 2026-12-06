@@ -3292,6 +3292,14 @@ review work, so:
 This supersedes the per-phase "Amit reads X" gates in `certifications-plan.md`:
 his review happens once, at the end, on staging.
 
+## 6 December 2026: Adobe screenshots in both step-by-step guides
+
+17 of Adobe's documentation screenshots on the 13 steps that happen in an
+Adobe screen: Web SDK Migration steps 3 to 10, Mobile SDK steps 4, 5, 7, 10
+and 13. Each is credited under the image. The credits page now covers the
+whole site, with the MIT license and the Apache 2.0 license (two mobile
+images), and both References pages link it. Page count unchanged at 378/379.
+
 ## 5 December 2026: Mock Tests built (Phase 4)
 
 The six /mock-tests/ pages are on develop: front page, three start pages, the
