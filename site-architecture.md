@@ -43,6 +43,24 @@ Page anatomy, component vocabulary, navigation model, and the curriculum arc all
 
 ---
 
+## Where the procedure guides send data
+
+Decided by Amit on 7 December 2026, for all four data collection guides: Web SDK Migration, Adobe Experience Platform Mobile SDK, Web SDK Implementation, and the guide for moving apps from the old Adobe mobile SDKs.
+
+**Every event goes through the Edge Network to two places: an Experience Platform dataset, and Adobe Analytics.** The dataset is the main destination. Analytics keeps running beside it, fed by the same event. Until this date the Web SDK Migration guide sent data to Analytics only, because that was the right answer in June 2026, and the site has since grown into the whole Experience Platform. From here the site centres on the AEP ecosystem.
+
+**One recommended path, with no branching by destination.** Analytics only, AEP or CJA only, or both is decided by which services sit on the datastream; the schema, the extension, the rules, identity and consent are the same in all three. So the datastream step carries two one-line notes, and nothing else changes: without an AEP or CJA licence yet, add only the Analytics service; not keeping Analytics, leave its service out. Branching is reserved for work that genuinely differs, such as the four app platforms in the Mobile SDK guide.
+
+**The schema is designed for the dataset.** Fields are named for what they mean: Adobe's standard XDM fields where one exists, the company's own tenant fields where it does not. A dataset built only from Analytics slots (eVar1, event5) is Analytics data in a new place, and nobody outside Analytics can read it.
+
+**Analytics is fed by filling both from the same data element.** In Tags, one data element fills the meaningful field and the matching slot in the Analytics field group, in the same event. Standard fields need no slot, because Adobe maps them into Analytics itself. **Processing rules are taught only as the fallback**, for when the Tags setup cannot change: a custom field reaches Analytics as context data and goes nowhere until a rule copies it, which costs one rule per variable, needs an Analytics admin, never applies to old data, and fails as an empty report.
+
+**Validation checks both sides**: the numbers in Analytics, and rows with their fields filled in the dataset.
+
+**What the pages say about it.** The migration guides state their starting point on the front page and again in step 1, because most readers land on a step from search: you are on Adobe Analytics today, you are moving to the Edge Network and Experience Platform, and Analytics keeps running throughout. One line says the dataset half needs an AEP or CJA licence. Profile stays off; writing to a dataset is not the same as enabling Profile. **No page says Adobe Analytics is being retired**: Adobe has not announced it, and the site states facts on its own authority.
+
+---
+
 ## What a world is, mechanically
 
 A self-contained sub-site selected by URL prefix, with its own stylesheet, JS, shell, and print document.

@@ -3312,3 +3312,17 @@ Workers are deployed, which needs Amit's Cloudflare sign-in;
 certifications-plan.md section 4 has the details. Later the same day: no
 search on Mock Tests pages (Amit), and both Workers deployed and wired in,
 so Mock Tests works on staging.
+
+## 7 December 2026: the guides send data to a dataset and to Analytics
+
+Amit's decision: every data-collection guide sends each event through the
+Edge Network to an Experience Platform dataset, the main destination, and to
+Adobe Analytics, which keeps running. One path, no branching by destination;
+two one-line notes at the datastream step cover a missing licence or dropping
+Analytics. Custom values fill both the meaningful schema field and the
+Analytics slot from one data element; processing rules only as the fallback.
+The model is written into site-architecture.md. Web SDK Migration is reworked
+(front-page premise, steps 1, 3, 4, 5, 8, 9, 11, 12, 13, eight KB articles,
+the datasets guide in References). Slugs unchanged. 378 pages. Next: reword
+the Mobile SDK guide to the same model, then build Web SDK Implementation and
+the mobile migration guide.

@@ -1,9 +1,9 @@
 ---
 published: 2026-06-08
-lastmod: 2026-09-04
+lastmod: 2026-12-07
 title: "The datastream"
 seotitle: "The Datastream in a Web SDK Migration"
-description: "What the datastream is and how it bridges the Edge Network to your Adobe Analytics report suite."
+description: "What the datastream is, and how it sends each Web SDK event to an Experience Platform dataset and to your Adobe Analytics report suite."
 slug: "datastream"
 type: kb
 weight: 212
@@ -12,10 +12,12 @@ params:
   grouplabel: "Decisions"
 ---
 <p class="khook">The datastream is a switchboard. The browser places a call; the datastream decides which lines it connects to, Analytics, Target, the Platform, and which report suite it rings.</p>
-<p>It's a server-side configuration that tells the Edge what to do with arriving payloads. No datastream, and the Edge has nowhere to send your data; it's discarded. Add the Adobe Analytics service and a report suite ID, and every payload is forwarded there.</p>
+<p>It's a server-side configuration that tells the Edge what to do with arriving payloads. No datastream, and the Edge has nowhere to send your data; it's discarded. Add the Adobe Experience Platform service with a dataset, and the Adobe Analytics service with a report suite ID, and every payload goes to both.</p>
 <p>The datastream ID (formerly the <code>edgeConfigId</code>) is bound to each Tags environment. You create three, Dev, Staging, Production, so each environment routes independently, and you can apply report-suite overrides for multi-suite setups.</p>
-<p><b>For your migration:</b> the report suite a datastream points at is its most consequential setting. Through the whole build, Dev and Staging point at a validation suite; only Production points at the live RSID, and only at cutover.</p><div class="arch"><span class="at">⚑ Architect's Decision</span><p>Three datastreams, always. Dev and Staging point at a validation RSID; Production gets the live RSID only at cutover.</p></div><section class="kb-full-static"><div class="fulltag">Full detail, the complete reference</div><h3>One config, three copies</h3>
+<p><b>For your migration:</b> the dataset and the report suite a datastream points at are its most consequential settings. Through the whole build, Dev and Staging point at a validation dataset and suite; only Production points at the live ones, and only at cutover.</p><div class="arch"><span class="at">⚑ Architect's Decision</span><p>Three datastreams, always. Dev and Staging point at a validation dataset and RSID; Production gets the live ones only at cutover.</p></div><section class="kb-full-static"><div class="fulltag">Full detail, the complete reference</div><h3>One config, three copies</h3>
 <p>A datastream is the server-side instruction set the Edge consults for every payload: which services to forward to, and with what settings. You build <b>three</b>, Dev, Staging, Production, and bind each to the matching Tags environment, so test traffic and live traffic route independently. This separation is the backbone of safe validation.</p>
+<h3>The Experience Platform service</h3>
+<p>Adding the Adobe Experience Platform service and choosing an event dataset is what makes each event land in the data lake, as a row in that dataset, in the shape your schema describes. This is the main record, and Customer Journey Analytics reads it. It needs an Experience Platform or CJA licence. Without one, add only the Analytics service, and nothing else in the guide changes.</p>
 <h3>The Analytics service</h3>
 <p>Adding the Adobe Analytics service to a datastream and entering a report suite ID is what makes your data reach Analytics. The report suite ID is the most consequential setting in the whole datastream: Dev and Staging point at a <b>validation</b> suite throughout the build; only Production points at the live RSID, and only at cutover. For multi-suite or multi-brand setups, report-suite <b>overrides</b> let a single <code>sendEvent</code> route dynamically.</p>
 <h3>Geolocation and the ID</h3>

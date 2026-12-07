@@ -1,9 +1,9 @@
 ---
 published: 2026-06-08
-lastmod: 2026-09-04
+lastmod: 2026-12-07
 title: "Understand what's changing"
 seotitle: "What Changes Moving from AppMeasurement to Web SDK"
-description: "The core shift when migrating from AppMeasurement to the Adobe Web SDK: data assembly moves from the browser to Adobe's Edge Network."
+description: "The core shift from AppMeasurement to the Adobe Web SDK: assembly moves to the Edge Network, which sends each event to a dataset and to Analytics."
 slug: "understand-what-s-changing"
 weight: 1
 type: step
@@ -12,12 +12,13 @@ params:
   rebalanced: true
   kbids: ["websdk", "edge"]
 ---
-<div class="narrative">The whole migration rests on one shift: <b>where the work happens</b>. For years AppMeasurement lived in the visitor's browser; it gathered your eVars and events, assembled the hit, and fired it off, all on the user's device, every page load. The Web SDK moves that work off the browser and onto Adobe's <b>Edge Network</b>. The browser now sends one clean, structured message; the Edge does the assembling and routes it to Analytics, and later to CJA, Target, and beyond. Nothing else in this guide makes sense until that picture is fixed in your mind: you are not swapping one script for another, you are moving the kitchen out of the house.</div><div class="why-row"><span class="wl">Why?</span><a class="why" href="/web-sdk-migration/kb/websdk/" data-kb="websdk">Why Web SDK? <span class="arr">↗</span></a><a class="why" href="/web-sdk-migration/kb/edge/" data-kb="edge">Why the Edge Network? <span class="arr">↗</span></a></div><div class="actionblock"><div class="abh">What's changing</div><div class="gstep">At a glance, what this migration does</div>
+<div class="narrative">This guide starts where most teams are today: Adobe Analytics, collected by AppMeasurement in the browser. You are moving that collection to the Web SDK and Adobe's <b>Edge Network</b>, and Analytics keeps running the whole time.<br><br>The shift is <b>where the work happens</b>. AppMeasurement assembled each hit in the visitor's browser and sent it to Analytics. The Web SDK sends one structured message to the Edge, and the Edge sends it to two places: an <b>Adobe Experience Platform dataset</b>, which is now the main record, and <b>Adobe Analytics</b>. One event, two destinations, and no second tag on the page.</div><div class="why-row"><span class="wl">Why?</span><a class="why" href="/web-sdk-migration/kb/websdk/" data-kb="websdk">Why Web SDK? <span class="arr">↗</span></a><a class="why" href="/web-sdk-migration/kb/edge/" data-kb="edge">Why the Edge Network? <span class="arr">↗</span></a></div><div class="actionblock"><div class="abh">What's changing</div><div class="gstep">At a glance, what this migration does</div>
 <table class="mini-tbl">
 <tbody><tr><td>Remove</td><td>AppMeasurement.js · the Visitor API (ECID) extension · <code>s.t()</code>/<code>s.tl()</code> beacons · <code>doPlugins</code></td></tr>
-<tr><td>Add</td><td>an XDM schema · a datastream · the Web SDK (alloy) extension · one <code>sendEvent</code> rule</td></tr>
+<tr><td>Add</td><td>an XDM schema · a dataset · a datastream · the Web SDK (alloy) extension · one <code>sendEvent</code> rule</td></tr>
+<tr><td>Send to</td><td>an Experience Platform dataset <b>and</b> your report suite, from the same event</td></tr>
 <tr><td>Keep</td><td>your report suite, classifications, marketing channels, processing rules, segments, all report-suite-side</td></tr>
-</tbody></table></div><figure class="fig-svg"><svg viewBox="0 0 720 300" role="img" aria-label="Edge Network lifecycle">
+</tbody></table></div><figure class="fig-svg"><svg viewBox="0 0 720 300" role="img" aria-label="The browser sends one message to the Edge Network, which assembles it and sends it to an Experience Platform dataset and to Adobe Analytics. Target can be added later.">
 <defs>
 <marker id="ahA" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0 0 L9 4.5 L0 9 Z" fill="var(--accent)"></path></marker>
 <marker id="ahM" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0 0 L9 4.5 L0 9 Z" fill="var(--faint)"></path></marker>
@@ -43,12 +44,12 @@ params:
 <text x="422" y="216" text-anchor="middle" font-size="10" fill="var(--muted)">the kitchen, off the browser</text>
 <!-- fan-out -->
 <line x1="520" y1="110" x2="588" y2="96" stroke="var(--accent)" stroke-width="1.8" marker-end="url(#ahA)"></line>
-<line x1="520" y1="150" x2="588" y2="150" stroke="var(--faint)" stroke-width="1.4" stroke-dasharray="5 4" marker-end="url(#ahM)"></line>
+<line x1="520" y1="150" x2="588" y2="150" stroke="var(--accent)" stroke-width="1.8" marker-end="url(#ahA)"></line>
 <line x1="520" y1="190" x2="588" y2="206" stroke="var(--faint)" stroke-width="1.4" stroke-dasharray="5 4" marker-end="url(#ahM)"></line>
-<text x="596" y="92" font-size="12.5" font-weight="700" fill="var(--accent)">Adobe Analytics</text>
-<text x="596" y="107" font-size="9.5" fill="var(--ok)">today</text>
-<text x="596" y="148" font-size="12" fill="var(--muted)">Target</text>
-<text x="596" y="161" font-size="9.5" fill="var(--faint)">later</text>
-<text x="596" y="203" font-size="12" fill="var(--muted)">CJA / AEP</text>
-<text x="596" y="216" font-size="9.5" fill="var(--faint)">later</text>
-</svg><figcaption>One structured message leaves the browser; the <b>Edge</b> assembles, enriches and identifies it, then fans it out, Analytics today, the rest when you light them up. <b>The cooking moved off the device.</b></figcaption></figure><div class="call check"><span class="ct">✓ Ready when</span><p>You can explain, in one sentence, that data is now assembled at the Edge rather than in the browser. Open a "Why?" above for the full picture, then move on.</p></div>
+<text x="596" y="92" font-size="12.5" font-weight="700" fill="var(--accent)">AEP dataset</text>
+<text x="596" y="108" font-size="11" fill="var(--ok)">main record</text>
+<text x="596" y="148" font-size="12.5" font-weight="700" fill="var(--accent)">Adobe Analytics</text>
+<text x="596" y="164" font-size="11" fill="var(--ok)">keeps running</text>
+<text x="596" y="203" font-size="12" fill="var(--muted)">Target</text>
+<text x="596" y="218" font-size="11" fill="var(--faint)">later</text>
+</svg><figcaption>One message leaves the browser. The <b>Edge</b> assembles it and sends it to the dataset and to Analytics.</figcaption></figure><div class="call check"><span class="ct">✓ Ready when</span><p>You can explain, in one sentence, that each event is assembled at the Edge and sent to both a dataset and Analytics. Open a "Why?" above for the full picture, then move on.</p></div>
