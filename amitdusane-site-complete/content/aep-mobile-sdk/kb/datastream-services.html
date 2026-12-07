@@ -1,6 +1,6 @@
 ---
 published: 2026-09-06
-lastmod: 2026-09-08
+lastmod: 2026-12-07
 title: "One datastream, two destinations"
 seotitle: "How a Datastream Sends Mobile Data to Analytics and AEP"
 description: "The app sends an event once and knows nothing about where it goes. Everything about routing lives on Adobe's side, which is why it is cheap to correct."
@@ -13,8 +13,8 @@ params:
 ---
 <p class="khook">The most useful thing about the datastream is that the app has never heard of it.</p>
 <p>An app sends one XDM event to the Edge Network. The datastream is the setting on Adobe&rsquo;s servers that receives it and decides what happens next, and it can hand the same event to more than one service.</p>
-<p>Add the Adobe Analytics service with a report suite ID and the event reaches Analytics. Add the Adobe Experience Platform service with a dataset and the same event also lands where Customer Journey Analytics can read it.</p>
+<p>Add the Adobe Experience Platform service with a dataset and the event lands in that dataset, the main record. Add the Adobe Analytics service with a report suite ID and the same event also reaches Analytics.</p>
 <p><b>Neither addition changes a line of app code.</b> That is the point, and it is worth pausing on if you are used to the older mobile model where the destination was built into the app. Routing has moved from the slowest place to change to one of the fastest.</p>
-<p>Three datastreams, one per environment, is what keeps test traffic out of live reporting. Development and staging point at a validation report suite throughout. Only production carries the live one.</p>
+<p>Three datastreams, one per environment, is what keeps test traffic out of live reporting. Development and staging point at a validation dataset and a validation report suite throughout. Only production carries the live one.</p>
 <p><b>For your implementation:</b> when a destination is wrong, fix the datastream before anybody looks at the app. Four of the five places an event can go missing are on this side of the line, and this is the cheapest of them to correct.</p>
-<div class="arch"><span class="at">&#9873; Architect&rsquo;s Decision</span><p>Add both services on day one even if Customer Journey Analytics is a year away. The dataset costs nothing while it waits, and history that was never collected cannot be recovered later.</p></div>
+<div class="arch"><span class="at">&#9873; Architect&rsquo;s Decision</span><p>Add both services on day one. The dataset is the main record and Analytics keeps the reporting people already use. History that was never collected cannot be recovered later.</p></div>

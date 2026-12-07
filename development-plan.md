@@ -3326,3 +3326,11 @@ The model is written into site-architecture.md. Web SDK Migration is reworked
 the datasets guide in References). Slugs unchanged. 378 pages. Next: reword
 the Mobile SDK guide to the same model, then build Web SDK Implementation and
 the mobile migration guide.
+
+Later the same day, the Mobile SDK guide moved to the same model: front-page
+premise, the Analytics field group added to the schema (step 8 already sent
+_experience.analytics, which the schema did not hold), validation and
+production datasets, the Experience Platform service first on the datastream
+with the two one-line notes, custom values written twice in app code with
+processing rules as the fallback, and a dataset preview in Assurance
+validation. Next: Web SDK Implementation, naming map first.
