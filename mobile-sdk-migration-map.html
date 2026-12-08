@@ -52,7 +52,7 @@
 </head><body>
 <div class="wrap">
 <h1>Adobe Experience Platform Mobile SDK Migration</h1>
-<p class="sub">Step map, drafted 8 December 2026 · procedure shape · <code>/mobile-sdk-migration/</code> · <b>a proposal: four questions for Amit at the end, then approval to build</b></p>
+<p class="sub">Step map, drafted 8 December 2026 · procedure shape · <code>/mobile-sdk-migration/</code> · <b>approved by Amit 8 December 2026, with platform sub-steps under step 8</b></p>
 
 <div class="panel">
 <p>This document will be the naming authority for the guide. Titles, seotitles and slugs come from here once Amit approves it. Renaming after publication breaks URLs.</p>
@@ -61,7 +61,8 @@
 
 <div class="stat">
 <div><b>15</b><span>steps</span></div>
-<div><b>18</b><span>KB articles</span></div>
+<div><b>4</b><span>platform sub-steps under step 8</span></div>
+<div><b>19</b><span>KB articles</span></div>
 <div><b>1</b><span>References page</span></div>
 <div><b>5</b><span>phases on the front-page map</span></div>
 </div>
@@ -88,7 +89,7 @@
 <tr><td class="t">Same mechanics</td><td>4 schema · 6 datastream · 13 Assurance</td><td>Written again in this guide's words. Not linked out.</td></tr>
 <tr><td class="t">Reframed</td><td>5 map your variables · 7 tag property · 9 register the extensions · 11 identity · 12 consent</td><td>Mapped from what the app sends today, not designed fresh. Identity and consent are carried across, not set up.</td></tr>
 <tr><td class="t">New</td><td>2 which SDK · 3 inventory · 8 replace the old SDK · 10 replace trackState and trackAction · 14 parity by app version · 15 retire the old path</td><td>The work of leaving something behind.</td></tr>
-<tr><td class="t">Left out</td><td>—</td><td>Decide what to track from scratch, WebViews, reading values from the SDK, the four platform sub-steps (see question 3).</td></tr>
+<tr><td class="t">Left out</td><td>—</td><td>Decide what to track from scratch, WebViews, reading values from the SDK.</td></tr>
 </table>
 
 <h2>Phase 1 · Take stock <span class="tag neutral">You + developer</span></h2>
@@ -114,13 +115,17 @@
 <h2>Phase 3 · Change the app <span class="tag neutral">Developer</span></h2>
 <table>
 <tr><th>#</th><th>Title</th><th>seotitle</th><th>Slug · KB</th></tr>
-<tr><td class="n">8</td><td class="t">Replace the old SDK</td><td class="seo">Replace the Adobe v4 or ACP Mobile SDK with Mobile Core</td><td><span class="slug">replace-the-old-sdk</span><br><span class="kb">which-sdk</span></td></tr>
+<tr><td class="n">8</td><td class="t">Replace the old SDK</td><td class="seo">Replace the Adobe v4 or ACP Mobile SDK: iOS, Android, Cross-Platform</td><td><span class="slug">replace-the-old-sdk</span><br><span class="kb">which-sdk · release-path</span></td></tr>
+<tr><td class="n">8.1</td><td class="t">Replace the old SDK: iOS</td><td class="seo">Replace the Adobe v4 or ACP SDK on iOS with Mobile Core</td><td><span class="slug">replace-the-old-sdk-ios</span><br><span class="kb">which-sdk</span></td></tr>
+<tr><td class="n">8.2</td><td class="t">Replace the old SDK: Android</td><td class="seo">Replace the Adobe v4 or ACP SDK on Android with Mobile Core</td><td><span class="slug">replace-the-old-sdk-android</span><br><span class="kb">which-sdk</span></td></tr>
+<tr><td class="n">8.3</td><td class="t">Replace the old SDK: React Native</td><td class="seo">Replace the Adobe ACP React Native SDK with the AEP Packages</td><td><span class="slug">replace-the-old-sdk-react-native</span><br><span class="kb">which-sdk</span></td></tr>
+<tr><td class="n">8.4</td><td class="t">Replace the old SDK: Flutter</td><td class="seo">Replace the Adobe ACP Flutter SDK with the AEP Plugins</td><td><span class="slug">replace-the-old-sdk-flutter</span><br><span class="kb">which-sdk</span></td></tr>
 <tr><td class="n">9</td><td class="t">Register the Edge extensions</td><td class="seo">Register the Edge Network Extensions in the Adobe Mobile SDK</td><td><span class="slug">register-the-edge-extensions</span><br><span class="kb">edge-path</span></td></tr>
 <tr><td class="n">10</td><td class="t">Replace trackState and trackAction</td><td class="seo">Replace trackState and trackAction with Edge.sendEvent and XDM</td><td><span class="slug">replace-trackstate-and-trackaction</span><br><span class="kb">contextdata · events-list</span></td></tr>
 <tr><td class="n">11</td><td class="t">Move the logged-in ID</td><td class="seo">Move Customer IDs from syncIdentifiers to the Identity Map</td><td><span class="slug">move-the-logged-in-id</span><br><span class="kb">identity</span></td></tr>
 <tr><td class="n">12</td><td class="t">Carry consent across</td><td class="seo">Carry User Consent Across to Consent for Edge Network</td><td><span class="slug">carry-consent-across</span><br><span class="kb">consent</span></td></tr>
 </table>
-<p class="mv-note">Step 8 has three short parts, one per starting point; an app already on the current SDK skips it. Step 9 removes the Analytics extension and the old Identity extension from the code's registration list, never from the tag property. Steps 10 to 12 carry Swift and Kotlin side by side, with one line each for React Native and Flutter (see question 3). Step 10 is the two worked examples.</p>
+<p class="mv-note"><b>Step 8 is built like the Mobile SDK guide's step 6</b> (Amit, 8 December 2026): a parent page holding what is common to every platform (the ticket for the developer, what to check afterwards), and four platform sub-steps, always listed under it as 8.1 to 8.4, never folded. Each sub-step covers the starting points that exist on its platform: v4, ACP and current on iOS and Android; ACP and current on React Native and Flutter, which had no v4 SDK, and whose current packages have no Analytics extension, so an app there is either on ACP or already on the Edge. An app already on the current SDK skips step 8. Step 9 removes the Analytics extension and the old Identity extension from the code's registration list, never from the tag property. Steps 9 to 12 carry the code for all four platforms on the page, as the Mobile SDK guide's code steps do. Step 10 is the two worked examples.</p>
 
 <h2>Phase 4 · Edge Network <span class="tag neutral">Adobe, automatic</span></h2>
 <p class="mv-note">No step. On the front-page map with "Nothing for you to do here", as in the other guides. ECID moves to the identity map without code (Adobe migrates it on the first launch of the new version).</p>
@@ -134,7 +139,7 @@
 </table>
 <p class="mv-note">After the guide, on the front-page map only: Report in CJA, green, "After this guide".</p>
 
-<h2>Knowledge base · 18 articles</h2>
+<h2>Knowledge base · 19 articles</h2>
 <p class="mv-note">The WHY, reached from each step's Why? row, under the plain-language rules. Where the Mobile SDK guide has an article on the same subject, it is rewritten for a reader who is leaving something behind.</p>
 <table>
 <tr><th>Group</th><th>Slug</th><th>Title</th><th>Answers</th></tr>
@@ -148,7 +153,8 @@
 <tr><td><span class="slug">processing-rules</span></td><td class="t">What happens to processing rules</td><td>They read context data, new events carry none, and old versions still need them</td></tr>
 <tr><td><span class="slug">datastream</span></td><td class="t">The datastream and the same report suite</td><td>Why history carries on, and why test data has its own suite</td></tr>
 <tr><td><span class="slug">tag-property</span></td><td class="t">One tag property, two generations</td><td>Why the Analytics extension stays for apps already installed</td></tr>
-<tr><td rowspan="4" class="kb">The app</td><td><span class="slug">events-list</span></td><td class="t">The events list replaces, it does not add</td><td>The silent failure that drops a purchase event</td></tr>
+<tr><td rowspan="5" class="kb">The app</td><td><span class="slug">release-path</span></td><td class="t">How the new SDK reaches users</td><td>Dependency managers, a build, the app stores, and why the developer's change is not live when it is merged</td></tr>
+<tr><td><span class="slug">events-list</span></td><td class="t">The events list replaces, it does not add</td><td>The silent failure that drops a purchase event</td></tr>
 <tr><td><span class="slug">identity</span></td><td class="t">ECID and the logged-in ID</td><td>What moves by itself, and what the developer must move</td></tr>
 <tr><td><span class="slug">consent</span></td><td class="t">Consent does not carry itself across</td><td>Why a user who said no can start being tracked after the update</td></tr>
 <tr><td><span class="slug">validation</span></td><td class="t">Validating both destinations</td><td>Assurance, the dataset row and the validation report suite</td></tr>
@@ -165,12 +171,12 @@
 <p><b>Screenshots:</b> Adobe's, under the 6 December rule, only on steps in an Adobe screen (4, 6, 7, 13). The Apache 2.0 mobile documentation and the MIT Experience Platform documentation are both already credited on <code>/credits/</code>. <b>Dates:</b> new pages, so <code>page-metadata-rules.md</code> applies with no extra work.</p>
 </div>
 
-<h2>Questions for Amit</h2>
+<h2>Decided, 8 December 2026</h2>
 <table>
-<tr class="open"><td class="t">1. Edge Bridge</td><td><b>Proposed: Edge.sendEvent with XDM is the one path. Edge Bridge gets a KB article, not a step.</b> Edge Bridge keeps every <code>trackState</code> and <code>trackAction</code> call and routes them to the Edge, so Analytics works with almost no code change. But the dataset then receives context data, which needs server-side mapping before anyone outside Analytics can read it, and that breaks the destination model. The KB article names it as the fallback when the app cannot be changed in this release, the same way processing rules are the fallback on the web.</td></tr>
-<tr class="open"><td class="t">2. The v4 SDK</td><td><b>Proposed: keep all three starting points.</b> v4 has been unsupported since August 2021, yet apps still ship with it, and its owners are the readers most in need of a guide. It costs one part of step 8 and a few rows in the KB. The alternative is to start from "the app is on the Experience Platform SDK with the Analytics extension" and say v4 is out of scope.</td></tr>
-<tr class="open"><td class="t">3. Platforms</td><td><b>Proposed: no platform sub-steps.</b> Swift and Kotlin side by side in steps 8 to 12, with one line each for React Native and Flutter. The migration's code changes are small and parallel across platforms; four sub-steps, as the Mobile SDK guide's step 6 has, would quadruple the pages for the same instruction. The alternative is sub-steps for step 8 only, where the dependency files genuinely differ.</td></tr>
-<tr class="open"><td class="t">4. Scope</td><td><b>Proposed: Analytics only.</b> Target, Campaign, Audience Manager, Places, media tracking, and retired Mobile Services features (acquisition links, postbacks, in-app messages) are listed in the inventory as "decide separately" and not migrated, and not mentioned as gaps anywhere else.</td></tr>
+<tr><td class="t">1. Edge Bridge</td><td><b>Approved: Edge.sendEvent with XDM is the one path. Edge Bridge gets a KB article, not a step.</b> Edge Bridge keeps every <code>trackState</code> and <code>trackAction</code> call and routes them to the Edge, so Analytics works with almost no code change. But the dataset then receives context data, which needs server-side mapping before anyone outside Analytics can read it, and that breaks the destination model. The KB article names it as the fallback when the app cannot be changed in this release, the same way processing rules are the fallback on the web.</td></tr>
+<tr><td class="t">2. The v4 SDK</td><td><b>Approved: keep all three starting points.</b> v4 has been unsupported since August 2021, yet apps still ship with it, and its owners are the readers most in need of a guide. It costs one part of step 8 and a few rows in the KB. The alternative is to start from "the app is on the Experience Platform SDK with the Analytics extension" and say v4 is out of scope.</td></tr>
+<tr><td class="t">3. Platforms</td><td><b>Amit: separate, like the Mobile SDK guide.</b> Step 8 gets four platform sub-steps, iOS, Android, React Native and Flutter, the way the Mobile SDK guide's step 6 has them. The proposal had been Swift and Kotlin side by side with no sub-steps; Amit chose the shape readers of the other guide already know.</td></tr>
+<tr><td class="t">4. Scope</td><td><b>Approved: Analytics only.</b> Target, Campaign, Audience Manager, Places, media tracking, and retired Mobile Services features (acquisition links, postbacks, in-app messages) are listed in the inventory as "decide separately" and not migrated, and not mentioned as gaps anywhere else.</td></tr>
 </table>
 
 <p class="foot">Sources checked for the step order, from Adobe's mobile SDK documentation (aep-mobile-sdkdocs, Apache 2.0): "Migrate from Analytics mobile extension to Adobe Experience Platform Edge Network" (the nine-step table, keeping the Analytics extension in the tag property for published versions, automatic ECID migration, privacy status not read by Edge extensions, Lifecycle for Edge Network needing a forwarding rule), "Upgrade to the Experience Platform SDKs" (v4 end of support 31 August 2021, a mix of v4 and AEP calls not supported), "Adobe Mobile Library (v4) to Experience Platform Analytics migration" (deprecated APIs), and the "Lifecycle for Edge Network migration reference" (no session timeout, metrics computed at reporting time no longer sent).</p>
