@@ -1184,13 +1184,20 @@ body.page-home .hm-tag{margin:0 0 12px;max-width:64ch;font-size:var(--h-fs-tag);
 .hm-support-head{flex:0 1 360px;min-width:0}
 .hm-support-head .hm-h2{margin:0 0 3px}
 .hm-support-head p{margin:0;font-size:var(--h-fs-meta);line-height:1.45;color:var(--h-ink3)}
-.hm-support-links{flex:1 1 400px;display:flex;flex-wrap:wrap;gap:10px}
-.hm-chip{display:inline-flex;align-items:baseline;gap:8px;padding:9px 14px;border-radius:999px;text-decoration:none;
-  border:1px solid rgba(var(--tc),.55);background:rgba(var(--tc),.12);transition:background-color .18s,border-color .18s}
-.hm-chip b{font-size:14px;font-weight:700;color:var(--h-ink)}
-.hm-chip span{font-size:12.5px;color:var(--h-ink3)}
-.hm-chip:hover{background:rgba(var(--tc),.26);border-color:var(--tc-ink)}
-.hm-chip:focus-visible{outline:2px solid var(--tc-ink);outline-offset:3px}
+.hm-support-links{flex:1 1 400px;display:flex;flex-wrap:wrap;gap:12px}
+/* FUNDAMENTALS AS COMPACT TILES, 8 December 2026, on Amit's call. They were
+   capsules, which read as tags rather than as sections, on the step the page
+   numbers first. They now share the main tiles' panel, amber edge light,
+   border and arrow, at about half the height and with a smaller title, and
+   stay side by side in the strip, so Fundamentals still reads as support for
+   the columns rather than as a fifth category. */
+/* At most as wide as a main tile (292px), never wider. */
+.hm-support .tile.hm-ftile{box-sizing:border-box;flex:1 1 220px;max-width:292px;padding:9px 10px 9px 14px;gap:12px}
+@media(max-width:620px){ .hm-support .tile.hm-ftile{max-width:none} }
+.hm-ftile .tile-title{font-size:15px}
+.hm-ftile .tile-sub{font-size:12.5px}
+.hm-ftile .tile-go{width:26px;height:26px}
+.hm-ftile .tile-go::before{width:12px;height:12px;-webkit-mask-size:12px 12px;mask-size:12px 12px}
 @media(max-width:1100px){
   .hm-cols{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:30px}
 }
@@ -1229,24 +1236,24 @@ body.page-home .hm-tag{margin:0 0 12px;max-width:64ch;font-size:var(--h-fs-tag);
 .hm-col-mock   {--tc:14,165,233; --tc-ink:#7dd3fc}
 /* Re-assert on the tile itself, over its world class (.tile-learning and the
    rest set --tc on the same element and would otherwise win). */
-.hm-col .tile,.hm-support .hm-chip{--tc:inherit;--tc-ink:inherit}
+.hm-col .tile,.hm-support .tile{--tc:inherit;--tc-ink:inherit}
 .hm-support .hm-h2,.hm-col .hm-h2{color:var(--tc-ink)}
 .hm-support .hm-h2::after,.hm-col .hm-h2::after{background:linear-gradient(90deg,rgba(var(--tc),.65),rgba(var(--tc),0) 70%)}
 .hm-support .hm-n,.hm-col .hm-n{background:rgba(var(--tc),.22);border-color:rgba(var(--tc),.8);color:var(--tc-ink)}
-.hm-cols .tile{
+.hm-cols .tile,.hm-support .tile{
   border-color:rgba(var(--tc),.42);
   background:
     radial-gradient(130% 150% at 0% 0%, rgba(var(--tc),.24) 0%, rgba(var(--tc),.08) 42%, rgba(var(--tc),0) 72%),
     linear-gradient(150deg,#222b3d 0%,#1a2132 55%,#151b28 100%);
   box-shadow:0 1px 2px rgba(0,0,0,.45), inset 0 1px 0 rgba(255,255,255,.08)}
-.hm-cols .tile:hover{
+.hm-cols .tile:hover,.hm-support .tile:hover{
   border-color:var(--tc-ink);
   background:
     radial-gradient(130% 150% at 0% 0%, rgba(var(--tc),.36) 0%, rgba(var(--tc),.13) 45%, rgba(var(--tc),0) 75%),
     linear-gradient(150deg,#243046 0%,#1c2436 55%,#161c2a 100%);
   box-shadow:0 12px 30px rgba(0,0,0,.5), 0 0 28px rgba(var(--tc),.32), inset 0 1px 0 rgba(255,255,255,.12)}
-.hm-cols .tile:hover .tile-go{background-color:rgba(var(--tc),.55);border-color:var(--tc-ink)}
-.hm-cols .tile:hover .tile-go::before{background:#fff}
+.hm-cols .tile:hover .tile-go,.hm-support .tile:hover .tile-go{background-color:rgba(var(--tc),.55);border-color:var(--tc-ink)}
+.hm-cols .tile:hover .tile-go::before,.hm-support .tile:hover .tile-go::before{background:#fff}
 /* The placeholder keeps none of that invitation: dashed, faint, still. */
 .hm-cols .tile.tile-soon,.hm-cols .tile.tile-soon:hover{
   border-color:rgba(var(--tc),.5);border-style:dashed;transform:none;box-shadow:none;
