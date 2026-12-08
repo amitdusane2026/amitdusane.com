@@ -23,6 +23,11 @@ cd "${CLAUDE_PROJECT_DIR:-$(dirname "$0")/../..}" || exit 0
 if git rev-parse --git-dir >/dev/null 2>&1; then
   git fetch origin --prune --quiet 2>/dev/null
 
+  # The pre-commit hook that dates pages (CLAUDE.md, "Page dates") lives in
+  # the tracked .githooks/ folder, and git only runs it once told to, per
+  # clone. Setting it here means every clone, web sessions included, has it.
+  [ -f .githooks/pre-commit ] && git config core.hooksPath .githooks
+
   branch=$(git rev-parse --abbrev-ref HEAD 2>/dev/null)
   echo "Session start: on branch '${branch}'."
 

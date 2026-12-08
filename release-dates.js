@@ -16,10 +16,17 @@
  * carries an alias that is the URL of a file production had and this branch
  * deleted, it is treated as changed and keeps its Published date.
  *
+ * The same rules run on develop, so staging is dated too: --staged is the
+ * pre-commit hook (.githooks/pre-commit). A content file the commit ADDS gets
+ * Published = Updated = today; a file the commit CHANGES gets Updated = today.
+ * Those are staging dates; --apply replaces them with the go-live day.
+ *
  * Usage, from the repository root:
  *   node release-dates.js                 list what would change (dry run)
  *   node release-dates.js --apply         write the dates; today's UTC date
  *   node release-dates.js --apply --date 2026-12-20
+ *   node release-dates.js --staged        the pre-commit hook; dates what
+ *                                         this commit adds or changes
  *   node release-dates.js --check BASE    for the deploy: fail if any page
  *                                         changed since BASE has wrong dates
  *
@@ -33,23 +40,28 @@ const path = require('path');
 
 const args = process.argv.slice(2);
 const opt = (name) => { const i = args.indexOf(name); return i >= 0 ? (args[i + 1] || '') : null; };
-const APPLY = args.includes('--apply');
+const STAGED = args.includes('--staged');
+const APPLY = args.includes('--apply') || STAGED;
 const CHECK = opt('--check');
-const BASE = CHECK || opt('--base') || 'origin/main';
+const BASE = STAGED ? 'HEAD' : (CHECK || opt('--base') || 'origin/main');
 const CONTENT = 'amitdusane-site-complete/content/';
 
 const git = (...a) => execFileSync('git', a, { encoding: 'utf8', maxBuffer: 64 << 20 });
 process.chdir(git('rev-parse', '--show-toplevel').trim());
 
 const utcDay = (offset = 0) => new Date(Date.now() + offset * 864e5).toISOString().slice(0, 10);
-const DATE = opt('--date') || utcDay();
+const DATE = STAGED ? utcDay() : (opt('--date') || utcDay());
 if (!/^\d{4}-\d{2}-\d{2}$/.test(DATE)) { console.error('Bad --date', DATE); process.exit(2); }
 // Hugo reads `published` as the publish date, so a page dated after the build
 // day is silently left out of the site. Never write a future date.
 if (DATE > utcDay()) { console.error(`--date ${DATE} is after today (${utcDay()} UTC). Hugo would drop every page given it.`); process.exit(2); }
 
 // Committed state for --check (what is being deployed), working tree otherwise.
-const diffArgs = CHECK
+// The staged mode dates only what this commit adds or changes.
+if (STAGED) { try { git('rev-parse', '--verify', '--quiet', 'HEAD'); } catch { process.exit(0); } }
+const diffArgs = STAGED
+  ? ['diff', '--cached', '--name-status', '--no-renames', BASE, '--', CONTENT]
+  : CHECK
   ? ['diff', '--name-status', '--no-renames', BASE, 'HEAD', '--', CONTENT]
   : ['diff', '--name-status', '--no-renames', BASE, '--', CONTENT];
 const rows = git(...diffArgs).split('\n').filter(Boolean).map((l) => l.split('\t'))
@@ -114,6 +126,17 @@ if (CHECK) {
   process.exit(0);
 }
 
+if (STAGED) {
+  // The hook re-stages the file it dates, which would also stage any edit the
+  // author left out of this commit on purpose. Refuse rather than do that.
+  const partial = plan.filter((p) => git('diff', '--name-only', '--', p.file).trim());
+  if (partial.length) {
+    console.error('release-dates: these files have changes that are not staged. Stage all of each file, or none:');
+    partial.forEach((p) => console.error('  ' + p.file));
+    process.exit(1);
+  }
+}
+
 let n = 0;
 for (const p of plan) {
   let t = p.text;
@@ -123,9 +146,11 @@ for (const p of plan) {
   if (t !== p.text) {
     n++;
     if (APPLY) fs.writeFileSync(p.file, t);
+    if (STAGED) git('add', '--', p.file);
     console.log(`${APPLY ? 'set ' : 'would set'}  ${label.padEnd(30)} ${p.file}`);
   }
 }
+if (STAGED) process.exit(0);
 const news = plan.filter((p) => p.kind === 'new').length;
 console.log(`\n${plan.length} pages differ from ${BASE}: ${news} new, ${plan.length - news} changed. ` +
   `${n} ${APPLY ? 'updated' : 'would be updated'} to ${DATE}.` + (APPLY ? '' : ' Dry run; add --apply to write.'));
