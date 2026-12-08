@@ -1700,10 +1700,68 @@ body.page-plain .credits .k-license p{font-size:14px;line-height:1.6}
 }
 @media print{.search-overlay{display:none !important}}
 
+/* TILE ROWS SHARED ACROSS COLUMNS, 8 December 2026, on Amit's call. Each
+   column spans the heading, the description and --hm-tiles tile rows (the
+   longest column's count, written by index.html), and its tiles sit in those
+   rows through subgrid. So the n-th tile in every column starts on the same
+   line and is the same height, as the headings and descriptions already did.
+   Product Courses keeps its one large tile outside the shared rows: it spans
+   all of them, so its height never sets the row height for the others. */
+.hm-col{grid-row:span var(--hm-rows,3)}
+.hm-col-tiles{grid-row:span var(--hm-tiles,1);grid-template-rows:subgrid;row-gap:0;align-self:stretch}
+/* The space between tiles is a margin, not the subgrid's gap: a subgrid gap is
+   added to the first and last tile only on one side, so those two came out
+   5px shorter than the rest. */
+.hm-col-tiles > .tile{margin-bottom:10px}
+.hm-col-courses .hm-col-tiles{grid-template-rows:none;grid-auto-rows:auto;align-self:start}
+/* Where the columns sit side by side, every tile row is the same height, so
+   all cards are one size, as they were inside each column before. */
+@media(min-width:1101px){ .hm-cols{grid-template-rows:auto auto repeat(var(--hm-tiles,1),1fr)} }
+/* On a tablet Product Courses takes a full-width row of its own, so it spans
+   only its own three rows and its tile row stays auto; the three columns below
+   share equal rows as on a desktop. */
+@media(min-width:621px) and (max-width:1100px){
+  .hm-col-courses{grid-row:span 3}
+  .hm-col-courses .hm-col-tiles{grid-row:span 1}
+  /* Space below a subgridded column would be added to its last tile, so only
+     Product Courses, which has a row of columns beneath it, keeps a margin. */
+  .hm-col-tiles{margin-bottom:0}
+  .hm-col-courses .hm-col-tiles{margin-bottom:30px}
+  .hm-cols{grid-template-rows:auto auto auto auto auto repeat(var(--hm-tiles,1),1fr)}
+}
+/* On a phone the columns stack, so there is nothing to line up across: each
+   column goes back to its own three rows, with equal cards inside it. */
+@media(max-width:620px){
+  .hm-col{grid-row:span 3}
+  .hm-col-tiles{grid-row:span 1;grid-template-rows:none;grid-auto-rows:1fr}
+}
+
 /* SUBGROUPS IN A HOME COLUMN, 8 December 2026: Implementation lists fresh
-   implementations, then migrations, each under a small heading. The column's
-   rows go back to auto height, because a 1fr row would stretch each heading
-   to a tile's height. */
-.hm-col-tiles.hm-col-subbed{grid-auto-rows:auto}
-.hm-subh{margin:4px 0 -2px;font-size:12px;font-weight:600;letter-spacing:.02em;color:var(--tc-ink);opacity:.85}
-.hm-subh:first-child{margin-top:0}
+   implementations, then migrations. Amit's call: one column colour, two
+   shades. Fresh is the light shade, a strong wash of the colour and a bright
+   edge; a migration is the dark shade, the colour held back to a trace on a
+   deeper panel. The key under the column description names them, so nothing
+   sits between the tiles. Text stays white on both. */
+.hm-cols .tile.tile-fresh{border-color:rgba(var(--tc),.75);
+  background:
+    radial-gradient(130% 150% at 0% 0%, rgba(var(--tc),.40) 0%, rgba(var(--tc),.24) 50%, rgba(var(--tc),.16) 100%),
+    linear-gradient(150deg,#26344a 0%,#1e2a3c 55%,#19222f 100%)}
+.hm-cols .tile.tile-fresh:hover{border-color:var(--tc-ink);
+  background:
+    radial-gradient(130% 150% at 0% 0%, rgba(var(--tc),.58) 0%, rgba(var(--tc),.34) 50%, rgba(var(--tc),.22) 100%),
+    linear-gradient(150deg,#283850 0%,#202c40 55%,#1a2432 100%)}
+.hm-cols .tile.tile-migrate{border-color:rgba(var(--tc),.30);
+  background:
+    radial-gradient(130% 150% at 0% 0%, rgba(var(--tc),.12) 0%, rgba(var(--tc),.04) 45%, rgba(var(--tc),0) 72%),
+    linear-gradient(150deg,#121823 0%,#0f141d 55%,#0c1017 100%)}
+.hm-cols .tile.tile-migrate:hover{border-color:var(--tc-ink);
+  background:
+    radial-gradient(130% 150% at 0% 0%, rgba(var(--tc),.22) 0%, rgba(var(--tc),.08) 45%, rgba(var(--tc),0) 75%),
+    linear-gradient(150deg,#141b27 0%,#10161f 55%,#0d1119 100%)}
+/* The grey sub-line measured 2.55:1 on the light shade; this is 5:1 or more. */
+.hm-cols .tile-fresh .tile-sub{color:#e2e8f0}
+.hm-key{display:flex;flex-wrap:wrap;gap:4px 14px;margin-top:7px}
+.hm-key > span{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:600;color:var(--h-ink2)}
+.hm-key > span::before{content:"";width:14px;height:10px;border-radius:3px;border:1px solid}
+.hm-key-fresh::before{background:rgba(var(--tc),.5);border-color:rgba(var(--tc),.8) !important}
+.hm-key-migrate::before{background:#0f141d;border-color:rgba(var(--tc),.4) !important}

@@ -148,35 +148,45 @@
   </section>
   {{- end }}
 
-  <div class="hm-cols">
+  {{- /* TILE ROWS ARE SHARED ACROSS COLUMNS, 8 December 2026, on Amit's call:
+       the n-th tile in every column starts on the same line and has the same
+       height. Each column spans heading + description + as many tile rows as
+       the longest column has, and its tiles sit in those rows through
+       subgrid. The count is computed here, so a new section can never
+       overflow the rows. */ -}}
+  {{- $most := 1 -}}
+  {{- range $cols }}{{ $n := len (where $worlds "homecol" .id) }}{{ if gt $n $most }}{{ $most = $n }}{{ end }}{{ end }}
+  <div class="hm-cols" style="--hm-tiles:{{ $most }};--hm-rows:{{ add $most 2 }}">
     {{- range $cols }}
     {{- $c := . -}}
     {{- $mine := where $worlds "homecol" $c.id -}}
     {{- if or $mine $c.soon }}
+    {{- /* SUBGROUPS INSIDE A COLUMN, 8 December 2026. A world may carry
+         `homesub` in the registry; when any world in a column does, its tiles
+         are ordered by subgroup, in the order of $subs, and each subgroup has
+         its own shade of the column colour: light for fresh implementations,
+         dark for migrations from older Adobe code. The labels are a key under
+         the column description, never a line between tiles, because a line
+         there pushes the column's tiles out of line with every other column.
+         Implementation is the only user today. */ -}}
+    {{- $subs := slice (dict "id" "fresh" "label" "Implementing fresh") (dict "id" "migrate" "label" "Migrating older Adobe code") -}}
+    {{- $subbed := where $mine "homesub" "!=" nil -}}
     <section class="hm-col hm-col-{{ $c.id }}" aria-labelledby="hm-c-{{ $c.id }}">
       <h2 class="hm-h2" id="hm-c-{{ $c.id }}"><span class="hm-n">{{ $c.n }}</span> {{ $c.name }}</h2>
-      <p class="hm-col-d">{{ $c.line }}</p>
-      {{- /* SUBGROUPS INSIDE A COLUMN, 8 December 2026. A world may carry
-           `homesub` in the registry; when any world in a column does, the
-           column lists its tiles under a small heading per subgroup, in the
-           order of $subs. Implementation is the only user today: fresh
-           implementations first, then migrations from older Adobe code, so a
-           reader who has nothing installed never starts on a migration. */ -}}
-      {{- $subs := slice (dict "id" "fresh" "label" "Implementing fresh") (dict "id" "migrate" "label" "Migrating an existing Adobe setup") -}}
-      {{- if where $mine "homesub" "!=" nil }}
-      <div class="hm-col-tiles hm-col-subbed">
+      <p class="hm-col-d">{{ $c.line }}
+        {{- if $subbed }}<span class="hm-key">{{ range $subs }}<span class="hm-key-{{ .id }}">{{ .label }}</span>{{ end }}</span>{{ end }}</p>
+      {{- if $subbed }}
+      <div class="hm-col-tiles">
         {{- range $subs }}
-        {{- with where $mine "homesub" .id }}
-        <p class="hm-subh">{{ (index (where $subs "id" (index . 0).homesub) 0).label }}</p>
-        {{- range sort . "order" }}
-        <a class="tile tile-{{ strings.TrimPrefix "world-" .bodyclass }}" href="{{ .href }}">
+        {{- $sid := .id -}}
+        {{- range sort (where $mine "homesub" $sid) "order" }}
+        <a class="tile tile-{{ strings.TrimPrefix "world-" .bodyclass }} tile-{{ $sid }}" href="{{ .href }}">
           <span class="tile-body">
             <span class="tile-title">{{ .tilename | default .fullname }}</span>
             <span class="tile-sub">{{ .sub | safeHTML }}</span>
           </span>
           <span class="tile-go" aria-hidden="true"></span>
         </a>
-        {{- end }}
         {{- end }}
         {{- end }}
       </div>
