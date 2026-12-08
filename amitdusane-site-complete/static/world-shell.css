@@ -6,11 +6,11 @@
      code/copy) carried over from the prior build.
      ============================================================ */
   :root{
-    --ink:#1c1f24; --ink-soft:#3b4048; --muted:#6b7280; --faint:#9aa1ab;
+    --ink:#1c1f24; --ink-soft:#3b4048; --muted:#5c6370; --faint:#9aa1ab;
     --line:#e4e6ea; --line-soft:#eef0f3; --bg:#ffffff; --bg-soft:#f7f8fa;
     --accent:#1f5fae; --accent-soft:#eaf1fb; --accent-line:#cfe0f5;
     --ok:#1f7a4d; --ok-soft:#e9f4ee; --warn:#9a5b00; --warn-soft:#fbf2e3;
-    --danger:#a13030; --danger-soft:#f8ecec; --story:#5a4a86; --story-soft:#efecf6;
+    --danger:#a13030; --danger-soft:#f8ecec; --mistake:#9a3b2f; --mistake-soft:#fbeae3; --mistake-line:#c08a7f; --story:#5a4a86; --story-soft:#efecf6;
     --code-bg:#1c2128; --code-ink:#e7ebf0;
     --sans:'IBM Plex Sans',-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
     --serif:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
@@ -23,7 +23,7 @@
     --line:#2d333c; --line-soft:#23282f; --bg:#13161b; --bg-soft:#1c2129;
     --accent:#5fa1e6; --accent-soft:#172538; --accent-line:#34507a;
     --ok:#54c08a; --ok-soft:#15291f; --warn:#d39a45; --warn-soft:#2c2412;
-    --danger:#e08a8a; --danger-soft:#2e1b1b; --story:#9c8fd2; --story-soft:#201c30;
+    --danger:#e08a8a; --danger-soft:#2e1b1b; --mistake:#ee9b86; --mistake-soft:#2a1b17; --mistake-line:#9a5a4c; --story:#9c8fd2; --story-soft:#201c30;
     --code-bg:#0d1014; --code-ink:#e6eaf0;
     --page:#0e1115; --surface:#171b21; --card-shadow:0 1px 2px rgba(0,0,0,.25);
   }
@@ -132,7 +132,7 @@
     font-size:13.25px;border-left:3px solid transparent;text-decoration:none}
   .navlink:hover{background:var(--line-soft);color:var(--ink)}
   .navlink.active{background:var(--accent-soft);color:var(--accent);border-left-color:var(--accent);font-weight:600}
-  .navlink .ic{color:var(--faint)}
+  .navlink .ic{color:var(--muted)}
 
   /* PLATFORM SUB-STEPS, always open, never folded. The track line runs on
      through them, and each sub-step is a small dot on it, so the four read as
@@ -325,7 +325,7 @@
   .stepnav button:hover:not(:disabled){border-color:var(--accent);color:var(--accent)}
   .stepnav button:disabled{opacity:.4;cursor:default}
   .stepnav button.next{text-align:right;border-color:var(--accent);color:var(--accent);font-weight:600}
-  .stepnav .lbl{display:block;font-size:11px;letter-spacing:.4px;text-transform:uppercase;color:var(--faint)}
+  .stepnav .lbl{display:block;font-size:11px;letter-spacing:.4px;text-transform:uppercase;color:var(--muted)}
 
   /* ---------- Progress bar (top of spine view) ---------- */
   .progress{display:flex;align-items:center;gap:12px;margin-bottom:8px}
@@ -387,7 +387,7 @@
   .reflist li span:last-child{display:flex;flex-direction:column;gap:2px}
   .reflist a{color:var(--accent);text-decoration:none}
   .reflist a:hover{text-decoration:underline}
-  .ref-host{font-size:11px;color:var(--faint);font-variant-numeric:tabular-nums}
+  .ref-host{font-size:11px;color:var(--muted);font-variant-numeric:tabular-nums}
 
   /* ---------- Responsive ---------- */
   /* The rail's "More" group is permanent now. It used to be the mobile half of
@@ -445,7 +445,7 @@
   .astep .an{width:24px;height:24px;border-radius:50%;background:var(--accent-soft);color:var(--accent);
     border:1px solid var(--accent);font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center;margin-top:1px}
   .astep .al{margin:2px 0;font-size:14.5px;line-height:1.5}
-  .astep .lbl{display:inline-block;font-size:10px;letter-spacing:.6px;text-transform:uppercase;color:var(--faint);font-weight:700;min-width:46px}
+  .astep .lbl{display:inline-block;font-size:10px;letter-spacing:.6px;text-transform:uppercase;color:var(--ink-soft);font-weight:700;min-width:46px}
   .path{font-family:var(--mono);font-size:12.5px;background:var(--bg-soft);border:1px solid var(--line);border-radius:6px;padding:2px 7px;color:var(--ink-soft)}
   .gstep{margin:20px 0 4px;font-size:15px;font-weight:700;color:var(--ink);border-left:3px solid var(--accent);padding-left:10px}
   .gmap{font-family:var(--mono);font-size:12.5px;white-space:pre;background:var(--bg-soft);border:1px solid var(--line);border-radius:7px;padding:9px 11px;margin:5px 0;color:var(--ink-soft);overflow:auto;line-height:1.6}
@@ -480,7 +480,9 @@
   /* narrative head + mistake callout (Phase 2b) */
   .narrative{font-size:16.5px;line-height:1.72;color:var(--ink-soft);margin:.35em 0 1.05em}
   .narrative b{color:var(--ink)}
-  .call.mistake{border-left-color:#9a3b2f;background:#fbeae3} .call.mistake .ct{color:#9a3b2f}
+  /* The Common mistake colours are tokens since 9 December 2026: the box was a
+     hardcoded light fill and stayed light at night, with light text on it. */
+  .call.mistake{border-left-color:var(--mistake);background:var(--mistake-soft)} .call.mistake .ct{color:var(--mistake)}
   /* ---------- Phase 5.5: action-dominant rebalance (scoped) ---------- */
   .actionblock{position:relative;margin:.1em 0 1.5em;padding:6px 22px 14px;
     background:var(--accent-soft);border:1px solid var(--accent-line);border-left:5px solid var(--accent);border-radius:12px}
@@ -496,7 +498,7 @@
   /* demote the survivable callouts; keep danger distinct but not dominant */
   .view.rebalanced .call{font-size:13px;padding:8px 13px;margin:11px 0;border-left-width:3px}
   .view.rebalanced .call .ct{font-size:11px}
-  .view.rebalanced .call.mistake{background:var(--bg);border-left-color:#c08a7f}
+  .view.rebalanced .call.mistake{background:var(--bg);border-left-color:var(--mistake-line)}
   .view.rebalanced .call.check{background:var(--bg);border-left-color:var(--ok)}
   .view.rebalanced .call.danger{background:var(--danger-soft);border-left-width:4px}
   /* THE OPENING HOOK ON A STANDALONE KB PAGE. Added 6 September 2026.
@@ -592,11 +594,11 @@
   @media print{
     /* force the light palette regardless of the active theme */
     :root, [data-theme="dark"]{
-      --ink:#1c1f24; --ink-soft:#3b4048; --muted:#6b7280; --faint:#9aa1ab;
+      --ink:#1c1f24; --ink-soft:#3b4048; --muted:#5c6370; --faint:#9aa1ab;
       --line:#e4e6ea; --line-soft:#eef0f3; --bg:#ffffff; --bg-soft:#f7f8fa;
       --accent:#1f5fae; --accent-soft:#eaf1fb; --accent-line:#cfe0f5;
       --ok:#1f7a4d; --ok-soft:#e9f4ee; --warn:#9a5b00; --warn-soft:#fbf2e3;
-      --danger:#a13030; --danger-soft:#f8ecec; --story:#5a4a86; --story-soft:#efecf6;
+      --danger:#a13030; --danger-soft:#f8ecec; --mistake:#9a3b2f; --mistake-soft:#fbeae3; --mistake-line:#c08a7f; --story:#5a4a86; --story-soft:#efecf6;
       --code-bg:#1c2128; --code-ink:#e7ebf0;
     }
     html,body{ background:#fff }
@@ -635,7 +637,7 @@
 .stepnav a:hover{border-color:var(--accent);color:var(--accent)}
 .stepnav a.next{text-align:right;border-color:var(--accent);color:var(--accent);font-weight:600}
 .stepnav .placeholder{opacity:.4;border:none;background:none}
-.stepnav .lbl{display:block;font-size:11px;letter-spacing:.4px;text-transform:uppercase;color:var(--faint)}
+.stepnav .lbl{display:block;font-size:11px;letter-spacing:.4px;text-transform:uppercase;color:var(--muted)}
 
 
 /* ===== preview-round fixes ===== */
