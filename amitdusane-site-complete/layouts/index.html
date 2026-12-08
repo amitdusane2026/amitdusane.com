@@ -167,12 +167,12 @@
            order of $subs. Implementation is the only user today: fresh
            implementations first, then migrations from older Adobe code, so a
            reader who has nothing installed never starts on a migration. */ -}}
-      {{- $subs := slice (dict "id" "fresh" "label" "Implementing fresh") (dict "id" "migrate" "label" "Migrating an existing Adobe setup") -}}
+      {{- $subs := slice (dict "id" "fresh" "label" "Implementing fresh") (dict "id" "migrate" "label" "Migrating older Adobe code") -}}
       {{- if where $mine "homesub" "!=" nil }}
       <div class="hm-col-tiles hm-col-subbed">
         {{- range $subs }}
         {{- with where $mine "homesub" .id }}
-        <p class="hm-subh">{{ (index (where $subs "id" (index . 0).homesub) 0).label }}</p>
+        <p class="hm-subh hm-subh-{{ (index . 0).homesub }}">{{ (index (where $subs "id" (index . 0).homesub) 0).label }}</p>
         {{- range sort . "order" }}
         <a class="tile tile-{{ strings.TrimPrefix "world-" .bodyclass }}" href="{{ .href }}">
           <span class="tile-body">
