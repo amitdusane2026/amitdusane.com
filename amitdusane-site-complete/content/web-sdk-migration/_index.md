@@ -66,6 +66,10 @@ arch:
         - t: "Check the numbers in Workspace"
       steps: "After this guide"
   caption: "Most of the work is yours, in Adobe's screens. The developer supplies the values, and the Edge Network needs nothing from anyone."
+basics:
+  href: "/website-basics/"
+  ask: "New to how websites are built?"
+  what: "how a page loads, cookies, tag managers and the network tab"
 premise: "This guide starts where most teams are today: Adobe Analytics, collected by AppMeasurement. You move collection to the Web SDK and the Edge Network, and every event then goes to two places: an Adobe Experience Platform dataset, which becomes the main record, and Adobe Analytics, which keeps running throughout. The dataset needs an Experience Platform or CJA licence. Without one, the same steps send to Analytics alone."
 ---
 A guide to moving an Adobe Analytics implementation from AppMeasurement to the Adobe Experience Platform Web SDK, with every event sent to an Experience Platform dataset and to Adobe Analytics. It covers the XDM schema, the dataset, the datastream, identity, variable mapping, consent, validation and cutover, with the reasoning behind every step.

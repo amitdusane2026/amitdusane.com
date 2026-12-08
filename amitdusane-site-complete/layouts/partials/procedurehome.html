@@ -72,6 +72,21 @@
        most readers land on a step from search. */ -}}
   {{ with .Params.premise }}<p class="mfront-premise">{{ . }}</p>{{ end }}
 
+  {{- /* THE WAY IN FOR A READER WHO IS NEW TO THE PLATFORM, 8 December 2026.
+       Each guide assumes Adobe knowledge, not knowledge of how websites or
+       apps are built, and its Basics section covers the second. The steps
+       link single topics through their Why? rows; this card is the one place
+       that says the section exists before step 1. The topic count is read
+       from the section, so it cannot drift. */ -}}
+  {{ with .Params.basics }}{{ with site.GetPage .href }}
+  {{- $n := len (where .RegularPages "Type" "topic") }}
+  <a class="mfront-basics" href="{{ .RelPermalink }}">
+    <span class="mb-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H11v16H5.5A1.5 1.5 0 0 1 4 18.5zM20 5.5A1.5 1.5 0 0 0 18.5 4H13v16h5.5a1.5 1.5 0 0 0 1.5-1.5z"/></svg></span>
+    <span class="mb-t"><b>{{ $.Params.basics.ask }}</b> Start with {{ .Title }}: {{ $n }} short topics on {{ $.Params.basics.what }}. Read them first, or open one from a step when you need it.</span>
+    <span class="mb-go" aria-hidden="true">&rarr;</span>
+  </a>
+  {{- end }}{{ end }}
+
   {{- /* The whole path in one figure, 8 December 2026. Above the steps on a
        wide screen, where it fits beside the fold; below them on a phone,
        where the steps are what a returning reader came for (see .amap in
