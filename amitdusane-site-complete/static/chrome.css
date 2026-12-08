@@ -1706,5 +1706,14 @@ body.page-plain .credits .k-license p{font-size:14px;line-height:1.6}
    rows go back to auto height, because a 1fr row would stretch each heading
    to a tile's height. */
 .hm-col-tiles.hm-col-subbed{grid-auto-rows:auto}
-.hm-subh{margin:4px 0 -2px;font-size:12px;font-weight:600;letter-spacing:.02em;color:var(--tc-ink);opacity:.85}
+.hm-subh{margin:4px 0 -2px;font-size:12px;line-height:16px;font-weight:600;letter-spacing:.02em;color:var(--tc-ink);opacity:.85}
 .hm-subh:first-child{margin-top:0}
+/* FIRST TILES ON ONE LINE, 8 December 2026, on Amit's call. The first
+   subgroup label pushes Implementation's first tile down by the label (16px,
+   fixed above so this cannot drift), its -2px margin and the 10px tile gap:
+   24px. Every other column's tiles start that far down too, so each first
+   tile lines up with AEP Web SDK. Only when a column on the page has
+   subgroups; a phone stacks the columns, so there is nothing to line up. */
+@media(min-width:621px){
+  .hm-cols:has(.hm-col-subbed) .hm-col-tiles:not(.hm-col-subbed){margin-top:24px}
+}
