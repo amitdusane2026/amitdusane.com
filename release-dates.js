@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /* release-dates.js: sets every page's dates for a push to production.
  *
- * The rules (Amit, 8 December 2026; CLAUDE.md, "Page dates"):
+ * The rules (Amit, 8 December 2026; page-metadata-rules.md):
  *   - A page that is NEW to production gets Published = Updated = go-live day.
  *     Its drafting date on develop does not count.
  *   - A page that already exists in production and has CHANGED keeps its

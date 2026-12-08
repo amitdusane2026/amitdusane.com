@@ -34,50 +34,9 @@ GitHub: `amitdusane2026/amitdusane.com`. Two branches, and the difference is loa
 
 **Since 5 December 2026 the working mode is staging first, one launch.** Amit's decision: everything unlaunched (Certification Guides, Mock Tests, both Basics sections, the Mobile SDK guide, Web SDK Implementation, and a new guide for moving apps from the old Adobe mobile SDKs to the AEP Mobile SDK) is built on `develop` and lands on staging, with no interim launches. He then reviews the whole site there in his own time, and if it is good it all goes to production in one push. So do not wait for his review between pieces of work, and do not propose a launch until he has finished reviewing.
 
-### Page dates: the rules for every page, every release
+### Page dates, experience and the byline: `page-metadata-rules.md`
 
-Decided by Amit on 8 December 2026. The site is near 400 pages and he will not check dates page by page, so **the dates are set by a script and enforced by the deploy, never typed by hand for a release.**
-
-**What a reader sees.** A dated page shows **Published**, and shows **Updated** beside it only when Updated is a different day. A page that has never changed since it went live shows Published alone. `partials/pagedates.html` decides this once and feeds both the byline and the structured data, so they cannot disagree.
-
-**Two stages, the same rules, both automatic.**
-
-**On `develop` and staging, a page is dated on the day it is committed.** The pre-commit hook (`.githooks/pre-commit`, which runs `node release-dates.js --staged`) dates every content file in the commit: a file the commit **adds** gets Published and Updated set to that day, and a file it **changes** gets Updated set to that day. Nobody types a date. The hook is installed per clone by `git config core.hooksPath .githooks`, which the session-start hook runs every session. It refuses a commit that stages only part of a content file, because dating the file means re-staging all of it. **Never commit with `--no-verify`**: that skips the dating.
-
-**On the way to production those dates are replaced by the go-live day**, compared against what `main` holds, so only pages untouched in the release keep their earlier dates:
-
-| The page, compared with production | Published | Updated |
-|---|---|---|
-| **New** (not on `main` yet) | the go-live day | the go-live day, so it is not shown |
-| **Changed** (on `main`, and its content file differs) | unchanged | the go-live day |
-| **Renamed** (new file whose `aliases` name a URL `main` had) | unchanged | the go-live day |
-| **Unchanged** | unchanged | unchanged |
-
-"Changed" means the page's own content file changed. A change to a layout, a stylesheet or the site-wide footer changes no page's dates.
-
-**How: `release-dates.js` at the repository root.** Every push to `main`, a launch or a hotfix, runs this first, on the commit that is about to go:
-
-1. `git fetch origin`, then `node release-dates.js` to see the list (a dry run against `origin/main`).
-2. `node release-dates.js --apply`. It writes `published` and `lastmod` from today's UTC date. It refuses a future `--date`, because **Hugo reads `published` as the publish date and silently drops any page dated after the build day**: a simulated release twelve days ahead built 195 pages instead of 379.
-3. Build, assert the page count, commit, push `develop`, then push to `main` the same UTC day.
-
-**The deploy enforces it.** `.github/workflows/deploy.yml` runs `node release-dates.js --check <the commit main held before the push>` before building. If any new or changed page does not carry the go-live date (today or yesterday in UTC, for a push near midnight), the deploy stops, prints the pages, and the live site stays as it was. The fix is always the same: run `--apply`, commit, push again. A hotfix branch made in a worktree runs the script there, against `origin/main`, in the same way.
-
-### The byline line: nothing in it is typed by hand
-
-Every authored page carries one line, in one format, from one partial (`partials/byline.html`): **name · experience · Published · Updated (only when different) · read time.** Checked 8 December 2026 on every section: Adobe Analytics, both guides, both Basics sections and the certification lessons all render it identically. **A new page type calls that partial; it never writes its own byline**, so the format cannot drift.
-
-| Part | Where it comes from | When it changes |
-|---|---|---|
-| Name | `params.author` in `hugo.toml` | never by itself |
-| Years of experience | `partials/years.html`, counted from `params.careerStart` = **2 February 2010**, Amit's first day of corporate work, as a person counts: it ticks over on the anniversary, not a day early or late | on every build; `deploy.yml` also rebuilds `main` every 2 February so a quiet month cannot leave it stale |
-| "seven of them at Adobe" | `params.adobeYears` | fixed, a finished period |
-| Published, Updated | "Page dates" above | on commit, then at go-live |
-| Read time | the page's own words at 220 a minute, never under 1 minute | on every build, so it always matches the current text |
-
-**Never type a year count anywhere on the site.** Use `{{ partial "years.html" . }}` for the digit, or `(dict "ctx" . "words" true)` for the word. The home page, About, the About overlay and every byline already do. The one file that broke this, a June 2026 standalone copy of the Web SDK guide at `/appmeasurement-to-web-sdk-guide-offline.html` that said "16+ years", was deleted on 8 December 2026; its URL redirects to the guide.
-
-**For the first launch** that means 174 new pages (Mobile SDK, both Basics sections, Certification Guides, Mock Tests, the Web SDK article "Update variable and Send event", `/credits/`) take the launch day as Published, and the 39 changed Web SDK Migration pages keep their June dates and take it as Updated. Adobe Analytics Learning differs from `main` in no file and is not touched. Until then staging shows the commit dates.
+**Every date, year count and byline on the site follows `page-metadata-rules.md`** (Amit, 8 December 2026). Read it before creating or editing a page, adding a template, or pushing to `main`. In short: Published always, Updated only when it is a different day; pages are dated on commit on `develop` and re-dated to the go-live day on the way to `main`; experience is counted from 2 February 2010 by `partials/years.html` and never typed. **Every push to `main` runs `node release-dates.js --apply` first**, and the deploy refuses to publish if it was not. **Never commit with `--no-verify`**: the pre-commit hook is what dates pages and checks the rules.
 
 **The site launched on 4 September 2026 and both branches now share one history.** Until that day they had none: `main` grew from the original GitHub upload with the site at the repo root, `develop` from a `git init` here with the site inside `amitdusane-site-complete/`. `git merge-base` returned nothing, so a merge was impossible without `--allow-unrelated-histories`, and it would have left 72 stale June files at the root and conflicted on `deploy.yml`, the one file both carried. `main` was therefore replaced outright with `git push origin develop:main --force-with-lease`. **That was a one-off. Every launch from here is an ordinary push**, and `main` should never again be force-pushed without a reason as good as that one.
 
@@ -147,6 +106,7 @@ So whenever something written here is made wrong, narrower, or redundant by a la
 | `completion-tracker.tsv` | Which pages are written, QA'd, SEO-complete | Deciding what to work on |
 | `site-architecture.md` | The section shapes, what a new Basics instance needs, what carries between them, world mechanics, the roadmap, hosting at scale | Starting a new section, designing a new world, or deciding what a section inherits |
 | `development-plan.md` | Phases, status, what is next | Deciding what to work on |
+| `page-metadata-rules.md` | Every page's dates, the years of experience, read time, and the byline | Creating or editing any page, adding a template, or pushing to `main` |
 | `template-source/README.md` | How the five downloadable workbooks are built, and how the M19 screenshots are captured | Changing anything in a template, or reshooting a spreadsheet |
 
 **Read the relevant one; do not work from memory or from this summary.**
@@ -652,7 +612,7 @@ Four things now appear on a section that no author writes. Knowing they exist ma
 
 | | Built by | Notes |
 |---|---|---|
-| **Byline** | `partials/byline.html` | The rules are under "The byline line" in Repository and publishing. `full=true` on every authored page, `full=false` (name and credential) on the certification and mock-test front pages, `dates=true` on References, glossaries and credits. Read time is computed **here, once**, and published on `data-readmins` for the spine to read. Never count words twice: doing so once showed 13 minutes in one place and 14 in another. |
+| **Byline** | `partials/byline.html` | The rules are in `page-metadata-rules.md`. `full=true` on every authored page, `full=false` (name and credential) on the certification and mock-test front pages, `dates=true` on References, glossaries and credits. Read time is computed **here, once**, and published on `data-readmins` for the spine to read. Never count words twice: doing so once showed 13 minutes in one place and 14 in another. |
 | **In-page spine** | `world-learning.js` | From the h3 stack, on pages carrying `has-rail`. |
 | **Heading anchors** | `lesson/single.html` | At build time, so Google sees them. |
 | **Monogram** | `partials/logo.html` | The only copy. It was in six places and every change was six edits. Takes `size`, `hidden`, and `ink` for the print header, which forces the light palette and cannot use `currentColor`. |
@@ -728,7 +688,7 @@ weight: 2
 
 `description` is the Google snippet and the LinkedIn preview. 110 to 160 characters. Written as a promise about the content, not a summary. No "Learn about", no "Master the".
 
-`published` and `lastmod` are set by the pre-commit hook on `develop` and by `release-dates.js --apply` on the way to production, under the rules in "Page dates" above. A new page may be written with any date or none; the commit fixes it. Never edit them by hand to make a page look fresh: a date that lies is worse than no date.
+`published` and `lastmod` are set by the pre-commit hook on `develop` and by `release-dates.js --apply` on the way to production, under the rules in `page-metadata-rules.md`. A new page may be written with any date or none; the commit fixes it. Never edit them by hand to make a page look fresh: a date that lies is worse than no date.
 
 **Front matter carries text, never HTML.** `{{ .Title }}` and `{{ .Description }}` are escaped on output, so an entity written into front matter reaches the reader as the entity itself. A KB title written as `What &ldquo;add the SDK&rdquo; means` shipped on 6 September 2026 and rendered with the raw `&ldquo;` visible in the heading, the breadcrumb and the index card. Amit caught it on the page.
 

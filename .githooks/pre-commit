@@ -1,3 +1,5 @@
 #!/bin/sh
-# Dates every content page this commit adds or changes (CLAUDE.md, "Page dates").
-exec node release-dates.js --staged
+# page-metadata-rules.md: date every content page this commit adds or
+# changes, then refuse anything that breaks the rules. Never skip with --no-verify.
+node release-dates.js --staged || exit 1
+exec node metadata-check.js --staged

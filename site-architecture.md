@@ -30,7 +30,7 @@ These belong to the site and the author, not to any layout. They do not change w
 - **Semantic colour.** `--warning` amber means "this will hurt you", `--info` blue means "worth knowing", `--success` green means "confirmed, or go deeper", and the path violet `#534AB7` is fixed. **Only `--accent` changes per world.** A reader who learns the visual language once must find it true everywhere.
 - **The build gate.** `hugo --gc`, never `--minify`, assert the page count, crawl the built HTML.
 - **The three silent-failure traps.** See `CLAUDE.md`.
-- **Front matter**: `slug`, `title`, `seotitle`, `description` at 110 to 160 characters, `published` and `lastmod` as draft dates; `release-dates.js` sets the real ones on the way to production (CLAUDE.md, "Page dates").
+- **Front matter**: `slug`, `title`, `seotitle`, `description` at 110 to 160 characters, `published` and `lastmod` as draft dates; `release-dates.js` sets the real ones on the way to production (`page-metadata-rules.md`).
 - **SVG discipline.** Colour in a `style` attribute with a hex fallback, `role="img"`, a full-sentence `aria-label`.
 - **Publishing.** Work on `develop`. Never `main` without Amit saying so in that session.
 - **Content files are `.html`, never `.md`.**
