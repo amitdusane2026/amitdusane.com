@@ -6,19 +6,29 @@
                  a landing page is a signpost: it has no publish history
                  worth stating and no reading time worth measuring, but it
                  still benefits from saying whose curriculum this is.
+     dates=true  the two dates and nothing else, for pages that are not
+                 authored writing (a bibliography, a word list, a license):
+                 no author, no credential, no read time. 8 December 2026.
+
+   The dates come from partials/pagedates.html, which also feeds the
+   structured data, and which holds the launch-day rule for new pages.
 
    Read time is computed here once and published on data-readmins so the
    in-page spine reads it rather than recounting. Two independent counts
    previously showed 13 minutes in one place and 14 in another. */ -}}
 {{- $full := default false .full -}}
+{{- $only := default false .dates -}}
 {{- $p := .page -}}
 {{- $mins := 0 -}}
-{{- $pubStr := "" -}}
-{{- if $full -}}
-  {{- $mins = math.Round (div (float (countwords $p.Content)) 220) -}}
-  {{- with $p.Params.published -}}{{- $pubStr = ((time .).Format "2006-01-02") -}}{{- end -}}
-{{- end -}}
-{{- $sameDay := eq $pubStr ($p.Lastmod.Format "2006-01-02") -}}
+{{- if $full -}}{{- $mins = math.Round (div (float (countwords $p.Content)) 220) -}}{{- end -}}
+{{- $d := partial "pagedates.html" $p -}}
+{{- if $only }}
+<div class="byline byline-dates">
+  {{ with $d.pub }}<time class="by-date" datetime="{{ .Format "2006-01-02" }}">Published: {{ .Format "2 Jan 2006" }}</time>
+  <span class="by-sep" aria-hidden="true">&middot;</span>{{ end }}
+  <time class="by-date" datetime="{{ $d.upd.Format "2006-01-02" }}">Updated: {{ $d.upd.Format "2 Jan 2006" }}</time>
+</div>
+{{- else -}}
 <div class="byline{{ if not $full }} byline-lite{{ end }}"{{ if $full }} data-readmins="{{ $mins }}"{{ end }}>
   {{- /* "Created by" only on landings. A section has dates and a read time
      around the name, so it already reads as a byline; a landing has only the
@@ -28,13 +38,13 @@
   <span class="by-cred">{{ partial "years.html" $p }} years in digital analytics, {{ $p.Site.Params.adobeYears }} of them at Adobe</span>
   {{- if $full }}
   <span class="by-sep" aria-hidden="true">&middot;</span>
-  {{- /* Both dates only when they differ. On launch day every page carries
-     the same date for both, and "Published 1 Oct, Updated 1 Oct" reads as a
-     mistake rather than as information. */ -}}
-  {{ with $p.Params.published }}<time class="by-date" datetime="{{ (time .).Format "2006-01-02" }}">Published: {{ (time .).Format "2 Jan 2006" }}</time>{{ end }}
-  {{ if not $sameDay }}<span class="by-sep" aria-hidden="true">&middot;</span>
-  <time class="by-date" datetime="{{ $p.Lastmod.Format "2006-01-02" }}">Updated: {{ $p.Lastmod.Format "2 Jan 2006" }}</time>{{ end }}
+  {{- /* Both dates, always: Amit's ruling of 8 December 2026, which replaces
+     the earlier rule of hiding Updated when it matched Published. */ -}}
+  {{ with $d.pub }}<time class="by-date" datetime="{{ .Format "2006-01-02" }}">Published: {{ .Format "2 Jan 2006" }}</time>
+  <span class="by-sep" aria-hidden="true">&middot;</span>{{ end }}
+  <time class="by-date" datetime="{{ $d.upd.Format "2006-01-02" }}">Updated: {{ $d.upd.Format "2 Jan 2006" }}</time>
   <span class="by-sep" aria-hidden="true">&middot;</span>
   <span class="by-read">{{ $mins }} min read</span>
   {{- end }}
 </div>
+{{- end -}}

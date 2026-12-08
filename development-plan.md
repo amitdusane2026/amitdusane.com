@@ -3361,3 +3361,13 @@ findings to be judged, not taken at face value. Accepted and done:
 Declined from the review: anything that would branch the guides by destination,
 and the claims that did not survive Adobe's own documentation. 379 pages.
 Next: Amit's review on staging.
+
+Later the same day, from Amit's final staging checklist: step 4's screenshot
+showed a Profile schema and was replaced with Adobe's ExperienceEvent one
+(platform-learn.en, MIT, added to the credits page); step 1 now says the guide
+works in Tags. Every dated page now shows Published and Updated, from
+partials/pagedates.html. Pages new in the launch carry newatlaunch: true, and
+the launch commit sets params.launchDate in hugo.toml (CLAUDE.md, staging
+first). References pages and the Basics glossaries gained a dates-only line.
+Front pages, landings, indexes and Mock Tests stay undated. Next: Amit's
+review on staging, then launch.

@@ -87,7 +87,7 @@
   {{- range $i, $s := $steps -}}
     {{- $els = $els | append (dict "@type" "HowToStep" "position" (add $i 1) "name" $s.Title "url" $s.Permalink) -}}
   {{- end -}}
-  {{- $howto := dict "@context" "https://schema.org" "@type" "HowTo" "name" "Migrate from AppMeasurement to the Adobe Web SDK" "description" .Description "totalTime" "P30D" "step" $els "author" $person -}}
+  {{- $howto := dict "@context" "https://schema.org" "@type" "HowTo" "name" (.Params.seotitle | default .Title) "description" .Description "totalTime" "P30D" "step" $els "author" $person -}}
   <script type="application/ld+json">{{ $howto | jsonify (dict "indent" "  ") | safeJS }}</script>
 {{- end -}}
 
@@ -103,6 +103,11 @@
       "author" $person
       "publisher" $person
       "isPartOf" (dict "@type" "CreativeWorkSeries" "name" $w.seriesname "url" $wURL) -}}
+  {{- /* The same two dates the byline shows, from partials/pagedates.html.
+       Added 8 December 2026; until then these articles carried none. */ -}}
+  {{- $pd := partial "pagedates.html" . -}}
+  {{- with $pd.pub -}}{{- $article = merge $article (dict "datePublished" (.Format "2006-01-02")) -}}{{- end -}}
+  {{- $article = merge $article (dict "dateModified" ($pd.upd.Format "2006-01-02")) -}}
   <script type="application/ld+json">{{ $article | jsonify (dict "indent" "  ") | safeJS }}</script>
 {{- end -}}
 
@@ -134,8 +139,9 @@
       "wordCount" (countwords .Content)
       "isPartOf" (dict "@type" "CreativeWorkSeries" "name" "Adobe Analytics Learning" "url" $learnURL) -}}
   {{- with .Parent -}}{{- $art = merge $art (dict "articleSection" .Title) -}}{{- end -}}
-  {{- with .Params.published -}}{{- $art = merge $art (dict "datePublished" ((time .).Format "2006-01-02")) -}}{{- end -}}
-  {{- with .Lastmod -}}{{- $art = merge $art (dict "dateModified" (.Format "2006-01-02")) -}}{{- end -}}
+  {{- $dd := partial "pagedates.html" . -}}
+  {{- with $dd.pub -}}{{- $art = merge $art (dict "datePublished" (.Format "2006-01-02")) -}}{{- end -}}
+  {{- with $dd.upd -}}{{- $art = merge $art (dict "dateModified" (.Format "2006-01-02")) -}}{{- end -}}
   <script type="application/ld+json">{{ $art | jsonify (dict "indent" "  ") | safeJS }}</script>
 {{- end -}}
 {{- /* Breadcrumbs on guide pages */ -}}

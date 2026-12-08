@@ -1,0 +1,34 @@
+{{- /* ===========================================================================
+     A PAGE'S TWO DATES, decided once. Returns a dict: `pub` (created) and
+     `upd` (updated), each a time.Time, `pub` possibly nil. The byline shows
+     them and schema.html gives them to search engines, so the two can never
+     disagree. Added 8 December 2026 on Amit's ruling:
+
+     1. Every dated page shows both dates, Published and Updated.
+
+     2. A page that is new in the big launch is created ON LAUNCH DAY, not on
+        the day it was drafted on develop. Those pages carry `newatlaunch:
+        true`, by cascade from their section's _index (Mobile SDK, both
+        Basics, Certification Guides, Mock Tests) or by hand on a single new
+        page inside a launched section (the Web SDK "names" KB article, the
+        credits page). When `params.launchDate` in hugo.toml is set, their
+        Published date becomes that date.
+
+        So on launch day: set params.launchDate to that day, from `date -u`.
+        Until then it is empty and the staging copy shows each page's own
+        `published` date, which is only a drafting date.
+
+     3. Updated is the page's `lastmod`, but never earlier than Published. On
+        launch day a new page's Updated is therefore the launch date too, and
+        an edit after launch moves it on as normal.
+
+     `published` is a site param, not Hugo's publishDate, so a date in the
+     future here never drops a page. Do not map it onto publishDate; that is
+     the trap in hugo.toml's [frontmatter] block.
+     =========================================================================== */ -}}
+{{- $pub := "" -}}
+{{- with .Params.published -}}{{- $pub = time . -}}{{- end -}}
+{{- if .Params.newatlaunch -}}{{- with site.Params.launchDate -}}{{- $pub = time . -}}{{- end -}}{{- end -}}
+{{- $upd := .Lastmod -}}
+{{- if and $pub ($upd.Before $pub) -}}{{- $upd = $pub -}}{{- end -}}
+{{- return (dict "pub" $pub "upd" $upd) -}}
