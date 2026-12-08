@@ -3334,3 +3334,6 @@ production datasets, the Experience Platform service first on the datastream
 with the two one-line notes, custom values written twice in app code with
 processing rules as the fallback, and a dataset preview in Assurance
 validation. Next: Web SDK Implementation, naming map first.
+
+Thread closed 8 December 2026. Web SDK Implementation and the mobile
+migration guide wait for Amit's instruction; do not start them unasked.
