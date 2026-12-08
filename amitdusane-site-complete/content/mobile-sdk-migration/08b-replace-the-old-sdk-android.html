@@ -1,0 +1,48 @@
+---
+lastmod: 2026-12-08
+published: 2026-12-08
+title: "Replace the old SDK: Android"
+seotitle: "Replace the Adobe v4 or v5 (ACP) Mobile SDK on Android"
+description: "What to remove from an Android app for each old Adobe SDK, v4, v5 or the Analytics extension, then the Gradle lines to add and the one call that starts the SDK."
+slug: "replace-the-old-sdk-android"
+weight: 8
+type: step
+params:
+  stepnum: 8
+  substep: 2
+  subtitle: "Android"
+  pfpage: "android"
+  kbids: ["which-sdk"]
+---
+<div class="narrative">Two jobs on Android. Remove what the old SDK left in the project, then add the current SDK and start it once in the Application class, the code that runs first.<br><br>On Android, v5 is not called ACP in the code. It is version 1.x of the SDK, and it is recognised by the <span class="mn">MobileCore.start</span> call.</div>
+<div class="why-row"><span class="wl">Why?</span><a class="why" href="/mobile-sdk-migration/kb/which-sdk/" data-kb="which-sdk">How do I tell the generations apart? <span class="arr">&#8599;</span></a><a class="why" href="/mobile-app-basics/dependency-managers/" data-kb="dependency-managers">What is Gradle doing? <span class="arr">&#8599;</span></a></div>
+<h2>Remove the old SDK</h2>
+<table class="mini-tbl"><tbody>
+<tr><td><b>v4</b></td><td>Remove <span class="mn">com.adobe.mobile:adobeMobileLibrary</span> from <span class="mn">build.gradle</span>, or the <span class="mn">adobeMobileLibrary</span> jar. Delete <span class="mn">ADBMobileConfig.json</span> from the assets folder. Remove <span class="mn">Config.setContext</span> and the <span class="mn">Config.collectLifecycleData</span> and <span class="mn">pauseCollectingLifecycleData</span> calls in each activity.</td></tr>
+<tr><td><b>v5</b><br>version 1.x</td><td>Remove <span class="mn">sdk-core:1.+</span>, <span class="mn">analytics:1.+</span> and any other 1.x Adobe line. Remove the <span class="mn">registerExtension</span> calls and <span class="mn">MobileCore.start</span>, and the <span class="mn">lifecycleStart</span> and <span class="mn">lifecyclePause</span> calls in each activity.</td></tr>
+<tr><td><b>Current</b></td><td>Go to step 9. The Analytics line is removed there.</td></tr>
+</tbody></table>
+<p>The old <span class="mn">trackState</span> and <span class="mn">trackAction</span> calls are replaced in step 10.</p>
+<h2>Add the current SDK</h2>
+<div class="code"><button class="copy">Copy</button><pre>// build.gradle.kts (Module :app)
+implementation(platform("com.adobe.marketing.mobile:sdk-bom:3.+"))
+implementation("com.adobe.marketing.mobile:core")
+implementation("com.adobe.marketing.mobile:lifecycle")
+implementation("com.adobe.marketing.mobile:signal")
+implementation("com.adobe.marketing.mobile:edge")
+implementation("com.adobe.marketing.mobile:edgeidentity")
+implementation("com.adobe.marketing.mobile:edgeconsent")
+implementation("com.adobe.marketing.mobile:assurance")</pre></div>
+<p>The first line is the bill of materials, which keeps every Adobe library on matching versions. Leave out <span class="mn">identity</span> unless the app still uses Target, Audience Manager or Campaign Classic.</p>
+<h2>Start it</h2>
+<div class="code"><button class="copy">Copy</button><pre>// MainApplication.kt
+class MainApplication : Application() {
+    override fun onCreate() {
+        super.onCreate()
+        MobileCore.setLogLevel(LoggingMode.DEBUG)
+        MobileCore.initialize(this, "YOUR_ENVIRONMENT_FILE_ID")
+    }
+}</pre></div>
+<p>If the app has no Application class, the developer creates one and names it in the app&rsquo;s manifest. Starting the SDK from an activity instead means it can miss the first launch.</p>
+<div class="call mistake"><span class="ct">Where this goes wrong</span><p>The v4 lines are removed from the app module, but a shared library module in the same project still declares the v4 dependency. The build includes both SDKs. Ask the developer to search every module&rsquo;s Gradle file, not only the app&rsquo;s.</p></div>
+<div class="call check"><span class="ct">&#10003; Ready when</span><p>No <span class="mn">com.adobe.mobile</span> package and no 1.x Adobe line is left, the BOM and the libraries are in, and SDK logs appear at debug level on launch. Continue at <a href="/mobile-sdk-migration/register-the-edge-extensions/">Register the Edge extensions</a>.</p></div>

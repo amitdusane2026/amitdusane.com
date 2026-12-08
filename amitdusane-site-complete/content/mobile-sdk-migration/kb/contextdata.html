@@ -1,0 +1,19 @@
+---
+lastmod: 2026-12-08
+published: 2026-12-08
+title: "From context data to XDM"
+seotitle: "From Context Data to XDM in an Adobe Mobile SDK Migration"
+description: "Context data is a flat bag of keys that only processing rules understand. XDM is a typed record that any tool can read, which is what the dataset needs."
+slug: "contextdata"
+type: kb
+weight: 103
+params:
+  group: changes
+  grouplabel: "What changes"
+---
+<p class="khook">Context data and XDM both carry the same values. The difference is who can read them.</p>
+<p><b>Context data</b> is a list of keys and values, such as <span class="mn">shop.category = jackets</span>. The key names are whatever the app team chose. Nothing says what a key means or what type its value is.</p>
+<p>In Analytics, processing rules give context data its meaning, by copying each key into an eVar or event. Without the rules, the values are not reported anywhere.</p>
+<p><b>XDM</b> is a record built from a schema. Each field has a fixed name, a fixed place and a type, such as text or number. <span class="mn">_yourtenant.productCategory</span> is text, and the schema says so.</p>
+<p>A dataset can only store XDM, because it must know the shape of every row. Customer Journey Analytics, Journey Optimizer and anyone else reading the dataset read those fields directly, with no rules in between.</p>
+<p>That is why the migration rewrites each call. The values stay the same; they move from loose keys into named fields.</p>

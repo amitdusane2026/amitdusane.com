@@ -3391,3 +3391,25 @@ which had pointed at a missing og-aep-mobile-sdk.jpg since September.
 
 419 pages on a production build. Next: Amit reads it on staging. The mobile
 migration guide waits for his instruction.
+
+## 8 December 2026: Mobile SDK Migration built
+
+Amit approved the step map (platforms as separate sub-steps, like the Mobile
+SDK guide) and the naming: the pages say v4 and v5, with ACP in brackets.
+Built on develop, unlaunched, at /mobile-sdk-migration/: the front page, 15
+steps with four platform sub-steps under step 8, 19 KB articles in four groups,
+References (22 Adobe pages, each checked). Three starting points, one path:
+v4, v5 (ACP), or the current SDK with the Analytics extension. Two worked
+examples: a screen view (trackState) and add to cart (trackAction with context
+data), each to the same eVar in the same report suite and to a dataset field.
+Screen views carry web.webPageDetails.name and actions carry web.webInteraction,
+so Analytics counts them as page views and links. Parity is checked by app
+version with Visit segments, because App ID travels only on lifecycle hits.
+The old path is retired by share of visits: extension first, rules last.
+
+Shared changes: sibling cards between the two mobile guides, a share image.
+One KB title moved from the map: events-list is "Where each Analytics event
+comes from now" (the map's "replaces, it does not add" could not be supported).
+
+462 pages on a production build, 463 on staging. All four data collection
+guides now exist. Next: Amit's review on staging, then one launch.

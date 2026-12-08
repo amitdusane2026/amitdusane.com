@@ -1,0 +1,18 @@
+---
+lastmod: 2026-12-08
+published: 2026-12-08
+title: "The Analytics field group on mobile"
+seotitle: "The Adobe Analytics Field Group in a Mobile SDK Migration"
+description: "Mobile events fill eVar and event slots inside the XDM event itself. Why that is better than processing rules, and why each variable takes one route only."
+slug: "analytics-fieldgroup"
+type: kb
+weight: 202
+params:
+  group: adobe
+  grouplabel: "Adobe's side"
+---
+<p class="khook">The Adobe Analytics ExperienceEvent Full Extension field group adds a slot to the schema for every eVar, prop and custom event.</p>
+<p>A slot is a field such as <span class="mn">_experience.analytics.customDimensions.eVars.eVar5</span>. When an event carries a value there, Analytics puts it straight into eVar5. No processing rule is involved.</p>
+<p>On mobile, this guide fills Analytics this way. The app sends each value twice in the same event: once in a named field for the dataset, and once in the slot for Analytics.</p>
+<p>The alternative is to send only the named field and write a processing rule in Analytics to copy it, as the old path did with context data. That works, but each rule needs an Analytics admin, applies only from the day it is saved, and fails without an error if a field name changes.</p>
+<p><b>One route for each variable.</b> If eVar5 is filled from its slot, no rule touches eVar5 on the new path. Two routes into one variable mean nobody can say which one a report shows.</p>

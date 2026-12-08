@@ -1,0 +1,24 @@
+---
+lastmod: 2026-12-08
+published: 2026-12-08
+title: "The variable map"
+seotitle: "The Variable Map for an Adobe Mobile SDK Migration"
+description: "One table that takes every value from the old call to its new XDM field and to the same eVar or event in Analytics. The developer builds from it."
+slug: "varmap"
+type: kb
+weight: 203
+params:
+  group: adobe
+  grouplabel: "Adobe's side"
+---
+<p class="khook">The variable map is the inventory from step 3 with two more columns. It is the single document the migration is built and tested from.</p>
+<table class="mini-tbl"><tbody>
+<tr><td><b>Old call</b></td><td><span class="mn">trackAction("add_to_cart")</span></td></tr>
+<tr><td><b>Old key</b></td><td><span class="mn">shop.method</span></td></tr>
+<tr><td><b>Today in Analytics</b></td><td>eVar12, through a processing rule</td></tr>
+<tr><td><b>XDM field</b></td><td><span class="mn">_yourtenant.addMethod</span></td></tr>
+<tr><td><b>Analytics slot</b></td><td><span class="mn">_experience.analytics.customDimensions.eVars.eVar12</span></td></tr>
+</tbody></table>
+<p>One row like this for every value. Keys that set Analytics variables directly, such as <span class="mn">&amp;&amp;products</span>, map to standard fields that Analytics reads by itself, so their slot column is empty.</p>
+<p>Three people use the map. The developer builds each event from it in step 10. You test each row in step 13. Report users read it to see that eVar12 is still eVar12.</p>
+<p>Keep it next to the schema and update it whenever either changes. A map that no longer matches the app is worse than none.</p>

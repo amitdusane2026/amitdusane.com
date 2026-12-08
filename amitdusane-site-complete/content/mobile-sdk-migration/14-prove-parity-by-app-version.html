@@ -1,0 +1,37 @@
+---
+lastmod: 2026-12-08
+published: 2026-12-08
+title: "Prove parity by app version"
+seotitle: "Prove Parity After a Mobile SDK Migration, App Version by App Version"
+description: "After release, the last old version and the first new version report into the same suite. Compare them by app version: what should match, and what will not."
+slug: "prove-parity-by-app-version"
+weight: 14
+type: step
+params:
+  stepnum: 14
+  kbids: ["parity", "lifecycle"]
+---
+<div class="narrative">On a website, both libraries can run on the same page and be compared hit by hit. In an app that is not possible, because one phone runs one version.<br><br>So the comparison is between versions. The last old version and the first new version report into the same suite at the same time, and you compare them as two groups of users.</div>
+<div class="why-row"><span class="wl">Why?</span><a class="why" href="/mobile-sdk-migration/kb/parity/" data-kb="parity">How close is close enough? <span class="arr">&#8599;</span></a><a class="why" href="/mobile-sdk-migration/kb/lifecycle/" data-kb="lifecycle">Why will launches go up? <span class="arr">&#8599;</span></a></div>
+<div class="actionblock"><div class="abh">Build the comparison</div><div class="astep"><div class="an">1</div><div>
+  <div class="al"><span class="lbl">Where</span> Analytics Workspace, on the production report suite</div>
+  <div class="al"><span class="lbl">Do</span> Create two segments with a <b>Visit</b> container: visits where App ID contains the last old version, and visits where it contains the first new version. App ID includes the version number.</div>
+</div></div>
+<div class="astep"><div class="an">2</div><div>
+  <div class="al"><span class="lbl">Do</span> Add rates, not totals: page views per visit, cart additions per visit, and each eVar&rsquo;s share of instances. The new version starts with fewer users, so totals will not match for weeks.</div>
+</div></div>
+<div class="astep"><div class="an">3</div><div>
+  <div class="al"><span class="lbl">Do</span> Break each eVar down by its values for both versions. The same values should appear in similar shares.</div>
+</div></div></div>
+<h2>What should match</h2>
+<p>Page views per visit, the top screens, cart additions per visit, and the values in each eVar. A difference of a few percent is normal, because early updaters are often your most active users. A difference of half, or a variable empty in one version, is a fault.</p>
+<h2>What will not match, and is correct</h2>
+<table class="mini-tbl"><tbody>
+<tr><td>Launches</td><td>Higher on the new version. A launch is counted every time the app opens, not once per session.</td></tr>
+<tr><td>Launch number, days since first use, daily and monthly engaged users</td><td>Empty on the new version. They are no longer sent, because they can be calculated when reporting.</td></tr>
+<tr><td>Custom link names</td><td>Formatted differently. Compare actions by name, not by the exact text of the old link.</td></tr>
+<tr><td>App ID, device and OS on screens and actions</td><td>Sent only on lifecycle hits in the new version. This is why the segments use a Visit container: every visit starts with a launch, which carries them.</td></tr>
+</tbody></table>
+<p>Tell the people who use these reports before the release, not after.</p>
+<div class="call mistake"><span class="ct">Where this goes wrong</span><p>Someone compares this week&rsquo;s totals with last week&rsquo;s and reports a fall in screen views. The fall is the new version&rsquo;s small share of users plus a holiday week. Compare versions in the same period, using rates, and the difference disappears or becomes a real fault you can name.</p></div>
+<div class="call check"><span class="ct">&#10003; Ready when</span><p>For every row of the inventory, the new version&rsquo;s rate is close to the old version&rsquo;s, and every difference is either fixed or on the &ldquo;will not match&rdquo; list and explained to the report users.</p></div>

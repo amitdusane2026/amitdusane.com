@@ -1,0 +1,94 @@
+---
+lastmod: 2026-12-08
+published: 2026-12-08
+outputs: ["HTML","JSON","RSS"]
+title: "Adobe Experience Platform Mobile SDK Migration"
+shorttitle: "Mobile SDK Migration"
+seotitle: "Adobe Experience Platform Mobile SDK Migration Guide"
+description: "How to move an app from the Adobe v4, v5 (ACP) or current SDK with the Analytics extension to the Edge Network, without a break in your Analytics reports."
+arch:
+  title: "Who does what, from the old SDK to the first report"
+  phases:
+    - who: you
+      name: "Take stock"
+      where: "The app and the report suite"
+      badge: "Nothing changes yet"
+      tasks:
+        - t: "What is changing"
+          s: "1"
+        - t: "Which SDK the app has"
+          s: "2"
+        - t: "Inventory of every call"
+          s: "3"
+      steps: "Steps 1 to 3"
+      href: "/mobile-sdk-migration/understand-what-is-changing/"
+    - who: you
+      name: "Set up Adobe's side"
+      where: "Experience Platform and Tags"
+      badge: "Before any code"
+      tasks:
+        - t: "Schema and dataset"
+          s: "4"
+        - t: "Variable map"
+          s: "5"
+        - t: "Datastream"
+          s: "6"
+        - t: "Tag property"
+          s: "7"
+      steps: "Steps 4 to 7"
+      href: "/mobile-sdk-migration/create-the-schema-and-the-dataset/"
+    - who: dev
+      name: "Change the app"
+      where: "In the app's code"
+      badge: "Most of the work"
+      tasks:
+        - t: "Replace the old SDK"
+          s: "8"
+        - t: "Register the Edge extensions"
+          s: "9"
+        - t: "Replace trackState and trackAction"
+          s: "10"
+        - t: "Identity and consent"
+          s: "11–12"
+      steps: "Steps 8 to 12"
+      href: "/mobile-sdk-migration/replace-the-old-sdk/"
+    - who: auto
+      name: "Edge Network"
+      where: "Adobe's servers"
+      tasks:
+        - t: "Receives every event"
+        - t: "Moves the ECID into the identity map"
+        - t: "Sends it to the dataset and to Analytics"
+      none: "Nothing for you to do here."
+    - who: you
+      name: "Prove it and retire"
+      where: "Assurance, the dataset, Analytics"
+      tasks:
+        - t: "Events in Assurance"
+          s: "13"
+        - t: "Parity by app version"
+          s: "14"
+        - t: "Release, then retire"
+          s: "15"
+      steps: "Steps 13 to 15"
+      href: "/mobile-sdk-migration/validate-in-assurance/"
+    - who: cja
+      name: "Report in CJA"
+      where: "Customer Journey Analytics"
+      badge: "CJA only"
+      tasks:
+        - t: "Connection to the dataset"
+        - t: "Data View: dimensions and metrics"
+        - t: "Check the numbers in Workspace"
+      steps: "After this guide"
+  caption: "You take stock and set up Adobe's side first, so the developer has everything when the app work starts. The old path keeps running until the old app versions are gone."
+basics:
+  href: "/mobile-app-basics/"
+  ask: "New to how apps are built?"
+  what: "builds, Xcode and Android Studio, dependency managers and releases"
+sibling:
+  href: "/aep-mobile-sdk/"
+  ask: "No Adobe tracking in the app yet?"
+  what: "a fresh implementation, from the first schema to the first release"
+premise: "This guide is for an app that already sends data to Adobe Analytics through an older Adobe mobile SDK: v4, v5 (ACP), or the current SDK with the Analytics extension. You move it to the Edge Network, and every event then goes to two places: an Adobe Experience Platform dataset, which is the main record, and the same Analytics report suite as today, so your reports carry on without a break."
+---

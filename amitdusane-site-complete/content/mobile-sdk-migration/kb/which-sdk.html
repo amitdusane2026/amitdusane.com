@@ -1,0 +1,19 @@
+---
+lastmod: 2026-12-08
+published: 2026-12-08
+title: "Three generations of Adobe mobile SDK"
+seotitle: "Adobe Mobile SDK v4, v5 (ACP) and the Current SDK Explained"
+description: "v4, v5 and the current SDK, how to tell them apart in the code, and what each one costs to leave."
+slug: "which-sdk"
+type: kb
+weight: 101
+params:
+  group: changes
+  grouplabel: "What changes"
+---
+<p class="khook">Adobe has shipped three generations of mobile SDK. All three are still inside apps people use today.</p>
+<p><b>v4, the Adobe Mobile Library,</b> was released in 2013. It is configured by a file inside the app, <span class="mn">ADBMobileConfig.json</span>, so every setting change needs a new release. Support ended on 31 August 2021, and the Mobile Services features that went with it ended on 31 December 2022.</p>
+<p><b>v5 is the first Adobe Experience Platform SDK,</b> released in 2018. It is configured from a mobile tag property, so settings change without a release. On iOS and in React Native and Flutter, every name starts with <span class="mn">ACP</span>, which is why developers call it ACP. On Android it is version 1.x.</p>
+<p><b>The current SDK</b> replaced the ACP names with <span class="mn">AEP</span> names on iOS, and moved Android to version 2 and then 3. It can still send to Analytics directly through the Analytics extension, which is where many apps stopped.</p>
+<p><b>What each costs to leave.</b> From v4, the developer removes a library, a configuration file and every call. From v5, a set of libraries and the start-up code. From the current SDK with the Analytics extension, one library and the old calls. After that, every app does the same work.</p>
+<div class="arch"><span class="at">&#9873; Architect&rsquo;s Decision</span><p>Go straight from whatever the app has to the current SDK on the Edge Network, in one release. Upgrading to the current SDK first and moving to the Edge later means two releases and two rounds of testing for the same result.</p></div>

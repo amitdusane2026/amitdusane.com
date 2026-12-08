@@ -1,0 +1,45 @@
+---
+lastmod: 2026-12-08
+published: 2026-12-08
+title: "Update the mobile tag property"
+seotitle: "Update the Mobile Tag Property for the Edge Network, Keeping Old Versions Working"
+description: "Add the Edge Network, Identity and Consent extensions and the lifecycle rule to the property, and keep the Analytics extension for the app versions already installed."
+slug: "update-the-mobile-tag-property"
+weight: 7
+type: step
+params:
+  stepnum: 7
+  kbids: ["tag-property", "lifecycle"]
+---
+<div class="narrative">The mobile tag property is the configuration the SDK downloads when the app starts. Every installed version of the app reads it, old and new.<br><br>So this step adds what the new version needs and removes nothing the old versions use. On a v4 app there is no property yet; create one under <span class="path">Data Collection &rsaquo; Tags &rsaquo; New Property</span>, choosing Mobile.</div>
+<div class="why-row"><span class="wl">Why?</span><a class="why" href="/mobile-sdk-migration/kb/tag-property/" data-kb="tag-property">Why keep the Analytics extension? <span class="arr">&#8599;</span></a><a class="why" href="/mobile-sdk-migration/kb/lifecycle/" data-kb="lifecycle">What happens to lifecycle numbers? <span class="arr">&#8599;</span></a></div>
+<div class="actionblock"><div class="abh">Add the Edge extensions</div><div class="astep"><div class="an">1</div><div>
+  <div class="al"><span class="lbl">Where</span> <span class="path">Data Collection &rsaquo; Tags &rsaquo; your mobile property &rsaquo; Extensions &rsaquo; Catalog</span></div>
+  <div class="al"><span class="lbl">Do</span> Install <b>Adobe Experience Platform Edge Network</b> and choose the datastreams from step 6, development for Development and production for Production.</div>
+</div></div>
+<div class="astep"><div class="an">2</div><div>
+  <div class="al"><span class="lbl">Do</span> Install <b>Identity for Edge Network</b>, and <b>Consent for Edge Network</b>. Set the default consent to match what the app does today; step 12 explains how.</div>
+</div></div>
+<div class="astep"><div class="an">3</div><div>
+  <div class="al"><span class="lbl">Do</span> Install <b>AEP Assurance</b> if it is not already there. Step 13 uses it.</div>
+</div></div>
+<div class="astep"><div class="an">4</div><div>
+  <div class="al"><span class="lbl">Keep</span> The <b>Adobe Analytics</b> extension, and the Identity extension, exactly as they are. Old versions of the app still use them. A v4 app has nothing to keep here, because its old versions read their settings from a file inside the app.</div>
+</div></div></div>
+<div class="shot-box">
+  <div class="shot-title">The default consent setting</div>
+  <div class="shot-frame"><img src="/img/guides/adobe-consent-extension-default-consent.webp" width="974" height="503" loading="lazy" alt="The Consent for Edge Network extension settings, with the default consent options."><button type="button" class="shot-zoom-btn" aria-label="Enlarge this screenshot">&#10530;</button></div>
+  <div class="shot-note">This applies to the new version until the app sets consent itself. <span class="shot-src">Adobe screenshot: Consent for Edge Network extension configuration. Adobe Experience Platform Mobile SDK documentation, Apache License 2.0, &copy; Adobe. <a href="/credits/">Credits and license</a>.</span></div>
+</div>
+<div class="actionblock"><div class="abh">Forward lifecycle to the Edge Network</div><div class="do-intro">Lifecycle events reach the Edge Network only through a rule.</div><div class="astep"><div class="an">1</div><div>
+  <div class="al"><span class="lbl">Where</span> <span class="path">Your mobile property &rsaquo; Rules &rsaquo; Add Rule</span></div>
+  <div class="al"><span class="lbl">Do</span> Add two events: <b>Mobile Core &rsaquo; Foreground</b> and <b>Mobile Core &rsaquo; Background</b>.</div>
+</div></div>
+<div class="astep"><div class="an">2</div><div>
+  <div class="al"><span class="lbl">Do</span> Add one action: <b>Adobe Experience Platform Edge Network &rsaquo; Forward event to Edge Network</b>. Save the rule.</div>
+</div></div>
+<div class="astep"><div class="an">3</div><div>
+  <div class="al"><span class="lbl">Do</span> Add the extensions and the rule to a library, build it for Development, and publish it to Production when step 13 passes.</div>
+</div></div></div>
+<div class="call mistake"><span class="ct">Where this goes wrong</span><p>Someone tidies the property and removes the Analytics extension because &ldquo;we are on the Edge now&rdquo;. Every installed old version downloads the new configuration on its next launch, loses its Analytics settings, and stops sending. Nothing in the app reports an error. Leave the extension until step 15 says otherwise.</p></div>
+<div class="call check"><span class="ct">&#10003; Ready when</span><p>The property carries Edge Network, Identity for Edge Network, Consent for Edge Network and Assurance, the lifecycle rule exists, the Analytics extension is untouched, and a development library has been built.</p></div>

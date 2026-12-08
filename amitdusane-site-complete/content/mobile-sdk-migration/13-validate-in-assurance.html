@@ -1,0 +1,37 @@
+---
+lastmod: 2026-12-08
+published: 2026-12-08
+title: "Validate in Assurance"
+seotitle: "Validate a Mobile SDK Migration in Assurance and the Dataset"
+description: "Check the new build in three places: Assurance for each event, the dataset for each row, and the validation report suite for each eVar and event."
+slug: "validate-in-assurance"
+weight: 13
+type: step
+params:
+  stepnum: 13
+  kbids: ["validation"]
+---
+<div class="narrative">Assurance is Adobe&rsquo;s tool for watching what one phone sends, live. You connect a test phone running the new build and walk through the app.<br><br>A migration is checked in three places, because an event can reach the Edge and still be wrong in one destination.</div>
+<div class="why-row"><span class="wl">Why?</span><a class="why" href="/mobile-sdk-migration/kb/validation/" data-kb="validation">Why check both destinations? <span class="arr">&#8599;</span></a></div>
+<div class="actionblock"><div class="abh">Connect a session</div><div class="astep"><div class="an">1</div><div>
+  <div class="al"><span class="lbl">Where</span> <span class="path">Data Collection &rsaquo; Assurance &rsaquo; Create Session</span></div>
+  <div class="al"><span class="lbl">Do</span> Choose the app, enter its deep link base URL (the developer knows it), and scan the QR code with the test phone.</div>
+</div></div>
+<div class="astep"><div class="an">2</div><div>
+  <div class="al"><span class="lbl">Do</span> On the phone, open every screen and do every action in the inventory, in the order of the table.</div>
+</div></div></div>
+<div class="shot-box">
+  <div class="shot-title">Creating a session</div>
+  <div class="shot-frame"><img src="/img/guides/adobe-assurance-create-session.webp" width="962" height="1195" loading="lazy" alt="The Create New Session dialog in Assurance, with the choice between Deep link connect and Quick connect."><button type="button" class="shot-zoom-btn" aria-label="Enlarge this screenshot">&#10530;</button></div>
+  <div class="shot-note">Deep link connect is the QR code route. <span class="shot-src">Adobe screenshot: Assurance. Adobe Experience League documentation, MIT License, &copy; Adobe. <a href="/credits/">Credits and license</a>.</span></div>
+</div>
+<h2>Three checks</h2>
+<table class="mini-tbl"><tbody>
+<tr><td><b>Assurance</b></td><td>Each screen and action appears as an Edge event with the fields from the variable map. The registered extensions include Edge, Edge Identity and Edge Consent, and not Analytics. Lifecycle shows a launch and a close.</td></tr>
+<tr><td><b>Dataset</b></td><td>Under <span class="path">Experience Platform &rsaquo; Datasets &rsaquo; your development dataset</span>, preview the newest rows. Each event is a row with the fields filled in.</td></tr>
+<tr><td><b>Validation report suite</b></td><td>In Workspace, the screen appears as a page, <span class="mn">add_to_cart</span> as a custom link, and eVar5, eVar12 and Cart Additions are filled. Allow up to an hour for data to appear.</td></tr>
+</tbody></table>
+<h2>Check what the old version did</h2>
+<p>Install the old version on a second phone and do the same actions. In Assurance, compare the two side by side, row by row of the inventory. The new build should send the same values, in their new places.</p>
+<div class="call mistake"><span class="ct">Where this goes wrong</span><p>Testing stops at Assurance, because every event shows a green result. Assurance shows that the Edge accepted the event, not that Analytics counted it in the right variable. An action without interaction details, or an eVar in the wrong slot, passes Assurance and fails in the report. Always check the report suite too.</p></div>
+<div class="call check"><span class="ct">&#10003; Ready when</span><p>Every row of the inventory has passed all three checks on the development build, and the tag library has been published to Production.</p></div>

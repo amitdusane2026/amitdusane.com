@@ -1,0 +1,18 @@
+---
+lastmod: 2026-12-08
+published: 2026-12-08
+title: "What happens to processing rules"
+seotitle: "Analytics Processing Rules After a Mobile SDK Migration"
+description: "Processing rules read context data. The new events carry none, so the rules stop applying to them, while old app versions still need every one."
+slug: "processing-rules"
+type: kb
+weight: 204
+params:
+  group: adobe
+  grouplabel: "Adobe's side"
+---
+<p class="khook">Processing rules are where the old path gave context data its meaning. In this migration they do two jobs at once: nothing for the new version, everything for the old ones.</p>
+<p>A rule says something like: if context data <span class="mn">shop.method</span> is set, copy it into eVar12. The new events carry no key called <span class="mn">shop.method</span>, so the rule never fires for them. eVar12 is filled from its slot instead.</p>
+<p>New events do reach Analytics with their XDM fields turned into context data, under names starting <span class="mn">a.x.</span>. You could write new rules on those names. This guide uses slots instead, so there is one route per variable.</p>
+<p>The old versions still installed keep sending <span class="mn">shop.method</span>, and they still need the rule. Deleting it on release day empties eVar12 for every user who has not updated.</p>
+<p>So leave every rule exactly as it is until the old versions are retired, then disable them. Step 15 sets the order.</p>

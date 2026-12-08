@@ -1,0 +1,42 @@
+---
+lastmod: 2026-12-08
+published: 2026-12-08
+title: "Take inventory"
+seotitle: "Inventory an Adobe Analytics Mobile Implementation Before Migrating"
+description: "One table that lists every trackState and trackAction call, its context data, the processing rule behind each eVar, and the old APIs with no Edge equivalent."
+slug: "take-inventory"
+weight: 3
+type: step
+params:
+  stepnum: 3
+  kbids: ["contextdata", "processing-rules"]
+---
+<div class="narrative">The new app must send everything the old app sends, or a report will go empty and nobody will be told.<br><br>So before anything is built, you list what the app sends today. The result is one table. Steps 5 and 10 add columns to it, and step 14 checks against it.</div>
+<div class="why-row"><span class="wl">Why?</span><a class="why" href="/mobile-sdk-migration/kb/contextdata/" data-kb="contextdata">What is context data? <span class="arr">&#8599;</span></a><a class="why" href="/mobile-sdk-migration/kb/processing-rules/" data-kb="processing-rules">What happens to processing rules? <span class="arr">&#8599;</span></a></div>
+<h2>Three sources, because none is complete</h2>
+<p><b>The code</b> shows every call the app makes. Ask a developer to search the project for <span class="mn">trackState</span> and <span class="mn">trackAction</span>, and for <span class="mn">ADBMobile</span> on v4 iOS apps.</p>
+<p><b>The processing rules</b> show what each context data key becomes. They are under <span class="path">Analytics &rsaquo; Admin &rsaquo; Report Suites &rsaquo; Edit Settings &rsaquo; General &rsaquo; Processing Rules</span>.</p>
+<p><b>The reports</b> show what actually arrives. In Workspace, break the Action and Page dimensions down by App ID for the last 90 days. Anything there that is not in the code list is sent by an older app version.</p>
+<div class="actionblock"><div class="abh">Build the inventory table</div><div class="do-intro">One row for each call. Use a spreadsheet; you will add columns in step 5.</div><div class="astep"><div class="an">1</div><div>
+  <div class="al"><span class="lbl">Do</span> List every <span class="mn">trackState</span> call: the screen name, and every context data key it sends.</div>
+</div></div>
+<div class="astep"><div class="an">2</div><div>
+  <div class="al"><span class="lbl">Do</span> List every <span class="mn">trackAction</span> call: the action name, and every context data key.</div>
+</div></div>
+<div class="astep"><div class="an">3</div><div>
+  <div class="al"><span class="lbl">Do</span> For each key, write the processing rule that reads it and the eVar, prop or event it sets. Keys starting <span class="mn">&amp;&amp;</span>, such as <span class="mn">&amp;&amp;products</span> and <span class="mn">&amp;&amp;events</span>, set variables directly and need no rule.</div>
+</div></div>
+<div class="astep"><div class="an">4</div><div>
+  <div class="al"><span class="lbl">Do</span> List the other Adobe calls the app makes, and mark each one <b>keep</b>, <b>replace</b> or <b>drop</b> (the list is below).</div>
+</div></div></div>
+<h2>The calls with no direct replacement</h2>
+<table class="mini-tbl"><tbody>
+<tr><td>Timed actions<br><span class="mn">trackTimedActionStart</span> and the rest</td><td>Not in the new SDK. If a report depends on them, the app measures the time itself and sends it as a number.</td></tr>
+<tr><td>Lifetime value<br><span class="mn">trackLifetimeValueIncrease</span></td><td>Not in the new SDK. Usually dropped, because the same total can be calculated from purchase events.</td></tr>
+<tr><td>Location and beacons<br><span class="mn">trackLocation</span>, <span class="mn">trackBeacon</span></td><td>Moved to the Places service. Decide separately.</td></tr>
+<tr><td>Custom visitor ID<br><span class="mn">setUserIdentifier</span></td><td>Visitors are counted by ECID on the new path. Agree with your Adobe team how this affects visitor numbers before you migrate.</td></tr>
+<tr><td>Acquisition links, postbacks, in-app messages</td><td>Mobile Services features, retired on 31 December 2022. Decide separately.</td></tr>
+<tr><td>Target, Campaign, Audience Manager</td><td>Out of scope for this guide. Decide separately.</td></tr>
+</tbody></table>
+<div class="call mistake"><span class="ct">Where this goes wrong</span><p>The inventory is built from the code alone. Two processing rules set eVars from keys that a previous app version sent, and that the current code no longer contains. Those eVars still have data, because old versions are still installed. Include the reports as a source, or you will plan to drop something people still use.</p></div>
+<div class="call check"><span class="ct">&#10003; Ready when</span><p>Every call, every context data key and every processing rule is in one table, and each other Adobe call is marked keep, replace or drop.</p></div>

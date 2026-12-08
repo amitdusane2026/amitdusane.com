@@ -1,0 +1,72 @@
+---
+lastmod: 2026-12-08
+published: 2026-12-08
+title: "Register the Edge extensions"
+seotitle: "Register the Edge Network Extensions in the Adobe Mobile SDK"
+description: "Make sure the app starts Edge, Edge Identity and Edge Consent, and no longer starts the Analytics extension. The code list changes; the tag property does not."
+slug: "register-the-edge-extensions"
+weight: 9
+type: step
+params:
+  stepnum: 9
+  kbids: ["edge-path"]
+---
+<div class="narrative">An extension only runs if the app registers it when the SDK starts. This step makes sure the new version registers the Edge extensions and no longer registers Analytics.<br><br>An app already on the current SDK starts here. For an app that came through step 8, this step is mostly a check.</div>
+<div class="why-row"><span class="wl">Why?</span><a class="why" href="/mobile-sdk-migration/kb/edge-path/" data-kb="edge-path">Why Edge.sendEvent, and not Edge Bridge? <span class="arr">&#8599;</span></a></div>
+<h2>What must be registered, and what must not</h2>
+<table class="mini-tbl"><tbody>
+<tr><td><b>Registered</b></td><td>Lifecycle, Signal, Edge, Edge Identity, Edge Consent, Assurance.</td></tr>
+<tr><td><b>Not registered</b></td><td>Analytics. Also the old Identity extension, unless Target, Audience Manager or Campaign Classic still needs it.</td></tr>
+</tbody></table>
+<p>This is the code only. In the tag property, the Analytics extension stays, because old versions of the app still read it.</p>
+<h2>If the app uses MobileCore.initialize</h2>
+<p><span class="mn">MobileCore.initialize</span>, and <span class="mn">initializeWithAppId</span> in React Native and Flutter, registers every Adobe extension that is in the app. So the list is controlled by the libraries, not by code. On an app already on the current SDK, the developer removes the Analytics library: <span class="mn">aepsdk-analytics-ios</span> on iOS, <span class="mn">com.adobe.marketing.mobile:analytics</span> on Android. Then they add the Edge libraries listed on the <a href="/mobile-sdk-migration/replace-the-old-sdk-ios/">iOS</a> and <a href="/mobile-sdk-migration/replace-the-old-sdk-android/">Android</a> pages.</p>
+<h2>If the app lists its extensions</h2>
+<p>Many apps migrated from v5 still register a list of extensions by hand. That form works. The list must match the table above.</p>
+<div class="pfswitch">
+  <div class="pfs-tabs" role="tablist">
+    <button class="pfs-tab" data-pf="ios" type="button" role="tab">iOS &middot; Swift</button>
+    <button class="pfs-tab" data-pf="android" type="button" role="tab">Android &middot; Kotlin</button>
+    <button class="pfs-tab" data-pf="rn" type="button" role="tab">React Native</button>
+    <button class="pfs-tab" data-pf="flutter" type="button" role="tab">Flutter &middot; Dart</button>
+  </div>
+  <div class="pfs-pane" data-pf="ios"><p class="pfs-lbl">iOS &middot; Swift</p>
+    <div class="code"><button class="copy">Copy</button><pre>import AEPCore
+import AEPLifecycle
+import AEPSignal
+import AEPEdge
+import AEPEdgeIdentity
+import AEPEdgeConsent
+import AEPAssurance
+
+MobileCore.registerExtensions([
+    Lifecycle.self, Signal.self, Edge.self,
+    Identity.self, Consent.self, Assurance.self
+]) {
+    MobileCore.configureWith(appId: "YOUR_ENVIRONMENT_FILE_ID")
+}</pre></div>
+    <p><span class="mn">Identity</span> here is the Edge Identity extension, because <span class="mn">AEPEdgeIdentity</span> is imported and <span class="mn">AEPIdentity</span> is not.</p>
+  </div>
+  <div class="pfs-pane" data-pf="android"><p class="pfs-lbl">Android &middot; Kotlin</p>
+    <div class="code"><button class="copy">Copy</button><pre>val extensions = listOf(
+    Lifecycle.EXTENSION,
+    Signal.EXTENSION,
+    Edge.EXTENSION,
+    com.adobe.marketing.mobile.edge.identity.Identity.EXTENSION,
+    com.adobe.marketing.mobile.edge.consent.Consent.EXTENSION,
+    Assurance.EXTENSION
+)
+MobileCore.registerExtensions(extensions) {
+    MobileCore.configureWithAppID("YOUR_ENVIRONMENT_FILE_ID")
+}</pre></div>
+    <p>The full name for Edge Identity keeps it apart from the old Identity extension.</p>
+  </div>
+  <div class="pfs-pane" data-pf="rn"><p class="pfs-lbl">React Native &middot; JavaScript</p>
+    <p>Nothing to list. <span class="mn">MobileCore.initializeWithAppId</span> registers every AEP package that is installed. Check that no <span class="mn">react-native-acp</span> package is left in <span class="mn">package.json</span>.</p>
+  </div>
+  <div class="pfs-pane" data-pf="flutter"><p class="pfs-lbl">Flutter &middot; Dart</p>
+    <p>Nothing to list. <span class="mn">MobileCore.initializeWithAppId</span> registers every AEP plugin that is installed. Check that no <span class="mn">flutter_acp</span> plugin is left in <span class="mn">pubspec.yaml</span>.</p>
+  </div>
+</div>
+<div class="call mistake"><span class="ct">Where this goes wrong</span><p>The Analytics extension stays registered next to Edge. Old <span class="mn">trackState</span> calls that nobody replaced keep reaching Analytics directly, while the new events reach it through the Edge, and the same screen is counted twice. Remove Analytics from the code before step 10, not after.</p></div>
+<div class="call check"><span class="ct">&#10003; Ready when</span><p>On launch, the SDK logs show Edge, Edge Identity and Edge Consent registered, and no Analytics extension. Step 13 confirms this again in Assurance.</p></div>

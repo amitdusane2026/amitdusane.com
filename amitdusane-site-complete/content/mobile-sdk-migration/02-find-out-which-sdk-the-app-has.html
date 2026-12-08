@@ -1,0 +1,44 @@
+---
+lastmod: 2026-12-08
+published: 2026-12-08
+title: "Find out which SDK the app has"
+seotitle: "Which Adobe Mobile SDK Does Your App Use: v4, v5 or the Current SDK"
+description: "Three generations of Adobe mobile SDK are still in use. How to tell v4, v5 (ACP) and the current SDK apart in one conversation with a developer."
+slug: "find-out-which-sdk-the-app-has"
+weight: 2
+type: step
+params:
+  stepnum: 2
+  kbids: ["which-sdk"]
+---
+<div class="narrative">Three generations of Adobe mobile SDK are still running in apps today. Each one leaves different code behind, so step 8 depends on knowing which one this app has.<br><br>A developer can answer in a few minutes. This step tells you what to ask and how to read the answer.</div>
+<div class="why-row"><span class="wl">Why?</span><a class="why" href="/mobile-sdk-migration/kb/which-sdk/" data-kb="which-sdk">What are v4, v5 and ACP? <span class="arr">&#8599;</span></a></div>
+<h2>The three generations</h2>
+<table class="mini-tbl"><tbody>
+<tr><td><b>v4</b><br>Adobe Mobile Library</td><td>The oldest. Configured by a file in the app, <span class="mn">ADBMobileConfig.json</span>. Calls start with <span class="mn">ADBMobile</span> on iOS, and <span class="mn">Analytics.trackState</span> from the <span class="mn">com.adobe.mobile</span> package on Android. Unsupported since 31 August 2021.</td></tr>
+<tr><td><b>v5</b><br>ACP</td><td>The first Experience Platform SDK. Configured from a tag property. On iOS, and in React Native and Flutter, every name starts with <span class="mn">ACP</span>, which is why developers call it ACP. On Android it is version 1.x of the SDK, and the app calls <span class="mn">MobileCore.start</span>.</td></tr>
+<tr><td><b>Current</b><br>with the Analytics extension</td><td>Today&rsquo;s SDK, with names starting <span class="mn">AEP</span> on iOS, but still sending to Analytics directly through the Analytics extension.</td></tr>
+</tbody></table>
+<p>The pages of this guide say v4 and v5, because those are the words people search for. ACP is the name a developer sees in the code.</p>
+<div class="actionblock"><div class="abh">Ask the developer four questions</div><div class="do-intro">Ask for each app separately. Two apps from the same company often run different generations.</div><div class="astep"><div class="an">1</div><div>
+  <div class="al"><span class="lbl">Ask</span> Is the app native iOS, native Android, React Native or Flutter?</div>
+</div></div>
+<div class="astep"><div class="an">2</div><div>
+  <div class="al"><span class="lbl">Ask</span> Does the project contain a file named <span class="mn">ADBMobileConfig.json</span>? If yes, the app is on v4.</div>
+</div></div>
+<div class="astep"><div class="an">3</div><div>
+  <div class="al"><span class="lbl">Ask</span> Which Adobe libraries are listed in the dependency file? On iOS that is the Podfile or the Swift packages; on Android, <span class="mn">build.gradle</span>; in React Native, <span class="mn">package.json</span>; in Flutter, <span class="mn">pubspec.yaml</span>.</div>
+</div></div>
+<div class="astep"><div class="an">4</div><div>
+  <div class="al"><span class="lbl">Ask</span> Is the Analytics extension in that list, and is the Edge extension?</div>
+</div></div></div>
+<h2>Reading the answer</h2>
+<table class="mini-tbl"><tbody>
+<tr><td>iOS</td><td><span class="mn">AdobeMobileSDK</span> pod or <span class="mn">AdobeMobileLibrary.a</span>: v4. <span class="mn">ACPCore</span>, <span class="mn">ACPAnalytics</span>: v5. <span class="mn">AEPCore</span>, <span class="mn">AEPAnalytics</span>: current.</td></tr>
+<tr><td>Android</td><td><span class="mn">com.adobe.mobile:adobeMobileLibrary</span>: v4. <span class="mn">com.adobe.marketing.mobile:sdk-core:1.+</span>: v5. <span class="mn">sdk-bom</span> 2.x or 3.x with <span class="mn">analytics</span>: current.</td></tr>
+<tr><td>React Native</td><td><span class="mn">@adobe/react-native-acpcore</span>: v5. <span class="mn">@adobe/react-native-aepcore</span>: current, already on the Edge, because these packages have no Analytics extension.</td></tr>
+<tr><td>Flutter</td><td><span class="mn">flutter_acpcore</span>: v5. <span class="mn">flutter_aepcore</span>: current, already on the Edge, for the same reason.</td></tr>
+</tbody></table>
+<p>If the list contains both <span class="mn">Edge</span> and <span class="mn">Analytics</span>, the app may already be part-way through a migration. Ask which calls use which, and add that to the inventory in step 3.</p>
+<div class="call mistake"><span class="ct">Where this goes wrong</span><p>Somebody checks the iOS app and assumes the Android app matches. The Android app was built by a different team two years earlier and is still on v4. Step 8 then goes to the wrong developer with the wrong instructions. Check every app.</p></div>
+<div class="call check"><span class="ct">&#10003; Ready when</span><p>For each app you have written down the platform and the generation: v4, v5 (ACP), or current with the Analytics extension. An app already on the current SDK will skip step 8.</p></div>

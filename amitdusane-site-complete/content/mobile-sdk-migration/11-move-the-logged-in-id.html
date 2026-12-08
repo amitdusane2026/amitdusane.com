@@ -1,0 +1,91 @@
+---
+lastmod: 2026-12-08
+published: 2026-12-08
+title: "Move the logged-in ID"
+seotitle: "Move Customer IDs from syncIdentifiers to the Identity Map"
+description: "The ECID moves by itself. The customer ID sent with syncIdentifiers does not: it moves to the identity map, with the same namespace, set at login and removed at logout."
+slug: "move-the-logged-in-id"
+weight: 11
+type: step
+params:
+  stepnum: 11
+  kbids: ["identity"]
+---
+<div class="narrative">Two kinds of ID travel with every event. The ECID identifies the phone; it moves across by itself on the first launch of the new version.<br><br>The customer ID, sent when the user logs in, does not. The old code sent it with <span class="mn">syncIdentifiers</span>, and the new code sends it in the identity map.</div>
+<div class="why-row"><span class="wl">Why?</span><a class="why" href="/mobile-sdk-migration/kb/identity/" data-kb="identity">What moves by itself, and what does not? <span class="arr">&#8599;</span></a></div>
+<h2>Find the old call</h2>
+<p>Ask the developer to search for these. Each one is replaced below.</p>
+<table class="mini-tbl"><tbody>
+<tr><td>v4</td><td><span class="mn">ADBMobile.visitorSyncIdentifiers</span> on iOS, <span class="mn">Visitor.syncIdentifiers</span> on Android</td></tr>
+<tr><td>v5 (ACP)</td><td><span class="mn">ACPIdentity.syncIdentifiers</span>, or <span class="mn">Identity.syncIdentifiers</span> on Android 1.x</td></tr>
+<tr><td>Current</td><td><span class="mn">Identity.syncIdentifiers</span></td></tr>
+</tbody></table>
+<p>Write down the <b>identifier type</b> each call uses, such as <span class="mn">CustomerID</span>. The new code uses the same name as its namespace.</p>
+<div class="actionblock"><div class="abh">Check the namespace exists</div><div class="astep"><div class="an">1</div><div>
+  <div class="al"><span class="lbl">Where</span> <span class="path">Experience Platform &rsaquo; Identities</span></div>
+  <div class="al"><span class="lbl">Do</span> Find a namespace whose identity symbol matches the old identifier type. If none exists, create one, type Cross-device.</div>
+</div></div></div>
+<h2>Send it at login, remove it at logout</h2>
+<div class="pfswitch">
+  <div class="pfs-tabs" role="tablist">
+    <button class="pfs-tab" data-pf="ios" type="button" role="tab">iOS &middot; Swift</button>
+    <button class="pfs-tab" data-pf="android" type="button" role="tab">Android &middot; Kotlin</button>
+    <button class="pfs-tab" data-pf="rn" type="button" role="tab">React Native</button>
+    <button class="pfs-tab" data-pf="flutter" type="button" role="tab">Flutter &middot; Dart</button>
+  </div>
+  <div class="pfs-pane" data-pf="ios"><p class="pfs-lbl">iOS &middot; Swift</p>
+    <div class="code"><button class="copy">Copy</button><pre>import AEPEdgeIdentity
+
+// At login
+let identityMap = IdentityMap()
+let item = IdentityItem(id: "cust-8842190",
+                        authenticatedState: .authenticated,
+                        primary: false)
+identityMap.addItem(item: item, withNamespace: "CustomerID")
+Identity.updateIdentities(with: identityMap)
+
+// At logout
+Identity.removeIdentity(item: IdentityItem(id: "cust-8842190"),
+                        withNamespace: "CustomerID")</pre></div>
+  </div>
+  <div class="pfs-pane" data-pf="android"><p class="pfs-lbl">Android &middot; Kotlin</p>
+    <div class="code"><button class="copy">Copy</button><pre>// At login
+val item = IdentityItem("cust-8842190",
+                        AuthenticatedState.AUTHENTICATED,
+                        false)
+val identityMap = IdentityMap()
+identityMap.addItem(item, "CustomerID")
+Identity.updateIdentities(identityMap)
+
+// At logout
+Identity.removeIdentity(IdentityItem("cust-8842190"), "CustomerID")</pre></div>
+  </div>
+  <div class="pfs-pane" data-pf="rn"><p class="pfs-lbl">React Native &middot; JavaScript</p>
+    <div class="code"><button class="copy">Copy</button><pre>import { Identity, IdentityMap, IdentityItem }
+  from '@adobe/react-native-aepedgeidentity';
+
+// At login
+const item = new IdentityItem("cust-8842190");
+const map = new IdentityMap();
+map.addItem(item, "CustomerID");
+Identity.updateIdentities(map);
+
+// At logout
+Identity.removeIdentity(new IdentityItem("cust-8842190"), "CustomerID");</pre></div>
+  </div>
+  <div class="pfs-pane" data-pf="flutter"><p class="pfs-lbl">Flutter &middot; Dart</p>
+    <div class="code"><button class="copy">Copy</button><pre>import 'package:flutter_aepedgeidentity/flutter_aepedgeidentity.dart';
+
+// At login
+IdentityItem item = new IdentityItem("cust-8842190");
+IdentityMap identityMap = new IdentityMap();
+identityMap.addItem(item, "CustomerID");
+Identity.updateIdentities(identityMap);
+
+// At logout
+Identity.removeIdentity(new IdentityItem("cust-8842190"), "CustomerID");</pre></div>
+  </div>
+</div>
+<p>The ID is kept on the phone and sent with every event until it is removed, so it is set once at login, not on every event.</p>
+<div class="call mistake"><span class="ct">Where this goes wrong</span><p>The old code is removed and the new code is never written, because &ldquo;the SDK migrates identity automatically&rdquo;. It migrates the ECID only. Logged-in users in the new version then arrive with no customer ID, and anything that joins app data to customer records stops matching. Nothing reports an error.</p></div>
+<div class="call check"><span class="ct">&#10003; Ready when</span><p>No <span class="mn">syncIdentifiers</span> call is left, the namespace exists, and after a test login the identity map in Assurance shows the customer ID next to the ECID.</p></div>

@@ -1,0 +1,18 @@
+---
+lastmod: 2026-12-08
+published: 2026-12-08
+title: "Consent does not carry itself across"
+seotitle: "Carrying Consent Across in an Adobe Mobile SDK Migration"
+description: "The Edge extensions do not read the old privacy status, so a user who opted out can be tracked after the update unless the app passes their choice on."
+slug: "consent"
+type: kb
+weight: 304
+params:
+  group: app
+  grouplabel: "The app"
+---
+<p class="khook">The old SDK used a privacy status: opted in, opted out or unknown. The Edge extensions ignore it completely.</p>
+<p>They read consent from a different extension, Consent for Edge Network, which stores its own value on the phone. On the first launch of the new version that value is empty, so the default set in the tag property applies.</p>
+<p>If the default is Yes, every user is collected from the first launch, including users who opted out in the old version. That is a privacy failure, and it happens silently.</p>
+<p>The fix has two parts. The default in the tag property matches the old default. And the app passes each user&rsquo;s stored choice to <span class="mn">Consent.update</span> on the first launch of the new version, then again whenever the user changes their mind.</p>
+<p>The developer needs to know where the app stores the user&rsquo;s choice. That is usually the app&rsquo;s own consent screen, not the SDK, which is why it has to be asked.</p>

@@ -52,7 +52,7 @@
 </head><body>
 <div class="wrap">
 <h1>Adobe Experience Platform Mobile SDK Migration</h1>
-<p class="sub">Step map, drafted 8 December 2026 · procedure shape · <code>/mobile-sdk-migration/</code> · <b>approved by Amit 8 December 2026, with platform sub-steps under step 8</b></p>
+<p class="sub">Step map, drafted 8 December 2026 · procedure shape · <code>/mobile-sdk-migration/</code> · <b>approved by Amit 8 December 2026, with platform sub-steps under step 8; built on develop the same day</b></p>
 
 <div class="panel">
 <p>This document will be the naming authority for the guide. Titles, seotitles and slugs come from here once Amit approves it. Renaming after publication breaks URLs.</p>
@@ -71,7 +71,7 @@
 <div class="panel">
 <p><b>The reader</b> owns analytics for an app that already sends data to Adobe Analytics through an older Adobe mobile SDK. They are moving it to the Adobe Experience Platform Mobile SDK on the Edge Network. They do not write the app's code; a developer they do not manage does. They want the next instruction.</p>
 <p><b>The goal is the same as the other three guides.</b> Every event goes through the Edge Network to an Experience Platform dataset, the main record, and to Adobe Analytics, fed by the same event. On mobile, Analytics is filled through the Analytics field group slots in the same XDM event (site-architecture.md, 8 December). Analytics keeps running throughout, in the <b>same report suite</b>, so reports carry on without a break.</p>
-<p><b>Three starting points, one path.</b> The app may run the version 4 SDK (Mobile Services, <code>ADBMobile</code>, unsupported since 31 August 2021), the first generation of the Experience Platform SDK (<code>ACP</code>-prefixed names), or the current SDK with the Analytics extension. Step 2 finds out which. Only step 8 differs between them, and only in what the developer removes. From step 9 on, every app is on the same path.</p>
+<p><b>Three starting points, one path.</b> The app may run the version 4 SDK (Mobile Services, <code>ADBMobile</code>, unsupported since 31 August 2021), the <b>v5</b> SDK, which is the first generation of the Experience Platform SDK (<code>ACP</code>-prefixed names, so developers also call it ACP), or the current SDK with the Analytics extension. Step 2 finds out which. Only step 8 differs between them, and only in what the developer removes. From step 9 on, every app is on the same path.</p>
 <p><b>Standalone and complete.</b> Every concept is explained in this guide's own knowledge base, even where the Mobile SDK guide explains it too. Linking to that guide is allowed; depending on it is not.</p>
 <p><b>Two worked examples run through the code steps</b>, chosen because they are what nearly every app already tracks: a <b>screen view</b> (<code>trackState</code> today) and an <b>add to cart</b> action (<code>trackAction</code> with context data today). Each is traced from the old call, through the XDM event, to the same eVar and event in Analytics and to a dataset field.</p>
 </div>
@@ -97,7 +97,7 @@
 <table>
 <tr><th>#</th><th>Title</th><th>seotitle</th><th>Slug · KB</th></tr>
 <tr><td class="n">1</td><td class="t">Understand what is changing</td><td class="seo">Migrating to the Adobe Experience Platform Mobile SDK: What Changes</td><td><span class="slug">understand-what-is-changing</span><br><span class="kb">edge-path · contextdata</span></td></tr>
-<tr><td class="n">2</td><td class="t">Find out which SDK the app has</td><td class="seo">Which Adobe Mobile SDK Does Your App Use: v4, ACP or AEP</td><td><span class="slug">find-out-which-sdk-the-app-has</span><br><span class="kb">which-sdk</span></td></tr>
+<tr><td class="n">2</td><td class="t">Find out which SDK the app has</td><td class="seo">Which Adobe Mobile SDK Does Your App Use: v4, v5 or the Current SDK</td><td><span class="slug">find-out-which-sdk-the-app-has</span><br><span class="kb">which-sdk</span></td></tr>
 <tr><td class="n">3</td><td class="t">Take inventory</td><td class="seo">Inventory an Adobe Analytics Mobile Implementation Before Migrating</td><td><span class="slug">take-inventory</span><br><span class="kb">contextdata · processing-rules</span></td></tr>
 </table>
 <p class="mv-note">Step 3's output is one table: every <code>trackState</code> and <code>trackAction</code> call, its context data keys, the processing rule that turns each key into an eVar or event, and the old APIs with no Edge equivalent (timed actions, lifetime value, beacons), each marked keep, replace or drop.</p>
@@ -115,11 +115,11 @@
 <h2>Phase 3 · Change the app <span class="tag neutral">Developer</span></h2>
 <table>
 <tr><th>#</th><th>Title</th><th>seotitle</th><th>Slug · KB</th></tr>
-<tr><td class="n">8</td><td class="t">Replace the old SDK</td><td class="seo">Replace the Adobe v4 or ACP Mobile SDK: iOS, Android, Cross-Platform</td><td><span class="slug">replace-the-old-sdk</span><br><span class="kb">which-sdk · release-path</span></td></tr>
-<tr><td class="n">8.1</td><td class="t">Replace the old SDK: iOS</td><td class="seo">Replace the Adobe v4 or ACP SDK on iOS with Mobile Core</td><td><span class="slug">replace-the-old-sdk-ios</span><br><span class="kb">which-sdk</span></td></tr>
-<tr><td class="n">8.2</td><td class="t">Replace the old SDK: Android</td><td class="seo">Replace the Adobe v4 or ACP SDK on Android with Mobile Core</td><td><span class="slug">replace-the-old-sdk-android</span><br><span class="kb">which-sdk</span></td></tr>
-<tr><td class="n">8.3</td><td class="t">Replace the old SDK: React Native</td><td class="seo">Replace the Adobe ACP React Native SDK with the AEP Packages</td><td><span class="slug">replace-the-old-sdk-react-native</span><br><span class="kb">which-sdk</span></td></tr>
-<tr><td class="n">8.4</td><td class="t">Replace the old SDK: Flutter</td><td class="seo">Replace the Adobe ACP Flutter SDK with the AEP Plugins</td><td><span class="slug">replace-the-old-sdk-flutter</span><br><span class="kb">which-sdk</span></td></tr>
+<tr><td class="n">8</td><td class="t">Replace the old SDK</td><td class="seo">Replace the Adobe v4 or v5 Mobile SDK: iOS, Android, Cross-Platform</td><td><span class="slug">replace-the-old-sdk</span><br><span class="kb">which-sdk · release-path</span></td></tr>
+<tr><td class="n">8.1</td><td class="t">Replace the old SDK: iOS</td><td class="seo">Replace the Adobe v4 or v5 (ACP) Mobile SDK on iOS</td><td><span class="slug">replace-the-old-sdk-ios</span><br><span class="kb">which-sdk</span></td></tr>
+<tr><td class="n">8.2</td><td class="t">Replace the old SDK: Android</td><td class="seo">Replace the Adobe v4 or v5 (ACP) Mobile SDK on Android</td><td><span class="slug">replace-the-old-sdk-android</span><br><span class="kb">which-sdk</span></td></tr>
+<tr><td class="n">8.3</td><td class="t">Replace the old SDK: React Native</td><td class="seo">Replace the Adobe v5 (ACP) React Native SDK with the AEP Packages</td><td><span class="slug">replace-the-old-sdk-react-native</span><br><span class="kb">which-sdk</span></td></tr>
+<tr><td class="n">8.4</td><td class="t">Replace the old SDK: Flutter</td><td class="seo">Replace the Adobe v5 (ACP) Flutter SDK with the AEP Plugins</td><td><span class="slug">replace-the-old-sdk-flutter</span><br><span class="kb">which-sdk</span></td></tr>
 <tr><td class="n">9</td><td class="t">Register the Edge extensions</td><td class="seo">Register the Edge Network Extensions in the Adobe Mobile SDK</td><td><span class="slug">register-the-edge-extensions</span><br><span class="kb">edge-path</span></td></tr>
 <tr><td class="n">10</td><td class="t">Replace trackState and trackAction</td><td class="seo">Replace trackState and trackAction with Edge.sendEvent and XDM</td><td><span class="slug">replace-trackstate-and-trackaction</span><br><span class="kb">contextdata · events-list</span></td></tr>
 <tr><td class="n">11</td><td class="t">Move the logged-in ID</td><td class="seo">Move Customer IDs from syncIdentifiers to the Identity Map</td><td><span class="slug">move-the-logged-in-id</span><br><span class="kb">identity</span></td></tr>
@@ -143,7 +143,7 @@
 <p class="mv-note">The WHY, reached from each step's Why? row, under the plain-language rules. Where the Mobile SDK guide has an article on the same subject, it is rewritten for a reader who is leaving something behind.</p>
 <table>
 <tr><th>Group</th><th>Slug</th><th>Title</th><th>Answers</th></tr>
-<tr><td rowspan="4" class="kb">What changes</td><td><span class="slug">which-sdk</span></td><td class="t">Three generations of Adobe mobile SDK</td><td>v4, ACP and AEP: how to tell them apart in the code, and what each costs to leave</td></tr>
+<tr><td rowspan="4" class="kb">What changes</td><td><span class="slug">which-sdk</span></td><td class="t">Three generations of Adobe mobile SDK</td><td>v4, v5 (ACP) and the current SDK: v5 and ACP are one SDK under two names, how to tell the three apart in the code, and what each costs to leave</td></tr>
 <tr><td><span class="slug">edge-path</span></td><td class="t">Why Edge.sendEvent, and not Edge Bridge</td><td>The one path this guide takes, and the drop-in alternative it does not (question 1)</td></tr>
 <tr><td><span class="slug">contextdata</span></td><td class="t">From context data to XDM</td><td>A flat bag of keys against a typed record, and why the dataset needs the second</td></tr>
 <tr><td><span class="slug">lifecycle</span></td><td class="t">What happens to lifecycle numbers</td><td>An event on every launch and close, no session timeout, and which metrics move</td></tr>
@@ -154,7 +154,7 @@
 <tr><td><span class="slug">datastream</span></td><td class="t">The datastream and the same report suite</td><td>Why history carries on, and why test data has its own suite</td></tr>
 <tr><td><span class="slug">tag-property</span></td><td class="t">One tag property, two generations</td><td>Why the Analytics extension stays for apps already installed</td></tr>
 <tr><td rowspan="5" class="kb">The app</td><td><span class="slug">release-path</span></td><td class="t">How the new SDK reaches users</td><td>Dependency managers, a build, the app stores, and why the developer's change is not live when it is merged</td></tr>
-<tr><td><span class="slug">events-list</span></td><td class="t">The events list replaces, it does not add</td><td>The silent failure that drops a purchase event</td></tr>
+<tr><td><span class="slug">events-list</span></td><td class="t">Where each Analytics event comes from now</td><td>Commerce fields, slots, and the purchase that is not counted without <code>commerce.purchases</code>. Retitled when built: the original title could not be supported from the documentation</td></tr>
 <tr><td><span class="slug">identity</span></td><td class="t">ECID and the logged-in ID</td><td>What moves by itself, and what the developer must move</td></tr>
 <tr><td><span class="slug">consent</span></td><td class="t">Consent does not carry itself across</td><td>Why a user who said no can start being tracked after the update</td></tr>
 <tr><td><span class="slug">validation</span></td><td class="t">Validating both destinations</td><td>Assurance, the dataset row and the validation report suite</td></tr>
@@ -172,6 +172,7 @@
 </div>
 
 <h2>Decided, 8 December 2026</h2>
+<p class="mv-note"><b>Naming, the same day:</b> the pages say <b>v4</b> and <b>v5</b>, the words readers search for, and give ACP in brackets as the name a developer sees in the code. Adobe called the first Experience Platform SDKs "v5"; their class names start with ACP. Amit's aim: a reader on v4 or v5 can follow the guide to the current SDK.</p>
 <table>
 <tr><td class="t">1. Edge Bridge</td><td><b>Approved: Edge.sendEvent with XDM is the one path. Edge Bridge gets a KB article, not a step.</b> Edge Bridge keeps every <code>trackState</code> and <code>trackAction</code> call and routes them to the Edge, so Analytics works with almost no code change. But the dataset then receives context data, which needs server-side mapping before anyone outside Analytics can read it, and that breaks the destination model. The KB article names it as the fallback when the app cannot be changed in this release, the same way processing rules are the fallback on the web.</td></tr>
 <tr><td class="t">2. The v4 SDK</td><td><b>Approved: keep all three starting points.</b> v4 has been unsupported since August 2021, yet apps still ship with it, and its owners are the readers most in need of a guide. It costs one part of step 8 and a few rows in the KB. The alternative is to start from "the app is on the Experience Platform SDK with the Analytics extension" and say v4 is out of scope.</td></tr>

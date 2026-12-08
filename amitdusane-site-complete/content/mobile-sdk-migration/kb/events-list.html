@@ -1,0 +1,18 @@
+---
+lastmod: 2026-12-08
+published: 2026-12-08
+title: "Where each Analytics event comes from now"
+seotitle: "Analytics Events After a Mobile SDK Migration: Cart, Purchase and Custom"
+description: "Cart and purchase events come from standard commerce fields, custom events from their slots. A purchase is only counted when its own field is set."
+slug: "events-list"
+type: kb
+weight: 302
+params:
+  group: app
+  grouplabel: "The app"
+---
+<p class="khook">The old code listed Analytics events in one string, <span class="mn">&amp;&amp;events</span>, or let processing rules add them. The new event has no such string.</p>
+<p><b>Commerce events come from standard fields.</b> <span class="mn">commerce.productListAdds</span> becomes Cart Additions, <span class="mn">commerce.productListRemovals</span> Cart Removals, <span class="mn">commerce.productViews</span> Product Views, <span class="mn">commerce.checkouts</span> Checkouts, and <span class="mn">commerce.purchases</span> Orders. Each needs <span class="mn">value</span> set to 1.</p>
+<p><b>Products come from <span class="mn">productListItems</span></b>, which Analytics turns into the products variable, including price and quantity.</p>
+<p><b>Custom events come from their slots</b>, such as <span class="mn">_experience.analytics.event1to100.event7.value</span>.</p>
+<p>The failure to watch for is a purchase. A developer copies the products and the order total into the new event and leaves out <span class="mn">commerce.purchases.value</span>. Products arrive and revenue looks plausible in the dataset, but Analytics counts no order. Nothing reports an error. Test every purchase path in step 13 and check Orders, not only Revenue.</p>

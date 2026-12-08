@@ -1,0 +1,154 @@
+---
+lastmod: 2026-12-08
+published: 2026-12-08
+title: "Replace trackState and trackAction"
+seotitle: "Replace trackState and trackAction with Edge.sendEvent and XDM"
+description: "Every old call becomes an Edge.sendEvent with an XDM event, built from the variable map. Two worked examples: a screen view and an add to cart."
+slug: "replace-trackstate-and-trackaction"
+weight: 10
+type: step
+params:
+  stepnum: 10
+  kbids: ["contextdata", "events-list"]
+---
+<div class="narrative">Every <span class="mn">trackState</span> and <span class="mn">trackAction</span> in the app becomes a call to <span class="mn">Edge.sendEvent</span>. The name and the context data become an XDM event, filled in from the variable map in step 5.<br><br>This step works through the two rows from that map: a screen view and an add to cart.</div>
+<div class="why-row"><span class="wl">Why?</span><a class="why" href="/mobile-sdk-migration/kb/contextdata/" data-kb="contextdata">Why not keep context data? <span class="arr">&#8599;</span></a><a class="why" href="/mobile-sdk-migration/kb/events-list/" data-kb="events-list">Where does each Analytics event come from now? <span class="arr">&#8599;</span></a></div>
+<h2>Before</h2>
+<p>This is the v5 form on iOS. On v4 the calls start with <span class="mn">ADBMobile</span>, and on the current SDK they are <span class="mn">MobileCore.track(state:)</span> and <span class="mn">MobileCore.track(action:)</span>. The content is the same.</p>
+<div class="code"><button class="copy">Copy</button><pre>ACPCore.trackState("Product Details",
+    data: ["shop.category": "jackets"])
+
+ACPCore.trackAction("add_to_cart",
+    data: ["&amp;&amp;products": ";JK-204",
+           "&amp;&amp;events": "scAdd",
+           "shop.method": "quick_add"])</pre></div>
+<p>In Analytics, a processing rule copies <span class="mn">shop.category</span> into eVar5 and another copies <span class="mn">shop.method</span> into eVar12.</p>
+<h2>After</h2>
+<p>A screen view carries the screen name in <span class="mn">web.webPageDetails.name</span>, so Analytics counts it as a page view, as <span class="mn">trackState</span> was. An action carries <span class="mn">web.webInteraction</span>, so Analytics counts it as a link, as <span class="mn">trackAction</span> was. An event with neither is not counted in Analytics at all.</p>
+<div class="pfswitch">
+  <div class="pfs-tabs" role="tablist">
+    <button class="pfs-tab" data-pf="ios" type="button" role="tab">iOS &middot; Swift</button>
+    <button class="pfs-tab" data-pf="android" type="button" role="tab">Android &middot; Kotlin</button>
+    <button class="pfs-tab" data-pf="rn" type="button" role="tab">React Native</button>
+    <button class="pfs-tab" data-pf="flutter" type="button" role="tab">Flutter &middot; Dart</button>
+  </div>
+  <div class="pfs-pane" data-pf="ios"><p class="pfs-lbl">iOS &middot; Swift</p>
+    <div class="code"><button class="copy">Copy</button><pre>import AEPEdge
+
+// Screen view, was trackState
+let screen: [String: Any] = [
+    "eventType": "application.scene",
+    "web": ["webPageDetails": ["name": "Product Details"]],
+    "_yourtenant": ["productCategory": "jackets"],
+    "_experience": ["analytics": ["customDimensions":
+        ["eVars": ["eVar5": "jackets"]]]]
+]
+Edge.sendEvent(experienceEvent: ExperienceEvent(xdm: screen))
+
+// Add to cart, was trackAction
+let addToCart: [String: Any] = [
+    "eventType": "commerce.productListAdds",
+    "commerce": ["productListAdds": ["value": 1]],
+    "productListItems": [["SKU": "JK-204", "quantity": 1]],
+    "web": ["webInteraction": ["type": "other", "name": "add_to_cart"]],
+    "_yourtenant": ["addMethod": "quick_add"],
+    "_experience": ["analytics": ["customDimensions":
+        ["eVars": ["eVar12": "quick_add"]]]]
+]
+Edge.sendEvent(experienceEvent: ExperienceEvent(xdm: addToCart))</pre></div>
+  </div>
+  <div class="pfs-pane" data-pf="android"><p class="pfs-lbl">Android &middot; Kotlin</p>
+    <div class="code"><button class="copy">Copy</button><pre>// Screen view, was trackState
+val screen = mapOf&lt;String, Any&gt;(
+    "eventType" to "application.scene",
+    "web" to mapOf("webPageDetails" to mapOf("name" to "Product Details")),
+    "_yourtenant" to mapOf("productCategory" to "jackets"),
+    "_experience" to mapOf("analytics" to mapOf("customDimensions" to
+        mapOf("eVars" to mapOf("eVar5" to "jackets"))))
+)
+Edge.sendEvent(ExperienceEvent.Builder().setXdmSchema(screen).build()) { }
+
+// Add to cart, was trackAction
+val addToCart = mapOf&lt;String, Any&gt;(
+    "eventType" to "commerce.productListAdds",
+    "commerce" to mapOf("productListAdds" to mapOf("value" to 1)),
+    "productListItems" to listOf(mapOf("SKU" to "JK-204", "quantity" to 1)),
+    "web" to mapOf("webInteraction" to
+        mapOf("type" to "other", "name" to "add_to_cart")),
+    "_yourtenant" to mapOf("addMethod" to "quick_add"),
+    "_experience" to mapOf("analytics" to mapOf("customDimensions" to
+        mapOf("eVars" to mapOf("eVar12" to "quick_add"))))
+)
+Edge.sendEvent(ExperienceEvent.Builder().setXdmSchema(addToCart).build()) { }</pre></div>
+  </div>
+  <div class="pfs-pane" data-pf="rn"><p class="pfs-lbl">React Native &middot; JavaScript</p>
+    <div class="code"><button class="copy">Copy</button><pre>import { Edge, ExperienceEvent } from '@adobe/react-native-aepedge';
+
+// Screen view, was trackState
+const screen = {
+  eventType: "application.scene",
+  web: { webPageDetails: { name: "Product Details" } },
+  _yourtenant: { productCategory: "jackets" },
+  _experience: { analytics: { customDimensions:
+    { eVars: { eVar5: "jackets" } } } }
+};
+Edge.sendEvent(new ExperienceEvent({ xdmData: screen }));
+
+// Add to cart, was trackAction
+const addToCart = {
+  eventType: "commerce.productListAdds",
+  commerce: { productListAdds: { value: 1 } },
+  productListItems: [{ SKU: "JK-204", quantity: 1 }],
+  web: { webInteraction: { type: "other", name: "add_to_cart" } },
+  _yourtenant: { addMethod: "quick_add" },
+  _experience: { analytics: { customDimensions:
+    { eVars: { eVar12: "quick_add" } } } }
+};
+Edge.sendEvent(new ExperienceEvent({ xdmData: addToCart }));</pre></div>
+  </div>
+  <div class="pfs-pane" data-pf="flutter"><p class="pfs-lbl">Flutter &middot; Dart</p>
+    <div class="code"><button class="copy">Copy</button><pre>import 'package:flutter_aepedge/flutter_aepedge.dart';
+
+// Screen view, was trackState
+final Map&lt;String, dynamic&gt; screen = {
+  "eventType": "application.scene",
+  "web": {"webPageDetails": {"name": "Product Details"}},
+  "_yourtenant": {"productCategory": "jackets"},
+  "_experience": {"analytics": {"customDimensions":
+    {"eVars": {"eVar5": "jackets"}}}}
+};
+await Edge.sendEvent(ExperienceEvent({"xdmData": screen}));
+
+// Add to cart, was trackAction
+final Map&lt;String, dynamic&gt; addToCart = {
+  "eventType": "commerce.productListAdds",
+  "commerce": {"productListAdds": {"value": 1}},
+  "productListItems": [{"SKU": "JK-204", "quantity": 1}],
+  "web": {"webInteraction": {"type": "other", "name": "add_to_cart"}},
+  "_yourtenant": {"addMethod": "quick_add"},
+  "_experience": {"analytics": {"customDimensions":
+    {"eVars": {"eVar12": "quick_add"}}}}
+};
+await Edge.sendEvent(ExperienceEvent({"xdmData": addToCart}));</pre></div>
+  </div>
+</div>
+<p>Replace <span class="mn">_yourtenant</span> with your own tenant ID.</p>
+<h2>Where each value ends up</h2>
+<table class="mini-tbl"><tbody>
+<tr><td>Screen name</td><td><b>Analytics:</b> the Page dimension, automatically. <b>Dataset:</b> <span class="mn">web.webPageDetails.name</span>.</td></tr>
+<tr><td>Category</td><td><b>Analytics:</b> eVar5, from its slot. <b>Dataset:</b> <span class="mn">_yourtenant.productCategory</span>.</td></tr>
+<tr><td>Product and cart addition</td><td><b>Analytics:</b> the products variable and Cart Additions, automatically. <b>Dataset:</b> <span class="mn">productListItems</span> and <span class="mn">commerce.productListAdds</span>.</td></tr>
+<tr><td>Add method</td><td><b>Analytics:</b> eVar12, from its slot. <b>Dataset:</b> <span class="mn">_yourtenant.addMethod</span>.</td></tr>
+</tbody></table>
+<p>The old processing rules for eVar5 and eVar12 do nothing for these events, because the events carry no <span class="mn">shop.category</span> or <span class="mn">shop.method</span> key. They keep working for the old versions still installed.</p>
+<div class="actionblock"><div class="abh">Replace every call</div><div class="astep"><div class="an">1</div><div>
+  <div class="al"><span class="lbl">Do</span> Give the developer the variable map from step 5, with these two examples as the pattern.</div>
+</div></div>
+<div class="astep"><div class="an">2</div><div>
+  <div class="al"><span class="lbl">Do</span> Ask for one <span class="mn">Edge.sendEvent</span> for each old call, firing at the same moment as before.</div>
+</div></div>
+<div class="astep"><div class="an">3</div><div>
+  <div class="al"><span class="lbl">Do</span> Ask the developer to confirm that a search for <span class="mn">trackState</span> and <span class="mn">trackAction</span> returns nothing.</div>
+</div></div></div>
+<div class="call mistake"><span class="ct">Where this goes wrong</span><p>An action is sent without <span class="mn">web.webInteraction</span>. The dataset receives it, Assurance shows it reaching the Edge, and Analytics silently does not count it, because an event with no page name and no link details is not a page view or a link. Every action needs the interaction type and name.</p></div>
+<div class="call check"><span class="ct">&#10003; Ready when</span><p>Every row of the variable map is sent by a new call, no old call is left, and the developer has a build you can test in step 13.</p></div>

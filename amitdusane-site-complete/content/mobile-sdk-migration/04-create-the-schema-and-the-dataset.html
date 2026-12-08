@@ -1,0 +1,43 @@
+---
+lastmod: 2026-12-08
+published: 2026-12-08
+title: "Create the schema and the dataset"
+seotitle: "Create the XDM Schema and Dataset for a Mobile SDK Migration"
+description: "One ExperienceEvent schema with three Adobe field groups and one of your own, then a dataset made from it. The fields come from the inventory, not from a blank page."
+slug: "create-the-schema-and-the-dataset"
+weight: 4
+type: step
+params:
+  stepnum: 4
+  kbids: ["schema", "analytics-fieldgroup"]
+---
+<div class="narrative">A schema is the fixed list of fields every event must fit. The dataset is where Experience Platform stores the events, one row each.<br><br>In a fresh implementation you design the fields from nothing. Here you already have them: they are the context data keys in your inventory, given proper names.</div>
+<div class="why-row"><span class="wl">Why?</span><a class="why" href="/mobile-sdk-migration/kb/schema/" data-kb="schema">What is a schema? <span class="arr">&#8599;</span></a><a class="why" href="/mobile-sdk-migration/kb/analytics-fieldgroup/" data-kb="analytics-fieldgroup">Why the Analytics field group? <span class="arr">&#8599;</span></a></div>
+<div class="actionblock"><div class="abh">Create the schema</div><div class="astep"><div class="an">1</div><div>
+  <div class="al"><span class="lbl">Where</span> <span class="path">Experience Platform &rsaquo; Schemas &rsaquo; Create schema</span></div>
+  <div class="al"><span class="lbl">Do</span> Choose the <b>Experience Event</b> class, because every row records something that happened at a moment. Name the schema for the app, such as &ldquo;Shop app events&rdquo;.</div>
+</div></div>
+<div class="astep"><div class="an">2</div><div>
+  <div class="al"><span class="lbl">Do</span> Add three Adobe field groups: <b>Consumer Experience Event</b> (screens, actions and products), <b>AEP Mobile Lifecycle Details</b> (launches, installs, crashes) and <b>Adobe Analytics ExperienceEvent Full Extension</b> (the eVar and event slots).</div>
+</div></div>
+<div class="astep"><div class="an">3</div><div>
+  <div class="al"><span class="lbl">Do</span> Add one field group of your own, named for the app. Give it a field for each value in the inventory that has no standard field.</div>
+</div></div>
+<div class="astep"><div class="an">4</div><div>
+  <div class="al"><span class="lbl">Do</span> Save. Leave the Profile switch off unless your organisation uses Real-Time Customer Profile.</div>
+</div></div></div>
+<div class="shot-box">
+  <div class="shot-title">Adding field groups</div>
+  <div class="shot-frame"><img src="/img/guides/adobe-xdm-schema-add-field-groups.webp" width="1305" height="700" loading="lazy" alt="The schema editor for an XDM ExperienceEvent schema, with the Add button under Field groups highlighted and the Profile toggle off."><button type="button" class="shot-zoom-btn" aria-label="Enlarge this screenshot">&#10530;</button></div>
+  <div class="shot-note">Field groups are added from the Add button and found by name. <span class="shot-src">Adobe screenshot, cropped: XDM schema editor. Adobe Experience League tutorial, MIT License, &copy; Adobe. <a href="/credits/">Credits and license</a>.</span></div>
+</div>
+<h2>Name each field for what it means</h2>
+<p>A context data key was often named for the variable it filled, such as <span class="mn">evar12</span>, or for a team, such as <span class="mn">shop.v2.m</span>. A schema field is named for its meaning, because people outside Analytics will read it.</p>
+<p>Your own fields sit under your company&rsquo;s <b>tenant ID</b>, a name that starts with an underscore. This guide writes it as <span class="mn">_yourtenant</span>. So the old key <span class="mn">shop.method</span> could become <span class="mn">_yourtenant.addMethod</span>.</p>
+<p>Before you add a field of your own, check whether a standard one exists. The screen name, products, cart additions and purchases all have standard fields, and Analytics fills its own variables from them automatically.</p>
+<div class="actionblock"><div class="abh">Create the dataset</div><div class="astep"><div class="an">1</div><div>
+  <div class="al"><span class="lbl">Where</span> <span class="path">Experience Platform &rsaquo; Datasets &rsaquo; Create dataset &rsaquo; Create dataset from schema</span></div>
+  <div class="al"><span class="lbl">Do</span> Choose the schema. Create one dataset for development data and one for production data.</div>
+</div></div></div>
+<div class="call mistake"><span class="ct">Where this goes wrong</span><p>Someone copies every context data key into the schema exactly as it is, including keys that only existed to trigger a processing rule. The dataset then carries fields such as <span class="mn">evar12</span> that mean nothing to anyone outside Analytics. Use the inventory to decide what each key really holds, and name the field for that.</p></div>
+<div class="call check"><span class="ct">&#10003; Ready when</span><p>The schema has the three Adobe field groups and one of your own, every inventory value has a field, and a development and a production dataset exist. No data is arriving yet.</p></div>

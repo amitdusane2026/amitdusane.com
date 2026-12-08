@@ -1,0 +1,19 @@
+---
+lastmod: 2026-12-08
+published: 2026-12-08
+title: "What happens to lifecycle numbers"
+seotitle: "Adobe Mobile Lifecycle Metrics After Moving to the Edge Network"
+description: "On the Edge Network, the app sends an event every time it opens and every time it closes, with no session timeout. Launches rise and some metrics stop."
+slug: "lifecycle"
+type: kb
+weight: 104
+params:
+  group: changes
+  grouplabel: "What changes"
+---
+<p class="khook">Lifecycle is the data the SDK sends about the app itself: launches, installs, upgrades, crashes and session length. It changes more than anything else in this migration.</p>
+<p><b>Before:</b> the old path counted a launch once per session. If the user left the app and came back within the session timeout, usually five minutes, no new launch was sent.</p>
+<p><b>After:</b> the Edge path sends an Application Launch event every time the app comes to the front, and an Application Close event every time it leaves. There is no session timeout. Sessions are worked out at reporting time instead.</p>
+<p>Three things follow. <b>Launches go up</b> on the new version, because every return to the app counts. <b>Some metrics stop</b>: launch number, days since first use, days since last use, and the daily and monthly engaged user events are not sent, because they can be calculated from the events themselves. <b>Device and OS</b> are sent only on lifecycle events, not on every screen.</p>
+<p>Analytics still receives lifecycle on the new path, mapped automatically into its lifecycle dimensions. It also needs a rule in the tag property that forwards the launch and close events to the Edge Network, which step 7 creates.</p>
+<p>Explain these differences to report users before the release. Otherwise the rise in launches reads as a success and the empty metrics read as a fault.</p>

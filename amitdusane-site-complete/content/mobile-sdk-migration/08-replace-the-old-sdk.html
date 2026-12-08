@@ -1,0 +1,40 @@
+---
+lastmod: 2026-12-08
+published: 2026-12-08
+title: "Replace the old SDK"
+seotitle: "Replace the Adobe v4 or v5 Mobile SDK: iOS, Android, Cross-Platform"
+description: "The first step a developer does. Take the old SDK out completely, put the current one in, and start it with one call. What to put in the ticket, and how to check it."
+slug: "replace-the-old-sdk"
+weight: 8
+type: step
+params:
+  stepnum: 8
+  kbids: ["which-sdk", "release-path"]
+---
+<div class="narrative">This is the first step you cannot do yourself. A developer removes the old Adobe SDK from the app and adds the current one.<br><br>If step 2 found the app is already on the current SDK with the Analytics extension, skip this step and go to step 9.</div>
+<div class="why-row"><span class="wl">Why?</span><a class="why" href="/mobile-sdk-migration/kb/which-sdk/" data-kb="which-sdk">What are v4, v5 and ACP? <span class="arr">&#8599;</span></a><a class="why" href="/mobile-sdk-migration/kb/release-path/" data-kb="release-path">Why is the change not live when it is merged? <span class="arr">&#8599;</span></a></div>
+<h2>Three rules for every platform</h2>
+<p><b>Remove the old SDK completely.</b> The old and the new SDK cannot run side by side in one app. Every old library, every old call and, on v4, the configuration file must go.</p>
+<p><b>Start the new SDK with one call.</b> <span class="mn">MobileCore.initialize</span> starts every Adobe extension in the app and switches on lifecycle tracking. The old start-up code and the old lifecycle calls are removed.</p>
+<p><b>The visitor moves by itself.</b> On the first launch of the new version, the SDK reads the ECID the old SDK stored and keeps it. There is no code to write for this.</p>
+<div class="actionblock"><div class="abh">What to give the developer</div><div class="do-intro">One ticket for each app, with these four things in it.</div><div class="astep"><div class="an">1</div><div>
+  <div class="al"><span class="lbl">Give</span> The generation from step 2: v4, v5 (ACP), or current with the Analytics extension.</div>
+</div></div>
+<div class="astep"><div class="an">2</div><div>
+  <div class="al"><span class="lbl">Give</span> The Environment File ID for <b>Development</b>, from <span class="path">Data Collection &rsaquo; Tags &rsaquo; your mobile property &rsaquo; Environments</span>. Say that it is the development one.</div>
+</div></div>
+<div class="astep"><div class="an">3</div><div>
+  <div class="al"><span class="lbl">Give</span> The extensions to add: Core, Lifecycle, Edge, Edge Identity, Edge Consent and Assurance. Not Analytics.</div>
+</div></div>
+<div class="astep"><div class="an">4</div><div>
+  <div class="al"><span class="lbl">Give</span> The link to the platform page below that matches the app.</div>
+</div></div></div>
+<h2>Now pick the platform</h2>
+<table class="mini-tbl"><tbody>
+<tr><td><a href="/mobile-sdk-migration/replace-the-old-sdk-ios/">iOS</a></td><td>v4, v5 (ACP) or current. Swift Package Manager or CocoaPods.</td></tr>
+<tr><td><a href="/mobile-sdk-migration/replace-the-old-sdk-android/">Android</a></td><td>v4, v5 (version 1.x) or current. Gradle.</td></tr>
+<tr><td><a href="/mobile-sdk-migration/replace-the-old-sdk-react-native/">React Native</a></td><td>v5 (ACP) packages to the AEP packages. npm or Yarn.</td></tr>
+<tr><td><a href="/mobile-sdk-migration/replace-the-old-sdk-flutter/">Flutter</a></td><td>v5 (ACP) plugins to the AEP plugins. pub.</td></tr>
+</tbody></table>
+<div class="call mistake"><span class="ct">Where this goes wrong</span><p>The developer adds the new SDK and leaves the old one in &ldquo;to be safe&rdquo;. The app builds, both SDKs start, and each sends its own version of every screen. Analytics counts screens twice for every user on that version. Ask the developer to confirm that a search of the project for the old names returns nothing.</p></div>
+<div class="call check"><span class="ct">&#10003; Ready when</span><p>The app builds with the current SDK and no trace of the old one, it starts with <span class="mn">MobileCore.initialize</span> and the development Environment File ID, and SDK logs appear at debug level on launch. Nothing is being tracked yet; steps 9 and 10 do that.</p></div>

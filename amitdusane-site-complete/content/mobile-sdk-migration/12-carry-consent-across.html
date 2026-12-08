@@ -1,0 +1,67 @@
+---
+lastmod: 2026-12-08
+published: 2026-12-08
+title: "Carry consent across"
+seotitle: "Carry User Consent Across to Consent for Edge Network"
+description: "The Edge extensions ignore the old privacy status. Set the default, then pass each user's existing choice to Consent for Edge Network on the first launch of the new version."
+slug: "carry-consent-across"
+weight: 12
+type: step
+params:
+  stepnum: 12
+  kbids: ["consent"]
+---
+<div class="narrative">The old SDK used a privacy status: opted in, opted out or unknown. The Edge extensions do not read it.<br><br>So a user who said no in the old version can start being tracked after the update, unless the new version passes their choice to Consent for Edge Network.</div>
+<div class="why-row"><span class="wl">Why?</span><a class="why" href="/mobile-sdk-migration/kb/consent/" data-kb="consent">Why does consent not carry itself across? <span class="arr">&#8599;</span></a></div>
+<h2>Old status, new value</h2>
+<table class="mini-tbl"><tbody>
+<tr><td>Opted in</td><td><span class="mn">y</span>: collect</td></tr>
+<tr><td>Opted out</td><td><span class="mn">n</span>: do not collect</td></tr>
+<tr><td>Unknown</td><td><span class="mn">p</span>: pending; events wait until the user answers</td></tr>
+</tbody></table>
+<div class="actionblock"><div class="abh">Set the default first</div><div class="astep"><div class="an">1</div><div>
+  <div class="al"><span class="lbl">Where</span> <span class="path">Data Collection &rsaquo; Tags &rsaquo; your mobile property &rsaquo; Extensions &rsaquo; Consent for Edge Network</span></div>
+  <div class="al"><span class="lbl">Do</span> Set the default to match the old default privacy status in the Mobile Core extension. If the old default was Opted In, choose Yes; if it was Unknown, choose Pending.</div>
+</div></div></div>
+<h2>Then pass each user&rsquo;s choice</h2>
+<p>Call this in two places: whenever the user makes a choice, and once on the first launch of the new version, using the choice the app stored before the update.</p>
+<div class="pfswitch">
+  <div class="pfs-tabs" role="tablist">
+    <button class="pfs-tab" data-pf="ios" type="button" role="tab">iOS &middot; Swift</button>
+    <button class="pfs-tab" data-pf="android" type="button" role="tab">Android &middot; Kotlin</button>
+    <button class="pfs-tab" data-pf="rn" type="button" role="tab">React Native</button>
+    <button class="pfs-tab" data-pf="flutter" type="button" role="tab">Flutter &middot; Dart</button>
+  </div>
+  <div class="pfs-pane" data-pf="ios"><p class="pfs-lbl">iOS &middot; Swift</p>
+    <div class="code"><button class="copy">Copy</button><pre>import AEPEdgeConsent
+
+// "n" for a user who opted out, "y" for one who opted in
+let collectConsent = ["collect": ["val": "n"]]
+Consent.update(with: ["consents": collectConsent])</pre></div>
+  </div>
+  <div class="pfs-pane" data-pf="android"><p class="pfs-lbl">Android &middot; Kotlin</p>
+    <div class="code"><button class="copy">Copy</button><pre>// "n" for a user who opted out, "y" for one who opted in
+val collectConsents = mutableMapOf&lt;String, Any&gt;()
+collectConsents["collect"] = mutableMapOf("val" to "n")
+val consents = mutableMapOf&lt;String, Any&gt;()
+consents["consents"] = collectConsents
+Consent.update(consents)</pre></div>
+  </div>
+  <div class="pfs-pane" data-pf="rn"><p class="pfs-lbl">React Native &middot; JavaScript</p>
+    <div class="code"><button class="copy">Copy</button><pre>import { Consent } from '@adobe/react-native-aepedgeconsent';
+
+// "n" for a user who opted out, "y" for one who opted in
+Consent.update({ "consents": { "collect": { "val": "n" } } });</pre></div>
+  </div>
+  <div class="pfs-pane" data-pf="flutter"><p class="pfs-lbl">Flutter &middot; Dart</p>
+    <div class="code"><button class="copy">Copy</button><pre>import 'package:flutter_aepedgeconsent/flutter_aepedgeconsent.dart';
+
+// "n" for a user who opted out, "y" for one who opted in
+Consent.update({
+  "consents": {"collect": {"val": "n"}}
+});</pre></div>
+  </div>
+</div>
+<p>The SDK remembers the value on the phone, so after the first launch it is only called again when the user changes their mind.</p>
+<div class="call mistake"><span class="ct">Where this goes wrong</span><p>The app keeps calling <span class="mn">setPrivacyStatus</span> as before, and everyone assumes that covers the new path. It does not. Users who opted out years ago are tracked by the new version from its first launch. Ask the developer where the app stores the user&rsquo;s choice, and make sure that value reaches <span class="mn">Consent.update</span>.</p></div>
+<div class="call check"><span class="ct">&#10003; Ready when</span><p>The default is set in the property, and a test user who opted out in the old version, then updated, shows <span class="mn">collect</span> as <span class="mn">n</span> in Assurance and sends no events to the Edge.</p></div>

@@ -1,0 +1,40 @@
+---
+lastmod: 2026-12-08
+published: 2026-12-08
+title: "Map your variables"
+seotitle: "Map Mobile Context Data to XDM and Adobe Analytics Variables"
+description: "Add two columns to the inventory: the XDM field each value moves to, and the Analytics slot that keeps eVar5 as eVar5. One route for each variable."
+slug: "map-your-variables"
+weight: 5
+type: step
+params:
+  stepnum: 5
+  kbids: ["varmap", "contextdata"]
+---
+<div class="narrative">This is the table the developer will build from.<br><br>For every value in your inventory, it says where the value goes in the new event: once in a schema field for the dataset, and once in the Analytics slot that keeps it in the same eVar or event as today.</div>
+<div class="why-row"><span class="wl">Why?</span><a class="why" href="/mobile-sdk-migration/kb/varmap/" data-kb="varmap">What does the variable map look like? <span class="arr">&#8599;</span></a><a class="why" href="/mobile-sdk-migration/kb/contextdata/" data-kb="contextdata">Why not keep context data? <span class="arr">&#8599;</span></a></div>
+<h2>Add two columns to the inventory</h2>
+<p><b>XDM field.</b> The schema field from step 4 that holds the value for the dataset. Use a standard field where one exists, your own field where it does not.</p>
+<p><b>Analytics slot.</b> Where the same value goes so Analytics files it in the same variable as today. For eVars and events that is a slot in the Analytics field group:</p>
+<div class="code"><button class="copy">Copy</button><pre>_experience.analytics.customDimensions.eVars.eVar5
+_experience.analytics.event1to100.event7.value</pre></div>
+<p>Standard fields need no slot, because Analytics reads them by itself. The screen name becomes the Page dimension, cart additions become the Cart Additions metric, and the products list becomes the products variable.</p>
+<h2>The two worked examples</h2>
+<p>These two rows run through the rest of the guide. Almost every app has something like them.</p>
+<table class="mini-tbl"><tbody>
+<tr><td><b>Today</b><br><span class="mn">trackState</span></td><td>Screen <span class="mn">Product Details</span>, key <span class="mn">shop.category</span>, copied into eVar5 by a processing rule.</td></tr>
+<tr><td><b>After</b></td><td>Screen name in <span class="mn">web.webPageDetails.name</span>. Category in <span class="mn">_yourtenant.productCategory</span> and in the eVar5 slot.</td></tr>
+<tr><td><b>Today</b><br><span class="mn">trackAction</span></td><td>Action <span class="mn">add_to_cart</span>, keys <span class="mn">&amp;&amp;products</span>, <span class="mn">&amp;&amp;events</span> = <span class="mn">scAdd</span>, and <span class="mn">shop.method</span>, copied into eVar12 by a processing rule.</td></tr>
+<tr><td><b>After</b></td><td>Product in <span class="mn">productListItems</span>. Cart addition in <span class="mn">commerce.productListAdds.value</span>. Action name in <span class="mn">web.webInteraction.name</span>. Method in <span class="mn">_yourtenant.addMethod</span> and in the eVar12 slot.</td></tr>
+</tbody></table>
+<div class="actionblock"><div class="abh">Fill in the map</div><div class="astep"><div class="an">1</div><div>
+  <div class="al"><span class="lbl">Do</span> For each value, write the XDM field and, if it fills an eVar or a custom event, the slot.</div>
+</div></div>
+<div class="astep"><div class="an">2</div><div>
+  <div class="al"><span class="lbl">Do</span> Give each variable one route only. If a value goes in a slot, there is no processing rule for it on the new path.</div>
+</div></div>
+<div class="astep"><div class="an">3</div><div>
+  <div class="al"><span class="lbl">Do</span> Mark values with no future, such as a key only used to trigger a rule, as <b>drop</b>.</div>
+</div></div></div>
+<div class="call mistake"><span class="ct">Where this goes wrong</span><p>A value is sent in its slot and also left in a processing rule that reads the new field. The eVar is then set twice on every hit, or once by each route on different hits, and nobody can say which one a report shows. One route per variable.</p></div>
+<div class="call check"><span class="ct">&#10003; Ready when</span><p>Every row of the inventory has an XDM field, a slot where it needs one, or a drop mark. A developer could build the events from this table without asking you a question.</p></div>
