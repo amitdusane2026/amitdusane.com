@@ -25,6 +25,10 @@ status table, and update the table.** Nothing else from earlier sessions is need
    anything without `END OF FINDINGS` is simply rerun next session.
 6. **Effort** (Amit's instruction, 9 Dec 2026): check type F runs at `xhigh`, every
    other type at `high`.
+7. **Adobe Analytics Learning is out of scope** (Amit's instruction, 9 Dec 2026, before
+   the pilot): nothing in it has changed, so it is left untouched and untested. No batch
+   reads `content/adobe-analytics-learning/` or the workbooks in `static/templates/`, and
+   TECH reports nothing whose source file is in that section. Do not add batches back for it.
 
 ---
 
@@ -77,17 +81,10 @@ the measured cost in the Pilot result section.
 | WSM-LR1, WSM-LR2 | LR | same split |
 | WSM-G | G | `web-sdk-migration/` |
 
-### Adobe Analytics Learning (144 files)
+### Adobe Analytics Learning (144 files): not audited
 
-| ID | Check | Scope |
-|---|---|---|
-| AAL-F1, AAL-LR1 | F, LR | `adobe-analytics-learning/foundations/` (25) |
-| AAL-F2, AAL-LR2 | F, LR | `adobe-analytics-learning/collect/` (30) |
-| AAL-F3, AAL-LR3 | F, LR | `adobe-analytics-learning/shape/` (24) |
-| AAL-F4, AAL-LR4 | F, LR | `adobe-analytics-learning/analyze/`, first half of its module folders in order (about 21) |
-| AAL-F5, AAL-LR5 | F, LR | `adobe-analytics-learning/analyze/`, second half (about 22) |
-| AAL-F6, AAL-LR6 | F, LR | `adobe-analytics-learning/deliver/` (20) plus the section's root files and glossary |
-| AAL-G | G | whole section: screenshots, downloadable workbooks in `static/templates/`, copied text |
+Removed 9 December 2026 (rule 7). Its 13 batches, AAL-F1 to F6, AAL-LR1 to LR6 and
+AAL-G, are not run.
 
 ### Certification Guides (94 files)
 
@@ -112,9 +109,10 @@ the measured cost in the Pilot result section.
 
 | ID | Check | Scope |
 |---|---|---|
-| TECH | T | A production build to a scratch folder (command below), crawled. Internal links and anchors that 404, images that do not exist, images without alt text, external links that fail (fetch each unique host's links once), descriptions outside 110 to 160 characters, titles over 70, unbalanced divs, `shot-pending` or `data-newblock` anywhere, pages missing from the sitemap, raw HTML entities visible in titles |
+| TECH | T | A production build to a scratch folder (command below), crawled. Internal links and anchors that 404, images that do not exist, images without alt text, external links that fail (fetch each unique host's links once), descriptions outside 110 to 160 characters, titles over 70, unbalanced divs, `shot-pending` or `data-newblock` anywhere, pages missing from the sitemap, raw HTML entities visible in titles. **Skip every page built from `content/adobe-analytics-learning/`** (rule 7); a broken link from another section into it is still reported, against the page that carries the link |
 
-Total: 49 batches (5 pilot, 44 after).
+Total: 37 batches (5 pilot, 32 after). The plan first said 49; the table held 50, and
+13 were removed with Adobe Analytics Learning.
 
 ---
 
@@ -176,9 +174,7 @@ to `C:\Users\amitd\OneDrive\Documents\Claude Code\Adobe Analytics`.
   "next", "earlier we saw" or any wording that assumes a reading journey (except
   Previous/Next navigation in Certification Guides); no inline citation markers;
   component markup that does not match the quick reference; front matter descriptions
-  that are not 110 to 160 characters. **In `adobe-analytics-learning/` do not report
-  paragraph or sentence length**: that corpus keeps its older register on purpose.
-  Report spelling and grammar errors in all sections.
+  that are not 110 to 160 characters. Report spelling and grammar errors.
 - **G**: Also read `credits.html`. Report: an Adobe screenshot without a credit line
   under it, or a credit naming the wrong source or licence; wording that implies Adobe
   affiliation, endorsement or sponsorship; trademarks used as if generic; text that
@@ -189,7 +185,8 @@ to `C:\Users\amitd\OneDrive\Documents\Claude Code\Adobe Analytics`.
 - **T**: Build with
   `hugo --gc --source amitdusane-site-complete --destination <scratch>/audit-build --cacheDir <scratch>/audit-hc`
   (never into `public/`, and never with `--minify`), expect 462 pages, and crawl the
-  output. Report each failure with the built URL and the source file.
+  output, skipping `/adobe-analytics-learning/` pages. Report each failure with the
+  built URL and the source file.
 
 ---
 
@@ -214,13 +211,11 @@ Only then is a production launch proposed.
 
 | Round | Batches | Status | Findings file(s) | Notes |
 |---|---|---|---|---|
-| Pilot | MSM-F1, MSM-F2, MSM-LR1, MSM-LR2, MSM-G | todo | | |
+| Pilot | MSM-F1, MSM-F2, MSM-LR1, MSM-LR2, MSM-G | done | `MSM-F1.md` (7), `MSM-F2.md` (3), `MSM-LR1.md` (21), `MSM-LR2.md` (21), `MSM-G.md` (2) | 54 findings, 9 Dec 2026 |
 | 1 | AMS-F1, AMS-F2, AMS-LR1, AMS-LR2, AMS-G, AWS-F1, AWS-F2, AWS-LR1 | todo | | |
 | 2 | AWS-LR2, AWS-G, WSM-F1, WSM-F2, WSM-LR1, WSM-LR2, WSM-G, TECH | todo | | |
-| 3 | AAL-F1, AAL-F2, AAL-F3, AAL-F4, AAL-F5, AAL-F6, AAL-G, ROOT | todo | | |
-| 4 | AAL-LR1, AAL-LR2, AAL-LR3, AAL-LR4, AAL-LR5, AAL-LR6, MAB-F, WEB-F | todo | | |
-| 5 | CRT-F1, CRT-F2, CRT-F3, CRT-F4, CRT-F5, CRT-F6, CRT-G, BASICS-G | todo | | |
-| 6 | CRT-LR1, CRT-LR2, CRT-LR3, MAB-LR, WEB-LR | todo | | |
+| 3 | CRT-F1, CRT-F2, CRT-F3, CRT-F4, CRT-F5, CRT-F6, CRT-G, BASICS-G | todo | | |
+| 4 | CRT-LR1, CRT-LR2, CRT-LR3, MAB-LR, WEB-LR, MAB-F, WEB-F, ROOT | todo | | |
 | Triage | `site-audit/triage.md` | todo | | |
 
 Mark a batch `done` only when its file ends with `END OF FINDINGS`. Mark a round `done`
@@ -228,5 +223,32 @@ when all its batches are. A batch that failed or was cut off stays `todo`.
 
 ## Pilot result
 
-(To be filled after the pilot: usage consumed, findings per page, how many were useful,
-and any changes made to the briefs.)
+Run 9 December 2026, five agents in parallel, 41 files.
+
+| Batch | Effort | Tokens | Minutes | Findings |
+|---|---|---|---|---|
+| MSM-F1 | xhigh | 238k | 13.5 | 7 wrong |
+| MSM-F2 | xhigh | 166k | 7.4 | 3 wrong |
+| MSM-LR1 | high | 165k | 2.8 | 7 rule, 14 language |
+| MSM-LR2 | high | 145k | 2.7 | 5 rule, 16 language |
+| MSM-G | high | 175k | 3.1 | 1 legal, 1 wrong |
+
+**Cost**: about 890k subagent tokens in all, about 22k per page; the round took as long as
+its slowest facts batch, 13.5 minutes. **Findings**: 54, about 1.3 per page.
+
+**Usefulness, judged by the orchestrator before triage**: high. Every finding quotes the
+page and line, every facts finding cites the source it checked, and each facts file
+lists what it verified as correct, which makes triage faster. The facts checks found
+real defects a reader would act on: an iOS sample that does not compile
+(`addItem` instead of `add`), React Native and Flutter samples that send the customer
+ID as ambiguous, a "disable" instruction for processing rules, which cannot be disabled,
+and a timeout credited to the wrong extension. The legal check found a screenshot
+showing the Visitor container on the step that says to use Visit, and a licence page
+that names the wrong Apache-licensed image. The language findings rest on real rulebook
+rules (no dashes, American spelling, 110 to 160 character descriptions, no idioms);
+a handful are matters of taste ("tick", "agree a threshold") and will be decided in
+triage. Two batches reported the same processing-rules fault, which is expected
+where the steps and the knowledge base say the same thing; triage merges them.
+
+**Changes to the briefs**: none. The findings were neither noisy nor thin.
+
