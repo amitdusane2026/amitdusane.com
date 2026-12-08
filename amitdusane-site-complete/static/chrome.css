@@ -1160,16 +1160,13 @@ body.page-home .hm-tag{margin:0 0 12px;max-width:64ch;font-size:var(--h-fs-tag);
   font-size:11px;letter-spacing:0;color:var(--h-ink);background:rgba(var(--h-key),.35);border:1px solid rgba(var(--h-key),.7)}
 .hm-h2 .hm-n{margin-right:-4px}
 .hm-cols{max-width:var(--h-col);margin:0 auto;padding:0 26px 44px;display:grid;
-  grid-template-columns:minmax(0,1.35fr) repeat(3,minmax(0,1fr));gap:24px}
+  grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}
 .hm-col{display:flex;flex-direction:column;min-width:0}
 .hm-col .hm-h2{margin-bottom:6px}
 .hm-col-d{margin:0 0 14px;font-size:var(--h-fs-meta);line-height:1.45;color:var(--h-ink2)}
 .hm-col-tiles{display:flex;flex-direction:column;gap:10px}
 .hm-col .tile{padding:14px 14px 14px 16px;gap:12px}
 /* The centre of the site gets the room: a taller tile, a larger name. */
-.hm-col-courses .tile{padding:24px 20px 24px 22px;min-height:104px}
-.hm-col-courses .tile-title{font-size:21px}
-.hm-col-courses .tile-sub{font-size:14px}
 /* A section not built yet. Not a link, so none of a tile's invitations: no
    arrow, no lift, no glow, a dashed edge, and a label saying so. */
 .tile.tile-soon{border-style:dashed;background:rgba(29,37,49,.55);box-shadow:none;cursor:default}
@@ -1194,14 +1191,11 @@ body.page-home .hm-tag{margin:0 0 12px;max-width:64ch;font-size:var(--h-fs-tag);
 .hm-chip:hover{background:rgba(var(--tc),.26);border-color:var(--tc-ink)}
 .hm-chip:focus-visible{outline:2px solid var(--tc-ink);outline-offset:3px}
 @media(max-width:1100px){
-  .hm-cols{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:30px}
-  .hm-col-courses{grid-column:1 / -1}
+  .hm-cols{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:30px}
 }
 @media(max-width:620px){
   .hm-cols{grid-template-columns:1fr;row-gap:26px;padding:0 18px 36px}
   .hm-support{padding:0 18px 26px}
-  .hm-col-courses .tile{min-height:0;padding:20px 18px}
-  .hm-col-courses .tile-title{font-size:19px}
 }
 /* ALIGNMENT, 3 December 2026. Each column is three rows -- heading,
    description, tiles -- and the columns SHARE those rows through subgrid, so
@@ -1269,9 +1263,10 @@ body.page-home .hm-tag{margin:0 0 12px;max-width:64ch;font-size:var(--h-fs-tag);
    sizes from the 560px block below. */
 @media(min-width:900px){
   body.page-home{--h-col:1240px}
-  .hm-hero{padding:34px 26px 26px}
-  .hm-lockup{margin-bottom:14px}
-  .hm-mark svg{width:84px;height:84px}
+  .hm-hero{padding:18px 26px 14px}
+  .hm-lockup{margin-bottom:8px}
+  .hm-mark svg{width:64px;height:64px}
+  .hm-support{padding-bottom:16px}
   .hm-title{max-width:none}
 }
 .tile:hover{
@@ -1700,48 +1695,53 @@ body.page-plain .credits .k-license p{font-size:14px;line-height:1.6}
 }
 @media print{.search-overlay{display:none !important}}
 
-/* TILE ROWS SHARED ACROSS COLUMNS, 8 December 2026, on Amit's call. Each
-   column spans the heading, the description and --hm-tiles tile rows (the
+/* THE TILE WALL, 8 December 2026, on Amit's call: every tile on the home page
+   is one width and one height, like tiles on a wall. Product Courses no longer
+   gets a wider column or a larger tile.
+
+   Each column spans the heading, the description and --hm-tiles tile rows (the
    longest column's count, written by index.html), and its tiles sit in those
-   rows through subgrid. So the n-th tile in every column starts on the same
-   line and is the same height, as the headings and descriptions already did.
-   Product Courses keeps its one large tile outside the shared rows: it spans
-   all of them, so its height never sets the row height for the others. */
+   rows through subgrid, so the n-th tile in every column starts on the same
+   line. Where the columns sit side by side every tile row is also 1fr, so all
+   tiles are the height of the tallest.
+
+   Every tile row keeps --hm-grout above its tile. That space is where a
+   subgroup label sits, so "Implementing fresh" and "Migrating an existing
+   Adobe setup" stand just above their own tiles without pushing any tile out
+   of line. The space is a margin rather than a gap because a subgrid gap is
+   added to the first and last tile on one side only, which left those two 5px
+   shorter than the rest. */
+.hm-cols{--hm-grout:20px}
 .hm-col{grid-row:span var(--hm-rows,3)}
+.hm-col .hm-col-d{margin-bottom:0}
 .hm-col-tiles{grid-row:span var(--hm-tiles,1);grid-template-rows:subgrid;row-gap:0;align-self:stretch}
-/* The space between tiles is a margin, not the subgrid's gap: a subgrid gap is
-   added to the first and last tile only on one side, so those two came out
-   5px shorter than the rest. */
-.hm-col-tiles > .tile{margin-bottom:10px}
-.hm-col-courses .hm-col-tiles{grid-template-rows:none;grid-auto-rows:auto;align-self:start}
-/* Where the columns sit side by side, every tile row is the same height, so
-   all cards are one size, as they were inside each column before. */
+.hm-col-tiles > .tile{grid-column:1;margin-top:var(--hm-grout)}
 @media(min-width:1101px){ .hm-cols{grid-template-rows:auto auto repeat(var(--hm-tiles,1),1fr)} }
-/* On a tablet Product Courses takes a full-width row of its own, so it spans
-   only its own three rows and its tile row stays auto; the three columns below
-   share equal rows as on a desktop. */
-@media(min-width:621px) and (max-width:1100px){
-  .hm-col-courses{grid-row:span 3}
-  .hm-col-courses .hm-col-tiles{grid-row:span 1}
-  /* Space below a subgridded column would be added to its last tile, so only
-     Product Courses, which has a row of columns beneath it, keeps a margin. */
-  .hm-col-tiles{margin-bottom:0}
-  .hm-col-courses .hm-col-tiles{margin-bottom:30px}
-  .hm-cols{grid-template-rows:auto auto auto auto auto repeat(var(--hm-tiles,1),1fr)}
-}
 /* On a phone the columns stack, so there is nothing to line up across: each
-   column goes back to its own three rows, with equal cards inside it. */
+   column goes back to its own three rows, with equal tiles inside it. */
 @media(max-width:620px){
   .hm-col{grid-row:span 3}
   .hm-col-tiles{grid-row:span 1;grid-template-rows:none;grid-auto-rows:1fr}
 }
 
+/* Smaller tiles, so the whole wall fits the first screen on a laptop: less
+   padding, a smaller arrow, and the title and sub-line a step down. */
+.hm-cols .tile{padding:8px 12px 8px 14px;gap:10px}
+.hm-cols .tile-title{font-size:15.5px;line-height:1.22}
+.hm-cols .tile-sub{font-size:12.5px;line-height:1.38}
+.hm-cols .tile-go{width:28px;height:28px}
+.hm-cols .tile-go::before{width:12px;height:12px;-webkit-mask-size:12px 12px;mask-size:12px 12px}
+
 /* SUBGROUPS IN A HOME COLUMN, 8 December 2026: Implementation lists fresh
-   implementations, then migrations. Amit's call: one column colour, two
-   shades. Fresh is the light shade, a strong wash of the colour and a bright
-   edge; a migration is the dark shade, the colour held back to a trace on a
-   deeper panel. The key under the column description names them, so nothing
-   sits between the tiles. Text stays white on both. */
+   implementations, then migrations, each under its own label. Amit's call:
+   one column colour, two shades. Fresh is the light shade, a strong wash of
+   the colour and a bright edge; a migration is the dark shade, the colour held
+   back to a trace on a deeper panel. A line runs from the migration label to
+   the edge of the column, closing off the fresh pair above it. Text stays
+   white on both shades. */
+.hm-subh{grid-column:1;align-self:start;height:var(--hm-grout);margin:0;display:flex;align-items:center;gap:10px;
+  font-size:12px;font-weight:600;letter-spacing:.02em;color:var(--tc-ink);white-space:nowrap}
+.hm-subh-migrate::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,rgba(var(--tc),.7),rgba(var(--tc),.25))}
 .hm-cols .tile.tile-fresh{border-color:rgba(var(--tc),.75);
   background:
     radial-gradient(130% 150% at 0% 0%, rgba(var(--tc),.40) 0%, rgba(var(--tc),.24) 50%, rgba(var(--tc),.16) 100%),
@@ -1760,8 +1760,3 @@ body.page-plain .credits .k-license p{font-size:14px;line-height:1.6}
     linear-gradient(150deg,#141b27 0%,#10161f 55%,#0d1119 100%)}
 /* The grey sub-line measured 2.55:1 on the light shade; this is 5:1 or more. */
 .hm-cols .tile-fresh .tile-sub{color:#e2e8f0}
-.hm-key{display:flex;flex-wrap:wrap;gap:4px 14px;margin-top:7px}
-.hm-key > span{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:600;color:var(--h-ink2)}
-.hm-key > span::before{content:"";width:14px;height:10px;border-radius:3px;border:1px solid}
-.hm-key-fresh::before{background:rgba(var(--tc),.5);border-color:rgba(var(--tc),.8) !important}
-.hm-key-migrate::before{background:#0f141d;border-color:rgba(var(--tc),.4) !important}
