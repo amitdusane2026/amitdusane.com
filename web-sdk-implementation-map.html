@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Web SDK Implementation — Step Map</title>
+<style>
+  :root{
+    --bg:#fbfbfa; --card:#fff; --ink:#1c1c1a; --ink2:#55534e; --ink3:#8a8781;
+    --rule:#e5e3de; --accent:#1f6f5c; --accent-l:#eaf4f1; --warn:#b45309;
+    --warn-l:#fef3e2; --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  }
+  @media (prefers-color-scheme:dark){
+    :root{--bg:#16171a; --card:#1d1f23; --ink:#e8e6e3; --ink2:#a8a5a0; --ink3:#78756f;
+          --rule:#2c2f34; --accent:#5cc0a3; --accent-l:#17302a; --warn:#f0b357; --warn-l:#2e2413;}
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);
+       font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;}
+  .wrap{max-width:1080px;margin:0 auto;padding:40px 24px 80px}
+  h1{font-size:30px;line-height:1.2;margin:0 0 6px;letter-spacing:-.02em}
+  .sub{color:var(--ink2);margin:0 0 28px;font-size:15px}
+  h2{font-size:13px;text-transform:uppercase;letter-spacing:.09em;color:var(--accent);
+     margin:44px 0 14px;font-weight:700}
+  h3{font-size:19px;margin:34px 0 4px;letter-spacing:-.01em}
+  .mv-note{color:var(--ink2);font-size:14px;margin:0 0 14px}
+  .panel{background:var(--card);border:1px solid var(--rule);border-radius:10px;
+         padding:18px 20px;margin:0 0 22px}
+  .panel p{margin:0 0 10px}.panel p:last-child{margin:0}
+  table{width:100%;border-collapse:collapse;background:var(--card);
+        border:1px solid var(--rule);border-radius:10px;overflow:hidden;margin:0 0 6px}
+  th{background:var(--accent-l);color:var(--ink);text-align:left;font-size:12px;
+     text-transform:uppercase;letter-spacing:.06em;padding:9px 12px;border-bottom:1px solid var(--rule)}
+  td{padding:11px 12px;border-bottom:1px solid var(--rule);vertical-align:top;font-size:14.5px}
+  tr:last-child td{border-bottom:none}
+  .n{font-variant-numeric:tabular-nums;color:var(--ink3);width:30px;font-weight:600}
+  .t{font-weight:600;width:23%}
+  .seo{color:var(--ink2);font-size:13.5px}
+  code,.slug{font-family:var(--mono);font-size:12.5px;background:var(--accent-l);
+             color:var(--ink);padding:1px 5px;border-radius:4px}
+  .kb{font-family:var(--mono);font-size:12px;color:var(--ink2)}
+  .tag{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.04em;
+       padding:2px 7px;border-radius:99px;text-transform:uppercase}
+  .neutral{background:var(--accent-l);color:var(--accent)}
+  .split{background:var(--warn-l);color:var(--warn)}
+  .open{border-left:3px solid var(--warn);background:var(--warn-l)}
+  .stat{display:flex;gap:26px;flex-wrap:wrap;margin:0 0 26px}
+  .stat div{background:var(--card);border:1px solid var(--rule);border-radius:10px;
+            padding:12px 18px;min-width:120px}
+  .stat b{display:block;font-size:26px;line-height:1.1;letter-spacing:-.02em}
+  .stat span{font-size:12.5px;color:var(--ink2)}
+  .foot{margin-top:50px;padding-top:18px;border-top:1px solid var(--rule);
+        color:var(--ink3);font-size:13px}
+</style>
+</head><body>
+<div class="wrap">
+<h1>Adobe Experience Platform Web SDK Implementation</h1>
+<p class="sub">Step map, drafted 8 December 2026 · procedure shape · <code>/web-sdk-implementation/</code> · <b>a proposal, not approved</b></p>
+
+<div class="panel">
+<p>This document will be the naming authority for the guide. Titles, seotitles and slugs come from here once Amit approves it. Renaming after publication breaks URLs.</p>
+<p>It applies decisions already made rather than reopening them: the 7 September plan (<code>next-phase-plan.md</code>, step 6), the destination model of 7 December (<code>site-architecture.md</code>), the procedure rules in <code>CLAUDE.md</code>, and the four-guide decision of 8 December.</p>
+</div>
+
+<div class="stat">
+<div><b>15</b><span>steps</span></div>
+<div><b>20</b><span>KB articles</span></div>
+<div><b>1</b><span>References page</span></div>
+<div><b>5</b><span>phases on the front-page map</span></div>
+</div>
+
+<h2>What this guide is</h2>
+<div class="panel">
+<p><b>The reader</b> owns analytics for a website that has no Adobe tracking yet: a new site, a site moving from another analytics tool, or a company new to Adobe. They will set up Adobe's side themselves and hand the page code to a developer they do not manage. They want the next instruction, not a course.</p>
+<p><b>The goal is the dataset.</b> Every event goes through the Edge Network to an Experience Platform dataset, which is the main record, and to Adobe Analytics, fed by the same event. This is the same model as the other three guides. One path, no branching by destination: the datastream step carries the two one-line notes for no Platform licence and no Analytics.</p>
+<p><b>Standalone and complete</b> (Amit, 7 September 2026). Every concept is explained here, in this guide's own knowledge base, even where the migration guide explains it too. Linking to the migration guide is allowed; depending on it is not. When migration stops mattering, as DTM-to-Launch did, this guide must still stand alone.</p>
+<p><b>Two worked examples run through the build</b>: page views and internal search, each traced from the data layer to an Analytics report and to a dataset field.</p>
+</div>
+
+<h2>How it differs from Web SDK Migration</h2>
+<table>
+<tr><th>Kind</th><th>Steps</th><th>What changes</th></tr>
+<tr><td class="t">Same mechanics</td><td>7 datastream · 8 extension · 13 consent</td><td>Written again in this guide's words. Not linked out.</td></tr>
+<tr><td class="t">Reframed</td><td>4, 5 schema and fields · 6, 12 identity · 9 data elements</td><td>Built from the measurement plan, not mapped from eVars. Identity is set up, not migrated: no existing visitors to keep.</td></tr>
+<tr><td class="t">New</td><td>2 measurement plan · 3 data layer · 10, 11 the two worked examples · 14 validate against the plan · 15 go live</td><td>Nothing exists to copy, so the guide decides what to collect before building anything.</td></tr>
+<tr><td class="t">Left out</td><td>—</td><td>Take inventory, side-by-side running, prove parity, decommission.</td></tr>
+</table>
+
+<h2>Phase 1 · Plan <span class="tag neutral">You + developer</span></h2>
+<p class="mv-note">Nothing is configured yet. These three decide what every later step builds.</p>
+<table>
+<tr><th>#</th><th>Title</th><th>seotitle</th><th>Slug · KB</th></tr>
+<tr><td class="n">1</td><td class="t">Understand what you are building</td><td class="seo">Adobe Web SDK Implementation: What You Are Building</td><td><span class="slug">understand-what-you-are-building</span><br><span class="kb">websdk · edge</span></td></tr>
+<tr><td class="n">2</td><td class="t">Write the measurement plan</td><td class="seo">Write a Measurement Plan for an Adobe Web SDK Implementation</td><td><span class="slug">write-the-measurement-plan</span><br><span class="kb">measurement-plan</span></td></tr>
+<tr><td class="n">3</td><td class="t">Design the data layer</td><td class="seo">Design the Data Layer for the Adobe Web SDK</td><td><span class="slug">design-the-data-layer</span><br><span class="kb">datalayer · where-values-come-from</span></td></tr>
+</table>
+
+<h2>Phase 2 · Set up Experience Platform <span class="tag neutral">You</span></h2>
+<table>
+<tr><th>#</th><th>Title</th><th>seotitle</th><th>Slug · KB</th></tr>
+<tr><td class="n">4</td><td class="t">Create the schema</td><td class="seo">Create the XDM Schema for the Adobe Web SDK</td><td><span class="slug">create-the-schema</span><br><span class="kb">schema · xdm-vs-data</span></td></tr>
+<tr><td class="n">5</td><td class="t">Add your fields and create the dataset</td><td class="seo">Add XDM Field Groups and Create the Dataset for the Web SDK</td><td><span class="slug">add-your-fields-and-create-the-dataset</span><br><span class="kb">fieldgroup · profile</span></td></tr>
+<tr><td class="n">6</td><td class="t">Set up identity</td><td class="seo">Set Up Identity for the Adobe Web SDK: ECID and Your Own ID</td><td><span class="slug">set-up-identity</span><br><span class="kb">identity · cookies</span></td></tr>
+<tr><td class="n">7</td><td class="t">Create the datastream</td><td class="seo">Create the Datastream for Adobe Experience Platform and Analytics</td><td><span class="slug">create-the-datastream</span><br><span class="kb">datastream</span></td></tr>
+</table>
+
+<h2>Phase 3 · Build in Tags <span class="tag neutral">You</span></h2>
+<table>
+<tr><th>#</th><th>Title</th><th>seotitle</th><th>Slug · KB</th></tr>
+<tr><td class="n">8</td><td class="t">Install the Web SDK extension</td><td class="seo">Install and Configure the Adobe Web SDK Tags Extension</td><td><span class="slug">install-the-web-sdk-extension</span><br><span class="kb">library</span></td></tr>
+<tr><td class="n">9</td><td class="t">Create the data elements</td><td class="seo">Create Data Elements for the Adobe Web SDK in Tags</td><td><span class="slug">create-the-data-elements</span><br><span class="kb">data-elements · xdm-vs-data</span></td></tr>
+<tr><td class="n">10</td><td class="t">Track page views</td><td class="seo">Track Page Views with the Adobe Web SDK: Rule, XDM and Analytics</td><td><span class="slug">track-page-views</span><br><span class="kb">names</span></td></tr>
+<tr><td class="n">11</td><td class="t">Track internal search</td><td class="seo">Track Internal Search with the Adobe Web SDK</td><td><span class="slug">track-internal-search</span><br><span class="kb">events-list · names</span></td></tr>
+<tr><td class="n">12</td><td class="t">Send the logged-in ID</td><td class="seo">Send a Logged-In Customer ID with the Adobe Web SDK Identity Map</td><td><span class="slug">send-the-logged-in-id</span><br><span class="kb">identity</span></td></tr>
+<tr><td class="n">13</td><td class="t">Handle consent</td><td class="seo">Handle Consent with the Adobe Web SDK</td><td><span class="slug">handle-consent</span><br><span class="kb">consent · cookies</span></td></tr>
+</table>
+
+<h2>Phase 4 · Edge Network <span class="tag neutral">Adobe, automatic</span></h2>
+<p class="mv-note">No step. Shown on the front-page map with "Nothing for you to do here", as in the other two guides.</p>
+
+<h2>Phase 5 · Test, then go live <span class="tag neutral">You</span></h2>
+<table>
+<tr><th>#</th><th>Title</th><th>seotitle</th><th>Slug · KB</th></tr>
+<tr><td class="n">14</td><td class="t">Validate against the plan</td><td class="seo">Validate an Adobe Web SDK Implementation: Debugger, Assurance, Dataset</td><td><span class="slug">validate-against-the-plan</span><br><span class="kb">validation</span></td></tr>
+<tr><td class="n">15</td><td class="t">Go live</td><td class="seo">Go Live with an Adobe Web SDK Implementation</td><td><span class="slug">go-live</span><br><span class="kb">go-live</span></td></tr>
+</table>
+<p class="mv-note">After the guide, on the front-page map only: Report in CJA (Connection, Data View), green, "After this guide".</p>
+
+<h2>Knowledge base · 20 articles</h2>
+<p class="mv-note">The WHY, reached from each step's Why? row. Written for this guide, under the plain-language rules. Where the migration guide has an article on the same subject, it is rewritten for a reader with nothing to migrate, not copied.</p>
+<table>
+<tr><th>Slug</th><th>Title</th><th>Answers</th></tr>
+<tr><td><span class="slug">websdk</span></td><td class="t">What the Web SDK is</td><td>One library that sends to every Adobe product through one call</td></tr>
+<tr><td><span class="slug">edge</span></td><td class="t">The Edge Network</td><td>Where the event goes, and why your page does not talk to each product</td></tr>
+<tr><td><span class="slug">measurement-plan</span></td><td class="t">The measurement plan</td><td>Why you decide what to collect before building, and the solution design reference that records it</td></tr>
+<tr><td><span class="slug">datalayer</span></td><td class="t">Data layer design</td><td>What the developer puts on the page, and what goes wrong without it</td></tr>
+<tr><td><span class="slug">where-values-come-from</span></td><td class="t">Where XDM values come from</td><td>The three places a value can be shaped, and why this guide uses Tags</td></tr>
+<tr><td><span class="slug">schema</span></td><td class="t">Schema and XDM</td><td>What a schema is, and why fields are named for meaning</td></tr>
+<tr><td><span class="slug">xdm-vs-data</span></td><td class="t">xdm and the data object</td><td>Two objects in one event: the dataset record and the Analytics copy</td></tr>
+<tr><td><span class="slug">fieldgroup</span></td><td class="t">Field groups and your own fields</td><td>Standard fields first, your own fields where none exists</td></tr>
+<tr><td><span class="slug">profile</span></td><td class="t">Why Profile stays off</td><td>Writing to a dataset is not the same as building profiles</td></tr>
+<tr><td><span class="slug">identity</span></td><td class="t">Identity and ECID</td><td>How a browser is recognised, how a person is, and how the identity map sends a logged-in ID</td></tr>
+<tr><td><span class="slug">cookies</span></td><td class="t">Cookies the Web SDK sets</td><td>What each cookie does, and what consent changes</td></tr>
+<tr><td><span class="slug">datastream</span></td><td class="t">The datastream</td><td>One configuration that decides where every event goes, and why test data has its own report suite</td></tr>
+<tr><td><span class="slug">library</span></td><td class="t">Tags, the library and the embed code</td><td>What the developer adds once, what you change without them, and how a change reaches the live site</td></tr>
+<tr><td><span class="slug">data-elements</span></td><td class="t">Data elements</td><td>Named values that read the data layer and fill the two objects</td></tr>
+<tr><td><span class="slug">names</span></td><td class="t">Update variable and Send event</td><td>What each action does, why Send event is not Analytics event1, and why order matters</td></tr>
+<tr><td><span class="slug">events-list</span></td><td class="t">The events list replaces, it does not add</td><td>The silent failure that drops your purchase event</td></tr>
+<tr><td><span class="slug">consent</span></td><td class="t">The consent model</td><td>What is collected before, after and without a yes</td></tr>
+<tr><td><span class="slug">validation</span></td><td class="t">Validating both destinations</td><td>Debugger, Assurance, the Analytics report and the dataset row</td></tr>
+<tr><td><span class="slug">go-live</span></td><td class="t">Going live</td><td>What to publish, what to watch in the first week, and who owns what afterwards</td></tr>
+<tr><td><span class="slug">glossary</span></td><td class="t">Glossary</td><td>Every term the guide uses</td></tr>
+</table>
+
+<h2>Front page and home</h2>
+<div class="panel">
+<p><b>Front page:</b> title, premise, the implementation map with five phases, the Website Basics card, and a new card: "Moving from AppMeasurement? Use the Web SDK Migration guide." The migration guide's front page gets the reverse card.</p>
+<p><b>Home page:</b> the Implementation column splits into two groups under one-line headings, "Implementing fresh" and "Migrating from an existing Adobe setup". Checked against the first-screen rule before it ships.</p>
+<p><b>Screenshots:</b> Adobe's, under the 6 December rule, on steps that happen in an Adobe screen. <b>Dates:</b> new pages, so <code>page-metadata-rules.md</code> applies with no extra work.</p>
+</div>
+
+<h2>Open, for Amit</h2>
+<table>
+<tr class="open"><td class="t">1. The reader</td><td>Is "a site with no Adobe tracking yet" right, including a site moving from Google Analytics? If GA readers are in, step 1 says so in one line and nothing else changes.</td></tr>
+<tr class="open"><td class="t">2. What only you have</td><td>The gotchas from fresh implementations you have run, and what the documentation gets wrong for a first build. A few lines per phase is enough.</td></tr>
+<tr class="open"><td class="t">3. Scope edges</td><td>Out unless you say otherwise: Target and personalisation, event forwarding, a first-party CNAME domain, single-page-app view changes. Each is a KB mention at most.</td></tr>
+<tr class="open"><td class="t">4. URL and name</td><td><code>/web-sdk-implementation/</code>, "Web SDK Implementation" on the home tile, the full product name in the title.</td></tr>
+<tr class="open"><td class="t">5. Accent colour</td><td>Taken: blue (migration), teal (mobile), crimson, terracotta, plum, indigo. Proposed: ochre, so it pairs with neither guide it could be confused with.</td></tr>
+</table>
+
+<p class="foot">Sources checked for the step order: Adobe's Web SDK tutorial (platform-learn.en, tutorial-web-sdk): schema, identity namespace, datastream, extension, data elements, identities, rules, Debugger and Assurance, then Experience Platform and Analytics. The data object as Adobe's recommended route to Analytics, and the logged-in ID becoming the primary identity when sent, are from the same tutorial.</p>
+</div>
+</body></html>
