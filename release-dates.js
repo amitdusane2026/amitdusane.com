@@ -44,6 +44,9 @@ process.chdir(git('rev-parse', '--show-toplevel').trim());
 const utcDay = (offset = 0) => new Date(Date.now() + offset * 864e5).toISOString().slice(0, 10);
 const DATE = opt('--date') || utcDay();
 if (!/^\d{4}-\d{2}-\d{2}$/.test(DATE)) { console.error('Bad --date', DATE); process.exit(2); }
+// Hugo reads `published` as the publish date, so a page dated after the build
+// day is silently left out of the site. Never write a future date.
+if (DATE > utcDay()) { console.error(`--date ${DATE} is after today (${utcDay()} UTC). Hugo would drop every page given it.`); process.exit(2); }
 
 // Committed state for --check (what is being deployed), working tree otherwise.
 const diffArgs = CHECK

@@ -54,7 +54,7 @@ Decided by Amit on 8 December 2026. The site is near 400 pages and he will not c
 **How: `release-dates.js` at the repository root.** Every push to `main`, a launch or a hotfix, runs this first, on the commit that is about to go:
 
 1. `git fetch origin`, then `node release-dates.js` to see the list (a dry run against `origin/main`).
-2. `node release-dates.js --apply`. It writes `published` and `lastmod` from today's UTC date.
+2. `node release-dates.js --apply`. It writes `published` and `lastmod` from today's UTC date. It refuses a future `--date`, because **Hugo reads `published` as the publish date and silently drops any page dated after the build day**: a simulated release twelve days ahead built 195 pages instead of 379.
 3. Build, assert the page count, commit, push `develop`, then push to `main` the same UTC day.
 
 **The deploy enforces it.** `.github/workflows/deploy.yml` runs `node release-dates.js --check <the commit main held before the push>` before building. If any new or changed page does not carry the go-live date (today or yesterday in UTC, for a push near midnight), the deploy stops, prints the pages, and the live site stays as it was. The fix is always the same: run `--apply`, commit, push again. A hotfix branch made in a worktree runs the script there, against `origin/main`, in the same way.

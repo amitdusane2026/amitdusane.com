@@ -16,9 +16,10 @@
          Updated = go-live day and keeps its Published. The deploy refuses
          to publish if that was not done.
 
-     `published` is a site param, not Hugo's publishDate, so a date in the
-     future here never drops a page. Do not map it onto publishDate; that is
-     the trap in hugo.toml's [frontmatter] block.
+     Hugo reads `published` as the page's publish date, so a `published`
+     after the build day DROPS THE PAGE silently. Proved 8 December 2026: a
+     simulated release dated twelve days ahead built 195 pages, not 379.
+     release-dates.js refuses a future date for this reason.
      =========================================================================== */ -}}
 {{- $pub := "" -}}
 {{- with .Params.published -}}{{- $pub = time . -}}{{- end -}}
