@@ -58,7 +58,7 @@
          1  Fundamentals          a slim strip of compact links ABOVE the
                                   columns: it comes first in the journey but
                                   supports the rest, so it is not a column
-         2  Product Courses       one column like the rest (equal tiles, 8 Dec 2026)
+         2  Product Courses       the widest column, larger tiles
          3  Implementation        how engineers implement these products
          4  Certification Guides
          5  Mock Tests            a PLACEHOLDER until /mock-tests/ exists: a
@@ -148,43 +148,28 @@
   </section>
   {{- end }}
 
-  {{- /* TILE ROWS ARE SHARED ACROSS COLUMNS, 8 December 2026, on Amit's call:
-       the n-th tile in every column starts on the same line and has the same
-       height. Each column spans heading + description + as many tile rows as
-       the longest column has, and its tiles sit in those rows through
-       subgrid. The count is computed here, so a new section can never
-       overflow the rows. */ -}}
-  {{- $most := 1 -}}
-  {{- range $cols }}{{ $n := len (where $worlds "homecol" .id) }}{{ if gt $n $most }}{{ $most = $n }}{{ end }}{{ end }}
-  <div class="hm-cols" style="--hm-tiles:{{ $most }};--hm-rows:{{ add $most 2 }}">
+  <div class="hm-cols">
     {{- range $cols }}
     {{- $c := . -}}
     {{- $mine := where $worlds "homecol" $c.id -}}
     {{- if or $mine $c.soon }}
-    {{- /* SUBGROUPS INSIDE A COLUMN, 8 December 2026. A world may carry
-         `homesub` in the registry; when any world in a column does, its tiles
-         are ordered by subgroup, in the order of $subs, and each subgroup has
-         its own shade of the column colour: light for fresh implementations,
-         dark for migrations from older Adobe code. Each subgroup's label sits
-         just above its first tile, in the space every tile row keeps above
-         it, so a label never pushes a tile out of line with the other
-         columns. Tiles and labels name their grid row explicitly for that
-         reason. Implementation is the only user today. */ -}}
-    {{- $subs := slice (dict "id" "fresh" "label" "Implementing fresh") (dict "id" "migrate" "label" "Migrating an existing Adobe setup") -}}
-    {{- $subbed := where $mine "homesub" "!=" nil -}}
     <section class="hm-col hm-col-{{ $c.id }}" aria-labelledby="hm-c-{{ $c.id }}">
       <h2 class="hm-h2" id="hm-c-{{ $c.id }}"><span class="hm-n">{{ $c.n }}</span> {{ $c.name }}</h2>
       <p class="hm-col-d">{{ $c.line }}</p>
-      {{- if $subbed }}
-      <div class="hm-col-tiles">
-        {{- $row := 0 -}}
+      {{- /* SUBGROUPS INSIDE A COLUMN, 8 December 2026. A world may carry
+           `homesub` in the registry; when any world in a column does, the
+           column lists its tiles under a small heading per subgroup, in the
+           order of $subs. Implementation is the only user today: fresh
+           implementations first, then migrations from older Adobe code, so a
+           reader who has nothing installed never starts on a migration. */ -}}
+      {{- $subs := slice (dict "id" "fresh" "label" "Implementing fresh") (dict "id" "migrate" "label" "Migrating an existing Adobe setup") -}}
+      {{- if where $mine "homesub" "!=" nil }}
+      <div class="hm-col-tiles hm-col-subbed">
         {{- range $subs }}
-        {{- $sid := .id -}}
-        {{- with where $mine "homesub" $sid }}
-        <p class="hm-subh hm-subh-{{ $sid }}" style="grid-row:{{ add $row 1 }}">{{ (index (where $subs "id" $sid) 0).label }}</p>
+        {{- with where $mine "homesub" .id }}
+        <p class="hm-subh">{{ (index (where $subs "id" (index . 0).homesub) 0).label }}</p>
         {{- range sort . "order" }}
-        {{- $row = add $row 1 }}
-        <a class="tile tile-{{ strings.TrimPrefix "world-" .bodyclass }} tile-{{ $sid }}" style="grid-row:{{ $row }}" href="{{ .href }}">
+        <a class="tile tile-{{ strings.TrimPrefix "world-" .bodyclass }}" href="{{ .href }}">
           <span class="tile-body">
             <span class="tile-title">{{ .tilename | default .fullname }}</span>
             <span class="tile-sub">{{ .sub | safeHTML }}</span>

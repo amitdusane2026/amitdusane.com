@@ -1160,13 +1160,16 @@ body.page-home .hm-tag{margin:0 0 12px;max-width:64ch;font-size:var(--h-fs-tag);
   font-size:11px;letter-spacing:0;color:var(--h-ink);background:rgba(var(--h-key),.35);border:1px solid rgba(var(--h-key),.7)}
 .hm-h2 .hm-n{margin-right:-4px}
 .hm-cols{max-width:var(--h-col);margin:0 auto;padding:0 26px 44px;display:grid;
-  grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}
+  grid-template-columns:minmax(0,1.35fr) repeat(3,minmax(0,1fr));gap:24px}
 .hm-col{display:flex;flex-direction:column;min-width:0}
 .hm-col .hm-h2{margin-bottom:6px}
 .hm-col-d{margin:0 0 14px;font-size:var(--h-fs-meta);line-height:1.45;color:var(--h-ink2)}
 .hm-col-tiles{display:flex;flex-direction:column;gap:10px}
 .hm-col .tile{padding:14px 14px 14px 16px;gap:12px}
 /* The centre of the site gets the room: a taller tile, a larger name. */
+.hm-col-courses .tile{padding:24px 20px 24px 22px;min-height:104px}
+.hm-col-courses .tile-title{font-size:21px}
+.hm-col-courses .tile-sub{font-size:14px}
 /* A section not built yet. Not a link, so none of a tile's invitations: no
    arrow, no lift, no glow, a dashed edge, and a label saying so. */
 .tile.tile-soon{border-style:dashed;background:rgba(29,37,49,.55);box-shadow:none;cursor:default}
@@ -1191,11 +1194,14 @@ body.page-home .hm-tag{margin:0 0 12px;max-width:64ch;font-size:var(--h-fs-tag);
 .hm-chip:hover{background:rgba(var(--tc),.26);border-color:var(--tc-ink)}
 .hm-chip:focus-visible{outline:2px solid var(--tc-ink);outline-offset:3px}
 @media(max-width:1100px){
-  .hm-cols{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:30px}
+  .hm-cols{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:30px}
+  .hm-col-courses{grid-column:1 / -1}
 }
 @media(max-width:620px){
   .hm-cols{grid-template-columns:1fr;row-gap:26px;padding:0 18px 36px}
   .hm-support{padding:0 18px 26px}
+  .hm-col-courses .tile{min-height:0;padding:20px 18px}
+  .hm-col-courses .tile-title{font-size:19px}
 }
 /* ALIGNMENT, 3 December 2026. Each column is three rows -- heading,
    description, tiles -- and the columns SHARE those rows through subgrid, so
@@ -1223,7 +1229,7 @@ body.page-home .hm-tag{margin:0 0 12px;max-width:64ch;font-size:var(--h-fs-tag);
    move. The -ink values are lightened for use as text on the dark ground. */
 .hm-support    {--tc:245,158,11; --tc-ink:#fcd34d}
 .hm-col-courses{--tc:244,63,94;  --tc-ink:#fda4af}
-.hm-col-impl   {--tc:249,115,22; --tc-ink:#fdba74}
+.hm-col-impl   {--tc:20,184,166; --tc-ink:#5eead4}
 .hm-col-cert   {--tc:139,92,246; --tc-ink:#c4b5fd}
 .hm-col-mock   {--tc:14,165,233; --tc-ink:#7dd3fc}
 /* Re-assert on the tile itself, over its world class (.tile-learning and the
@@ -1263,10 +1269,9 @@ body.page-home .hm-tag{margin:0 0 12px;max-width:64ch;font-size:var(--h-fs-tag);
    sizes from the 560px block below. */
 @media(min-width:900px){
   body.page-home{--h-col:1240px}
-  .hm-hero{padding:18px 26px 14px}
-  .hm-lockup{margin-bottom:8px}
-  .hm-mark svg{width:64px;height:64px}
-  .hm-support{padding-bottom:16px}
+  .hm-hero{padding:34px 26px 26px}
+  .hm-lockup{margin-bottom:14px}
+  .hm-mark svg{width:84px;height:84px}
   .hm-title{max-width:none}
 }
 .tile:hover{
@@ -1695,71 +1700,10 @@ body.page-plain .credits .k-license p{font-size:14px;line-height:1.6}
 }
 @media print{.search-overlay{display:none !important}}
 
-/* THE TILE WALL, 8 December 2026, on Amit's call: every tile on the home page
-   is one width and one height, like tiles on a wall. Product Courses no longer
-   gets a wider column or a larger tile.
-
-   Each column spans the heading, the description and --hm-tiles tile rows (the
-   longest column's count, written by index.html), and its tiles sit in those
-   rows through subgrid, so the n-th tile in every column starts on the same
-   line. Where the columns sit side by side every tile row is also 1fr, so all
-   tiles are the height of the tallest.
-
-   Every tile row keeps --hm-grout above its tile. That space is where a
-   subgroup label sits, so "Implementing fresh" and "Migrating an existing
-   Adobe setup" stand just above their own tiles without pushing any tile out
-   of line. The space is a margin rather than a gap because a subgrid gap is
-   added to the first and last tile on one side only, which left those two 5px
-   shorter than the rest. */
-.hm-cols{--hm-grout:32px}
-.hm-col{grid-row:span var(--hm-rows,3)}
-.hm-col .hm-col-d{margin-bottom:0}
-.hm-col-tiles{grid-row:span var(--hm-tiles,1);grid-template-rows:subgrid;row-gap:0;align-self:stretch}
-.hm-col-tiles > .tile{grid-column:1;margin-top:var(--hm-grout)}
-@media(min-width:1101px){ .hm-cols{grid-template-rows:auto auto repeat(var(--hm-tiles,1),1fr)} }
-/* On a phone the columns stack, so there is nothing to line up across: each
-   column goes back to its own three rows, with equal tiles inside it. */
-@media(max-width:620px){
-  .hm-col{grid-row:span 3}
-  .hm-col-tiles{grid-row:span 1;grid-template-rows:none;grid-auto-rows:1fr}
-}
-
-/* Tile size: shorter tiles (76px) were tried on 8 December 2026 to fit the
-   wall on a 1366x768 screen, and reversed the same day on Amit's call: at that
-   height they read as sticky labels rather than tiles. A tile is at least
-   104px tall, whatever its text. A phone stacks the columns into one list,
-   where tiles that tall would only add scrolling, so it keeps the tile's own
-   height and a narrower gap. */
-@media(min-width:621px){ .hm-cols .tile{min-height:104px} }
-@media(max-width:620px){ .hm-cols{--hm-grout:28px} }
-
 /* SUBGROUPS IN A HOME COLUMN, 8 December 2026: Implementation lists fresh
-   implementations, then migrations, each under its own label. Amit's call:
-   one column colour, two shades. Since the same day the colour is orange,
-   chosen because it is the one hue no other column uses (teal read as one
-   more cool column). Fresh is the solid shade, the tile filled with the
-   colour; a migration is the dark shade, the colour held back to its border
-   and a trace on a deeper panel. A line runs from the migration label to
-   the edge of the column, closing off the fresh pair above it. Text stays
-   white on both shades. */
-.hm-subh{grid-column:1;align-self:start;height:var(--hm-grout);margin:0;padding-bottom:7px;box-sizing:border-box;display:flex;align-items:flex-end;gap:10px;
-  font-size:12px;font-weight:600;letter-spacing:.02em;color:var(--tc-ink);white-space:nowrap}
-.hm-subh-migrate::after{content:"";flex:1;height:1px;margin-bottom:7px;background:linear-gradient(90deg,rgba(var(--tc),.7),rgba(var(--tc),.25))}
-.hm-cols .tile.tile-fresh{border-color:#fb923c;
-  background:linear-gradient(150deg,#b03a0c 0%,#963410 55%,#7c2d12 100%);
-  box-shadow:0 1px 2px rgba(0,0,0,.45), inset 0 1px 0 rgba(255,255,255,.18)}
-.hm-cols .tile.tile-fresh:hover{border-color:#fed7aa;
-  background:linear-gradient(150deg,#c2410c 0%,#a53a0e 55%,#8a3210 100%)}
-.hm-cols .tile-fresh .tile-go{background:rgba(255,255,255,.16);border-color:rgba(255,255,255,.6);box-shadow:none}
-.hm-cols .tile-fresh .tile-go::before{background:#fff}
-.hm-cols .tile.tile-migrate{border-color:rgba(var(--tc),.45);
-  background:
-    radial-gradient(130% 150% at 0% 0%, rgba(var(--tc),.14) 0%, rgba(var(--tc),.04) 45%, rgba(var(--tc),0) 72%),
-    linear-gradient(150deg,#16130f 0%,#121010 55%,#0e0d0d 100%)}
-.hm-cols .tile.tile-migrate:hover{border-color:var(--tc-ink);
-  background:
-    radial-gradient(130% 150% at 0% 0%, rgba(var(--tc),.24) 0%, rgba(var(--tc),.08) 45%, rgba(var(--tc),0) 75%),
-    linear-gradient(150deg,#1b1611 0%,#151211 55%,#100e0e 100%)}
-/* Text on the solid shade: 5:1 or more against the lightest corner, hover
-   included. */
-.hm-cols .tile-fresh .tile-sub{color:#fff7ed}
+   implementations, then migrations, each under a small heading. The column's
+   rows go back to auto height, because a 1fr row would stretch each heading
+   to a tile's height. */
+.hm-col-tiles.hm-col-subbed{grid-auto-rows:auto}
+.hm-subh{margin:4px 0 -2px;font-size:12px;font-weight:600;letter-spacing:.02em;color:var(--tc-ink);opacity:.85}
+.hm-subh:first-child{margin-top:0}
