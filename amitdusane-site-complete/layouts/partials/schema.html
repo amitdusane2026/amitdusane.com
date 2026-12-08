@@ -157,6 +157,45 @@
   <script type="application/ld+json">{{ $bc | jsonify (dict "indent" "  ") | safeJS }}</script>
 {{- end -}}
 
+{{- /* CERTIFICATION, BASICS AND CREDITS, 9 December 2026. Until now these
+     emitted no structured data at all: 94 certification pages, 30 Basics
+     pages and /credits/, while every guide and lesson page carried an
+     article and breadcrumbs. Same shapes as above, read from the registry.
+     A lesson's breadcrumb runs through its exam page, which is its parent. */ -}}
+{{- $isCredits := eq .Type "credits" -}}
+{{- if or (eq $wshape "certification") (eq $wshape "basics") $isCredits -}}
+  {{- if and .IsPage (or $isCredits (in (slice "certlesson" "certref" "topic" "wordlist") .Type)) -}}
+    {{- $a := dict
+        "@context" "https://schema.org"
+        "@type" (cond $isCredits "Article" "TechArticle")
+        "headline" .Title
+        "description" .Description
+        "url" .Permalink
+        "mainEntityOfPage" (dict "@type" "WebPage" "@id" .Permalink)
+        "inLanguage" "en"
+        "author" $person
+        "publisher" $person -}}
+    {{- with $w -}}{{- $a = merge $a (dict "isPartOf" (dict "@type" "CreativeWorkSeries" "name" .fullname "url" $wURL)) -}}{{- end -}}
+    {{- if eq .Type "certlesson" -}}{{- with .Parent -}}{{- $a = merge $a (dict "articleSection" .Title) -}}{{- end -}}{{- end -}}
+    {{- $cd := partial "pagedates.html" . -}}
+    {{- with $cd.pub -}}{{- $a = merge $a (dict "datePublished" (.Format "2006-01-02")) -}}{{- end -}}
+    {{- if not $cd.upd.IsZero -}}{{- $a = merge $a (dict "dateModified" ($cd.upd.Format "2006-01-02")) -}}{{- end -}}
+    <script type="application/ld+json">{{ $a | jsonify (dict "indent" "  ") | safeJS }}</script>
+  {{- end -}}
+  {{- $crumbs := slice (dict "name" "Home" "url" $home) -}}
+  {{- with $w -}}{{- $crumbs = $crumbs | append (dict "name" .fullname "url" $wURL) -}}{{- end -}}
+  {{- if and (in (slice "certlesson" "certref") .Type) .Parent -}}
+    {{- with .Parent -}}{{- if ne .Type "certifications" -}}{{- if ne .RelPermalink "/certifications/" -}}{{- $crumbs = $crumbs | append (dict "name" .Title "url" .Permalink) -}}{{- end -}}{{- end -}}{{- end -}}
+  {{- end -}}
+  {{- if or $isCredits (not (eq .RelPermalink (printf "%s/" $w.root))) -}}{{- $crumbs = $crumbs | append (dict "name" .Title "url" .Permalink) -}}{{- end -}}
+  {{- $els := slice -}}
+  {{- range $i, $c := $crumbs -}}
+    {{- $els = $els | append (dict "@type" "ListItem" "position" (add $i 1) "name" $c.name "item" $c.url) -}}
+  {{- end -}}
+  {{- $bc := dict "@context" "https://schema.org" "@type" "BreadcrumbList" "itemListElement" $els -}}
+  <script type="application/ld+json">{{ $bc | jsonify (dict "indent" "  ") | safeJS }}</script>
+{{- end -}}
+
 {{- /* Breadcrumbs on learning pages (Home > Learning > Category > Module > Section) */ -}}
 {{- if eq .Section "adobe-analytics-learning" -}}
   {{- $learnURL := (printf "%sadobe-analytics-learning/" $home) -}}
