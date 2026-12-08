@@ -24,6 +24,11 @@ params:
   <div class="al"><span class="lbl">Where</span> <span class="path">Rules &rsaquo; all pages &ndash; set page variables &ndash; 1 &rsaquo; Update variable (XDM - Global)</span></div>
   <div class="al"><span class="lbl">Do</span> Select <b>identityMap</b> and set it to <code>%Identity Map%</code>. Save, then build the library.</div>
 </div></div></div>
+<div class="shot-box">
+  <div class="shot-title">The Identity map data element</div>
+  <div class="shot-frame"><img src="/img/guides/adobe-tags-identity-map-data-element.webp" width="997" height="495" loading="lazy" alt="An Identity map data element in Tags, with a namespace, an ID taken from a data element, the Authenticated state and the Primary box ticked."><button type="button" class="shot-zoom-btn" aria-label="Enlarge this screenshot">&#10530;</button></div>
+  <div class="shot-note">Here the namespace is Adobe&rsquo;s example; yours is the one from step 6. <span class="shot-src">Adobe screenshot: Identity map data element. Adobe Experience League documentation, MIT License, &copy; Adobe. <a href="/credits/">Credits and license</a>.</span></div>
+</div>
 <p>A logged-out visitor has no customer ID in the data layer. The data element is then empty, and the Web SDK sends no identity map. The event still carries the ECID, so nothing is lost and no rule needs a condition.</p>
 <div class="call mistake"><span class="ct">&#9888; Common mistake</span><p>Using the email address as the customer ID. An email address changes, is shared, and is personal data that should not travel in every event. Use the internal ID your login system gives each customer, and agree it with whoever owns customer data.</p></div>
 <div class="call check"><span class="ct">&#10003; You should see</span><p>Log in on the development site. The next event carries <code>identityMap.crmId</code> with your ID, <code>authenticatedState: "authenticated"</code> and <code>primary: true</code>. Log out, and it is gone.</p></div>
