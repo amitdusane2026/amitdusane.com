@@ -3372,3 +3372,22 @@ refuses to publish if it was not run. References pages and the Basics
 glossaries gained a dates line.
 Front pages, landings, indexes and Mock Tests stay undated. Next: Amit's
 review on staging, then launch.
+
+## 8 December 2026: Web SDK Implementation built
+
+Amit said "Yes, start building" after the step map's five decisions were
+recorded. Built on develop, unlaunched, at /aep-web-sdk/: the front page, 15
+steps, 20 KB articles in five groups, References (27 Experience League pages,
+each checked for a 200). Two worked examples run through every step: page
+views, and internal search (eVar2, event1 counter, event2 numeric). One path,
+dataset plus Analytics through the data object; the customer ID goes to the
+dataset only. Adobe screenshots reused from static/img/guides/, no new ones.
+
+Shared changes: a sibling card linking the two web guides both ways, the
+Implementation column on the home page split into "Implementing fresh" and
+"Migrating an existing Adobe setup" (registry key homesub), a plan table style
+(.plan-tbl), and share images for this guide and for the Mobile SDK guide,
+which had pointed at a missing og-aep-mobile-sdk.jpg since September.
+
+419 pages on a production build. Next: Amit reads it on staging. The mobile
+migration guide waits for his instruction.

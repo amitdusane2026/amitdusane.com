@@ -1,0 +1,26 @@
+---
+published: 2026-12-08
+lastmod: 2026-12-08
+title: "Set up identity"
+seotitle: "Set Up Identity for the Adobe Web SDK: ECID and Your Own ID"
+description: "The Web SDK sets the ECID for every browser by itself. Create an identity namespace for your own customer ID, so logged-in visits can be joined to a person."
+slug: "set-up-identity"
+weight: 6
+type: step
+params:
+  stepnum: 6
+  kbids: ["identity", "cookies"]
+---
+<div class="narrative">Every event carries at least one identity. The <b>ECID</b>, the Experience Cloud ID, identifies a browser. The Web SDK creates it on the first visit and keeps it in a cookie. You do nothing for it.<br><br>If visitors can log in, you can also send your own <b>customer ID</b>. That identifies a person, on any device. Experience Platform needs to know what kind of ID it is, so you create an <b>identity namespace</b> for it. Step 12 sends the ID itself.</div>
+<div class="why-row"><span class="wl">Why?</span><a class="why" href="/aep-web-sdk/kb/identity/" data-kb="identity">A browser or a person? <span class="arr">&#8599;</span></a><a class="why" href="/aep-web-sdk/kb/cookies/" data-kb="cookies">Which cookies does it set? <span class="arr">&#8599;</span></a><a class="why" href="/website-basics/cookies-and-storage/" data-kb="cookies-and-storage">What is a first-party cookie? <span class="arr">&#8599;</span></a></div>
+<div class="actionblock"><div class="abh">What to do</div><div class="astep"><div class="an">1</div><div>
+  <div class="al"><span class="lbl">Where</span> <span class="path">Data Collection &rsaquo; Identities &rsaquo; Namespaces &rsaquo; Create identity namespace</span></div>
+  <div class="al"><span class="lbl">Do</span> Display name <code>Customer ID</code>. Identity symbol <code>crmId</code>. Type <b>Individual cross-device ID</b>. Create.</div>
+</div></div>
+<div class="astep"><div class="an">2</div><div>
+  <div class="al"><span class="lbl">Agree</span> With the developer which value <span class="mn">user.id</span> holds: the site's own customer number, the same one your CRM uses.</div>
+</div></div></div>
+<p>The identity symbol, <span class="mn">crmId</span>, is the name Tags uses in step 12. It cannot be changed after it is created, so choose it carefully.</p>
+<div class="call mistake"><span class="ct">&#9888; Common mistake</span><p>Using the email address as the customer ID. It is personal data, it changes when the visitor changes it, and it then travels in every event. Use the account number the site already gives each customer.</p></div>
+<div class="call margin"><span class="ct">No login on the site?</span><p>Skip this step and step 12. The ECID alone is enough for page views, searches and every other example in this guide.</p></div>
+<div class="call check"><span class="ct">&#10003; You should see</span><p><code>Customer ID</code> in the namespace list, marked as a custom namespace, with the symbol <code>crmId</code>.</p></div>

@@ -1,0 +1,42 @@
+---
+published: 2026-12-08
+lastmod: 2026-12-08
+title: "Write the measurement plan"
+seotitle: "Write a Measurement Plan for an Adobe Web SDK Implementation"
+description: "Turn business questions into a measurement plan: one row per question, naming the data layer value, the dataset field and the Analytics variable."
+slug: "write-the-measurement-plan"
+weight: 2
+type: step
+params:
+  stepnum: 2
+  kbids: ["measurement-plan"]
+---
+<div class="narrative">A measurement plan is a table. Each row is one question the business wants answered, and the value you must collect to answer it.<br><br>Every later step builds from this table. The schema gets one field for each value. The developer adds each value to the data layer. Tags reads each value and sends it to both destinations. So a value that is not in the plan will not be collected, and a value in the plan that nobody needs is work for nothing.</div>
+<div class="why-row"><span class="wl">Why?</span><a class="why" href="/aep-web-sdk/kb/measurement-plan/" data-kb="measurement-plan">Why write the plan first? <span class="arr">&#8599;</span></a><a class="why" href="/website-basics/who-owns-what/" data-kb="who-owns-what">Who owns which part? <span class="arr">&#8599;</span></a></div>
+<div class="actionblock"><div class="abh">What to do</div><div class="astep"><div class="an">1</div><div>
+  <div class="al"><span class="lbl">Ask</span> The people who will use the reports: what decision will you make with this data? Write down each answer as a question.</div>
+</div></div>
+<div class="astep"><div class="an">2</div><div>
+  <div class="al"><span class="lbl">Write</span> One row per question, with six columns: the question, the value to collect, dimension or metric, its name in the data layer, its field in the dataset, and its Analytics variable.</div>
+</div></div>
+<div class="astep"><div class="an">3</div><div>
+  <div class="al"><span class="lbl">Cut</span> Keep the first version to the questions somebody will act on in the first month. Ten to fifteen rows is normal. More can be added later, one row at a time.</div>
+</div></div>
+<div class="astep"><div class="an">4</div><div>
+  <div class="al"><span class="lbl">Agree</span> Share the table with the developer and the report owners, and keep it in one shared place. It is the document every later step checks against.</div>
+</div></div></div>
+<h2>The plan for the two examples</h2>
+<p>These rows are the plan this guide builds. Copy the shape for your own rows.</p>
+<div class="plan-wrap"><table class="plan-tbl"><thead><tr><th>Question</th><th>Data layer</th><th>Dataset field</th><th>Analytics</th></tr></thead><tbody>
+<tr><td>Which page are people on?</td><td><span class="mn">page.name</span></td><td><span class="mn">web.webPageDetails.name</span></td><td>Page, automatic</td></tr>
+<tr><td>Which part of the site?</td><td><span class="mn">page.section</span></td><td><span class="mn">web.webPageDetails.siteSection</span></td><td>Site Section, automatic</td></tr>
+<tr><td>Which country site?</td><td><span class="mn">site.property</span></td><td><span class="mn">_yourtenant.propertyId</span></td><td>eVar1</td></tr>
+<tr><td>What do people search for?</td><td><span class="mn">search.term</span></td><td><span class="mn">_yourtenant.search.term</span></td><td>eVar2</td></tr>
+<tr><td>How many searches happen?</td><td>a search term is present</td><td>one row per results page</td><td>event1, a counter</td></tr>
+<tr><td>How many results came back?</td><td><span class="mn">search.results</span></td><td><span class="mn">_yourtenant.search.resultCount</span></td><td>event2, numeric</td></tr>
+<tr><td>Who is logged in?</td><td><span class="mn">user.id</span></td><td><span class="mn">identityMap</span>, Customer ID</td><td>not sent</td></tr>
+</tbody></table></div>
+<p>Look at the Analytics column. Page and Site Section say <b>automatic</b>: Adobe fills them from standard dataset fields. Every other value needs an Analytics variable of its own, and step 10 fills it in the same rule. <span class="mn">_yourtenant</span> stands for your company's own part of the schema, which step 5 creates.</p>
+<div class="call mistake"><span class="ct">&#9888; Common mistake</span><p>Writing the plan as a list of Analytics variables, such as eVar1 to eVar40. The dataset then gets fields that nobody outside Analytics can read. Start from the question, name the value for what it means, and choose the Analytics variable last.</p></div>
+<div class="call margin"><span class="ct">The plan is also the test</span><p>Step 14 checks every row of this table in both destinations. A row you cannot check is a row you cannot trust, so make each one specific enough to test.</p></div>
+<div class="call check"><span class="ct">&#10003; You should see</span><p>One shared table, agreed with the developer, where every row names a data layer value, a dataset field and an Analytics variable or "automatic".</p></div>

@@ -1,0 +1,34 @@
+---
+published: 2026-12-08
+lastmod: 2026-12-08
+title: "Handle consent"
+seotitle: "Handle Visitor Consent with the Adobe Web SDK"
+description: "Choose the default consent for visitors who have not answered your banner, then send the visitor's choice with the Set consent action, on the banner and on every page load."
+slug: "handle-consent"
+weight: 13
+type: step
+params:
+  stepnum: 13
+  kbids: ["consent", "cookies"]
+---
+<div class="narrative">Many sites must ask before collecting data. The Web SDK has two settings for this. <b>Default consent</b> says what happens before the visitor answers: collect, do not collect, or wait. The <b>Set consent</b> action sends the visitor's answer.<br><br>Which default you need is a legal decision, not a technical one. Ask your privacy owner. Then build it the same way in every case.</div>
+<div class="why-row"><span class="wl">Why?</span><a class="why" href="/aep-web-sdk/kb/consent/" data-kb="consent">How does consent work? <span class="arr">&#8599;</span></a><a class="why" href="/website-basics/consent-and-blockers/" data-kb="consent-and-blockers">Consent banners and blockers <span class="arr">&#8599;</span></a></div>
+<div class="actionblock"><div class="abh">What to do</div><div class="astep"><div class="an">1</div><div>
+  <div class="al"><span class="lbl">Where</span> <span class="path">Extensions &rsaquo; Adobe Experience Platform Web SDK &rsaquo; Configure &rsaquo; Privacy</span></div>
+  <div class="al"><span class="lbl">Do</span> Default consent: <b>In</b> (collect until told no), <b>Out</b> (collect nothing until told yes), or <b>Pending</b> (hold events until the visitor answers). Use the one your privacy owner chose.</div>
+</div></div>
+<div class="astep"><div class="an">2</div><div>
+  <div class="al"><span class="lbl">Where</span> <span class="path">Rules &rsaquo; Add Rule</span></div>
+  <div class="al"><span class="lbl">Do</span> When the visitor accepts on the banner: action <b>Web SDK &rsaquo; Set consent</b>, standard <b>Adobe</b>, version 1.0, value <b>In</b>. A second rule for refusal, value <b>Out</b>.</div>
+</div></div>
+<div class="astep"><div class="an">3</div><div>
+  <div class="al"><span class="lbl">Do</span> On every page load, send the choice the visitor made earlier, read from your consent tool. Order it before the send rule. Build the library.</div>
+</div></div></div>
+<div class="shot-box">
+  <div class="shot-title">Default consent in the extension</div>
+  <div class="shot-frame"><img src="/img/guides/adobe-web-sdk-extension-default-consent.webp" width="515" height="243" loading="lazy" alt="The Privacy section of the Web SDK extension, with the default consent options In, Out, Pending and Provided by data element."><button type="button" class="shot-zoom-btn" aria-label="Enlarge this screenshot">&#10530;</button></div>
+  <div class="shot-note">The fourth option reads the default from a data element, for sites that decide by country. <span class="shot-src">Adobe screenshot: Web SDK extension configuration. Adobe Experience League documentation, MIT License, &copy; Adobe. <a href="/credits/">Credits and license</a>.</span></div>
+</div>
+<p>How the rules in actions 2 and 3 start depends on your consent tool. Most tools fire a browser event or set a value when the visitor chooses. The developer who installed the banner can tell you which.</p>
+<div class="call danger"><span class="ct">&#9888; Pending without Set consent looks like an outage</span><p>With the default at Pending, the Web SDK holds every event until it receives a Set consent. If no rule sends it, no data arrives at all, and nothing reports an error. Test both answers on the development site before you go further.</p></div>
+<div class="call check"><span class="ct">&#10003; You should see</span><p>In the Debugger, a consent request when you answer the banner. After accepting, events flow. After refusing, no events are sent.</p></div>

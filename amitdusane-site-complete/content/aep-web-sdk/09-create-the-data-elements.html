@@ -1,0 +1,47 @@
+---
+published: 2026-12-08
+lastmod: 2026-12-08
+title: "Create the data elements"
+seotitle: "Create Data Elements for the Adobe Web SDK in Tags"
+description: "Create a data element for each data layer value, then the two Web SDK variables every rule fills: XDM - Global for the dataset, Data - Analytics for Analytics."
+slug: "create-the-data-elements"
+weight: 9
+type: step
+params:
+  stepnum: 9
+  kbids: ["data-elements", "xdm-vs-data"]
+---
+<div class="narrative">A <b>data element</b> is a named value in Tags. Rules use data elements, so they never read the page directly. You make two kinds.<br><br>The first kind <b>reads</b> one value from the data layer, such as the search term. The second kind <b>holds</b> what an event sends. Every event carries two objects. <b>XDM - Global</b> is the record that goes to the dataset, shaped by your schema. <b>Data - Analytics</b> is the copy for Analytics, with eVars and events. The rules in steps 10 to 12 fill both.</div>
+<div class="why-row"><span class="wl">Why?</span><a class="why" href="/aep-web-sdk/kb/data-elements/" data-kb="data-elements">What are data elements? <span class="arr">&#8599;</span></a><a class="why" href="/aep-web-sdk/kb/xdm-vs-data/" data-kb="xdm-vs-data">Why two objects? <span class="arr">&#8599;</span></a></div>
+<div class="actionblock"><div class="abh">What to do</div><div class="do-intro">One data element for each data layer value in your plan, then the two variables.</div><div class="astep"><div class="an">1</div><div>
+  <div class="al"><span class="lbl">Where</span> <span class="path">(property) &rsaquo; Data Elements &rsaquo; Add Data Element &rsaquo; Core &rsaquo; JavaScript Variable</span></div>
+  <div class="al"><span class="lbl">Do</span> Create one for each value. Name it for the value, and point it at its path in the data layer.</div>
+</div></div>
+<div class="astep"><div class="an">2</div><div>
+  <div class="al"><span class="lbl">Where</span> <span class="path">Add Data Element &rsaquo; Core &rsaquo; Page Info</span></div>
+  <div class="al"><span class="lbl">Do</span> Attribute <b>URL</b>. Name it <code>Page URL</code>.</div>
+</div></div>
+<div class="astep"><div class="an">3</div><div>
+  <div class="al"><span class="lbl">Where</span> <span class="path">Add Data Element &rsaquo; Adobe Experience Platform Web SDK &rsaquo; Variable</span></div>
+  <div class="al"><span class="lbl">Do</span> Choose <b>XDM</b>, then your sandbox and schema. Name it <code>XDM - Global</code>.</div>
+</div></div>
+<div class="astep"><div class="an">4</div><div>
+  <div class="al"><span class="lbl">Where</span> <span class="path">Add Data Element &rsaquo; Adobe Experience Platform Web SDK &rsaquo; Variable</span></div>
+  <div class="al"><span class="lbl">Do</span> Choose <b>Data</b>, tick <b>Adobe Analytics</b>. Name it <code>Data - Analytics</code>. Build the library again.</div>
+</div></div></div>
+<div class="gmap">Page Name       digitalData.page.name
+Page Section    digitalData.page.section
+Country Site    digitalData.site.property
+Search Term     digitalData.search.term
+Search Results  digitalData.search.results
+Customer ID     digitalData.user.id
+Page URL        Core &rsaquo; Page Info &rsaquo; URL
+XDM - Global    Web SDK &rsaquo; Variable &rsaquo; XDM, your schema
+Data - Analytics  Web SDK &rsaquo; Variable &rsaquo; Data, Adobe Analytics</div>
+<div class="shot-box">
+  <div class="shot-title">The Variable data element</div>
+  <div class="shot-frame"><img src="/img/guides/adobe-tags-variable-data-element.webp" width="1067" height="469" loading="lazy" alt="A Tags data element of type Variable from the Web SDK extension, set to XDM and pointing at a schema."><button type="button" class="shot-zoom-btn" aria-label="Enlarge this screenshot">&#10530;</button></div>
+  <div class="shot-note">Extension Web SDK, type Variable, then XDM and your schema. Data - Analytics is made the same way, with Data chosen instead. <span class="shot-src">Adobe screenshot: Tags data element. Adobe Experience League documentation, MIT License, &copy; Adobe. <a href="/credits/">Credits and license</a>.</span></div>
+</div>
+<div class="call mistake"><span class="ct">&#9888; Common mistake</span><p>Giving a data element a <b>default value</b>, such as "none". A missing search term then arrives as the word "none", and the search report fills with it. Leave default values off, so a value that is not on the page is not sent.</p></div>
+<div class="call check"><span class="ct">&#10003; You should see</span><p>On a results page of the development site, <code>_satellite.getVar('Search Term')</code> in the console returns the term from the data layer.</p></div>

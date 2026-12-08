@@ -1,0 +1,46 @@
+---
+published: 2026-12-08
+lastmod: 2026-12-08
+title: "Create the datastream"
+seotitle: "Create the Datastream for Adobe Experience Platform and Analytics"
+description: "Create one datastream per environment and add two services to each: Experience Platform for the dataset, and Adobe Analytics for the report suite."
+slug: "create-the-datastream"
+weight: 7
+type: step
+params:
+  stepnum: 7
+  kbids: ["datastream"]
+---
+<div class="narrative">A datastream is a setting on Adobe's Edge Network. It receives every event the Web SDK sends, then sends each event on to the services you add to it. You add two: <b>Adobe Experience Platform</b>, which writes the event to your dataset, and <b>Adobe Analytics</b>, which sends it to a report suite.<br><br>You create three datastreams, one for each Tags environment: Development, Staging and Production. Test traffic then never reaches the data people read.</div>
+<div class="why-row"><span class="wl">Why?</span><a class="why" href="/aep-web-sdk/kb/datastream/" data-kb="datastream">Why three datastreams? <span class="arr">&#8599;</span></a><a class="why" href="/website-basics/environments-and-releases/" data-kb="environments-and-releases">What are development, staging and production? <span class="arr">&#8599;</span></a></div>
+<div class="actionblock"><div class="abh">What to do</div><div class="astep"><div class="an">1</div><div>
+  <div class="al"><span class="lbl">Where</span> <span class="path">Data Collection &rsaquo; Datastreams &rsaquo; New Datastream</span></div>
+  <div class="al"><span class="lbl">Do</span> Create three: <code>example.com Development</code>, <code>Staging</code> and <code>Production</code>. Choose your schema on each.</div>
+</div></div>
+<div class="astep"><div class="an">2</div><div>
+  <div class="al"><span class="lbl">Do</span> On each, <b>Add Service &rsaquo; Adobe Experience Platform</b>. Event Dataset: the validation dataset on Development and Staging, the production dataset on Production.</div>
+</div></div>
+<div class="astep"><div class="an">3</div><div>
+  <div class="al"><span class="lbl">Do</span> On each, <b>Add Service &rsaquo; Adobe Analytics</b>. Report Suite ID: the validation suite on Development and Staging, the production suite on Production.</div>
+</div></div>
+<div class="astep"><div class="an">4</div><div>
+  <div class="al"><span class="lbl">Do</span> On each, open <b>Geolocation and network lookup</b> and switch on the location options. Save. Copy the three datastream IDs.</div>
+</div></div>
+<div class="astep"><div class="an">5</div><div>
+  <div class="al"><span class="lbl">Where</span> <span class="path">Analytics &rsaquo; Admin &rsaquo; Report Suites &rsaquo; Edit Settings &rsaquo; Conversion</span></div>
+  <div class="al"><span class="lbl">Do</span> In both suites, name <b>eVar1</b> "Country site" and <b>eVar2</b> "Search term". Set <b>event1</b> "Internal searches" as a Counter and <b>event2</b> "Search results" as Numeric.</div>
+</div></div></div>
+<div class="shot-box">
+  <div class="shot-title">Adding a service</div>
+  <div class="shot-frame"><img src="/img/guides/adobe-datastream-add-service.webp" width="1300" height="450" loading="lazy" alt="The Add Service screen on a datastream, with the list of services to choose from."><button type="button" class="shot-zoom-btn" aria-label="Enlarge this screenshot">&#10530;</button></div>
+  <div class="shot-note">Add Adobe Experience Platform and Adobe Analytics here, one at a time. <span class="shot-src">Adobe screenshot, cropped: datastream service selection. Adobe Experience League documentation, MIT License, &copy; Adobe. <a href="/credits/">Credits and license</a>.</span></div>
+</div>
+<div class="shot-box">
+  <div class="shot-title">Geolocation and network lookup</div>
+  <div class="shot-frame"><img src="/img/guides/adobe-datastream-geolocation-lookup.webp" width="1483" height="885" loading="lazy" alt="The datastream settings with the Geolocation and network lookup options expanded."><button type="button" class="shot-zoom-btn" aria-label="Enlarge this screenshot">&#10530;</button></div>
+  <div class="shot-note">Without these options, the country, region and city reports stay empty. <span class="shot-src">Adobe screenshot: datastream settings. Adobe Experience League documentation, MIT License, &copy; Adobe. <a href="/credits/">Credits and license</a>.</span></div>
+</div>
+<p>The Production datastream can point at the production dataset and suite from today. Nothing reaches it until step 15 publishes the production library.</p>
+<div class="call mistake"><span class="ct">&#9888; Common mistake</span><p>Pointing the Development datastream at the production report suite "only for a quick test". The test visits stay in the production reports, and Analytics data cannot be deleted from a report suite afterwards.</p></div>
+<div class="call margin"><span class="ct">Only one of the two?</span><p>No Experience Platform or CJA licence yet: add only the Adobe Analytics service, and every other step stays the same. Not using Analytics: leave its service out, skip action 5, and leave out the <span class="mn">Data - Analytics</span> variable in steps 9 to 11.</p></div>
+<div class="call check"><span class="ct">&#10003; You should see</span><p>Three datastreams, each with an Experience Platform service and its dataset, and an Adobe Analytics service and its report suite.</p></div>

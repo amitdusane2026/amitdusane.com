@@ -248,7 +248,7 @@ Order as planned. The first two are live; the third is written and on `develop` 
 
 Also planned, shape assigned but not sequenced: Mobile Analytics legacy implementation (procedure), Setting up CJA reports (procedure).
 
-**Basics sections sit beside this list, not in it**, because each exists to serve guides rather than as a destination of its own. Mobile App Basics and Website Basics have both been on `develop` since 11 September 2026, and neither is launched. The parked Web SDK Implementation and Web SDK Migration rewrite come after them.
+**Basics sections sit beside this list, not in it**, because each exists to serve guides rather than as a destination of its own. Mobile App Basics and Website Basics have both been on `develop` since 11 September 2026, and neither is launched. Web SDK Implementation, `/aep-web-sdk/`, was built on `develop` on 8 December 2026 and is unlaunched; the guide for moving apps from the old Adobe mobile SDKs comes next, on Amit's instruction. **On the home page the Implementation column is split by the registry key `homesub`**: `fresh` worlds under "Implementing fresh", `migrate` worlds under "Migrating an existing Adobe setup". A new procedure world must carry one, or the column loses its headings for it.
 
 **Mobile SDK moved from seventh to third on 6 September 2026**, ahead of CJA
 and the three other curriculum worlds. Amit's reason is that CJA is the real

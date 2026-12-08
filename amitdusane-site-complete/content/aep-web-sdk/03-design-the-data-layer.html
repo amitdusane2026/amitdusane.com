@@ -1,0 +1,40 @@
+---
+published: 2026-12-08
+lastmod: 2026-12-08
+title: "Design the data layer"
+seotitle: "Design the Data Layer for the Adobe Web SDK"
+description: "Write the data layer specification from your measurement plan and give it to the developer: one JavaScript object per page, above the Tags embed code."
+slug: "design-the-data-layer"
+weight: 3
+type: step
+params:
+  stepnum: 3
+  kbids: ["datalayer", "where-values-come-from"]
+---
+<div class="narrative">The data layer is a JavaScript object on every page. It holds the values from your measurement plan, such as the page name and the search term. The site's code writes it, so the developer builds this step and you write the specification.<br><br>Tags reads the data layer and never changes it. So the data layer must be on the page <b>before</b> the Tags embed code, and every page must use the same names.</div>
+<div class="why-row"><span class="wl">Why?</span><a class="why" href="/aep-web-sdk/kb/datalayer/" data-kb="datalayer">Why a data layer? <span class="arr">&#8599;</span></a><a class="why" href="/aep-web-sdk/kb/where-values-come-from/" data-kb="where-values-come-from">Where do the values come from? <span class="arr">&#8599;</span></a><a class="why" href="/website-basics/reading-page-code/" data-kb="reading-page-code">How do I read page code? <span class="arr">&#8599;</span></a></div>
+<div class="actionblock"><div class="abh">What to do</div><div class="astep"><div class="an">1</div><div>
+  <div class="al"><span class="lbl">Write</span> The specification: one line per data layer value in your plan, with its name, an example value, and the pages it appears on.</div>
+</div></div>
+<div class="astep"><div class="an">2</div><div>
+  <div class="al"><span class="lbl">Give</span> The developer the example below, with these rules: the same names on every page; values in lower case; a value that does not apply is left out, never written as <code>"undefined"</code> or <code>"n/a"</code>; no email address or other personal detail anywhere.</div>
+</div></div>
+<div class="astep"><div class="an">3</div><div>
+  <div class="al"><span class="lbl">Ask</span> That the object is set in the page's <code>&lt;head&gt;</code>, above where the Tags embed code will go in step 8.</div>
+</div></div>
+<div class="astep"><div class="an">4</div><div>
+  <div class="al"><span class="lbl">Check</span> On a test page, open the browser console and type <code>digitalData</code>. The object appears with the values for that page.</div>
+</div></div></div>
+<div class="code"><button class="copy">Copy</button><pre>&lt;script&gt;
+  window.digitalData = {
+    page:   { name: "search results", section: "search" },
+    site:   { property: "uk" },
+    search: { term: "running shoes", results: 14 },  // results pages only
+    user:   { id: "48213" }                         // logged-in visitors only
+  };
+&lt;/script&gt;
+&lt;!-- the Tags embed code goes after this, in step 8 --&gt;</pre></div>
+<p>This is the search results page. On other pages the <span class="mn">search</span> part is left out. The <span class="mn">user</span> part appears only when the visitor is logged in, and <span class="mn">id</span> is the site's own customer number, not an email address.</p>
+<div class="call mistake"><span class="ct">&#9888; Common mistake</span><p>Asking Tags to read values from the visible page instead, such as the page heading or the number printed above the results. It works until a designer changes the page. Then the values change or disappear, and no error is shown.</p></div>
+<div class="call margin"><span class="ct">Name it once</span><p>This guide calls the object <span class="mn">digitalData</span>. Any name works if it is the same on every page. Changing it later means changing every data element in step 9.</p></div>
+<div class="call check"><span class="ct">&#10003; You should see</span><p><code>digitalData</code> in the console on every test page, with the search values only on results pages and the user ID only when logged in.</p></div>

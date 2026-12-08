@@ -1,0 +1,36 @@
+---
+published: 2026-12-08
+lastmod: 2026-12-08
+title: "Add your fields and create the dataset"
+seotitle: "Add XDM Field Groups and Create the Dataset for the Web SDK"
+description: "Add Adobe's standard web fields and a field group of your own to the schema, then create the validation and production datasets every event lands in."
+slug: "add-your-fields-and-create-the-dataset"
+weight: 5
+type: step
+params:
+  stepnum: 5
+  kbids: ["fieldgroup", "profile"]
+---
+<div class="narrative">A field group is a set of fields you add to a schema. You need two.<br><br><b>AEP Web SDK ExperienceEvent</b> is Adobe's standard field group for websites. It holds the page name, the URL, the site section and the identity map. <b>Your own field group</b> holds every value in your plan that has no standard field, named for what it means, such as the country site and the search term.<br><br>Then you create the dataset. The schema is the shape. A dataset is the table, built from that shape, where every event is stored as one row.</div>
+<div class="why-row"><span class="wl">Why?</span><a class="why" href="/aep-web-sdk/kb/fieldgroup/" data-kb="fieldgroup">Standard fields or your own? <span class="arr">&#8599;</span></a><a class="why" href="/aep-web-sdk/kb/profile/" data-kb="profile">Why leave Profile off? <span class="arr">&#8599;</span></a></div>
+<div class="actionblock"><div class="abh">What to do</div><div class="astep"><div class="an">1</div><div>
+  <div class="al"><span class="lbl">Where</span> <span class="path">(in the schema) &rsaquo; Field groups &rsaquo; Add</span></div>
+  <div class="al"><span class="lbl">Do</span> Search for <b>AEP Web SDK ExperienceEvent</b> and add it.</div>
+</div></div>
+<div class="astep"><div class="an">2</div><div>
+  <div class="al"><span class="lbl">Where</span> <span class="path">(in the schema) &rsaquo; Field groups &rsaquo; Add &rsaquo; Create new field group</span></div>
+  <div class="al"><span class="lbl">Do</span> Name it for the site, such as <code>example.com fields</code>. Add <code>propertyId</code> (String), then an object <code>search</code> holding <code>term</code> (String) and <code>resultCount</code> (Integer). Save the schema.</div>
+</div></div>
+<div class="astep"><div class="an">3</div><div>
+  <div class="al"><span class="lbl">Where</span> <span class="path">Experience Platform &rsaquo; Datasets &rsaquo; Create dataset &rsaquo; Create dataset from schema</span></div>
+  <div class="al"><span class="lbl">Do</span> Create two datasets from this schema: <code>Web events, validation</code> for testing, and <code>Web events, production</code>.</div>
+</div></div></div>
+<div class="shot-box">
+  <div class="shot-title">Where field groups are added</div>
+  <div class="shot-frame"><img src="/img/guides/adobe-xdm-schema-add-field-groups.webp" width="1305" height="700" loading="lazy" alt="The schema editor for an XDM ExperienceEvent schema, with the Add button under Field groups highlighted and the Profile toggle off."><button type="button" class="shot-zoom-btn" aria-label="Enlarge this screenshot">&#10530;</button></div>
+  <div class="shot-note">Field groups are added from the Add button and found by name. The Profile switch on the right stays off. <span class="shot-src">Adobe screenshot, cropped: XDM schema editor. Adobe Experience League tutorial, MIT License, &copy; Adobe. <a href="/credits/">Credits and license</a>.</span></div>
+</div>
+<p>Your own fields sit under your company's <b>tenant ID</b>, a name that starts with an underscore, such as <span class="mn">_examplecom</span>. This guide writes it as <span class="mn">_yourtenant</span>. So the search term is stored as <span class="mn">_yourtenant.search.term</span>.</p>
+<div class="call danger"><span class="ct">&#9888; Leave Profile off</span><p>Do not switch on <b>Profile</b> for the schema or the dataset. Once a Profile-enabled schema has received data, its fields can no longer be removed. Writing to a dataset does not need Profile.</p></div>
+<div class="call mistake"><span class="ct">&#9888; Common mistake</span><p>Adding the <b>Adobe Analytics ExperienceEvent</b> field group because an older tutorial uses it. It adds hundreds of fields named eVar1, prop1 and event1 to the dataset. This guide sends Analytics its variables another way, in step 10, so the dataset keeps names that anyone can read.</p></div>
+<div class="call check"><span class="ct">&#10003; You should see</span><p>The schema tree shows <code>web.webPageDetails</code>, <code>identityMap</code> and your <code>_yourtenant</code> fields, with no <code>_experience.analytics</code>. Two datasets list this schema.</p></div>

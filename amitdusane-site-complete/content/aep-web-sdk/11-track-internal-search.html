@@ -1,0 +1,40 @@
+---
+published: 2026-12-08
+lastmod: 2026-12-08
+title: "Track internal search"
+seotitle: "Track Internal Search with the Adobe Web SDK"
+description: "Add one rule that runs on search results pages and adds the search term and result count to the page view, for the dataset and for Analytics."
+slug: "track-internal-search"
+weight: 11
+type: step
+params:
+  stepnum: 11
+  kbids: ["events-list", "names"]
+---
+<div class="narrative">A search results page is still a page view. So internal search needs no event of its own. It needs one more rule that adds two values to the event the page already sends: the <b>search term</b> and the <b>number of results</b>.<br><br>The new rule runs between the two rules from step 10. Its order is 20, so it runs after the page variables are set and before the event is sent. It runs only when the data layer holds a search term.</div>
+<div class="why-row"><span class="wl">Why?</span><a class="why" href="/aep-web-sdk/kb/events-list/" data-kb="events-list">Why can the events list lose data? <span class="arr">&#8599;</span></a><a class="why" href="/aep-web-sdk/kb/names/" data-kb="names">What do Update variable and Send event do? <span class="arr">&#8599;</span></a></div>
+<div class="actionblock"><div class="abh">What to do</div><div class="astep"><div class="an">1</div><div>
+  <div class="al"><span class="lbl">Where</span> <span class="path">(property) &rsaquo; Rules &rsaquo; Add Rule</span></div>
+  <div class="al"><span class="lbl">Do</span> Name it <code>search results &ndash; set search variables &ndash; 20</code>. Event <b>Core &rsaquo; Library Loaded (Page Top)</b>, Order <code>20</code>.</div>
+</div></div>
+<div class="astep"><div class="an">2</div><div>
+  <div class="al"><span class="lbl">Do</span> Condition <b>Core &rsaquo; Value Comparison</b>: <code>%Search Term%</code> <b>Is Truthy</b>. The rule then runs only on results pages.</div>
+</div></div>
+<div class="astep"><div class="an">3</div><div>
+  <div class="al"><span class="lbl">Do</span> Action <b>Update variable</b>, <code>XDM - Global</code>: set the two search fields below.</div>
+</div></div>
+<div class="astep"><div class="an">4</div><div>
+  <div class="al"><span class="lbl">Do</span> Action <b>Update variable</b>, <code>Data - Analytics</code>: set eVar2 and the events list below. Save, then build the library.</div>
+</div></div></div>
+<div class="gmap">XDM - Global
+  _yourtenant.search.term            %Search Term%
+  _yourtenant.search.resultCount     %Search Results%
+Data - Analytics
+  __adobe.analytics.eVar2            %Search Term%
+  __adobe.analytics.events           event1,event2=%Search Results%</div>
+<p>In the events list, <span class="mn">event1</span> counts one search. <span class="mn">event2=14</span> adds 14 to the Search results metric, because step 7 made event2 numeric. Analytics needs both, because it can only total a number that arrives as an event.</p>
+<p>The dataset needs neither. Each results page is already one row, so counting searches is counting rows. And <span class="mn">resultCount</span> is a number in a field, which Customer Journey Analytics can total, average and filter as it is.</p>
+<div class="call danger"><span class="ct">&#9888; The events list replaces, it does not add</span><p>Only one value of <span class="mn">events</span> is sent: the last one set. If a later rule sets <span class="mn">events</span> again, this one is lost, and no error is shown. When two rules both add events on the same page, set the full list in one place.</p></div>
+<h2>Change your mind, and see what it costs</h2>
+<p>A month later, marketing wants results grouped: no results, one to five, six or more. In Customer Journey Analytics this is a derived field on <span class="mn">resultCount</span>, made in an afternoon, and it works on the data already collected. In Analytics it needs a new eVar and a processing rule, and it works only from that day forward. That difference is the reason the dataset is the main record.</p>
+<div class="call check"><span class="ct">&#10003; You should see</span><p>On a results page, one event with <code>_yourtenant.search</code> filled and <code>events: "event1,event2=14"</code>. On any other page, neither appears.</p></div>

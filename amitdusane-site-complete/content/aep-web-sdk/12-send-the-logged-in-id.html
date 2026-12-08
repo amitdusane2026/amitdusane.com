@@ -1,0 +1,29 @@
+---
+published: 2026-12-08
+lastmod: 2026-12-08
+title: "Send the logged-in ID"
+seotitle: "Send a Logged-in Customer ID with the Adobe Web SDK Identity Map"
+description: "Build an Identity map data element from your customer ID and add it to the page rule, so a logged-in visitor's events carry the ID in the namespace from step 6."
+slug: "send-the-logged-in-id"
+weight: 12
+type: step
+params:
+  stepnum: 12
+  kbids: ["identity"]
+---
+<div class="narrative">Every visitor already has an <b>ECID</b>, the ID the Web SDK creates and keeps in a cookie. It identifies the browser, not the person. When a visitor logs in, you also send your own customer ID, so their events can be joined to the person.<br><br>The customer ID travels in the <b>identity map</b>, a part of the XDM event built for IDs. It does not go in a normal field, and it does not go to Analytics. You build it once as a data element and add it to the page rule from step 10.</div>
+<div class="why-row"><span class="wl">Why?</span><a class="why" href="/aep-web-sdk/kb/identity/" data-kb="identity">Why does the ID go in the identity map? <span class="arr">&#8599;</span></a></div>
+<div class="actionblock"><div class="abh">What to do</div><div class="astep"><div class="an">1</div><div>
+  <div class="al"><span class="lbl">Where</span> <span class="path">(property) &rsaquo; Data Elements &rsaquo; Add Data Element &rsaquo; Adobe Experience Platform Web SDK &rsaquo; Identity map</span></div>
+  <div class="al"><span class="lbl">Do</span> Name it <code>Identity Map</code>. Namespace <code>crmId</code>, the identity symbol from step 6.</div>
+</div></div>
+<div class="astep"><div class="an">2</div><div>
+  <div class="al"><span class="lbl">Do</span> ID <code>%Customer ID%</code>. Authenticated state <b>Authenticated</b>. Tick <b>Primary</b>. Save.</div>
+</div></div>
+<div class="astep"><div class="an">3</div><div>
+  <div class="al"><span class="lbl">Where</span> <span class="path">Rules &rsaquo; all pages &ndash; set page variables &ndash; 1 &rsaquo; Update variable (XDM - Global)</span></div>
+  <div class="al"><span class="lbl">Do</span> Select <b>identityMap</b> and set it to <code>%Identity Map%</code>. Save, then build the library.</div>
+</div></div></div>
+<p>A logged-out visitor has no customer ID in the data layer. The data element is then empty, and the Web SDK sends no identity map. The event still carries the ECID, so nothing is lost and no rule needs a condition.</p>
+<div class="call mistake"><span class="ct">&#9888; Common mistake</span><p>Using the email address as the customer ID. An email address changes, is shared, and is personal data that should not travel in every event. Use the internal ID your login system gives each customer, and agree it with whoever owns customer data.</p></div>
+<div class="call check"><span class="ct">&#10003; You should see</span><p>Log in on the development site. The next event carries <code>identityMap.crmId</code> with your ID, <code>authenticatedState: "authenticated"</code> and <code>primary: true</code>. Log out, and it is gone.</p></div>

@@ -87,6 +87,20 @@
   </a>
   {{- end }}{{ end }}
 
+  {{- /* THE OTHER GUIDE FOR THE SAME PLATFORM, 8 December 2026. Each platform
+       has a fresh-implementation guide and a migration guide, and a reader
+       from search can land in the wrong one. One card says which situation
+       this guide is not for, and where that reader should go. Front matter
+       `sibling: {href, ask, what}`; the step count is read from the target. */ -}}
+  {{ with .Params.sibling }}{{ with site.GetPage .href }}
+  {{- $n := len (where (where .RegularPages "Type" "step") "Params.substep" nil) }}
+  <a class="mfront-basics mfront-sibling" href="{{ .RelPermalink }}">
+    <span class="mb-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h12M13 7l5 5-5 5"/></svg></span>
+    <span class="mb-t"><b>{{ $.Params.sibling.ask }}</b> Use {{ .Title }} instead: {{ $n }} steps for {{ $.Params.sibling.what }}.</span>
+    <span class="mb-go" aria-hidden="true">&rarr;</span>
+  </a>
+  {{- end }}{{ end }}
+
   {{- /* The whole path in one figure, 8 December 2026. Above the steps on a
        wide screen, where it fits beside the fold; below them on a phone,
        where the steps are what a returning reader came for (see .amap in

@@ -1,0 +1,49 @@
+---
+published: 2026-12-08
+lastmod: 2026-12-08
+title: "Validate against the plan"
+seotitle: "Validate an Adobe Web SDK Implementation: Dataset and Analytics"
+description: "Check every row of the measurement plan in both places it lands, the dataset and the validation report suite, then repeat the test on staging."
+slug: "validate-against-the-plan"
+weight: 14
+type: step
+params:
+  stepnum: 14
+  kbids: ["validation"]
+---
+<div class="narrative">Validation means checking every row of the measurement plan from step 2, in both places it should land: the <b>dataset</b> and the <b>validation report suite</b>. An event that leaves the browser correctly can still arrive wrong, so you check where the data ends up, not only what was sent.<br><br>You use four tools, in the order the data travels.</div>
+<div class="why-row"><span class="wl">Why?</span><a class="why" href="/aep-web-sdk/kb/validation/" data-kb="validation">Why check both places? <span class="arr">&#8599;</span></a><a class="why" href="/website-basics/developer-tools/" data-kb="developer-tools">Browser developer tools <span class="arr">&#8599;</span></a></div>
+<div class="actionblock"><div class="abh">What to do</div><div class="astep"><div class="an">1</div><div>
+  <div class="al"><span class="lbl">Where</span> <span class="path">Adobe Experience Platform Debugger &rsaquo; Experience Platform Web SDK</span></div>
+  <div class="al"><span class="lbl">Do</span> Open each page type in your plan. Check the event the browser sent: its fields, values and identity map.</div>
+</div></div>
+<div class="astep"><div class="an">2</div><div>
+  <div class="al"><span class="lbl">Where</span> <span class="path">Data Collection &rsaquo; Assurance &rsaquo; Create Session</span></div>
+  <div class="al"><span class="lbl">Do</span> Enter the development site's URL and connect. Repeat the page visits, then open each event. Assurance shows what the Edge Network received and what it sent on to Analytics.</div>
+</div></div>
+<div class="astep"><div class="an">3</div><div>
+  <div class="al"><span class="lbl">Where</span> <span class="path">Experience Platform &rsaquo; Datasets &rsaquo; Web events, validation &rsaquo; Preview dataset</span></div>
+  <div class="al"><span class="lbl">Do</span> Find your test events and check each field. They can take a few minutes to appear.</div>
+</div></div>
+<div class="astep"><div class="an">4</div><div>
+  <div class="al"><span class="lbl">Where</span> <span class="path">Analytics &rsaquo; Workspace &rsaquo; validation report suite</span></div>
+  <div class="al"><span class="lbl">Do</span> Check Page, Site Section, eVar1, eVar2, event1 and event2 against your test visits. Allow up to about two hours.</div>
+</div></div>
+<div class="astep"><div class="an">5</div><div>
+  <div class="al"><span class="lbl">Do</span> Fix anything wrong, then build a library for <b>Staging</b> and test again there. Staging still sends to the validation report suite.</div>
+</div></div></div>
+<div class="shot-box">
+  <div class="shot-title">Starting an Assurance session</div>
+  <div class="shot-frame"><img src="/img/guides/adobe-assurance-create-session.webp" width="962" height="1195" loading="lazy" alt="The Assurance Create Session dialog, asking for a session name and the base URL of the site."><button type="button" class="shot-zoom-btn" aria-label="Enlarge this screenshot">&#10530;</button></div>
+  <div class="shot-note">The base URL is the page Assurance opens and connects to. <span class="shot-src">Adobe screenshot: Assurance. Adobe Experience League documentation, MIT License, &copy; Adobe. <a href="/credits/">Credits and license</a>.</span></div>
+</div>
+<div class="shot-box">
+  <div class="shot-title">An event, followed through the Edge Network</div>
+  <div class="shot-frame"><img src="/img/guides/adobe-assurance-event-transactions.webp" width="2000" height="1212" loading="lazy" alt="An Assurance session listing Edge Network events, with one event opened to show what was sent on to the Adobe services."><button type="button" class="shot-zoom-btn" aria-label="Enlarge this screenshot">&#10530;</button></div>
+  <div class="shot-note">Open an event to see what the Edge Network passed to each service in the datastream. <span class="shot-src">Adobe screenshot: Assurance. Adobe Experience League documentation, MIT License, &copy; Adobe. <a href="/credits/">Credits and license</a>.</span></div>
+</div>
+<h2>What to check, row by row</h2>
+<p>Work through the plan table one row at a time. For each row, visit a page where the value should appear and a page where it should not. A value that is missing where it belongs is a broken rule. A value that appears where it does not belong, such as a search term on the home page, is usually a data element with a default value.</p>
+<p>Then check what should be missing. A logged-in visit carries the customer ID in the dataset and nowhere in Analytics. A refused consent sends nothing at all.</p>
+<div class="call mistake"><span class="ct">&#9888; Common mistake</span><p>Checking the Debugger and stopping there. The Debugger proves the browser sent the value. Only the dataset and the report suite prove it arrived, in the right field, in the right shape.</p></div>
+<div class="call check"><span class="ct">&#10003; You should see</span><p>Every row of the plan correct in both places, on development and again on staging.</p></div>

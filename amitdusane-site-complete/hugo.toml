@@ -145,6 +145,7 @@ disableKinds = ["taxonomy", "term"]
     bodyclass = "world-migration"
     name      = "Migration"
     fullname  = "Web SDK Migration"
+    homesub   = "migrate"
     # The home page tile only (3 Dec 2026). fullname stays in Google's breadcrumb.
     tilename  = "AEP Web SDK Migration"
     seriesname = "AppMeasurement to Adobe Web SDK Migration Guide"
@@ -176,7 +177,8 @@ disableKinds = ["taxonomy", "term"]
     js        = "world-migration.js"
     root      = "/aep-mobile-sdk"
     shape     = "procedure"
-    order     = 3
+    order     = 4
+    homesub   = "fresh"
     bodyclass = "world-mobile"
     name      = "Mobile SDK Implementation"
     fullname  = "Adobe Experience Platform Mobile SDK"
@@ -193,6 +195,29 @@ disableKinds = ["taxonomy", "term"]
     # flat, every step and sub-step visible, and it no longer links to Mobile
     # App Basics: the steps do that themselves, in the prose and in Why? rows
     # pointing at the exact topic. Amit's call, the same day both were built.
+
+  # Web SDK Implementation, started 8 December 2026: the fresh-implementation
+  # twin of Web SDK Migration (web-sdk-implementation-map.html). Procedure
+  # shape. bodyclass world-migration on purpose: one colour per platform, so
+  # both web guides are blue and both mobile guides teal (Amit, 8 Dec 2026).
+  [params.worlds.aep-web-sdk]
+    css       = "world-shell.css"
+    js        = "world-migration.js"
+    root      = "/aep-web-sdk"
+    shape     = "procedure"
+    order     = 3
+    homesub   = "fresh"
+    bodyclass = "world-migration"
+    name      = "Web SDK Implementation"
+    fullname  = "Adobe Experience Platform Web SDK Implementation"
+    tilename  = "AEP Web SDK"
+    seriesname = "Adobe Experience Platform Web SDK Implementation Guide"
+    howto      = "Implement the Adobe Experience Platform Web SDK"
+    railtitle = "The Implementation"
+    punch_a   = "Nothing to migrate."
+    punch_b   = "Everything to decide."
+    cue       = "in the order the work happens"
+    og        = "og-aep-web-sdk.jpg"
 
 # ---------------------------------------------------------------------------
 # THE FIRST BASICS SECTION, 11 September 2026.
@@ -464,6 +489,30 @@ disableKinds = ["taxonomy", "term"]
     blurb = "Confirm the data arrives, find out why when it does not, then release."
     steps = [13, 14, 15]
 
+# The five phases of Web SDK Implementation, keyed on stepnum. The Edge Network
+# phase on the front-page map has no steps, so it is not here.
+[params.worlds.aep-web-sdk.phases]
+  [params.worlds.aep-web-sdk.phases.plan]
+    order = 1
+    name = "Plan"
+    blurb = "Decide what to collect, and ask the developer for the data layer."
+    steps = [1, 2, 3]
+  [params.worlds.aep-web-sdk.phases.platform]
+    order = 2
+    name = "Set up Experience Platform"
+    blurb = "The schema, the dataset, identity and the datastream. No page code yet."
+    steps = [4, 5, 6, 7]
+  [params.worlds.aep-web-sdk.phases.tags]
+    order = 3
+    name = "Build in Tags"
+    blurb = "The library, the data elements and the rules that send each event."
+    steps = [8, 9, 10, 11, 12, 13]
+  [params.worlds.aep-web-sdk.phases.prove]
+    order = 4
+    name = "Test, then go live"
+    blurb = "Check both destinations against the plan, then publish."
+    steps = [14, 15]
+
 # ---------------------------------------------------------------------------
 # KNOWLEDGE BASE GROUPS, moved out of layouts/kb/list.html on 6 September 2026.
 #
@@ -501,6 +550,27 @@ disableKinds = ["taxonomy", "term"]
 # no members. The list template renders nothing for an empty group, so it was
 # invisible rather than broken -- and an obsolete grouping left in config is
 # exactly what the QA gate's category-ownership check exists to catch.
+[params.worlds.aep-web-sdk.kb]
+  kbtitle = "The &ldquo;why&rdquo; behind every step"
+  kbintro = "The background the steps lean on, grouped by the part of the work it belongs to. Browse it directly, or reach any topic from a step's &ldquo;Why?&rdquo; link."
+
+[params.worlds.aep-web-sdk.kbgroups]
+  [params.worlds.aep-web-sdk.kbgroups.plan]
+    order = 1
+    label = "Planning the data"
+  [params.worlds.aep-web-sdk.kbgroups.platform]
+    order = 2
+    label = "Experience Platform and the Edge Network"
+  [params.worlds.aep-web-sdk.kbgroups.tags]
+    order = 3
+    label = "Tags and the page"
+  [params.worlds.aep-web-sdk.kbgroups.live]
+    order = 4
+    label = "Testing and going live"
+  [params.worlds.aep-web-sdk.kbgroups.reference]
+    order = 5
+    label = "Reference"
+
 [params.worlds.aep-mobile-sdk.kbgroups]
   [params.worlds.aep-mobile-sdk.kbgroups.shift]
     order = 1

@@ -1,0 +1,18 @@
+---
+published: 2026-12-08
+lastmod: 2026-12-08
+title: "Why the events list can lose data"
+seotitle: "The Adobe Analytics Events List in the Web SDK Data Object"
+description: "Analytics events travel as one comma-separated list. A rule that sets the list again replaces it, and the events set earlier are lost without an error."
+slug: "events-list"
+type: kb
+weight: 304
+params:
+  group: tags
+  grouplabel: "Tags and the page"
+---
+<p class="khook">Analytics events travel as one line of text. Write that line twice, and only the second one is sent.</p>
+<p>In the data object, events are one value: <code>events</code>, a list separated by commas, such as <code>event1,event2=14</code>. A counter event is just its name, and adds one. A numeric event carries a number after the equals sign, and adds that number.</p>
+<p>Because it is one value, every rule that sets it replaces what was there. If one rule sets <code>event1</code> and a later rule sets <code>event5</code>, the event sent carries only event5. No error appears. The report for event1 simply stays lower than it should be.</p>
+<p>eVars do not have this problem, because each eVar is its own field. Only the events list is shared.</p>
+<p><b>For your implementation:</b> when one page needs events from two rules, set the full list in one of them. Then check it in step 14 on a page where both rules run.</p>

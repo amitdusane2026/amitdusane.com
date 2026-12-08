@@ -1,0 +1,57 @@
+---
+published: 2026-12-08
+lastmod: 2026-12-08
+title: "Track page views"
+seotitle: "Track Page Views with the Adobe Web SDK: Rule, XDM and Analytics"
+description: "Build the two Tags rules every page runs: one fills the page fields in XDM and Analytics, the other sends one event. The first worked example, end to end."
+slug: "track-page-views"
+weight: 10
+type: step
+params:
+  stepnum: 10
+  kbids: ["names"]
+---
+<div class="narrative">Every page sends one event, and two rules build it. The first rule fills the variables with this page's values. The second rule sends them.<br><br>They use two actions of the Web SDK extension. <b>Update variable</b> writes values into XDM - Global or Data - Analytics. <b>Send event</b> sends one event to the Edge Network, carrying both. Both rules run when the library loads, and each rule's <b>order</b> number decides which runs first: the lower number runs first.</div>
+<div class="why-row"><span class="wl">Why?</span><a class="why" href="/aep-web-sdk/kb/names/" data-kb="names">What do Update variable and Send event do? <span class="arr">&#8599;</span></a></div>
+<div class="actionblock"><div class="abh">What to do</div><div class="gstep">Rule 1 &middot; all pages &ndash; set page variables &ndash; order 1</div><div class="astep"><div class="an">1</div><div>
+  <div class="al"><span class="lbl">Where</span> <span class="path">(property) &rsaquo; Rules &rsaquo; Add Rule</span></div>
+  <div class="al"><span class="lbl">Do</span> Event <b>Core &rsaquo; Library Loaded (Page Top)</b>. Under Advanced Options, Order <code>1</code>.</div>
+</div></div>
+<div class="astep"><div class="an">2</div><div>
+  <div class="al"><span class="lbl">Do</span> Action <b>Web SDK &rsaquo; Update variable</b>, data element <code>XDM - Global</code>. Fill the fields in the first part of the map below.</div>
+</div></div>
+<div class="astep"><div class="an">3</div><div>
+  <div class="al"><span class="lbl">Do</span> Action <b>Web SDK &rsaquo; Update variable</b>, data element <code>Data - Analytics</code>. Under <b>__adobe &rsaquo; analytics</b>, set eVar1 to <code>%Country Site%</code>. Save.</div>
+</div></div>
+<div class="gstep">Rule 2 &middot; all pages &ndash; send event &ndash; order 50</div>
+<div class="astep"><div class="an">4</div><div>
+  <div class="al"><span class="lbl">Do</span> A new rule: event <b>Core &rsaquo; Library Loaded (Page Top)</b>, Order <code>50</code>.</div>
+</div></div>
+<div class="astep"><div class="an">5</div><div>
+  <div class="al"><span class="lbl">Do</span> Action <b>Web SDK &rsaquo; Send event</b>. XDM <code>%XDM - Global%</code>. Data <code>%Data - Analytics%</code>. Leave Type empty, because rule 1 sets it. Save, then build the library.</div>
+</div></div></div>
+<div class="gmap">XDM - Global
+  eventType                          web.webpagedetails.pageViews
+  web.webPageDetails.name            %Page Name%
+  web.webPageDetails.URL             %Page URL%
+  web.webPageDetails.siteSection     %Page Section%
+  web.webPageDetails.pageViews.value 1
+  _yourtenant.propertyId             %Country Site%
+Data - Analytics
+  __adobe.analytics.eVar1            %Country Site%</div>
+<div class="shot-box">
+  <div class="shot-title">Update variable, filling the data object</div>
+  <div class="shot-frame"><img src="/img/guides/adobe-tags-update-variable-data-object.webp" width="1476" height="742" loading="lazy" alt="The Update variable action of the Web SDK extension, set to a data object variable, with rows for an eVar and a prop, each with an action and a value."><button type="button" class="shot-zoom-btn" aria-label="Enlarge this screenshot">&#10530;</button></div>
+  <div class="shot-note">Choose the Data variable, open __adobe and analytics, and give each eVar a row with its data element as the value. <span class="shot-src">Adobe screenshot: Tags rule action. Adobe Experience League documentation, MIT License, &copy; Adobe. <a href="/credits/">Credits and license</a>.</span></div>
+</div>
+<div class="shot-box">
+  <div class="shot-title">The Send event action</div>
+  <div class="shot-frame"><img src="/img/guides/adobe-tags-send-event-action.webp" width="1920" height="1042" loading="lazy" alt="The Send event action of the Web SDK extension in a Tags rule, with its type and data fields."><button type="button" class="shot-zoom-btn" aria-label="Enlarge this screenshot">&#10530;</button></div>
+  <div class="shot-note">XDM and Data are the fields you fill here. This example sends XDM only; yours sends Data - Analytics as well. <span class="shot-src">Adobe screenshot: Tags rule action. Adobe Experience League documentation, MIT License, &copy; Adobe. <a href="/credits/">Credits and license</a>.</span></div>
+</div>
+<h2>Where each value ends up</h2>
+<p><b>Page name, URL and site section</b> are standard fields. The dataset stores them as they are. Analytics fills its Page, Page URL and Site Section dimensions from them by itself, so they need nothing in Data - Analytics.</p>
+<p><b>The country site</b> has no standard field. So the same data element fills two places: <span class="mn">_yourtenant.propertyId</span> for the dataset, and eVar1 for Analytics. One value, read once, written twice. Every custom value in your plan follows this pattern.</p>
+<p><b>The page view itself</b> needs no event number. Analytics counts the event as a page view because it carries a page name. The dataset stores one row with the event type <span class="mn">web.webpagedetails.pageViews</span>.</p>
+<div class="call mistake"><span class="ct">&#9888; Common mistake</span><p>Leaving both rules at the default order. The send rule can then run first, and the event leaves with empty fields. Keep the variable rules at low numbers and the send rule at 50.</p></div>
+<div class="call check"><span class="ct">&#10003; You should see</span><p>In the Debugger, one event per page, carrying an <code>xdm</code> object with the page fields and <code>_yourtenant.propertyId</code>, and a <code>data</code> object with eVar1.</p></div>

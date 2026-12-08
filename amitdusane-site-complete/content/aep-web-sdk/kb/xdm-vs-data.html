@@ -1,0 +1,18 @@
+---
+published: 2026-12-08
+lastmod: 2026-12-08
+title: "Why every event has two objects"
+seotitle: "XDM and the Data Object in the Adobe Web SDK: Why Two"
+description: "XDM carries the event to the dataset in the schema's shape. The data object carries eVars and events to Analytics. Each value you plan goes to one or both."
+slug: "xdm-vs-data"
+type: kb
+weight: 203
+params:
+  group: platform
+  grouplabel: "Experience Platform and the Edge Network"
+---
+<p class="khook">Each event carries two objects because it has two destinations that speak different languages.</p>
+<p>The <b>XDM object</b> follows your schema. It is what the dataset stores, field by field, and what Customer Journey Analytics reads later.</p>
+<p>The <b>data object</b> carries values in the form Analytics understands: eVars, props and events, under <code>__adobe.analytics</code>. The Edge Network passes them straight to the report suite. They are not stored in the dataset.</p>
+<p>Analytics can also read the XDM object. Standard fields such as page name and URL fill Analytics dimensions by themselves. But XDM fields that Analytics does not recognise arrive as context data, which does nothing until someone writes a processing rule for each one. The data object avoids that: you name the eVar directly.</p>
+<p><b>For your implementation:</b> put every value in XDM, because the dataset is the main record. Put a value in the data object too only when Analytics needs it as an eVar or an event. The measurement plan's last column tells you which.</p>
