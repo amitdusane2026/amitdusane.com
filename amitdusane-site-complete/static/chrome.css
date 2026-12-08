@@ -1223,7 +1223,7 @@ body.page-home .hm-tag{margin:0 0 12px;max-width:64ch;font-size:var(--h-fs-tag);
    move. The -ink values are lightened for use as text on the dark ground. */
 .hm-support    {--tc:245,158,11; --tc-ink:#fcd34d}
 .hm-col-courses{--tc:244,63,94;  --tc-ink:#fda4af}
-.hm-col-impl   {--tc:20,184,166; --tc-ink:#5eead4}
+.hm-col-impl   {--tc:249,115,22; --tc-ink:#fdba74}
 .hm-col-cert   {--tc:139,92,246; --tc-ink:#c4b5fd}
 .hm-col-mock   {--tc:14,165,233; --tc-ink:#7dd3fc}
 /* Re-assert on the tile itself, over its world class (.tile-learning and the
@@ -1711,7 +1711,7 @@ body.page-plain .credits .k-license p{font-size:14px;line-height:1.6}
    of line. The space is a margin rather than a gap because a subgrid gap is
    added to the first and last tile on one side only, which left those two 5px
    shorter than the rest. */
-.hm-cols{--hm-grout:20px}
+.hm-cols{--hm-grout:32px}
 .hm-col{grid-row:span var(--hm-rows,3)}
 .hm-col .hm-col-d{margin-bottom:0}
 .hm-col-tiles{grid-row:span var(--hm-tiles,1);grid-template-rows:subgrid;row-gap:0;align-self:stretch}
@@ -1724,39 +1724,42 @@ body.page-plain .credits .k-license p{font-size:14px;line-height:1.6}
   .hm-col-tiles{grid-row:span 1;grid-template-rows:none;grid-auto-rows:1fr}
 }
 
-/* Smaller tiles, so the whole wall fits the first screen on a laptop: less
-   padding, a smaller arrow, and the title and sub-line a step down. */
-.hm-cols .tile{padding:8px 12px 8px 14px;gap:10px}
-.hm-cols .tile-title{font-size:15.5px;line-height:1.22}
-.hm-cols .tile-sub{font-size:12.5px;line-height:1.38}
-.hm-cols .tile-go{width:28px;height:28px}
-.hm-cols .tile-go::before{width:12px;height:12px;-webkit-mask-size:12px 12px;mask-size:12px 12px}
+/* Tile size: shorter tiles (76px) were tried on 8 December 2026 to fit the
+   wall on a 1366x768 screen, and reversed the same day on Amit's call: at that
+   height they read as sticky labels rather than tiles. A tile is at least
+   104px tall, whatever its text. A phone stacks the columns into one list,
+   where tiles that tall would only add scrolling, so it keeps the tile's own
+   height and a narrower gap. */
+@media(min-width:621px){ .hm-cols .tile{min-height:104px} }
+@media(max-width:620px){ .hm-cols{--hm-grout:28px} }
 
 /* SUBGROUPS IN A HOME COLUMN, 8 December 2026: Implementation lists fresh
    implementations, then migrations, each under its own label. Amit's call:
-   one column colour, two shades. Fresh is the light shade, a strong wash of
-   the colour and a bright edge; a migration is the dark shade, the colour held
-   back to a trace on a deeper panel. A line runs from the migration label to
+   one column colour, two shades. Since the same day the colour is orange,
+   chosen because it is the one hue no other column uses (teal read as one
+   more cool column). Fresh is the solid shade, the tile filled with the
+   colour; a migration is the dark shade, the colour held back to its border
+   and a trace on a deeper panel. A line runs from the migration label to
    the edge of the column, closing off the fresh pair above it. Text stays
    white on both shades. */
-.hm-subh{grid-column:1;align-self:start;height:var(--hm-grout);margin:0;display:flex;align-items:center;gap:10px;
+.hm-subh{grid-column:1;align-self:start;height:var(--hm-grout);margin:0;padding-bottom:7px;box-sizing:border-box;display:flex;align-items:flex-end;gap:10px;
   font-size:12px;font-weight:600;letter-spacing:.02em;color:var(--tc-ink);white-space:nowrap}
-.hm-subh-migrate::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,rgba(var(--tc),.7),rgba(var(--tc),.25))}
-.hm-cols .tile.tile-fresh{border-color:rgba(var(--tc),.75);
+.hm-subh-migrate::after{content:"";flex:1;height:1px;margin-bottom:7px;background:linear-gradient(90deg,rgba(var(--tc),.7),rgba(var(--tc),.25))}
+.hm-cols .tile.tile-fresh{border-color:#fb923c;
+  background:linear-gradient(150deg,#b03a0c 0%,#963410 55%,#7c2d12 100%);
+  box-shadow:0 1px 2px rgba(0,0,0,.45), inset 0 1px 0 rgba(255,255,255,.18)}
+.hm-cols .tile.tile-fresh:hover{border-color:#fed7aa;
+  background:linear-gradient(150deg,#c2410c 0%,#a53a0e 55%,#8a3210 100%)}
+.hm-cols .tile-fresh .tile-go{background:rgba(255,255,255,.16);border-color:rgba(255,255,255,.6);box-shadow:none}
+.hm-cols .tile-fresh .tile-go::before{background:#fff}
+.hm-cols .tile.tile-migrate{border-color:rgba(var(--tc),.45);
   background:
-    radial-gradient(130% 150% at 0% 0%, rgba(var(--tc),.40) 0%, rgba(var(--tc),.24) 50%, rgba(var(--tc),.16) 100%),
-    linear-gradient(150deg,#26344a 0%,#1e2a3c 55%,#19222f 100%)}
-.hm-cols .tile.tile-fresh:hover{border-color:var(--tc-ink);
-  background:
-    radial-gradient(130% 150% at 0% 0%, rgba(var(--tc),.58) 0%, rgba(var(--tc),.34) 50%, rgba(var(--tc),.22) 100%),
-    linear-gradient(150deg,#283850 0%,#202c40 55%,#1a2432 100%)}
-.hm-cols .tile.tile-migrate{border-color:rgba(var(--tc),.30);
-  background:
-    radial-gradient(130% 150% at 0% 0%, rgba(var(--tc),.12) 0%, rgba(var(--tc),.04) 45%, rgba(var(--tc),0) 72%),
-    linear-gradient(150deg,#121823 0%,#0f141d 55%,#0c1017 100%)}
+    radial-gradient(130% 150% at 0% 0%, rgba(var(--tc),.14) 0%, rgba(var(--tc),.04) 45%, rgba(var(--tc),0) 72%),
+    linear-gradient(150deg,#16130f 0%,#121010 55%,#0e0d0d 100%)}
 .hm-cols .tile.tile-migrate:hover{border-color:var(--tc-ink);
   background:
-    radial-gradient(130% 150% at 0% 0%, rgba(var(--tc),.22) 0%, rgba(var(--tc),.08) 45%, rgba(var(--tc),0) 75%),
-    linear-gradient(150deg,#141b27 0%,#10161f 55%,#0d1119 100%)}
-/* The grey sub-line measured 2.55:1 on the light shade; this is 5:1 or more. */
-.hm-cols .tile-fresh .tile-sub{color:#e2e8f0}
+    radial-gradient(130% 150% at 0% 0%, rgba(var(--tc),.24) 0%, rgba(var(--tc),.08) 45%, rgba(var(--tc),0) 75%),
+    linear-gradient(150deg,#1b1611 0%,#151211 55%,#100e0e 100%)}
+/* Text on the solid shade: 5:1 or more against the lightest corner, hover
+   included. */
+.hm-cols .tile-fresh .tile-sub{color:#fff7ed}
