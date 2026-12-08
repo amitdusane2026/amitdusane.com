@@ -4,6 +4,11 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+  # Years of experience are computed at build time from params.careerStart
+  # (2 Feb 2010), so the figure only moves when the site rebuilds. This
+  # rebuilds main on every anniversary, so it is right even in a quiet month.
+  schedule:
+    - cron: "30 0 2 2 *"
 
 permissions:
   contents: read

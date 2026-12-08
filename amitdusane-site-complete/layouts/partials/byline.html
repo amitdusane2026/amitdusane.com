@@ -20,7 +20,7 @@
 {{- $only := default false .dates -}}
 {{- $p := .page -}}
 {{- $mins := 0 -}}
-{{- if $full -}}{{- $mins = math.Round (div (float (countwords $p.Content)) 220) -}}{{- end -}}
+{{- if $full -}}{{- $mins = math.Max 1 (math.Round (div (float (countwords $p.Content)) 220)) -}}{{- end -}}
 {{- $d := partial "pagedates.html" $p -}}
 {{- if $only }}
 <div class="byline byline-dates">

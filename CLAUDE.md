@@ -63,6 +63,20 @@ Decided by Amit on 8 December 2026. The site is near 400 pages and he will not c
 
 **The deploy enforces it.** `.github/workflows/deploy.yml` runs `node release-dates.js --check <the commit main held before the push>` before building. If any new or changed page does not carry the go-live date (today or yesterday in UTC, for a push near midnight), the deploy stops, prints the pages, and the live site stays as it was. The fix is always the same: run `--apply`, commit, push again. A hotfix branch made in a worktree runs the script there, against `origin/main`, in the same way.
 
+### The byline line: nothing in it is typed by hand
+
+Every authored page carries one line, in one format, from one partial (`partials/byline.html`): **name · experience · Published · Updated (only when different) · read time.** Checked 8 December 2026 on every section: Adobe Analytics, both guides, both Basics sections and the certification lessons all render it identically. **A new page type calls that partial; it never writes its own byline**, so the format cannot drift.
+
+| Part | Where it comes from | When it changes |
+|---|---|---|
+| Name | `params.author` in `hugo.toml` | never by itself |
+| Years of experience | `partials/years.html`, counted from `params.careerStart` = **2 February 2010**, Amit's first day of corporate work, as a person counts: it ticks over on the anniversary, not a day early or late | on every build; `deploy.yml` also rebuilds `main` every 2 February so a quiet month cannot leave it stale |
+| "seven of them at Adobe" | `params.adobeYears` | fixed, a finished period |
+| Published, Updated | "Page dates" above | on commit, then at go-live |
+| Read time | the page's own words at 220 a minute, never under 1 minute | on every build, so it always matches the current text |
+
+**Never type a year count anywhere on the site.** Use `{{ partial "years.html" . }}` for the digit, or `(dict "ctx" . "words" true)` for the word. The home page, About, the About overlay and every byline already do. The one exception is `static/appmeasurement-to-web-sdk-guide-offline.html`, a June 2026 standalone file Hugo copies untouched, which still says "16+ years".
+
 **For the first launch** that means 174 new pages (Mobile SDK, both Basics sections, Certification Guides, Mock Tests, the Web SDK article "Update variable and Send event", `/credits/`) take the launch day as Published, and the 39 changed Web SDK Migration pages keep their June dates and take it as Updated. Adobe Analytics Learning differs from `main` in no file and is not touched. Until then staging shows the commit dates.
 
 **The site launched on 4 September 2026 and both branches now share one history.** Until that day they had none: `main` grew from the original GitHub upload with the site at the repo root, `develop` from a `git init` here with the site inside `amitdusane-site-complete/`. `git merge-base` returned nothing, so a merge was impossible without `--allow-unrelated-histories`, and it would have left 72 stale June files at the root and conflicted on `deploy.yml`, the one file both carried. `main` was therefore replaced outright with `git push origin develop:main --force-with-lease`. **That was a one-off. Every launch from here is an ordinary push**, and `main` should never again be force-pushed without a reason as good as that one.
@@ -638,7 +652,7 @@ Four things now appear on a section that no author writes. Knowing they exist ma
 
 | | Built by | Notes |
 |---|---|---|
-| **Byline** | `partials/byline.html` | `full=true` on sections, `full=false` on the 21 module and 5 phase landings, where it is name and credential only. Read time is computed **here, once**, and published on `data-readmins` for the spine to read. Never count words twice: doing so once showed 13 minutes in one place and 14 in another. |
+| **Byline** | `partials/byline.html` | The rules are under "The byline line" in Repository and publishing. `full=true` on every authored page, `full=false` (name and credential) on the certification and mock-test front pages, `dates=true` on References, glossaries and credits. Read time is computed **here, once**, and published on `data-readmins` for the spine to read. Never count words twice: doing so once showed 13 minutes in one place and 14 in another. |
 | **In-page spine** | `world-learning.js` | From the h3 stack, on pages carrying `has-rail`. |
 | **Heading anchors** | `lesson/single.html` | At build time, so Google sees them. |
 | **Monogram** | `partials/logo.html` | The only copy. It was in six places and every change was six edits. Takes `size`, `hidden`, and `ink` for the print header, which forces the light palette and cannot use `currentColor`. |
