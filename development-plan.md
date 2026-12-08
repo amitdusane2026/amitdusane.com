@@ -3433,3 +3433,19 @@ review: the Flutter start-up line in both mobile guides would not compile; it
 needs the named appId: parameter. Platform sub-steps now run iOS, Android,
 React Native, Flutter in Previous/Next and on both front pages
 (partials/orderedsteps.html), not alphabetically. 462 pages.
+
+## 9 December 2026: SEO pass and the pre-launch audit plan
+
+Structured data now covers Certification Guides, both Basics sections and
+/credits/ (125 pages had none); Mock Tests stays without by design. One
+duplicate seotitle (Web SDK Implementation step 5 against the live migration
+guide), three seotitles over 70 and six descriptions over 160 were fixed, with
+the naming maps and tracker. robots.txt and the sitemap (437 URLs) were checked
+and are correct. 462 pages.
+
+Amit then asked for an independent check of the whole site before launch:
+facts, language, house rules, legal and technical, by agents that only report.
+site-audit-plan.md holds the 49 batches, the agent brief, the effort levels and
+the status table; findings go to site-audit/findings/. Pilot first (Mobile SDK
+Migration), then six rounds, then one triage and one fix pass. Not started:
+Amit will say when.
