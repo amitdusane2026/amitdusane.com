@@ -1711,6 +1711,31 @@ body.page-plain .credits .k-license p{font-size:14px;line-height:1.6}
 .hm-subh::before,.hm-subh::after{content:"";flex:1;height:1px}
 .hm-subh::before{background:linear-gradient(270deg,rgba(var(--tc),.65),rgba(var(--tc),0) 70%)}
 .hm-subh::after{background:linear-gradient(90deg,rgba(var(--tc),.65),rgba(var(--tc),0) 70%)}
+/* TWO SHADES INSIDE ONE CATEGORY, 8 December 2026, on Amit's call. The
+   Implementation column stays teal: its number, heading and rule, and every
+   tile's dark panel, shape and type are the column's, so the four tiles read
+   as one category. Each subgroup then takes its own neighbour of that teal,
+   on its label, its two lines and its tiles' edge light, border and arrow:
+   fresh implementations a green-leaning teal (hue 163), migrations a deeper
+   cyan-leaning teal (hue 186), kept short of Mock Tests' sky blue (199). A whole-tile fill in a new hue (orange, tried the same day) broke
+   the category apart; a shift along the teal keeps it together. */
+.hm-col-impl .hm-subh-fresh,.hm-col-impl .tile.tile-grp-fresh{--tc:45,212,170;--tc-ink:#7ff0d0}
+.hm-col-impl .hm-subh-migrate,.hm-col-impl .tile.tile-grp-migrate{--tc:8,145,160;--tc-ink:#5fd4e0}
+/* Brightness carries the difference as well as hue: fresh tiles take a
+   stronger wash of their colour and a brighter edge, migrations a quieter
+   one. Panel, shape and type stay the column's. */
+.hm-cols .hm-col-impl .tile.tile-grp-fresh{border-color:rgba(var(--tc),.62);
+  background:
+    radial-gradient(130% 150% at 0% 0%, rgba(var(--tc),.36) 0%, rgba(var(--tc),.13) 45%, rgba(var(--tc),0) 75%),
+    linear-gradient(150deg,#222b3d 0%,#1a2132 55%,#151b28 100%)}
+.hm-cols .hm-col-impl .tile.tile-grp-migrate{border-color:rgba(var(--tc),.40);
+  background:
+    radial-gradient(130% 150% at 0% 0%, rgba(var(--tc),.20) 0%, rgba(var(--tc),.06) 42%, rgba(var(--tc),0) 72%),
+    linear-gradient(150deg,#1d2534 0%,#161c2a 55%,#121722 100%)}
+.hm-cols .hm-col-impl .tile.tile-grp-fresh:hover,.hm-cols .hm-col-impl .tile.tile-grp-migrate:hover{border-color:var(--tc-ink);
+  background:
+    radial-gradient(130% 150% at 0% 0%, rgba(var(--tc),.42) 0%, rgba(var(--tc),.15) 45%, rgba(var(--tc),0) 75%),
+    linear-gradient(150deg,#243046 0%,#1c2436 55%,#161c2a 100%)}
 /* FIRST TILES ON ONE LINE, 8 December 2026, on Amit's call. The first
    subgroup label pushes Implementation's first tile down by the label (16px,
    fixed above so this cannot drift), its -2px margin and the 10px tile gap:
