@@ -1,53 +1,79 @@
 {{- /* ===========================================================================
-     THE ARCHITECTURE FIGURE ON A PROCEDURE GUIDE'S FRONT PAGE. Added
-     8 December 2026 at Amit's request: a reader landing on a guide should
-     see the whole path before step 1.
+     THE IMPLEMENTATION MAP ON A PROCEDURE GUIDE'S FRONT PAGE.
 
-     ONE TEMPLATE, TWO GUIDES, AND THAT IS THE POINT. The left zone comes
-     from the guide's own front matter (`arch`), because a browser and an app
-     collect differently. The middle and right zones are written here, once,
-     because the Edge, the datastream and the two destinations are the same
-     for every guide. A reader who meets both guides sees the same right half
-     twice, which teaches that the platforms differ and the destination model
-     does not.
+     It answers three questions at a glance: what are the phases, who acts in
+     each one, and at which steps. Redrawn 8 December 2026 on Amit's review of
+     the first version, which drew the data path correctly and told the reader
+     nothing about their own job. A reader should see where they work, where a
+     developer works, and where Adobe does it all and there is nothing to do.
 
-     A node's `d` goes through safeHTML on purpose, so it can carry <code>.
-     That is the same deliberate exception as kbtitle; titles stay plain text.
+     Everything comes from the guide's front matter (`arch.phases`), because
+     the order genuinely differs: on the web the developer's data layer comes
+     first, on mobile the Adobe-side setup has to exist before the developer
+     can install the SDK. Each phase carries:
 
-     HTML, NOT SVG, so the labels are real text: they reflow at 390px and keep
-     their size, where an inline SVG would shrink its type to fit a phone.
+       who    dev | you | auto | cja   picks the colour, icon and owner label
+       name   the phase, short
+       where  the screen or place the work happens
+       tasks  list of {t, s}: a task and, optionally, its step numbers
+       steps  the footer line, e.g. "Steps 3 to 10"
+       href   where that footer links, normally the phase's first step
+       badge  optional, e.g. "Most of your work"
+       none   for an automatic phase: the "nothing to do" line
 
-     Nothing renders if the page has no `arch`, so a future procedure guide
-     costs nothing until it supplies one.
+     A task's `t` goes through safeHTML on purpose, so it can carry <code>;
+     the same deliberate exception as kbtitle. Names stay plain text.
+
+     The owner colours are fixed across worlds (defined on .amap in
+     world-shell.css), so "You" is the same blue in both guides and the
+     legend means the same thing everywhere.
+
+     HTML, NOT SVG, so the text is real text: on a wide column the phases sit
+     in a row, on a narrow one they become a vertical timeline, decided by a
+     container query on the figure itself rather than the viewport.
+
+     Nothing renders if the page has no `arch`.
      =========================================================================== */ -}}
 {{- with .Params.arch -}}
+{{- $own := dict "dev" "Developer" "you" "You" "auto" "Adobe" "cja" "You, in CJA" -}}
+{{- $ico := dict
+  "dev"  `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M13.5 5l-3 14"/></svg>`
+  "you"  `<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 20.5c1.4-4 4.4-6 8-6s6.6 2 8 6"/></svg>`
+  "auto" `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 18.5h10.5a4 4 0 0 0 .6-8 6 6 0 0 0-11.6 1.3A3.4 3.4 0 0 0 7 18.5z"/></svg>`
+  "cja"  `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V4M4 20h16M8.5 16v-5M13 16V8M17.5 16v-3"/></svg>`
+-}}
 <figure class="amap" aria-labelledby="amap-title">
-  <div class="amap-title" id="amap-title">{{ .title }}</div>
-  <div class="amap-flow">
-    <div class="amap-zone">
-      <div class="amap-zl">{{ .where }}</div>
-      {{- range $i, $n := .nodes }}
-      {{- if $i }}<div class="amap-down" aria-hidden="true"></div>{{ end }}
-      <div class="amap-node"><b>{{ $n.t }}</b><span>{{ $n.d | safeHTML }}</span></div>
-      {{- end }}
-      {{- with .note }}<div class="amap-note">{{ . }}</div>{{ end }}
-    </div>
-    <div class="amap-link" aria-hidden="true"></div>
-    <div class="amap-zone">
-      <div class="amap-zl">Adobe Edge Network</div>
-      <div class="amap-node"><b>Edge Network</b><span>adds location, reads identity and consent</span></div>
-      <div class="amap-down" aria-hidden="true"></div>
-      <div class="amap-node is-route"><b>Datastream</b><span>one per environment, sends the event to each service</span></div>
-    </div>
-    <div class="amap-link" aria-hidden="true"></div>
-    <div class="amap-zone">
-      <div class="amap-zl">Where it lands</div>
-      <div class="amap-node is-main"><b>Event dataset</b><span>Experience Platform, the main record</span></div>
-      <div class="amap-then">CJA reads it through a Connection and a Data View</div>
-      <div class="amap-gap" aria-hidden="true"></div>
-      <div class="amap-node"><b>Report suite</b><span>Adobe Analytics, keeps running</span></div>
-    </div>
+  <div class="amap-head">
+    <div class="amap-title" id="amap-title">{{ .title }}</div>
+    <ul class="amap-legend" aria-label="Who does the work">
+      <li class="o-dev"><span class="amap-dot"></span>Developer</li>
+      <li class="o-you"><span class="amap-dot"></span>You</li>
+      <li class="o-auto"><span class="amap-dot"></span>Adobe, automatic</li>
+    </ul>
   </div>
+  <ol class="amap-track" style="--n:{{ len .phases }}">
+    {{- range $i, $p := .phases }}
+    <li class="amap-ph o-{{ $p.who }}">
+      <div class="amap-ph-top">
+        <span class="amap-num">{{ add $i 1 }}</span>
+        <span class="amap-who">{{ index $ico $p.who | safeHTML }}{{ index $own $p.who }}</span>
+      </div>
+      <div class="amap-card">
+        <b class="amap-name">{{ $p.name }}</b>
+        <span class="amap-where">{{ $p.where }}</span>
+        {{- with $p.badge }}<span class="amap-badge">{{ . }}</span>{{ end }}
+        {{- with $p.tasks }}
+        <ul class="amap-tasks">
+          {{- range . }}<li><span>{{ .t | safeHTML }}</span>{{ with .s }}<em>{{ . }}</em>{{ end }}</li>{{ end }}
+        </ul>
+        {{- end }}
+        {{- with $p.none }}<p class="amap-none">{{ . }}</p>{{ end }}
+        {{- if $p.href }}<a class="amap-go" href="{{ $p.href }}">{{ $p.steps }} <span aria-hidden="true">&rarr;</span></a>
+        {{- else if $p.steps }}<span class="amap-go is-off">{{ $p.steps }}</span>{{ end }}
+      </div>
+    </li>
+    {{- end }}
+  </ol>
   {{- with .caption }}<figcaption class="amap-cap">{{ . }}</figcaption>{{ end }}
 </figure>
 {{- end -}}

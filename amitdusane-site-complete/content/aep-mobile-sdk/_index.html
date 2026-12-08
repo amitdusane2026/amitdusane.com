@@ -6,15 +6,72 @@ seotitle: "Adobe Experience Platform Mobile SDK Implementation Guide"
 description: "How to implement the Adobe Experience Platform Mobile SDK when you own the analytics but not the app, and have to debug what you did not build."
 lastmod: 2026-12-08
 arch:
-  title: "One event leaves the app, and the datastream sends it to two places"
-  where: "In the app"
-  nodes:
-    - t: "App code"
-      d: "supplies every value, at the moment it happens"
-    - t: "Mobile SDK"
-      d: "<code>Edge.sendEvent</code> with one ExperienceEvent"
-  note: "The tag property sends configuration to the SDK, not values."
-  caption: "The app builds the event; the Edge decides where it goes. Changing a destination is a datastream change, not an app release."
+  title: "Who does what, from the first step to the first report"
+  phases:
+    - who: you
+      name: "Plan and set up"
+      where: "Experience Platform and Tags"
+      badge: "Before any code"
+      tasks:
+        - t: "Decide what to track"
+          s: "2"
+        - t: "Schema and dataset"
+          s: "3"
+        - t: "Datastream"
+          s: "4"
+        - t: "Mobile tag property"
+          s: "5"
+      steps: "Steps 2 to 5"
+      href: "/aep-mobile-sdk/decide-what-to-track/"
+    - who: dev
+      name: "Code the app"
+      where: "In the app's code"
+      badge: "Most of the work"
+      tasks:
+        - t: "Install the SDK"
+          s: "6"
+        - t: "Lifecycle"
+          s: "7"
+        - t: "Screens and actions"
+          s: "8"
+        - t: "Identity and consent"
+          s: "9–10"
+        - t: "Read values, WebViews"
+          s: "11–12"
+      steps: "Steps 6 to 12"
+      href: "/aep-mobile-sdk/get-the-sdk-into-the-app/"
+    - who: auto
+      name: "Edge Network"
+      where: "Adobe's servers"
+      tasks:
+        - t: "Receives every event"
+        - t: "Adds location, reads identity and consent"
+        - t: "Sends it to the dataset and to Analytics"
+      none: "Nothing for you to do here."
+    - who: you
+      name: "Test, then release"
+      where: "Assurance, the dataset, Analytics"
+      tasks:
+        - t: "Events in Assurance"
+          s: "13"
+        - t: "Rows arrive in the dataset"
+          s: "13"
+        - t: "Find what is missing"
+          s: "14"
+        - t: "Release and versions"
+          s: "15"
+      steps: "Steps 13 to 15"
+      href: "/aep-mobile-sdk/validate-in-assurance/"
+    - who: cja
+      name: "Report in CJA"
+      where: "Customer Journey Analytics"
+      badge: "CJA only"
+      tasks:
+        - t: "Connection to the dataset"
+        - t: "Data View: dimensions and metrics"
+        - t: "Check the numbers in Workspace"
+      steps: "After this guide"
+  caption: "The Adobe side comes first, because the developer cannot install the SDK until the tag property exists. After that, most of the work is in the app's code."
 premise: "Every event the app sends goes through the Edge Network to two places: an Adobe Experience Platform dataset, which is the main record, and Adobe Analytics, which keeps running. One datastream sends to both, and the app does not know about either."
 ---
 A complete guide to implementing the Adobe Experience Platform Mobile SDK, written for the analytics practitioner who owns the measurement but not the codebase. It covers the XDM schema, the datastream that feeds both Adobe Analytics and Experience Platform, identity, consent, and the debugging every implementation eventually needs. The steps assume you can follow a conversation about builds, releases and app screens. If you cannot yet, read <a href="/mobile-app-basics/">Mobile App Basics</a> first. Two or three of its topics will save more time than they cost.
