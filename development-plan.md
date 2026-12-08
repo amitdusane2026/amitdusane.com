@@ -351,7 +351,9 @@ Six sections read, two additions. Second consecutive thin yield, and the same ex
 
 **The other creates a deliberate pair.** Unspecified trended over time in M11 §6 and the Direct share in M10 §6 are now matched instruments, cross-linked, both framed as cheap upstream alarms that catch tagging failures in days rather than quarters. The reference is what suggested the pairing, and it is a genuinely good observation. **Worth watching for more of these: an instrument that only exists in one module is easy to miss, and a pattern the reader meets twice is one they keep.**
 
-### PENDING before launch: M11 §1's deprecation warn-box goes stale on 31 Aug 2026
+### DONE: M11 §1's deprecation warn-box (rewritten in the past tense, "verified September 2026"; confirmed 9 Dec 2026)
+
+**The Rule Builder date, 28 February 2027, will expire after launch.** Recheck that box then.
 
 §1 carries a warn-box marked "verified July 2026" stating that the legacy Classification importer is deprecated after **31 August 2026** and the legacy Rule Builder after **28 February 2027**. The treatment is correct for a perishable fact, and the box tells the reader to confirm against Experience League.
 
