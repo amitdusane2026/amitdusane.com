@@ -25,6 +25,9 @@ params:
   <div class="pfs-pane" data-pf="ios"><p class="pfs-lbl">iOS &middot; Swift</p>
     <div class="code"><button class="copy">Copy</button><pre>var xdmData: [String: Any] = [
     "eventType": "application.interaction",
+    "web": [ "webInteraction": [
+        "type": "other", "name": "add_to_basket"
+    ] ],
     "_yourtenant": [
         "appInteraction": [ "name": "add_to_basket" ]
     ]
@@ -35,6 +38,8 @@ Edge.sendEvent(experienceEvent: event)</pre></div>
   <div class="pfs-pane" data-pf="android"><p class="pfs-lbl">Android &middot; Kotlin</p>
     <div class="code"><button class="copy">Copy</button><pre>val xdmData = mutableMapOf&lt;String, Any&gt;(
     "eventType" to "application.interaction",
+    "web" to mapOf("webInteraction" to
+        mapOf("type" to "other", "name" to "add_to_basket")),
     "_yourtenant" to mapOf(
         "appInteraction" to mapOf("name" to "add_to_basket")
     )
@@ -49,6 +54,7 @@ Edge.sendEvent(event) { }</pre></div>
 
 const xdmData = {
   "eventType": "application.interaction",
+  "web": { "webInteraction": { "type": "other", "name": "add_to_basket" } },
   "_yourtenant": {
     "appInteraction": { "name": "add_to_basket" }
   }
@@ -61,6 +67,7 @@ Edge.sendEvent(event);</pre></div>
 
 Map&lt;String, dynamic&gt; xdmData = {
   "eventType": "application.interaction",
+  "web": {"webInteraction": {"type": "other", "name": "add_to_basket"}},
   "_yourtenant": {
     "appInteraction": {"name": "add_to_basket"}
   }
@@ -70,10 +77,11 @@ await Edge.sendEvent(event);</pre></div>
   </div>
 </div>
 <p>Four languages, one shape. Every field your schema adds sits under your tenant prefix, shown here as <span class="mn">_yourtenant</span>; replace it with your own. What a developer needs from you is the exact path and the exact value, written down.</p>
+<p>The <span class="mn">web.webInteraction</span> lines are what make Adobe Analytics count an action, as a custom link named <span class="mn">add_to_basket</span>. An event with neither link details nor a screen name reaches the dataset and is not counted in Analytics at all, with no error anywhere.</p>
 <figure class="fig-svg"><svg viewBox="0 0 700 200" role="img" aria-label="Firing an event when a button is tapped counts every attempt including the ones that fail, while firing it after the call succeeds counts only the completed actions." style="width:100%;height:auto;display:block"><rect x="16" y="34" width="316" height="130" rx="10" style="fill:var(--bg-soft, #f7f8fa);stroke:var(--danger, #a13030);stroke-width:1.6"/><text x="174" y="26" text-anchor="middle" style="font-size:12px;font-weight:700;fill:var(--danger, #a13030)">Fired on the tap</text><text x="40" y="62" style="font-size:12px;fill:var(--ink-soft, #3b4048)">tapped, succeeded</text><text x="292" y="62" text-anchor="end" style="font-size:12px;font-weight:700;fill:var(--ok, #1f7a4d)">counted</text><text x="40" y="88" style="font-size:12px;fill:var(--ink-soft, #3b4048)">tapped, network failed</text><text x="292" y="88" text-anchor="end" style="font-size:12px;font-weight:700;fill:var(--danger, #a13030)">counted</text><text x="40" y="114" style="font-size:12px;fill:var(--ink-soft, #3b4048)">tapped twice, impatient</text><text x="292" y="114" text-anchor="end" style="font-size:12px;font-weight:700;fill:var(--danger, #a13030)">counted twice</text><text x="174" y="148" text-anchor="middle" style="font-size:11.5px;fill:var(--ink-soft, #3b4048)">agrees with nothing in the order system</text><rect x="368" y="34" width="316" height="130" rx="10" style="fill:var(--accent-soft, #e6f2f0);stroke:var(--accent, #0f6b62);stroke-width:1.6"/><text x="526" y="26" text-anchor="middle" style="font-size:12px;font-weight:700;fill:var(--accent, #0f6b62)">Fired on success</text><text x="392" y="62" style="font-size:12px;fill:var(--ink-soft, #3b4048)">tapped, succeeded</text><text x="660" y="62" text-anchor="end" style="font-size:12px;font-weight:700;fill:var(--ok, #1f7a4d)">counted</text><text x="392" y="88" style="font-size:12px;fill:var(--ink-soft, #3b4048)">tapped, network failed</text><text x="660" y="88" text-anchor="end" style="font-size:12px;fill:var(--ink-soft, #3b4048)">not counted</text><text x="392" y="114" style="font-size:12px;fill:var(--ink-soft, #3b4048)">tapped twice, impatient</text><text x="660" y="114" text-anchor="end" style="font-size:12px;font-weight:700;fill:var(--ok, #1f7a4d)">counted once</text><text x="526" y="148" text-anchor="middle" style="font-size:11.5px;fill:var(--ink-soft, #3b4048)">reconciles with the business</text><text x="350" y="186" text-anchor="middle" style="font-size:11.5px;fill:var(--ink-soft, #3b4048)">Same button, same code, four words different in the ticket.</text></svg><figcaption>The same button, counted two different ways.</figcaption></figure>
 
 <div class="actionblock"><div class="abh">How to specify one, so it cannot be guessed wrong</div><div class="do-intro">Four things. Leave any of them out and a developer will fill the gap for you.</div><div class="astep"><div class="an">1</div><div>
-  <div class="al"><span class="lbl">Give</span> The <span class="mn">eventType</span> string, exactly. <span class="mn">application.interaction</span> is not the same as <span class="mn">application.Interaction</span>.</div>
+  <div class="al"><span class="lbl">Give</span> The <span class="mn">eventType</span> string, exactly, and for an action the link details in <span class="mn">web.webInteraction</span>. <span class="mn">application.interaction</span> is not the same as <span class="mn">application.Interaction</span>.</div>
 </div></div>
 <div class="astep"><div class="an">2</div><div>
   <div class="al"><span class="lbl">Give</span> The full field path from the schema, not a description of it. <span class="mn">_yourtenant.appInteraction.name</span>, not &ldquo;the interaction name field&rdquo;.</div>
@@ -116,6 +124,9 @@ var xdmData: [String: Any] = [
 let resultCount = 24
 var xdmData: [String: Any] = [
     "eventType": "application.interaction",
+    "web": [ "webInteraction": [
+        "type": "other", "name": "internal_search"
+    ] ],
     "_yourtenant": [ "search": [
         "term": term,
         "resultCount": resultCount
@@ -125,7 +136,7 @@ var xdmData: [String: Any] = [
         "event1to100": [ "event2": [ "value": resultCount ] ]
     ] ]
 ]</pre></div>
-<p>The term takes the same route as the property ID: its own field for the dataset, and a second copy in eVar11 for Analytics.</p>
+<p>The <span class="mn">web.webInteraction</span> lines make the search count in Analytics as a custom link, as on the add to basket event. The term takes the same route as the property ID: its own field for the dataset, and a second copy in eVar11 for Analytics.</p>
 <p>The count is the interesting one. CJA can total, average and segment <span class="mn">resultCount</span> as it stands, because a number in a dataset is already a metric. Adobe Analytics cannot, so the same number is written again into a numeric event, which is what <span class="mn">event2</span> is doing. <b>One value, sent once, shaped twice.</b></p>
 <div class="call mistake"><span class="ct">Where this goes wrong</span><p>The term is specified and the result count is not, because nobody asks what a search with no results looks like. Six months later somebody wants to know how often people search and find nothing, which is the single most actionable thing internal search reports. The answer is a schema change, an app change and a release. The value was free on the day the event was designed.</p></div>
 <h2>Now change your mind, and see what it costs</h2>

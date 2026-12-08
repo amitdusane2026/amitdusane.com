@@ -1,9 +1,9 @@
 ---
 published: 2026-09-06
-lastmod: 2026-09-12
+lastmod: 2026-12-08
 title: "Turn on lifecycle"
 seotitle: "Adobe Mobile SDK Lifecycle Metrics: Setup and What You Get"
-description: "Mostly a step about not writing code. Lifecycle is already running if the SDK was started properly, and the work is confirming it rather than building it."
+description: "Mostly a step about not writing code. Lifecycle runs once the SDK is started properly and one rule forwards it, and the work is confirming both rather than building anything."
 slug: "turn-on-lifecycle"
 weight: 7
 type: step
@@ -11,20 +11,20 @@ params:
   stepnum: 7
   kbids: ["lifecycle-metrics", "install-attribution", "the-app-lifecycle"]
 ---
-<div class="narrative">This is the shortest step in the guide.<br><br>If the app was started with <span class="mn">MobileCore.initialize</span>, lifecycle tracking is <b>already on</b>. No call to add, no rule to build, no ticket to raise.<br><br>The work here is confirming that, and knowing what to do about the older apps where it is not true.</div>
+<div class="narrative">This is the shortest step in the guide.<br><br>If the app was started with <span class="mn">MobileCore.initialize</span>, lifecycle tracking is <b>already on</b> in the app. No call to add and no ticket to raise.<br><br>One thing is needed outside the app: the rule from <a href="/aep-mobile-sdk/create-the-mobile-tag-property/">Create the mobile tag property</a> that forwards the lifecycle events to the Edge Network. The work here is confirming both, and knowing what to do about the older apps where the first is not true.</div>
 <div class="why-row"><span class="wl">Why?</span><a class="why" href="/aep-mobile-sdk/kb/lifecycle-metrics/" data-kb="lifecycle-metrics">What does lifecycle measure? <span class="arr">&#8599;</span></a><a class="why" href="/mobile-app-basics/the-app-lifecycle/" data-kb="the-app-lifecycle">What starts a new session? <span class="arr">&#8599;</span></a><a class="why" href="/aep-mobile-sdk/kb/install-attribution/" data-kb="install-attribution">Can it tell you where installs came from? <span class="arr">&#8599;</span></a></div>
 <h2>Two events carry everything</h2>
 <p><b>Application Launch</b> fires when the app comes to the foreground. <b>Application Close</b> fires when it leaves.</p>
 <p>Session length is the gap between them. Installs and upgrades are flags on the first launch after each.</p>
 <p>Every number a product team asks for in the first month comes out of those two events.</p>
-<figure class="fig-svg"><svg viewBox="0 0 700 190" role="img" aria-label="Across one day a user launches the app at 09:12 and closes it at 09:16, takes a phone call, then launches again at 09:24 and closes at 09:29. The call lasted eight minutes, longer than the five-minute session timeout, so the return counts as a second session rather than resuming the first." style="width:100%;height:auto;display:block">
+<figure class="fig-svg"><svg viewBox="0 0 700 190" role="img" aria-label="Across one day a user launches the app at 09:12 and closes it at 09:16, takes a phone call, then launches again at 09:24 and closes at 09:29. Each return to the app sends its own Launch and Close events, however short the gap." style="width:100%;height:auto;display:block">
 <line x1="30" y1="112" x2="670" y2="112" style="stroke:var(--line, #e4e6ea);stroke-width:2"/>
 <text x="350" y="176" text-anchor="middle" style="font-size:11.5px;fill:var(--ink-soft, #3b4048)">One person, one day</text>
 <line x1="90" y1="96" x2="90" y2="128" style="stroke:var(--ok, #1f7a4d);stroke-width:2.5"/>
 <text x="90" y="86" text-anchor="middle" style="font-size:11.5px;font-weight:700;fill:var(--ok, #1f7a4d)">Launch</text>
 <text x="90" y="146" text-anchor="middle" style="font-size:11px;fill:var(--ink-soft, #3b4048)">09:12</text>
 <rect x="94" y="98" width="132" height="28" rx="4" style="fill:var(--accent-soft, #e6f2f0)"/>
-<text x="160" y="116" text-anchor="middle" style="font-size:11px;fill:var(--accent, #0f6b62)">session 1</text>
+<text x="160" y="116" text-anchor="middle" style="font-size:11px;fill:var(--accent, #0f6b62)">in the app</text>
 <line x1="230" y1="96" x2="230" y2="128" style="stroke:var(--faint, #9aa1ab);stroke-width:2.5"/>
 <text x="230" y="86" text-anchor="middle" style="font-size:11.5px;fill:var(--ink-soft, #3b4048)">Close</text>
 <text x="230" y="146" text-anchor="middle" style="font-size:11px;fill:var(--ink-soft, #3b4048)">09:16</text>
@@ -33,26 +33,26 @@ params:
 <text x="430" y="86" text-anchor="middle" style="font-size:11.5px;font-weight:700;fill:var(--ok, #1f7a4d)">Launch</text>
 <text x="430" y="146" text-anchor="middle" style="font-size:11px;fill:var(--ink-soft, #3b4048)">09:24</text>
 <rect x="434" y="98" width="146" height="28" rx="4" style="fill:var(--accent-soft, #e6f2f0)"/>
-<text x="507" y="116" text-anchor="middle" style="font-size:11px;fill:var(--accent, #0f6b62)">session 2</text>
+<text x="507" y="116" text-anchor="middle" style="font-size:11px;fill:var(--accent, #0f6b62)">in the app</text>
 <line x1="584" y1="96" x2="584" y2="128" style="stroke:var(--faint, #9aa1ab);stroke-width:2.5"/>
 <text x="584" y="86" text-anchor="middle" style="font-size:11.5px;fill:var(--ink-soft, #3b4048)">Close</text>
 <text x="584" y="146" text-anchor="middle" style="font-size:11px;fill:var(--ink-soft, #3b4048)">09:29</text>
 <text x="30" y="40" style="font-size:12.5px;font-weight:700;fill:var(--ink-soft, #3b4048)">What lifecycle sees</text>
-</svg><figcaption>Two sessions, because the call ran past the five-minute timeout. A shorter one would have left a single session.</figcaption></figure>
+</svg><figcaption>Two launches and two closes. A shorter call would still have sent all four.</figcaption></figure>
 
-<p>Backgrounding pauses a session. A new one starts only if the app stayed in the background longer than the session timeout, which is five minutes by default and is set in tags. So answering a short call does not split a session, and launches still outnumber website visits, because five minutes is shorter than the thirty a visit allows.</p>
+<p>Every return to the app sends a new Launch, however short the time away. There is no session timeout on this path. The session timeout in the Mobile Core extension belongs to the older Analytics extension and is not used here.</p>
+<p>Sessions are decided when you report instead. Adobe Analytics groups hits into visits that end after thirty minutes of inactivity, and a Customer Journey Analytics data view lets you set your own rule. So launches outnumber visits: a person who checks the app five times in an hour makes five launches and one visit.</p>
 <p>Those are two different metrics, not the app against the site. Compare visits with visits, or give both the same session definition in a Customer Journey Analytics data view.</p>
-<div class="actionblock"><div class="abh">Confirm it, or fix it</div><div class="do-intro">Two questions. The first one usually ends the step.</div><div class="astep"><div class="an">1</div><div>
-  <div class="al"><span class="lbl">Ask</span> Does the app call <span class="mn">MobileCore.initialize</span>? If yes, lifecycle is on and this step is finished.</div>
+<div class="actionblock"><div class="abh">Confirm it, or fix it</div><div class="do-intro">One check in the tag property, then a question for the developer.</div><div class="astep"><div class="an">1</div><div>
+  <div class="al"><span class="lbl">Where</span> <span class="path">Your mobile property &rsaquo; Rules</span></div>
+  <div class="al"><span class="lbl">Check</span> A rule with the Mobile Core Foreground and Background events and the Forward event to Edge Network action exists, and is in the published library.</div>
 </div></div>
 <div class="astep"><div class="an">2</div><div>
+  <div class="al"><span class="lbl">Ask</span> Does the app call <span class="mn">MobileCore.initialize</span>? If yes, lifecycle is on in the app and this step is finished.</div>
+</div></div>
+<div class="astep"><div class="an">3</div><div>
   <div class="al"><span class="lbl">Ask</span> Does it call <span class="mn">registerExtensions</span> instead? Then lifecycle is manual, and the pair below has to be present.</div>
 </div></div></div>
-<div class="shot-box">
-  <div class="shot-title">Where the session timeout lives</div>
-  <div class="shot-frame"><img src="/img/guides/adobe-mobile-core-extension-session-timeout.webp" width="613" height="420" loading="lazy" alt="The Mobile Core extension settings in a mobile Tags property, with the session timeout set to 300 seconds."><button type="button" class="shot-zoom-btn" aria-label="Enlarge this screenshot">&#10530;</button></div>
-  <div class="shot-note">Session timeout is a Mobile Core setting in the property, not something in the app code. <span class="shot-src">Adobe screenshot: Mobile Core extension configuration. Adobe Experience Platform Mobile SDK documentation, Apache License 2.0, &copy; Adobe. <a href="/credits/">Credits and license</a>.</span></div>
-</div>
 <h2>The manual pair, for older apps only</h2>
 <p>Only needed where the app still uses the older <span class="mn">registerExtensions</span> startup. On React Native and Flutter the plugins start lifecycle along with the SDK, so unless the project is on an old enough version to need native startup, there is nothing here to add.</p>
 <div class="pfswitch">
@@ -76,4 +76,4 @@ override fun onPause() {
   </div>
 </div>
 <div class="call mistake"><span class="ct">Where this goes wrong</span><p>An app on the manual pair calls <span class="mn">lifecycleStart</span> in one screen and not the others. Sessions then begin only when a person happens to open that screen first. Launch counts come in low, and the numbers look plausible enough that nobody questions them for a quarter.</p></div>
-<div class="call check"><span class="ct">&#10003; Ready when</span><p>Launch and Close events appear when the app is foregrounded and backgrounded. If the app uses the modern startup call you will have changed nothing to get here, which is the correct outcome rather than a sign something was missed.</p></div>
+<div class="call check"><span class="ct">&#10003; Ready when</span><p>Launch and Close events appear in Assurance when the app is foregrounded and backgrounded, and each one reaches the Edge Network. If the app uses the modern startup call, the rule is the only thing you will have added, which is the correct outcome rather than a sign something was missed.</p></div>

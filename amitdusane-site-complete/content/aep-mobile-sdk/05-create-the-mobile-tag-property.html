@@ -1,6 +1,6 @@
 ---
 published: 2026-09-06
-lastmod: 2026-09-11
+lastmod: 2026-12-08
 title: "Create the mobile tag property"
 seotitle: "Creating a Mobile Tag Property and Adding SDK Extensions"
 description: "Four extensions, one datastream per environment, and the Environment File ID that is the only thing a mobile developer needs from you."
@@ -24,7 +24,11 @@ params:
   <div class="al"><span class="lbl">Do</span> In the Edge Network extension, select the matching datastream for each environment: development against Development, staging against Staging, production against Production.</div>
 </div></div>
 <div class="astep"><div class="an">4</div><div>
-  <div class="al"><span class="lbl">Do</span> Publish a library to Development. Until something is published, the environment exists but serves nothing.</div>
+  <div class="al"><span class="lbl">Where</span> <span class="path">Your mobile property &rsaquo; Rules &rsaquo; Add Rule</span></div>
+  <div class="al"><span class="lbl">Do</span> Add one rule for lifecycle. Events: <b>Mobile Core &rsaquo; Foreground</b> and <b>Mobile Core &rsaquo; Background</b>. Action: <b>Adobe Experience Platform Edge Network &rsaquo; Forward event to Edge Network</b>. Without it, the launch and close events stay in the app.</div>
+</div></div>
+<div class="astep"><div class="an">5</div><div>
+  <div class="al"><span class="lbl">Do</span> Publish a library to Development, with the extensions and the rule. Until something is published, the environment exists but serves nothing.</div>
 </div></div></div>
 <div class="shot-box">
   <div class="shot-title">Choosing the Mobile platform</div>
@@ -71,4 +75,4 @@ params:
 <p>It cannot invent an event the app never sends. It cannot read a data layer, because a mobile app has none. It cannot reach a value the app never put anywhere. Everything a rule works with has to already be in the event, in the SDK&rsquo;s own state, or typed into the rule as a fixed value. <a href="/aep-mobile-sdk/kb/what-tags-can-change/">What the tag property can change</a> holds the full list on both sides of that line.</p>
 <p>That limit is the whole difference from the web, and it is not a shortcoming. A browser rule can read the page because there is a page to read. An app has nothing equivalent, so the app itself has to supply the values.</p>
 <div class="call mistake"><span class="ct">Where this goes wrong</span><p>Somebody promises a stakeholder that a new value can be added in the tag property, because Tags does exactly that on the website every week. The rule gets built and fires against an event that carries nothing to attach. Nothing errors and nothing arrives, and the request actually needed a developer and a release all along, three weeks later than it needed to.</p></div>
-<div class="call check"><span class="ct">&#10003; Ready when</span><p>A Mobile property carries the four extensions, each environment points at its own datastream, and a library has been published to Development. The Development Environment File ID is now available under Environments, and that is the value a developer needs next.</p></div>
+<div class="call check"><span class="ct">&#10003; Ready when</span><p>A Mobile property carries the four extensions and the lifecycle rule, each environment points at its own datastream, and a library has been published to Development. The Development Environment File ID is now available under Environments, and that is the value a developer needs next.</p></div>
