@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mobile SDK Migration — Step Map</title>
+<style>
+  :root{
+    --bg:#fbfbfa; --card:#fff; --ink:#1c1c1a; --ink2:#55534e; --ink3:#8a8781;
+    --rule:#e5e3de; --accent:#1f6f5c; --accent-l:#eaf4f1; --warn:#b45309;
+    --warn-l:#fef3e2; --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  }
+  @media (prefers-color-scheme:dark){
+    :root{--bg:#16171a; --card:#1d1f23; --ink:#e8e6e3; --ink2:#a8a5a0; --ink3:#78756f;
+          --rule:#2c2f34; --accent:#5cc0a3; --accent-l:#17302a; --warn:#f0b357; --warn-l:#2e2413;}
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);
+       font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;}
+  .wrap{max-width:1080px;margin:0 auto;padding:40px 24px 80px}
+  h1{font-size:30px;line-height:1.2;margin:0 0 6px;letter-spacing:-.02em}
+  .sub{color:var(--ink2);margin:0 0 28px;font-size:15px}
+  h2{font-size:13px;text-transform:uppercase;letter-spacing:.09em;color:var(--accent);
+     margin:44px 0 14px;font-weight:700}
+  h3{font-size:19px;margin:34px 0 4px;letter-spacing:-.01em}
+  .mv-note{color:var(--ink2);font-size:14px;margin:0 0 14px}
+  .panel{background:var(--card);border:1px solid var(--rule);border-radius:10px;
+         padding:18px 20px;margin:0 0 22px}
+  .panel p{margin:0 0 10px}.panel p:last-child{margin:0}
+  table{width:100%;border-collapse:collapse;background:var(--card);
+        border:1px solid var(--rule);border-radius:10px;overflow:hidden;margin:0 0 6px}
+  th{background:var(--accent-l);color:var(--ink);text-align:left;font-size:12px;
+     text-transform:uppercase;letter-spacing:.06em;padding:9px 12px;border-bottom:1px solid var(--rule)}
+  td{padding:11px 12px;border-bottom:1px solid var(--rule);vertical-align:top;font-size:14.5px}
+  tr:last-child td{border-bottom:none}
+  .n{font-variant-numeric:tabular-nums;color:var(--ink3);width:30px;font-weight:600}
+  .t{font-weight:600;width:23%}
+  .seo{color:var(--ink2);font-size:13.5px}
+  code,.slug{font-family:var(--mono);font-size:12.5px;background:var(--accent-l);
+             color:var(--ink);padding:1px 5px;border-radius:4px}
+  .kb{font-family:var(--mono);font-size:12px;color:var(--ink2)}
+  .tag{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.04em;
+       padding:2px 7px;border-radius:99px;text-transform:uppercase}
+  .neutral{background:var(--accent-l);color:var(--accent)}
+  .split{background:var(--warn-l);color:var(--warn)}
+  .open{border-left:3px solid var(--warn);background:var(--warn-l)}
+  .stat{display:flex;gap:26px;flex-wrap:wrap;margin:0 0 26px}
+  .stat div{background:var(--card);border:1px solid var(--rule);border-radius:10px;
+            padding:12px 18px;min-width:120px}
+  .stat b{display:block;font-size:26px;line-height:1.1;letter-spacing:-.02em}
+  .stat span{font-size:12.5px;color:var(--ink2)}
+  .foot{margin-top:50px;padding-top:18px;border-top:1px solid var(--rule);
+        color:var(--ink3);font-size:13px}
+</style>
+</head><body>
+<div class="wrap">
+<h1>Adobe Experience Platform Mobile SDK Migration</h1>
+<p class="sub">Step map, drafted 8 December 2026 · procedure shape · <code>/mobile-sdk-migration/</code> · <b>a proposal: four questions for Amit at the end, then approval to build</b></p>
+
+<div class="panel">
+<p>This document will be the naming authority for the guide. Titles, seotitles and slugs come from here once Amit approves it. Renaming after publication breaks URLs.</p>
+<p>It applies decisions already made rather than reopening them: the destination model of 7 and 8 December (<code>site-architecture.md</code>: dataset plus Analytics, one path, the Analytics field group slots on mobile), the procedure rules in <code>CLAUDE.md</code>, the four-guide decision of 8 December, and the URL rule recorded in <code>web-sdk-implementation-map.html</code>: migration guides keep "-migration".</p>
+</div>
+
+<div class="stat">
+<div><b>15</b><span>steps</span></div>
+<div><b>18</b><span>KB articles</span></div>
+<div><b>1</b><span>References page</span></div>
+<div><b>5</b><span>phases on the front-page map</span></div>
+</div>
+
+<h2>What this guide is</h2>
+<div class="panel">
+<p><b>The reader</b> owns analytics for an app that already sends data to Adobe Analytics through an older Adobe mobile SDK. They are moving it to the Adobe Experience Platform Mobile SDK on the Edge Network. They do not write the app's code; a developer they do not manage does. They want the next instruction.</p>
+<p><b>The goal is the same as the other three guides.</b> Every event goes through the Edge Network to an Experience Platform dataset, the main record, and to Adobe Analytics, fed by the same event. On mobile, Analytics is filled through the Analytics field group slots in the same XDM event (site-architecture.md, 8 December). Analytics keeps running throughout, in the <b>same report suite</b>, so reports carry on without a break.</p>
+<p><b>Three starting points, one path.</b> The app may run the version 4 SDK (Mobile Services, <code>ADBMobile</code>, unsupported since 31 August 2021), the first generation of the Experience Platform SDK (<code>ACP</code>-prefixed names), or the current SDK with the Analytics extension. Step 2 finds out which. Only step 8 differs between them, and only in what the developer removes. From step 9 on, every app is on the same path.</p>
+<p><b>Standalone and complete.</b> Every concept is explained in this guide's own knowledge base, even where the Mobile SDK guide explains it too. Linking to that guide is allowed; depending on it is not.</p>
+<p><b>Two worked examples run through the code steps</b>, chosen because they are what nearly every app already tracks: a <b>screen view</b> (<code>trackState</code> today) and an <b>add to cart</b> action (<code>trackAction</code> with context data today). Each is traced from the old call, through the XDM event, to the same eVar and event in Analytics and to a dataset field.</p>
+</div>
+
+<h2>What is different about migrating an app</h2>
+<div class="panel">
+<p><b>You cannot switch everybody over.</b> On a website, one release replaces the tracking for every visitor. An app release reaches only the people who update. Every older version stays installed and keeps sending through the old path, for years. So the old path is never switched off on a date: the Analytics extension stays in the tag property, and the processing rules stay in the report suite, until the old versions are too few to matter. This shapes four steps (7, 13, 14, 15) and is the guide's spine.</p>
+<p><b>Parity is checked by app version, not side by side.</b> The web migration ran both libraries on the same page. In an app, the last old release and the first new release report into the same report suite at the same time, so the comparison is a breakdown by app version.</p>
+<p><b>Three things change silently</b>, and each gets a step or a warning: lifecycle numbers (the Edge sends an event on every launch and close, with no session timeout); consent (the privacy status the old SDK used is not read by the Edge extensions); and processing rules (they read context data, which the new events no longer carry).</p>
+</div>
+
+<h2>How it differs from the Mobile SDK guide</h2>
+<table>
+<tr><th>Kind</th><th>Steps</th><th>What changes</th></tr>
+<tr><td class="t">Same mechanics</td><td>4 schema · 6 datastream · 13 Assurance</td><td>Written again in this guide's words. Not linked out.</td></tr>
+<tr><td class="t">Reframed</td><td>5 map your variables · 7 tag property · 9 register the extensions · 11 identity · 12 consent</td><td>Mapped from what the app sends today, not designed fresh. Identity and consent are carried across, not set up.</td></tr>
+<tr><td class="t">New</td><td>2 which SDK · 3 inventory · 8 replace the old SDK · 10 replace trackState and trackAction · 14 parity by app version · 15 retire the old path</td><td>The work of leaving something behind.</td></tr>
+<tr><td class="t">Left out</td><td>—</td><td>Decide what to track from scratch, WebViews, reading values from the SDK, the four platform sub-steps (see question 3).</td></tr>
+</table>
+
+<h2>Phase 1 · Take stock <span class="tag neutral">You + developer</span></h2>
+<p class="mv-note">Nothing changes yet. These three decide how long the migration is.</p>
+<table>
+<tr><th>#</th><th>Title</th><th>seotitle</th><th>Slug · KB</th></tr>
+<tr><td class="n">1</td><td class="t">Understand what is changing</td><td class="seo">Migrating to the Adobe Experience Platform Mobile SDK: What Changes</td><td><span class="slug">understand-what-is-changing</span><br><span class="kb">edge-path · contextdata</span></td></tr>
+<tr><td class="n">2</td><td class="t">Find out which SDK the app has</td><td class="seo">Which Adobe Mobile SDK Does Your App Use: v4, ACP or AEP</td><td><span class="slug">find-out-which-sdk-the-app-has</span><br><span class="kb">which-sdk</span></td></tr>
+<tr><td class="n">3</td><td class="t">Take inventory</td><td class="seo">Inventory an Adobe Analytics Mobile Implementation Before Migrating</td><td><span class="slug">take-inventory</span><br><span class="kb">contextdata · processing-rules</span></td></tr>
+</table>
+<p class="mv-note">Step 3's output is one table: every <code>trackState</code> and <code>trackAction</code> call, its context data keys, the processing rule that turns each key into an eVar or event, and the old APIs with no Edge equivalent (timed actions, lifetime value, beacons), each marked keep, replace or drop.</p>
+
+<h2>Phase 2 · Set up Adobe's side <span class="tag neutral">You</span></h2>
+<table>
+<tr><th>#</th><th>Title</th><th>seotitle</th><th>Slug · KB</th></tr>
+<tr><td class="n">4</td><td class="t">Create the schema and the dataset</td><td class="seo">Create the XDM Schema and Dataset for a Mobile SDK Migration</td><td><span class="slug">create-the-schema-and-the-dataset</span><br><span class="kb">schema · analytics-fieldgroup</span></td></tr>
+<tr><td class="n">5</td><td class="t">Map your variables</td><td class="seo">Map Mobile Context Data to XDM and Adobe Analytics Variables</td><td><span class="slug">map-your-variables</span><br><span class="kb">varmap · contextdata</span></td></tr>
+<tr><td class="n">6</td><td class="t">Create the datastream</td><td class="seo">Create the Datastream for a Mobile SDK Migration: Same Report Suite</td><td><span class="slug">create-the-datastream</span><br><span class="kb">datastream</span></td></tr>
+<tr><td class="n">7</td><td class="t">Update the mobile tag property</td><td class="seo">Update the Mobile Tag Property for the Edge Network, Keeping Old Versions Working</td><td><span class="slug">update-the-mobile-tag-property</span><br><span class="kb">tag-property · lifecycle</span></td></tr>
+</table>
+<p class="mv-note">Step 5 extends step 3's table with two columns: the XDM field (standard or tenant) and the Analytics field group slot. Step 6 points the Analytics service at the report suite the app uses today, and the development datastream at a validation suite. Step 7 adds Edge Network, Identity for Edge Network, Consent for Edge Network and the Lifecycle forwarding rule, and <b>keeps the Analytics extension</b> for the versions already installed.</p>
+
+<h2>Phase 3 · Change the app <span class="tag neutral">Developer</span></h2>
+<table>
+<tr><th>#</th><th>Title</th><th>seotitle</th><th>Slug · KB</th></tr>
+<tr><td class="n">8</td><td class="t">Replace the old SDK</td><td class="seo">Replace the Adobe v4 or ACP Mobile SDK with Mobile Core</td><td><span class="slug">replace-the-old-sdk</span><br><span class="kb">which-sdk</span></td></tr>
+<tr><td class="n">9</td><td class="t">Register the Edge extensions</td><td class="seo">Register the Edge Network Extensions in the Adobe Mobile SDK</td><td><span class="slug">register-the-edge-extensions</span><br><span class="kb">edge-path</span></td></tr>
+<tr><td class="n">10</td><td class="t">Replace trackState and trackAction</td><td class="seo">Replace trackState and trackAction with Edge.sendEvent and XDM</td><td><span class="slug">replace-trackstate-and-trackaction</span><br><span class="kb">contextdata · events-list</span></td></tr>
+<tr><td class="n">11</td><td class="t">Move the logged-in ID</td><td class="seo">Move Customer IDs from syncIdentifiers to the Identity Map</td><td><span class="slug">move-the-logged-in-id</span><br><span class="kb">identity</span></td></tr>
+<tr><td class="n">12</td><td class="t">Carry consent across</td><td class="seo">Carry User Consent Across to Consent for Edge Network</td><td><span class="slug">carry-consent-across</span><br><span class="kb">consent</span></td></tr>
+</table>
+<p class="mv-note">Step 8 has three short parts, one per starting point; an app already on the current SDK skips it. Step 9 removes the Analytics extension and the old Identity extension from the code's registration list, never from the tag property. Steps 10 to 12 carry Swift and Kotlin side by side, with one line each for React Native and Flutter (see question 3). Step 10 is the two worked examples.</p>
+
+<h2>Phase 4 · Edge Network <span class="tag neutral">Adobe, automatic</span></h2>
+<p class="mv-note">No step. On the front-page map with "Nothing for you to do here", as in the other guides. ECID moves to the identity map without code (Adobe migrates it on the first launch of the new version).</p>
+
+<h2>Phase 5 · Prove it and retire the old path <span class="tag neutral">You</span></h2>
+<table>
+<tr><th>#</th><th>Title</th><th>seotitle</th><th>Slug · KB</th></tr>
+<tr><td class="n">13</td><td class="t">Validate in Assurance</td><td class="seo">Validate a Mobile SDK Migration in Assurance and the Dataset</td><td><span class="slug">validate-in-assurance</span><br><span class="kb">validation</span></td></tr>
+<tr><td class="n">14</td><td class="t">Prove parity by app version</td><td class="seo">Prove Parity After a Mobile SDK Migration, App Version by App Version</td><td><span class="slug">prove-parity-by-app-version</span><br><span class="kb">parity · lifecycle</span></td></tr>
+<tr><td class="n">15</td><td class="t">Release, then retire the old path</td><td class="seo">Release a Mobile SDK Migration and Retire the Analytics Extension</td><td><span class="slug">release-then-retire-the-old-path</span><br><span class="kb">long-tail · retire</span></td></tr>
+</table>
+<p class="mv-note">After the guide, on the front-page map only: Report in CJA, green, "After this guide".</p>
+
+<h2>Knowledge base · 18 articles</h2>
+<p class="mv-note">The WHY, reached from each step's Why? row, under the plain-language rules. Where the Mobile SDK guide has an article on the same subject, it is rewritten for a reader who is leaving something behind.</p>
+<table>
+<tr><th>Group</th><th>Slug</th><th>Title</th><th>Answers</th></tr>
+<tr><td rowspan="4" class="kb">What changes</td><td><span class="slug">which-sdk</span></td><td class="t">Three generations of Adobe mobile SDK</td><td>v4, ACP and AEP: how to tell them apart in the code, and what each costs to leave</td></tr>
+<tr><td><span class="slug">edge-path</span></td><td class="t">Why Edge.sendEvent, and not Edge Bridge</td><td>The one path this guide takes, and the drop-in alternative it does not (question 1)</td></tr>
+<tr><td><span class="slug">contextdata</span></td><td class="t">From context data to XDM</td><td>A flat bag of keys against a typed record, and why the dataset needs the second</td></tr>
+<tr><td><span class="slug">lifecycle</span></td><td class="t">What happens to lifecycle numbers</td><td>An event on every launch and close, no session timeout, and which metrics move</td></tr>
+<tr><td rowspan="6" class="kb">Adobe's side</td><td><span class="slug">schema</span></td><td class="t">Schema and XDM</td><td>What a schema is, and why fields are named for meaning</td></tr>
+<tr><td><span class="slug">analytics-fieldgroup</span></td><td class="t">The Analytics field group on mobile</td><td>Why mobile fills eVar slots in the event, and why each variable takes one route only</td></tr>
+<tr><td><span class="slug">varmap</span></td><td class="t">The variable map</td><td>One table from the old call to the new field to the same eVar</td></tr>
+<tr><td><span class="slug">processing-rules</span></td><td class="t">What happens to processing rules</td><td>They read context data, new events carry none, and old versions still need them</td></tr>
+<tr><td><span class="slug">datastream</span></td><td class="t">The datastream and the same report suite</td><td>Why history carries on, and why test data has its own suite</td></tr>
+<tr><td><span class="slug">tag-property</span></td><td class="t">One tag property, two generations</td><td>Why the Analytics extension stays for apps already installed</td></tr>
+<tr><td rowspan="4" class="kb">The app</td><td><span class="slug">events-list</span></td><td class="t">The events list replaces, it does not add</td><td>The silent failure that drops a purchase event</td></tr>
+<tr><td><span class="slug">identity</span></td><td class="t">ECID and the logged-in ID</td><td>What moves by itself, and what the developer must move</td></tr>
+<tr><td><span class="slug">consent</span></td><td class="t">Consent does not carry itself across</td><td>Why a user who said no can start being tracked after the update</td></tr>
+<tr><td><span class="slug">validation</span></td><td class="t">Validating both destinations</td><td>Assurance, the dataset row and the validation report suite</td></tr>
+<tr><td rowspan="4" class="kb">Rolling out</td><td><span class="slug">parity</span></td><td class="t">Parity by app version</td><td>What should match, what should not, and how close is close enough</td></tr>
+<tr><td><span class="slug">long-tail</span></td><td class="t">The versions that never update</td><td>Why the old path lives on for years, and how to see its share</td></tr>
+<tr><td><span class="slug">retire</span></td><td class="t">When to retire the old path</td><td>The threshold, and the order: the extension, then the processing rules</td></tr>
+<tr><td><span class="slug">glossary</span></td><td class="t">Glossary</td><td>Every term the guide uses, old and new</td></tr>
+</table>
+
+<h2>Front page and home</h2>
+<div class="panel">
+<p><b>Front page:</b> title, premise, the implementation map with five phases, the Mobile App Basics card, and a sibling card: "No Adobe tracking in the app yet? Use the Mobile SDK guide." The Mobile SDK guide's front page gets the reverse card, as the two web guides have.</p>
+<p><b>Registry:</b> <code>[params.worlds.mobile-sdk-migration]</code>, shape procedure, bodyclass <code>world-mobile</code> (teal: one colour per platform), <code>homesub = "migrate"</code>, header name "Mobile SDK Migration", home tile "AEP Mobile SDK Migration", beside "AEP Web SDK Migration" under "Migrating an existing Adobe setup". Share image in the same template as the other two.</p>
+<p><b>Screenshots:</b> Adobe's, under the 6 December rule, only on steps in an Adobe screen (4, 6, 7, 13). The Apache 2.0 mobile documentation and the MIT Experience Platform documentation are both already credited on <code>/credits/</code>. <b>Dates:</b> new pages, so <code>page-metadata-rules.md</code> applies with no extra work.</p>
+</div>
+
+<h2>Questions for Amit</h2>
+<table>
+<tr class="open"><td class="t">1. Edge Bridge</td><td><b>Proposed: Edge.sendEvent with XDM is the one path. Edge Bridge gets a KB article, not a step.</b> Edge Bridge keeps every <code>trackState</code> and <code>trackAction</code> call and routes them to the Edge, so Analytics works with almost no code change. But the dataset then receives context data, which needs server-side mapping before anyone outside Analytics can read it, and that breaks the destination model. The KB article names it as the fallback when the app cannot be changed in this release, the same way processing rules are the fallback on the web.</td></tr>
+<tr class="open"><td class="t">2. The v4 SDK</td><td><b>Proposed: keep all three starting points.</b> v4 has been unsupported since August 2021, yet apps still ship with it, and its owners are the readers most in need of a guide. It costs one part of step 8 and a few rows in the KB. The alternative is to start from "the app is on the Experience Platform SDK with the Analytics extension" and say v4 is out of scope.</td></tr>
+<tr class="open"><td class="t">3. Platforms</td><td><b>Proposed: no platform sub-steps.</b> Swift and Kotlin side by side in steps 8 to 12, with one line each for React Native and Flutter. The migration's code changes are small and parallel across platforms; four sub-steps, as the Mobile SDK guide's step 6 has, would quadruple the pages for the same instruction. The alternative is sub-steps for step 8 only, where the dependency files genuinely differ.</td></tr>
+<tr class="open"><td class="t">4. Scope</td><td><b>Proposed: Analytics only.</b> Target, Campaign, Audience Manager, Places, media tracking, and retired Mobile Services features (acquisition links, postbacks, in-app messages) are listed in the inventory as "decide separately" and not migrated, and not mentioned as gaps anywhere else.</td></tr>
+</table>
+
+<p class="foot">Sources checked for the step order, from Adobe's mobile SDK documentation (aep-mobile-sdkdocs, Apache 2.0): "Migrate from Analytics mobile extension to Adobe Experience Platform Edge Network" (the nine-step table, keeping the Analytics extension in the tag property for published versions, automatic ECID migration, privacy status not read by Edge extensions, Lifecycle for Edge Network needing a forwarding rule), "Upgrade to the Experience Platform SDKs" (v4 end of support 31 August 2021, a mix of v4 and AEP calls not supported), "Adobe Mobile Library (v4) to Experience Platform Analytics migration" (deprecated APIs), and the "Lifecycle for Edge Network migration reference" (no session timeout, metrics computed at reporting time no longer sent).</p>
+</div>
+</body></html>
