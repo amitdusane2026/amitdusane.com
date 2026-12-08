@@ -82,7 +82,7 @@
 
 {{- /* Guide landing: HowTo listing the 13 steps */ -}}
 {{- if and .IsSection (eq $wshape "procedure") -}}
-  {{- $steps := (where (where .Site.RegularPages "Type" "step") "Section" .Section).ByWeight -}}
+  {{- $steps := (partial "orderedsteps.html" .) -}}
   {{- $els := slice -}}
   {{- range $i, $s := $steps -}}
     {{- $els = $els | append (dict "@type" "HowToStep" "position" (add $i 1) "name" $s.Title "url" $s.Permalink) -}}

@@ -1,0 +1,16 @@
+{{- /* The steps of a procedure world, in reading order: each step, then its
+     platform sub-steps by their substep number (iOS, Android, React Native,
+     Flutter). Added 9 December 2026. Sub-steps share their parent's weight,
+     and ByWeight alone broke that tie alphabetically, so Previous / Next and
+     the front page ran Android, Flutter, iOS, React Native while the rail ran
+     by number. Every template that lists or walks steps reads this. */ -}}
+{{- $all := (where (where site.RegularPages "Type" "step") "Section" .Section).ByWeight -}}
+{{- $subs := where $all "Params.substep" "!=" nil -}}
+{{- $out := slice -}}
+{{- range where $all "Params.substep" nil -}}
+  {{- $out = $out | append . -}}
+  {{- range sort (where $subs "Params.stepnum" .Params.stepnum) "Params.substep" -}}
+    {{- $out = $out | append . -}}
+  {{- end -}}
+{{- end -}}
+{{- return $out -}}

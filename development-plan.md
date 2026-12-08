@@ -3415,3 +3415,21 @@ comes from now" (the map's "replaces, it does not add" could not be supported).
 
 462 pages on a production build, 463 on staging. All four data collection
 guides now exist. Next: Amit's review on staging, then one launch.
+
+## 9 December 2026: outside QA review of the two new guides
+
+Amit commissioned an independent review of Web SDK Implementation and Mobile
+SDK Migration and asked for it to be judged, not taken whole. Adopted: consent
+wording after a refusal; the customer ID is still personal data and needs the
+privacy owner's approval; a single-page app scope note; v4 retirement split
+from v5/current (a v4 app does not read the tag property, so publishing cannot
+stop it); the ECID opted-out exception and an upgrade test in step 13; the
+restored signed-in session (both mobile guides); the BOM pin note on the
+migration's Android page; React Native start-up with then/catch in useEffect.
+Migration steps 14 and 15 became "Release, then prove parity" and "Retire the
+old path", old slugs aliased, because parity needs real users. Not adopted:
+the schema caption (it already names the field group). Found beyond the
+review: the Flutter start-up line in both mobile guides would not compile; it
+needs the named appId: parameter. Platform sub-steps now run iOS, Android,
+React Native, Flutter in Previous/Next and on both front pages
+(partials/orderedsteps.html), not alphabetically. 462 pages.

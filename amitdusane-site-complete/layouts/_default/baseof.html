@@ -58,7 +58,7 @@
      shared shell rules stay shared. */}}
 <body class="{{ if $bodyclass }}{{ $bodyclass }}{{ else if .IsHome }}page-home{{ else }}page-plain{{ if eq .Type "about" }} page-about{{ end }}{{ end }}{{ if eq .Type "lesson" }} has-rail{{ end }}{{ if $basics }} world-basics{{ end }}{{ if $book }} k-inbook{{ end }}{{ if and $cert (or (eq .Type "certlesson") (eq .Type "certref")) }} k-spine{{ end }}{{ if $asks }} asks{{ end }}"{{ with .Params.pfpage }} data-pf-page="{{ . }}"{{ end }}>
 {{ if $proc }}
-  {{ $steps := (where (where .Site.RegularPages "Type" "step") "Section" .Section).ByWeight }}
+  {{ $steps := (partial "orderedsteps.html" .) }}
   {{ $curnum := 0 }}{{ if eq .Type "step" }}{{ $curnum = .Params.stepnum }}{{ end }}
   {{ partial "siteheader.html" . }}
   {{- /* The guide's front page has its own Knowledge Base and References links,

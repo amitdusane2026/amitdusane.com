@@ -11,7 +11,7 @@ params:
   stepnum: 11
   kbids: ["identity"]
 ---
-<div class="narrative">Two kinds of ID travel with every event. The ECID identifies the phone; it moves across by itself on the first launch of the new version.<br><br>The customer ID, sent when the user logs in, does not. The old code sent it with <span class="mn">syncIdentifiers</span>, and the new code sends it in the identity map.</div>
+<div class="narrative">Two kinds of ID travel with every event. The ECID identifies the phone; it moves across by itself on the first launch of the new version, unless the user had opted out in the old version, which cleared it.<br><br>The customer ID, sent when the user logs in, does not. The old code sent it with <span class="mn">syncIdentifiers</span>, and the new code sends it in the identity map.</div>
 <div class="why-row"><span class="wl">Why?</span><a class="why" href="/mobile-sdk-migration/kb/identity/" data-kb="identity">What moves by itself, and what does not? <span class="arr">&#8599;</span></a></div>
 <h2>Find the old call</h2>
 <p>Ask the developer to search for these. Each one is replaced below.</p>
@@ -87,5 +87,6 @@ Identity.removeIdentity(new IdentityItem("cust-8842190"), "CustomerID");</pre></
   </div>
 </div>
 <p>The ID is kept on the phone and sent with every event until it is removed, so it is set once at login, not on every event.</p>
+<div class="call margin"><span class="ct">Users who are already logged in</span><p>After the update, most logged-in users open the app still signed in, so the login code never runs and no customer ID is sent. Ask the developer to send it once at launch too, wherever the app restores a signed-in session. It is the same call as at login.</p></div>
 <div class="call mistake"><span class="ct">Where this goes wrong</span><p>The old code is removed and the new code is never written, because &ldquo;the SDK migrates identity automatically&rdquo;. It migrates the ECID only. Logged-in users in the new version then arrive with no customer ID, and anything that joins app data to customer records stops matching. Nothing reports an error.</p></div>
 <div class="call check"><span class="ct">&#10003; Ready when</span><p>No <span class="mn">syncIdentifiers</span> call is left, the namespace exists, and after a test login the identity map in Assurance shows the customer ID next to the ECID.</p></div>

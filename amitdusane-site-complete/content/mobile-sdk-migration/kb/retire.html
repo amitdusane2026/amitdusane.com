@@ -13,7 +13,7 @@ params:
 ---
 <p class="khook">Retiring the old path is the last step of the migration. The decision is made by the data, not by a date.</p>
 <p><b>The threshold.</b> Agree it with the people who use the reports, for example under 2% of visits for a full month. Below that, losing the old versions&rsquo; data changes no decision.</p>
-<p><b>The order.</b> First remove the Adobe Analytics extension from the tag property and publish. Old versions stop sending to Analytics on their next launch. If something unexpected appears, adding the extension back restores them.</p>
+<p><b>The order.</b> For v5 (ACP) and current-SDK apps, first remove the Adobe Analytics extension from the tag property and publish. Old versions stop sending to Analytics when they next download the property. If something unexpected appears, adding the extension back restores them. A v4 app reads its settings from a file inside the app, so nothing you publish stops it. Its old versions send until their users update, or until the app team sets a minimum supported version.</p>
 <p>Wait one full reporting month. Then disable the processing rules that read the old context data. Disable rather than delete, so anyone can still see how old data was built.</p>
 <p>Doing it the other way round is the common failure. Rules removed while old versions still send leave their eVars empty, and there is no way to fill them afterwards.</p>
 <div class="arch"><span class="at">&#9873; Architect&rsquo;s Decision</span><p>Extension first, rules last, and only after the old share has stayed under the threshold for a month. Put the date in the calendar when the threshold is reached, not when the release ships.</p></div>

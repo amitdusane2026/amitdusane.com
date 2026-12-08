@@ -29,8 +29,13 @@ flutter pub add flutter_aepassurance</pre></div>
 <h2>Start it</h2>
 <div class="code"><button class="copy">Copy</button><pre>import 'package:flutter_aepcore/flutter_aepcore.dart';
 
+// Inside an async function that runs once at start-up
 MobileCore.setLogLevel(LogLevel.debug);
-MobileCore.initializeWithAppId("YOUR_ENVIRONMENT_FILE_ID");</pre></div>
-<p>From version 5 of the plugins, this one call in Dart replaces all the native start-up code. Put it in <span class="mn">main()</span> or the first widget&rsquo;s start-up, before the first screen is drawn.</p>
+try {
+  await MobileCore.initializeWithAppId(appId: "YOUR_ENVIRONMENT_FILE_ID");
+} catch (e) {
+  debugPrint("Adobe SDK did not start: $e");
+}</pre></div>
+<p>From version 5 of the plugins, this one call in Dart replaces all the native start-up code. Put it in <span class="mn">main()</span> or the first widget&rsquo;s start-up, before the first screen is drawn. Note the <span class="mn">appId:</span> label: without it the code does not compile.</p>
 <div class="call mistake"><span class="ct">Where this goes wrong</span><p>The plugins are swapped in <span class="mn">pubspec.yaml</span>, but the native start-up lines for ACP stay in place. The Dart code compiles and the iOS or Android build fails later. Ask for both native builds to be run before the change is merged.</p></div>
 <div class="call check"><span class="ct">&#10003; Ready when</span><p>No <span class="mn">flutter_acp</span> plugin is left, the AEP plugins are in, both native builds succeed, and SDK logs appear on launch. Continue at <a href="/mobile-sdk-migration/register-the-edge-extensions/">Register the Edge extensions</a>.</p></div>

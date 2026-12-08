@@ -1,6 +1,6 @@
 {{ define "main" }}
 {{ $cur := . }}
-{{ $steps := (where (where .Site.RegularPages "Type" "step") "Section" .Section).ByWeight }}
+{{ $steps := (partial "orderedsteps.html" .) }}
 {{ $total := len $steps }}
 {{- /* The counter counts steps, not pages: a sub-step (6.1 to 6.4) is part of
      its parent, so "Step 06 of 15", never "of 19". Since 11 September 2026.

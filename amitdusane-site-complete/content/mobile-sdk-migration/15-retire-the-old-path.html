@@ -1,0 +1,36 @@
+---
+lastmod: 2026-12-08
+published: 2026-12-08
+title: "Retire the old path"
+seotitle: "Retire the Old Mobile SDK Path After a Migration"
+description: "Watch old app versions fade, and switch the old path off only when their share is too small to matter. v4 apps and newer apps are retired in different ways."
+slug: "retire-the-old-path"
+aliases: ["/mobile-sdk-migration/release-then-retire-the-old-path/"]
+weight: 15
+type: step
+params:
+  stepnum: 15
+  kbids: ["long-tail", "retire"]
+---
+<div class="narrative">Old versions stay installed for months, some for years. Their data keeps arriving through the old path, so you switch that path off only when what it carries is too small to matter.<br><br>How it is switched off depends on where the old versions read their settings. A v5 (ACP) or current-SDK app downloads the mobile tag property, so a change you publish there reaches it. A v4 app reads a file built into the app, and nothing you publish changes it.</div>
+<div class="why-row"><span class="wl">Why?</span><a class="why" href="/mobile-sdk-migration/kb/long-tail/" data-kb="long-tail">Why do old versions never disappear? <span class="arr">&#8599;</span></a><a class="why" href="/mobile-sdk-migration/kb/retire/" data-kb="retire">When is it safe to retire? <span class="arr">&#8599;</span></a></div>
+<div class="actionblock"><div class="abh">Watch the old share every month</div><div class="astep"><div class="an">1</div><div>
+  <div class="al"><span class="lbl">Where</span> Analytics Workspace, App ID dimension, Visits metric</div>
+  <div class="al"><span class="lbl">Do</span> Use the same Visit segments as step 14, grouped into old SDK versions and new SDK versions, and chart each group&rsquo;s share of visits over time.</div>
+</div></div>
+<div class="astep"><div class="an">2</div><div>
+  <div class="al"><span class="lbl">Do</span> Agree a threshold with the report users, such as under 2% of visits for a full month.</div>
+</div></div></div>
+<div class="actionblock"><div class="abh">Retire, in this order</div><div class="do-intro">Only when the old share is below the threshold.</div><div class="astep"><div class="an">1</div><div>
+  <div class="al"><span class="lbl">Do</span> <b>If the old versions are v5 (ACP) or the current SDK:</b> remove the Adobe Analytics extension, and the old Identity extension if nothing else uses it, from the tag property. Publish. Old versions stop sending to Analytics when they next download the property, usually at their next launch.</div>
+  <div class="al"><span class="lbl">Do</span> <b>If they are v4:</b> there is nothing to remove, because a v4 app does not read the tag property. Its old versions keep sending until their users update. To end that sooner, the app team sets a minimum supported version, which asks those users to update before they continue.</div>
+</div></div>
+<div class="astep"><div class="an">2</div><div>
+  <div class="al"><span class="lbl">Do</span> Wait one full reporting month, so a late surprise can still be undone by adding the extension back.</div>
+</div></div>
+<div class="astep"><div class="an">3</div><div>
+  <div class="al"><span class="lbl">Do</span> Disable the processing rules that read the old context data keys. Disable rather than delete, so they can be read later. Any old version still sending after this arrives with empty eVars, which is why the threshold comes first.</div>
+</div></div></div>
+<p>A minimum supported version is a product decision, not an analytics one, because it affects users. For a v4 app it is the only way to end the old path early; for newer apps it simply shortens the tail.</p>
+<div class="call mistake"><span class="ct">Where this goes wrong</span><p>The processing rules are deleted on release day, as a tidy-up. Every user who has not yet updated still sends context data, and their eVars go empty that afternoon. Rules come out last, after the extension and after the old share has fallen.</p></div>
+<div class="call check"><span class="ct">&#10003; Ready when</span><p>The date to retire the old path is decided by the old share, not by the calendar. When it is retired, the old path is closed in the way that fits its SDK, and the rules go last. Then the app is fully on the Edge Network, and the dataset is ready for Customer Journey Analytics.</p></div>

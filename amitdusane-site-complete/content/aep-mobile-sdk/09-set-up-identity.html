@@ -1,6 +1,6 @@
 ---
 published: 2026-09-06
-lastmod: 2026-09-08
+lastmod: 2026-12-08
 title: "Set up identity"
 seotitle: "ECID and Customer IDs in the Adobe Mobile SDK"
 description: "The ECID identifies a device, not a person. Adding your own customer ID is what lets one human being be recognised across an app and a website."
@@ -84,5 +84,6 @@ Identity.updateIdentities(identityMap);</pre></div>
 <tr><td>Auth state</td><td>A real claim about whether this person proved who they are. It should be accurate rather than always set to authenticated.</td></tr>
 </tbody></table>
 <div class="call mistake"><span class="ct">Where this goes wrong</span><p>The app sends a customer ID and the website sends the same value under a different namespace. Both implementations pass their own tests, both look correct on their own, and the profiles never join. Agree the namespace once, in writing, before either side builds anything.</p></div>
+<div class="call margin"><span class="ct">Users who are already signed in</span><p>When the SDK first ships in an app that already has signed-in users, most of them open the new version still signed in, so the sign-in code never runs and no customer ID is sent. Send it once at launch too, wherever the app restores a signed-in session. It is the same call as at sign-in.</p></div>
 <div class="call margin"><span class="ct">If the app has WebView screens</span><p>A WebView is a browser, so it gets its own ECID and one person becomes two. Joining them is one call on the app side and nothing at all on the web side, and it is the whole of <a href="/aep-mobile-sdk/measure-webview-screens/">Measure WebView screens</a>. If you do not yet know whether the app has any, settle that before you finish this step rather than after.</p></div>
 <div class="call check"><span class="ct">&#10003; Ready when</span><p>The ECID is present on every event, and a customer ID is sent on the same namespace the web implementation uses, at the moment somebody signs in. <b>Removing it on sign-out matters just as much</b>, and is the half people forget.</p></div>

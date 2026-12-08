@@ -19,12 +19,12 @@ params:
 <tr><td>How the app sends</td><td><b>Before:</b> <span class="mn">trackState</span> and <span class="mn">trackAction</span>, with context data.<br><b>After:</b> <span class="mn">Edge.sendEvent</span>, with an XDM event built from a schema.</td></tr>
 <tr><td>Where data lands</td><td><b>Before:</b> Adobe Analytics only.<br><b>After:</b> an Experience Platform dataset, the main record, and Adobe Analytics.</td></tr>
 <tr><td>How variables are filled</td><td><b>Before:</b> processing rules copy context data keys into eVars and events.<br><b>After:</b> the event carries the eVar and event values itself, in the Analytics field group.</td></tr>
-<tr><td>Lifecycle</td><td><b>Before:</b> one launch per session, with a session timeout.<br><b>After:</b> one event every time the app opens and one every time it closes, with no timeout.</td></tr>
+<tr><td>Lifecycle</td><td><b>Before:</b> one launch per session, with a session timeout.<br><b>After:</b> one event every time the app comes to the foreground and one every time it goes to the background, with no timeout. Coming back to the app counts as a new launch.</td></tr>
 <tr><td>Consent</td><td><b>Before:</b> the SDK&rsquo;s privacy status.<br><b>After:</b> the Consent for Edge Network extension. The old setting is not read.</td></tr>
 </tbody></table>
 <h2>What stays the same</h2>
 <p><b>The report suite.</b> The datastream sends to the report suite the app uses today, so the reports carry on without a break and history stays in one place.</p>
-<p><b>The visitor.</b> The Experience Cloud ID (ECID) on each phone moves across by itself on the first launch of the new version. Returning users are not counted as new.</p>
+<p><b>The visitor.</b> The Experience Cloud ID (ECID) on each phone moves across by itself on the first launch of the new version, so returning users are not counted as new. The one exception: if the user had opted out in the old version, its ECID was cleared, and the new version creates a new one.</p>
 <p><b>The eVar and event numbers.</b> eVar5 stays eVar5. Only the route a value takes to reach it changes.</p>
 <h2>The thing that makes an app migration different</h2>
 <p>On a website, one release changes the tracking for every visitor at once. In an app, a release reaches only the people who update.</p>

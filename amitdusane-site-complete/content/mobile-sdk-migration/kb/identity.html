@@ -12,7 +12,7 @@ params:
   grouplabel: "The app"
 ---
 <p class="khook">Two IDs matter in this migration. One moves by itself and one does not.</p>
-<p>The <b>ECID</b>, Experience Cloud ID, identifies the app install. The old SDK stored it on the phone. On the first launch of the new version, Identity for Edge Network reads that stored ID and keeps it, so returning users are not counted as new.</p>
+<p>The <b>ECID</b>, Experience Cloud ID, identifies the app install. The old SDK stored it on the phone. On the first launch of the new version, Identity for Edge Network reads that stored ID and keeps it, so returning users are not counted as new. The exception is a user who had opted out in the old version: that cleared the stored ID, so the new version creates a new one.</p>
 <p>The <b>customer ID</b> identifies the person after they log in. The old code sent it with <span class="mn">syncIdentifiers</span> and an identifier type, such as <span class="mn">CustomerID</span>. Nothing in the new SDK reads those old calls.</p>
 <p>The new code sends it in the <b>identity map</b>, the part of every XDM event that lists IDs. Each ID has a namespace, the label that says what kind of ID it is. Use the same name as the old identifier type, so the data lines up.</p>
 <p>Without this, everything that joins app data to customer records stops matching for users on the new version, and no error appears.</p>

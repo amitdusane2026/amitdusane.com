@@ -29,10 +29,16 @@ npm install @adobe/react-native-aepedgeconsent
 npm install @adobe/react-native-aepassurance</pre></div>
 <p>On iOS, run <span class="mn">pod install</span> in the <span class="mn">ios</span> folder afterwards, so the native parts are fetched.</p>
 <h2>Start it</h2>
-<div class="code"><button class="copy">Copy</button><pre>import { MobileCore, LogLevel } from '@adobe/react-native-aepcore';
+<div class="code"><button class="copy">Copy</button><pre>import { useEffect } from 'react';
+import { MobileCore, LogLevel } from '@adobe/react-native-aepcore';
 
-MobileCore.setLogLevel(LogLevel.DEBUG);
-MobileCore.initializeWithAppId("YOUR_ENVIRONMENT_FILE_ID");</pre></div>
-<p>From version 7 of the packages, this one call in JavaScript replaces all the native start-up code. Put it where the app starts, before the first screen is drawn.</p>
+// In the app's root component, so it runs once
+useEffect(() =&gt; {
+  MobileCore.setLogLevel(LogLevel.DEBUG);
+  MobileCore.initializeWithAppId("YOUR_ENVIRONMENT_FILE_ID")
+    .then(() =&gt; console.log("Adobe SDK started"))
+    .catch((error) =&gt; console.log("Adobe SDK did not start", error));
+}, []);</pre></div>
+<p>From version 7 of the packages, this one call in JavaScript replaces all the native start-up code. Put it in the app&rsquo;s root component, so it runs once, before the first screen is drawn. Starting the SDK takes a moment, which is why it reports back when it has finished.</p>
 <div class="call mistake"><span class="ct">Where this goes wrong</span><p>The ACP packages are uninstalled, but their start-up lines stay in the native files. The JavaScript build succeeds and the native build fails, often on a machine other than the one where the change was made. Ask for both native builds to be run before the change is merged.</p></div>
 <div class="call check"><span class="ct">&#10003; Ready when</span><p>No <span class="mn">react-native-acp</span> package is left, the AEP packages are in, both native builds succeed, and SDK logs appear on launch. Continue at <a href="/mobile-sdk-migration/register-the-edge-extensions/">Register the Edge extensions</a>.</p></div>
