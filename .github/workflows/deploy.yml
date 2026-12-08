@@ -30,6 +30,15 @@ jobs:
           sudo dpkg -i /tmp/hugo.deb
       - name: Checkout
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      # Page dates (CLAUDE.md, "Page dates"). Every page that is new or changed
+      # since the commit production held before this push must carry this
+      # release's date, which release-dates.js --apply sets. If it was not run,
+      # the deploy stops here and the live site stays as it was.
+      - name: Check page dates
+        if: github.event_name == 'push' && github.event.before != '0000000000000000000000000000000000000000'
+        run: node release-dates.js --check ${{ github.event.before }}
       - name: Setup Pages
         uses: actions/configure-pages@v5
       # The Hugo site lives in amitdusane-site-complete/, not at the repo root.

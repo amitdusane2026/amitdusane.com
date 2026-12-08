@@ -3365,9 +3365,10 @@ Next: Amit's review on staging.
 Later the same day, from Amit's final staging checklist: step 4's screenshot
 showed a Profile schema and was replaced with Adobe's ExperienceEvent one
 (platform-learn.en, MIT, added to the credits page); step 1 now says the guide
-works in Tags. Every dated page now shows Published and Updated, from
-partials/pagedates.html. Pages new in the launch carry newatlaunch: true, and
-the launch commit sets params.launchDate in hugo.toml (CLAUDE.md, staging
-first). References pages and the Basics glossaries gained a dates-only line.
+works in Tags. Page dates now follow written rules (CLAUDE.md, "Page dates"):
+Published always, Updated only when it differs. release-dates.js sets both
+on every push to main from the diff against production, and deploy.yml
+refuses to publish if it was not run. References pages and the Basics
+glossaries gained a dates line.
 Front pages, landings, indexes and Mock Tests stay undated. Next: Amit's
 review on staging, then launch.

@@ -34,9 +34,32 @@ GitHub: `amitdusane2026/amitdusane.com`. Two branches, and the difference is loa
 
 **Since 5 December 2026 the working mode is staging first, one launch.** Amit's decision: everything unlaunched (Certification Guides, Mock Tests, both Basics sections, the Mobile SDK guide, Web SDK Implementation, and a new guide for moving apps from the old Adobe mobile SDKs to the AEP Mobile SDK) is built on `develop` and lands on staging, with no interim launches. He then reviews the whole site there in his own time, and if it is good it all goes to production in one push. So do not wait for his review between pieces of work, and do not propose a launch until he has finished reviewing.
 
-**Launch day sets every new page's created date** (Amit, 8 December 2026). Every dated page shows two dates, Published and Updated, both decided in `partials/pagedates.html`, which feeds the byline and the structured data alike. A page that is new in this launch is created on launch day, not on the day it was drafted. Those pages carry `newatlaunch: true`: by cascade from the `_index` of Mobile SDK, Mobile App Basics, Website Basics, Certification Guides and Mock Tests, and by hand on the Web SDK article `kb/names` and on `/credits/`.
+### Page dates: the rules for every page, every release
 
-**So the launch commit to `main` must set `launchDate` in `[params]` of `hugo.toml` to that day, taken from `date -u`.** Every `newatlaunch` page then shows it as Published, and Updated is never earlier than Published, so it shows the launch date too until the page is edited again. Until launch the param is empty and staging shows each page's own drafting date. **Any page created on `develop` before launch, in a section that is already live, needs `newatlaunch: true` by hand**; a new section gets it from one `cascade` block. Pages that existed on `main` keep their real Published date, and Web SDK Migration, the one live section changed in this round, carries 8 December 2026 as Updated on every changed page. Adobe Analytics Learning is unchanged. Once launched, remove the flags and the param in a later commit, or leave them; they do nothing once every page's date is in the past.
+Decided by Amit on 8 December 2026. The site is near 400 pages and he will not check dates page by page, so **the dates are set by a script and enforced by the deploy, never typed by hand for a release.**
+
+**What a reader sees.** A dated page shows **Published**, and shows **Updated** beside it only when Updated is a different day. A page that has never changed since it went live shows Published alone. `partials/pagedates.html` decides this once and feeds both the byline and the structured data, so they cannot disagree.
+
+**Dates are about production, not about drafting.** What a page carries on `develop` and on staging is only a draft date. The dates that matter are set when a page reaches `main`:
+
+| The page, compared with production | Published | Updated |
+|---|---|---|
+| **New** (not on `main` yet) | the go-live day | the go-live day, so it is not shown |
+| **Changed** (on `main`, and its content file differs) | unchanged | the go-live day |
+| **Renamed** (new file whose `aliases` name a URL `main` had) | unchanged | the go-live day |
+| **Unchanged** | unchanged | unchanged |
+
+"Changed" means the page's own content file changed. A change to a layout, a stylesheet or the site-wide footer changes no page's dates.
+
+**How: `release-dates.js` at the repository root.** Every push to `main`, a launch or a hotfix, runs this first, on the commit that is about to go:
+
+1. `git fetch origin`, then `node release-dates.js` to see the list (a dry run against `origin/main`).
+2. `node release-dates.js --apply`. It writes `published` and `lastmod` from today's UTC date.
+3. Build, assert the page count, commit, push `develop`, then push to `main` the same UTC day.
+
+**The deploy enforces it.** `.github/workflows/deploy.yml` runs `node release-dates.js --check <the commit main held before the push>` before building. If any new or changed page does not carry the go-live date (today or yesterday in UTC, for a push near midnight), the deploy stops, prints the pages, and the live site stays as it was. The fix is always the same: run `--apply`, commit, push again. A hotfix branch made in a worktree runs the script there, against `origin/main`, in the same way.
+
+**For the first launch** that means 174 new pages (Mobile SDK, both Basics sections, Certification Guides, Mock Tests, the Web SDK article "Update variable and Send event", `/credits/`) take the launch day as Published, and the 39 changed Web SDK Migration pages keep their June dates and take it as Updated. Adobe Analytics Learning differs from `main` in no file and is not touched. Until then staging shows draft dates, including 8 December 2026 as Updated on the Web SDK pages.
 
 **The site launched on 4 September 2026 and both branches now share one history.** Until that day they had none: `main` grew from the original GitHub upload with the site at the repo root, `develop` from a `git init` here with the site inside `amitdusane-site-complete/`. `git merge-base` returned nothing, so a merge was impossible without `--allow-unrelated-histories`, and it would have left 72 stale June files at the root and conflicted on `deploy.yml`, the one file both carried. `main` was therefore replaced outright with `git push origin develop:main --force-with-lease`. **That was a one-off. Every launch from here is an ordinary push**, and `main` should never again be force-pushed without a reason as good as that one.
 
@@ -687,7 +710,7 @@ weight: 2
 
 `description` is the Google snippet and the LinkedIn preview. 110 to 160 characters. Written as a promise about the content, not a summary. No "Learn about", no "Master the".
 
-`lastmod` is set manually, never derived from git. A date that lies is worse than no date.
+`published` and `lastmod` are draft dates while a page lives only on `develop`, and nobody needs to keep them accurate there. On the way to production `release-dates.js` sets them from what actually changed, under the rules in "Page dates" above. Never edit them by hand to make a page look fresh: a date that lies is worse than no date.
 
 **Front matter carries text, never HTML.** `{{ .Title }}` and `{{ .Description }}` are escaped on output, so an entity written into front matter reaches the reader as the entity itself. A KB title written as `What &ldquo;add the SDK&rdquo; means` shipped on 6 September 2026 and rendered with the raw `&ldquo;` visible in the heading, the breadcrumb and the index card. Amit caught it on the page.
 

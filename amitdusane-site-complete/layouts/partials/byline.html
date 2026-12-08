@@ -11,7 +11,7 @@
                  no author, no credential, no read time. 8 December 2026.
 
    The dates come from partials/pagedates.html, which also feeds the
-   structured data, and which holds the launch-day rule for new pages.
+   structured data, and which decides whether Updated is shown at all.
 
    Read time is computed here once and published on data-readmins so the
    in-page spine reads it rather than recounting. Two independent counts
@@ -24,9 +24,10 @@
 {{- $d := partial "pagedates.html" $p -}}
 {{- if $only }}
 <div class="byline byline-dates">
-  {{ with $d.pub }}<time class="by-date" datetime="{{ .Format "2006-01-02" }}">Published: {{ .Format "2 Jan 2006" }}</time>
+  {{ with $d.pub }}<time class="by-date" datetime="{{ .Format "2006-01-02" }}">Published: {{ .Format "2 Jan 2006" }}</time>{{ end }}
+  {{- if $d.showupd }}{{ if $d.pub }}
   <span class="by-sep" aria-hidden="true">&middot;</span>{{ end }}
-  <time class="by-date" datetime="{{ $d.upd.Format "2006-01-02" }}">Updated: {{ $d.upd.Format "2 Jan 2006" }}</time>
+  <time class="by-date" datetime="{{ $d.upd.Format "2006-01-02" }}">Updated: {{ $d.upd.Format "2 Jan 2006" }}</time>{{ end }}
 </div>
 {{- else -}}
 <div class="byline{{ if not $full }} byline-lite{{ end }}"{{ if $full }} data-readmins="{{ $mins }}"{{ end }}>
@@ -38,11 +39,12 @@
   <span class="by-cred">{{ partial "years.html" $p }} years in digital analytics, {{ $p.Site.Params.adobeYears }} of them at Adobe</span>
   {{- if $full }}
   <span class="by-sep" aria-hidden="true">&middot;</span>
-  {{- /* Both dates, always: Amit's ruling of 8 December 2026, which replaces
-     the earlier rule of hiding Updated when it matched Published. */ -}}
-  {{ with $d.pub }}<time class="by-date" datetime="{{ .Format "2006-01-02" }}">Published: {{ .Format "2 Jan 2006" }}</time>
+  {{- /* Updated only when it is a different day from Published: the rule
+     is in partials/pagedates.html and CLAUDE.md, "Page dates". */ -}}
+  {{ with $d.pub }}<time class="by-date" datetime="{{ .Format "2006-01-02" }}">Published: {{ .Format "2 Jan 2006" }}</time>{{ end }}
+  {{- if $d.showupd }}{{ if $d.pub }}
   <span class="by-sep" aria-hidden="true">&middot;</span>{{ end }}
-  <time class="by-date" datetime="{{ $d.upd.Format "2006-01-02" }}">Updated: {{ $d.upd.Format "2 Jan 2006" }}</time>
+  <time class="by-date" datetime="{{ $d.upd.Format "2006-01-02" }}">Updated: {{ $d.upd.Format "2 Jan 2006" }}</time>{{ end }}
   <span class="by-sep" aria-hidden="true">&middot;</span>
   <span class="by-read">{{ $mins }} min read</span>
   {{- end }}
