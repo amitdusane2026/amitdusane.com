@@ -174,7 +174,7 @@ It needs nothing in `phases`, no template of its own and no change to `baseof.ht
 
 *Rebuilt 3 December 2026 on Amit's calls, and frozen by him the same day.*
 
-**The home page is a numbered journey, and every section finds its place from its shape.** In reading order: a one-line hero ("Learn, implement and get certified in digital analytics"), then a **Fundamentals strip** (step 1, low and wide, the Basics sections as chips), then four columns: **2 Product Courses** (wider, larger tiles), **3 Implementation**, **4 Certification Guides**, **5 Mock Tests**. The numbers say the order Amit wants a visitor to follow: basics, the product, implementing it, the exam, the mock test.
+**The home page is a numbered journey, and every section finds its place from its shape.** In reading order: a one-line hero ("Learn, implement and get certified in digital analytics"), then a **Fundamentals strip** (step 1, low and wide, the Basics sections as chips), then four columns: **2 Product Courses** (the same width as the others since 8 December 2026, with a larger tile), **3 Implementation**, **4 Certification Guides**, **5 Mock Tests**. The numbers say the order Amit wants a visitor to follow: basics, the product, implementing it, the exam, the mock test.
 
 **Mechanics, all in `layouts/index.html`:**
 
