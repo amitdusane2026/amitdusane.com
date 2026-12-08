@@ -75,7 +75,7 @@ Every authored page carries one line, in one format, from one partial (`partials
 | Published, Updated | "Page dates" above | on commit, then at go-live |
 | Read time | the page's own words at 220 a minute, never under 1 minute | on every build, so it always matches the current text |
 
-**Never type a year count anywhere on the site.** Use `{{ partial "years.html" . }}` for the digit, or `(dict "ctx" . "words" true)` for the word. The home page, About, the About overlay and every byline already do. The one exception is `static/appmeasurement-to-web-sdk-guide-offline.html`, a June 2026 standalone file Hugo copies untouched, which still says "16+ years".
+**Never type a year count anywhere on the site.** Use `{{ partial "years.html" . }}` for the digit, or `(dict "ctx" . "words" true)` for the word. The home page, About, the About overlay and every byline already do. The one file that broke this, a June 2026 standalone copy of the Web SDK guide at `/appmeasurement-to-web-sdk-guide-offline.html` that said "16+ years", was deleted on 8 December 2026; its URL redirects to the guide.
 
 **For the first launch** that means 174 new pages (Mobile SDK, both Basics sections, Certification Guides, Mock Tests, the Web SDK article "Update variable and Send event", `/credits/`) take the launch day as Published, and the 39 changed Web SDK Migration pages keep their June dates and take it as Updated. Adobe Analytics Learning differs from `main` in no file and is not touched. Until then staging shows the commit dates.
 

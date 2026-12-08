@@ -1,5 +1,7 @@
 ---
+lastmod: 2026-12-08
 outputs: ["HTML","JSON","RSS"]
+aliases: ["/appmeasurement-to-web-sdk-guide-offline.html"]
 title: "AppMeasurement → Web SDK Migration"
 shorttitle: "Web SDK Migration"
 seotitle: "AppMeasurement to Adobe Web SDK Migration Guide"
