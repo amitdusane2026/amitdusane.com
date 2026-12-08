@@ -1,0 +1,32 @@
+---
+published: 2026-06-08
+lastmod: 2026-12-08
+title: "Add field groups and create the dataset"
+seotitle: "Add XDM Field Groups and Create the Dataset for the Web SDK"
+description: "Add the standard web fields and a field group of your own to the schema, then create the datasets every event lands in. No Analytics slots needed."
+slug: "add-field-groups-and-create-the-dataset"
+aliases: ["/web-sdk-migration/add-the-analytics-full-extension-field-group/"]
+weight: 4
+type: step
+params:
+  stepnum: 4
+  rebalanced: true
+  kbids: ["fieldgroup", "profile"]
+---
+<div class="narrative">Field groups are the blocks of fields you add to the schema, and this migration needs two kinds. <b>AEP Web SDK ExperienceEvent</b> carries the standard web fields, such as page name and URL. <b>A field group of your own</b> carries every value that has no standard field, named for what it means: customer type, search term, country site.<br><br>There is no Analytics field group in this schema. The schema describes the dataset, and the dataset should read like your business, not like a list of eVars. Analytics gets its eVars, props and events from the data object, which you fill in step 8. Then you create the dataset, the table every event lands in.</div><div class="why-row"><span class="wl">Why?</span><a class="why" href="/web-sdk-migration/kb/fieldgroup/" data-kb="fieldgroup">Why no Analytics field group? <span class="arr">↗</span></a><a class="why" href="/web-sdk-migration/kb/profile/" data-kb="profile">Why leave Profile off? <span class="arr">↗</span></a></div><div class="actionblock"><div class="abh">What to do</div><div class="astep"><div class="an">1</div><div>
+  <div class="al"><span class="lbl">Where</span> <span class="path">(in the schema) › Add field groups</span></div>
+  <div class="al"><span class="lbl">Do</span> Add <b>AEP Web SDK ExperienceEvent</b>. Add <b>Commerce Details</b> too if you track products and orders.</div>
+</div></div>
+<div class="astep"><div class="an">2</div><div>
+  <div class="al"><span class="lbl">Where</span> <span class="path">(in the schema) › Add field groups › Create new field group</span></div>
+  <div class="al"><span class="lbl">Do</span> Create one field group of your own, named for the site, not the project. Add a field for each value in your inventory that has no standard field, named for what it means. Save.</div>
+</div></div>
+<div class="astep"><div class="an">3</div><div>
+  <div class="al"><span class="lbl">Where</span> <span class="path">Experience Platform › Datasets › Create dataset › Create dataset from schema</span></div>
+  <div class="al"><span class="lbl">Do</span> Create two datasets from this schema: a <b>validation</b> dataset for Dev and Staging, and the <b>production</b> dataset. The schema is the shape; a dataset is the table the events land in.</div>
+</div></div></div>
+<div class="shot-box">
+  <div class="shot-title">Where field groups are added</div>
+  <div class="shot-frame"><img src="/img/guides/adobe-xdm-schema-add-field-groups.webp" width="1150" height="560" loading="lazy" alt="The schema editor with the Add button under Field groups, which opens the list of field groups to choose from."><button type="button" class="shot-zoom-btn" aria-label="Enlarge this screenshot">&#10530;</button></div>
+  <div class="shot-note">Field groups are added from the Add button on the left, then searched for by name. <span class="shot-src">Adobe screenshot, cropped: XDM schema editor. Adobe Experience League documentation, MIT License, &copy; Adobe. <a href="/certifications/credits/">Credits and license</a>.</span></div>
+</div><div class="call danger"><span class="ct">⚠ Do not flip Profile</span><p>Leave the <b>Profile</b> toggle OFF. Once a schema is enabled for Profile and ingests data it <b>locks permanently</b>; you can't remove fields or disable it without resetting the sandbox.</p></div><div class="call mistake"><span class="ct">⚠ Common mistake</span><p>Adding the Adobe Analytics ExperienceEvent Full Extension out of habit. It puts hundreds of eVar, prop and event slots into the schema, and the dataset then carries columns called eVar7 that nobody outside Analytics can read. On the web, the data object does that job without touching the schema.</p></div><div class="call check"><span class="ct">✓ You should see</span><p><code>web.webPageDetails.name</code> and your own field group, under your tenant ID such as <code>_yourtenant</code>, in the tree, and no <code>_experience.analytics</code>. Two datasets created from the schema.</p></div>

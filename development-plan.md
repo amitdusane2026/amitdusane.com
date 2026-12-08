@@ -3337,3 +3337,27 @@ validation. Next: Web SDK Implementation, naming map first.
 
 Thread closed 8 December 2026. Web SDK Implementation and the mobile
 migration guide wait for Amit's instruction; do not start them unasked.
+
+## 8 December 2026: outside review, the data object, the front-page figure
+
+Amit had both guides fact-checked by an outside reviewer and asked for the
+findings to be judged, not taken at face value. Accepted and done:
+
+- Web SDK Migration switches Analytics to the data object (Amit's call). Step 4
+  is now "Add field groups and create the dataset", with no Analytics field
+  group; the old slug is aliased. Steps 8 and 9 use two Variable data elements,
+  XDM - Global and Data - Analytics, two Update variable actions and one Send
+  event. The events string replaces, it does not add, and every page that sets
+  events says so. Thirteen KB articles reworded to match.
+- New KB article "Update variable and Send event" (kb/names): Amit's reading of
+  the two action names, one row in the event dataset per Send event.
+- A new Adobe screenshot in step 9, the Update variable action on the data
+  object. No mobile extension screenshot was usable; three candidates rejected.
+- Mobile SDK step 8: interaction fields under the tenant, application.scene for
+  screens. Smaller fixes in steps 1, 6.1, 6.2 and the offline-queue KB.
+- An architecture figure on both guide front pages (partials/archmap.html),
+  below the steps on phones.
+
+Declined from the review: anything that would branch the guides by destination,
+and the claims that did not survive Adobe's own documentation. 379 pages.
+Next: Amit's review on staging.

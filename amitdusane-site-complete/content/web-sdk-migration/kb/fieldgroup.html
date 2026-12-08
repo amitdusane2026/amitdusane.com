@@ -1,9 +1,9 @@
 ---
 published: 2026-06-08
-lastmod: 2026-12-07
-title: "The Full Extension"
-seotitle: "The Analytics ExperienceEvent Field Group"
-description: "The Full Extension (ExperienceEvent) field group that auto-maps Analytics variables into your XDM schema."
+lastmod: 2026-12-08
+title: "The Analytics field group"
+seotitle: "The Adobe Analytics ExperienceEvent Field Group, and When to Skip It"
+description: "What the Analytics ExperienceEvent Full Extension field group does, and why a web schema built for the dataset leaves it out and uses the data object."
 slug: "fieldgroup"
 type: kb
 weight: 209
@@ -11,15 +11,18 @@ params:
   group: decisions
   grouplabel: "Decisions"
 ---
-<p class="khook">If the schema is the blueprint, field groups are the pre-drawn room templates you drop into it. For the Analytics half of the migration, one template does almost all the work.</p>
-<p>The <b>Adobe Analytics ExperienceEvent Full Extension</b> adds the entire <code>_experience.analytics</code> structure, every eVar, prop, event, hierarchy, and list, and the Edge already knows how to translate those fields straight into your Analytics variables. No processing rules required.</p>
-<p>Anything you put <i>outside</i> this structure (a custom field group of your own) does not auto-map: it arrives in Analytics as a context-data variable prefixed <code>a.x.</code>, and needs a processing rule. That is why the mapping step fills both: your own field for the dataset, and the matching slot here for Analytics, from the same data element.</p>
-<p><b>For your migration:</b> adding this one field group is the difference between drag-and-drop mapping and hand-wiring two hundred variables through processing rules. It's the highest-leverage click in the whole build.</p><div class="arch"><span class="at">⚑ Architect's Decision</span><p>Always add the Adobe Analytics ExperienceEvent Full Extension, and fill its slots beside your own fields. Processing rules are the fallback, never the default.</p></div><section class="kb-full-static"><div class="fulltag">Full detail, the complete reference</div><h3>What it contributes</h3>
-<p>The Adobe Analytics ExperienceEvent Full Extension adds the complete <code>_experience.analytics</code> object: eVars (<code>customDimensions.eVars.eVar1..250</code>), props and list props (<code>customDimensions.props</code> / <code>.listProps</code>), events (<code>event1to100</code>, <code>event101to200</code>, …), plus hierarchies and lists. In one move your schema gains a named home for every Analytics variable you have.</p>
-<h3>The auto-mapping, why it's the highest-leverage click</h3>
-<p>The reason this field group matters isn't the fields, it's that the Edge already understands them. Populate <code>_experience.analytics.customDimensions.eVars.eVar12</code> and it lands in eVar12, no processing rule, no configuration. Compare that to the alternative: a value modelled outside this structure arrives as <code>a.x.</code> context data and needs a processing rule to reach a variable. Across a 200-variable implementation, that's the difference between an afternoon and a month.</p>
-<h3>Events and serialization</h3>
-<p>Events carry a <code>value</code> and, when you need de-duplication, an <code>id</code>, the XDM equivalent of the old <code>event7:dedupeID</code> syntax.</p>
-<div class="gmap">counter / numeric :  _experience.analytics.event1to100.event7.value = 1
-serialized        :  ...event7.value = 1  +  ...event7.id = "ORD-55012"</div>
-<div class="call margin"><span class="ct">Also add</span><p>For commerce, include the Commerce / <code>productListItems</code> field group too. And remember: adding the field group is necessary but not sufficient; you still leave the schema's Profile toggle off until validated.</p></div></section>
+<p class="khook">There is a field group that gives your schema a slot for every eVar, prop and event. It is the obvious thing to add in an Analytics migration, and on the web this guide leaves it out.</p>
+<p>The <b>Adobe Analytics ExperienceEvent Full Extension</b> adds the <code>_experience.analytics</code> structure to a schema: every eVar, prop, list prop and event, by number. The Edge knows those fields, so a value written into <code>..._experience.analytics.customDimensions.eVars.eVar12</code> lands in eVar12 with no processing rule.</p>
+<p>The cost is where those slots live. A schema describes the dataset, so every slot becomes a column in the dataset: hundreds of them, named eVar7 and prop12. Anyone outside the Analytics team who opens that dataset, or builds on it in CJA, meets names that mean nothing to them.</p>
+<p><b>For your migration:</b> the data object does the same job without touching the schema. <code>data.__adobe.analytics.eVar12</code> also lands in eVar12 with no rule, and the dataset keeps only the fields you named for what they mean. That is the direction Adobe now recommends for Analytics variables set through the Web SDK, and it is the one this guide uses.</p><div class="arch"><span class="at">⚑ Architect's Decision</span><p>On the web, leave the Analytics field group out. Put each value in a field named for what it means, and send the Analytics copy in the data object. Processing rules are the fallback, never the default.</p></div><section class="kb-full-static"><div class="fulltag">Full detail, the complete reference</div><h3>What the field group contributes</h3>
+<p>The complete <code>_experience.analytics</code> object: eVars (<code>customDimensions.eVars.eVar1</code> to <code>eVar250</code>), props and list props (<code>customDimensions.props</code> and <code>.listProps</code>), events (<code>event1to100</code>, <code>event101to200</code> and on), plus hierarchies and lists.</p>
+<h3>Two ways to reach the same variable</h3>
+<div class="gmap">field group :  xdm._experience.analytics.customDimensions.eVars.eVar12
+data object :  data.__adobe.analytics.eVar12
+
+both land in eVar12. Only the first adds a column to the dataset.</div>
+<p>Both routes skip processing rules. The difference is entirely in the dataset. With the data object, the dataset holds <code>_yourtenant.customerType</code>; with the field group, it holds that and <code>eVar12</code>, the same value under a second, meaningless name.</p>
+<h3>Where you will still meet it</h3>
+<p><b>Existing implementations.</b> Many Web SDK sites built before this advice changed use the field group, and they work. Moving them is not urgent; build new mappings in the data object, and do not add new values to the slots.</p>
+<p><b>Mobile apps.</b> Adobe documents the field group, not the data object, as the way to set custom Analytics variables from the Mobile SDK, so the Mobile SDK guide on this site uses it. The principle is the same in both guides: the meaningful field is the record, and the Analytics copy sits beside it.</p>
+<div class="call margin"><span class="ct">Do not use both for one variable</span><p>If a value reaches eVar12 through the field group and through the data object on the same hit, the data object wins. For <code>events</code> it is stricter: the data object's events string replaces every event Analytics would have taken from XDM on that hit.</p></div></section>

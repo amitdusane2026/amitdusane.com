@@ -1,6 +1,6 @@
 ---
 published: 2026-06-08
-lastmod: 2026-12-07
+lastmod: 2026-12-08
 title: "Context data"
 seotitle: "Context Data in the Adobe Web SDK"
 description: "The context data path in the Web SDK — sending Analytics context data through the Edge during migration."
@@ -18,11 +18,11 @@ params:
 <p>Many mature implementations lean heavily on <code>s.contextData[...]</code> mapped to eVars and props by processing rules. The Web SDK gives you a migration-friendly path that preserves all of that: send the same keys via <code>data.__adobe.analytics.contextData.&lt;key&gt;</code> and the Edge carries them to Analytics unchanged, like a diplomatic pouch passing through customs untouched, so your <b>existing processing rules keep firing exactly as before</b>. No rule rebuild required.</p>
 <h3>The two paths, and when to use each</h3>
 <table class="mini-tbl">
-<tbody><tr><td>Standard variable you control</td><td>XDM <code>_experience.analytics...</code>, auto-mapped, no rule, CJA-ready</td></tr>
+<tbody><tr><td>Standard variable you control</td><td>Your own xdm field for the dataset, plus <code>data.__adobe.analytics.eVarN</code> for Analytics. No rule, CJA-ready</td></tr>
 <tr><td>Context-data key with an existing rule</td><td>data object <code>contextData.&lt;key&gt;</code>, rule keeps working, fast, AA-only</td></tr>
 <tr><td>Custom XDM field group value</td><td>arrives as <code>a.x.&lt;tenant&gt;...</code> context data; map via processing rule</td></tr>
 </tbody></table>
 <h3>The a.x. prefix, and a warning about ephemerality</h3>
 <p>Any custom XDM field that isn't auto-mapped reaches Analytics as a context-data variable prefixed <code>a.x.</code>, for instance the ECID at <code>a.x.identitymap.ecid.0.id</code>. Context data of either kind is <b>ephemeral</b>: if no active processing rule catches it, it's silently discarded. So the data-object bridge only works while the matching rules exist.</p>
 <h3>The trade-off</h3>
-<p>This path lets a context-data-heavy site migrate collection without rebuilding years of processing-rule logic, a real, deliberate shortcut. But it's AA-only: the data object reaches CJA as noise. Anything you'll want in CJA still has to be modelled in XDM.</p></section>
+<p>This path lets a context-data-heavy site migrate collection without rebuilding years of processing-rule logic, a real, deliberate shortcut. But it's AA-only: the dataset never stores the data object, so CJA never sees these values. Anything you'll want in CJA still has to be modelled in XDM.</p></section>

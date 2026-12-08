@@ -1,6 +1,6 @@
 ---
 published: 2026-09-06
-lastmod: 2026-12-07
+lastmod: 2026-12-08
 title: "Track screens and actions"
 seotitle: "Tracking Screens and Actions with the Adobe Mobile SDK"
 description: "One API sends everything. What goes inside an ExperienceEvent, and how to specify it so a developer cannot guess wrong."
@@ -11,7 +11,7 @@ params:
   stepnum: 8
   kbids: ["screens-not-pages", "xdm-vs-contextdata"]
 ---
-<div class="narrative">There is one API for this and it takes one argument.<br><br>Everything the app reports beyond lifecycle goes through <span class="mn">Edge.sendEvent</span> carrying an <b>ExperienceEvent</b>, and an ExperienceEvent is XDM: the field names agreed in the schema, filled in with values.<br><br>No <span class="mn">trackAction</span>, no <span class="mn">trackState</span>, no context data bag.</div>
+<div class="narrative">There is one API for this and it takes one argument.<br><br>Everything the app reports beyond lifecycle goes through <span class="mn">Edge.sendEvent</span> carrying an <b>ExperienceEvent</b>, and an ExperienceEvent is XDM: the field names agreed in the schema, filled in with values.<br><br>The name is exact. ExperienceEvent is the class your schema is built on, and the dataset made from it holds events: things that happened, each at a moment. So one <span class="mn">sendEvent</span> becomes one row in the event dataset. It has nothing to do with Analytics events such as event1, which can travel inside it.<br><br>No <span class="mn">trackAction</span>, no <span class="mn">trackState</span>, no context data bag.</div>
 <div class="why-row"><span class="wl">Why?</span><a class="why" href="/aep-mobile-sdk/kb/xdm-vs-contextdata/" data-kb="xdm-vs-contextdata">Why not just send key-value pairs? <span class="arr">&#8599;</span></a><a class="why" href="/mobile-app-basics/screens-not-pages/" data-kb="screens-not-pages">Is a screen a page view? <span class="arr">&#8599;</span></a></div>
 <h2>Sending an event</h2>
 <p>The shape is the same on every platform, because the shape is the schema. A developer writing this does not invent field names, which is the point of having done the schema first.</p>
@@ -25,8 +25,8 @@ params:
   <div class="pfs-pane" data-pf="ios"><p class="pfs-lbl">iOS &middot; Swift</p>
     <div class="code"><button class="copy">Copy</button><pre>var xdmData: [String: Any] = [
     "eventType": "application.interaction",
-    "appInteraction": [
-        "name": "add_to_basket"
+    "_yourtenant": [
+        "appInteraction": [ "name": "add_to_basket" ]
     ]
 ]
 let event = ExperienceEvent(xdm: xdmData)
@@ -35,8 +35,8 @@ Edge.sendEvent(experienceEvent: event)</pre></div>
   <div class="pfs-pane" data-pf="android"><p class="pfs-lbl">Android &middot; Kotlin</p>
     <div class="code"><button class="copy">Copy</button><pre>val xdmData = mutableMapOf&lt;String, Any&gt;(
     "eventType" to "application.interaction",
-    "appInteraction" to mapOf(
-        "name" to "add_to_basket"
+    "_yourtenant" to mapOf(
+        "appInteraction" to mapOf("name" to "add_to_basket")
     )
 )
 val event = ExperienceEvent.Builder()
@@ -49,7 +49,9 @@ Edge.sendEvent(event) { }</pre></div>
 
 const xdmData = {
   "eventType": "application.interaction",
-  "appInteraction": { "name": "add_to_basket" }
+  "_yourtenant": {
+    "appInteraction": { "name": "add_to_basket" }
+  }
 };
 const event = new ExperienceEvent({ xdmData: xdmData });
 Edge.sendEvent(event);</pre></div>
@@ -59,20 +61,22 @@ Edge.sendEvent(event);</pre></div>
 
 Map&lt;String, dynamic&gt; xdmData = {
   "eventType": "application.interaction",
-  "appInteraction": {"name": "add_to_basket"}
+  "_yourtenant": {
+    "appInteraction": {"name": "add_to_basket"}
+  }
 };
 final ExperienceEvent event = ExperienceEvent({"xdmData": xdmData});
 await Edge.sendEvent(event);</pre></div>
   </div>
 </div>
-<p>Four languages, one shape. What a developer needs from you is the exact path and the exact value, written down.</p>
+<p>Four languages, one shape. Every field your schema adds sits under your tenant prefix, shown here as <span class="mn">_yourtenant</span>; replace it with your own. What a developer needs from you is the exact path and the exact value, written down.</p>
 <figure class="fig-svg"><svg viewBox="0 0 700 200" role="img" aria-label="Firing an event when a button is tapped counts every attempt including the ones that fail, while firing it after the call succeeds counts only the completed actions." style="width:100%;height:auto;display:block"><rect x="16" y="34" width="316" height="130" rx="10" style="fill:var(--bg-soft, #f7f8fa);stroke:var(--danger, #a13030);stroke-width:1.6"/><text x="174" y="26" text-anchor="middle" style="font-size:12px;font-weight:700;fill:var(--danger, #a13030)">Fired on the tap</text><text x="40" y="62" style="font-size:12px;fill:var(--ink-soft, #3b4048)">tapped, succeeded</text><text x="292" y="62" text-anchor="end" style="font-size:12px;font-weight:700;fill:var(--ok, #1f7a4d)">counted</text><text x="40" y="88" style="font-size:12px;fill:var(--ink-soft, #3b4048)">tapped, network failed</text><text x="292" y="88" text-anchor="end" style="font-size:12px;font-weight:700;fill:var(--danger, #a13030)">counted</text><text x="40" y="114" style="font-size:12px;fill:var(--ink-soft, #3b4048)">tapped twice, impatient</text><text x="292" y="114" text-anchor="end" style="font-size:12px;font-weight:700;fill:var(--danger, #a13030)">counted twice</text><text x="174" y="148" text-anchor="middle" style="font-size:11.5px;fill:var(--ink-soft, #3b4048)">agrees with nothing in the order system</text><rect x="368" y="34" width="316" height="130" rx="10" style="fill:var(--accent-soft, #e6f2f0);stroke:var(--accent, #0f6b62);stroke-width:1.6"/><text x="526" y="26" text-anchor="middle" style="font-size:12px;font-weight:700;fill:var(--accent, #0f6b62)">Fired on success</text><text x="392" y="62" style="font-size:12px;fill:var(--ink-soft, #3b4048)">tapped, succeeded</text><text x="660" y="62" text-anchor="end" style="font-size:12px;font-weight:700;fill:var(--ok, #1f7a4d)">counted</text><text x="392" y="88" style="font-size:12px;fill:var(--ink-soft, #3b4048)">tapped, network failed</text><text x="660" y="88" text-anchor="end" style="font-size:12px;fill:var(--ink-soft, #3b4048)">not counted</text><text x="392" y="114" style="font-size:12px;fill:var(--ink-soft, #3b4048)">tapped twice, impatient</text><text x="660" y="114" text-anchor="end" style="font-size:12px;font-weight:700;fill:var(--ok, #1f7a4d)">counted once</text><text x="526" y="148" text-anchor="middle" style="font-size:11.5px;fill:var(--ink-soft, #3b4048)">reconciles with the business</text><text x="350" y="186" text-anchor="middle" style="font-size:11.5px;fill:var(--ink-soft, #3b4048)">Same button, same code, four words different in the ticket.</text></svg><figcaption>The same button, counted two different ways.</figcaption></figure>
 
 <div class="actionblock"><div class="abh">How to specify one, so it cannot be guessed wrong</div><div class="do-intro">Four things. Leave any of them out and a developer will fill the gap for you.</div><div class="astep"><div class="an">1</div><div>
   <div class="al"><span class="lbl">Give</span> The <span class="mn">eventType</span> string, exactly. <span class="mn">application.interaction</span> is not the same as <span class="mn">application.Interaction</span>.</div>
 </div></div>
 <div class="astep"><div class="an">2</div><div>
-  <div class="al"><span class="lbl">Give</span> The full field path from the schema, not a description of it. <span class="mn">appInteraction.name</span>, not &ldquo;the interaction name field&rdquo;.</div>
+  <div class="al"><span class="lbl">Give</span> The full field path from the schema, not a description of it. <span class="mn">_yourtenant.appInteraction.name</span>, not &ldquo;the interaction name field&rdquo;.</div>
 </div></div>
 <div class="astep"><div class="an">3</div><div>
   <div class="al"><span class="lbl">Give</span> The exact value, and say whether it is fixed or comes from the app. <span class="mn">add_to_basket</span> is fixed; a product ID is not.</div>
@@ -87,7 +91,7 @@ await Edge.sendEvent(event);</pre></div>
 <p>Three values, fired on every screen.</p>
 <div class="code"><button class="copy">Copy</button><pre>let propertyId = "uk-ios"
 var xdmData: [String: Any] = [
-    "eventType": "web.webpagedetails.pageViews",
+    "eventType": "application.scene",
     "web": [ "webPageDetails": [ "name": "Search Results" ] ],
     "_yourtenant": [ "propertyId": propertyId ],
     "_experience": [ "analytics": [
@@ -95,10 +99,10 @@ var xdmData: [String: Any] = [
         "event1to100": [ "event1": [ "value": 1 ] ]
     ] ]
 ]</pre></div>
-<p>Replace <span class="mn">_yourtenant</span> with your own tenant prefix. That is where every custom field in your schema lives.</p>
+<p>Replace <span class="mn">_yourtenant</span> with your own tenant prefix. That is where every custom field in your schema lives.</p><p>The <span class="mn">eventType</span> says what happened: a screen was shown, which is <span class="mn">application.scene</span>. It is not <span class="mn">web.webpagedetails.pageViews</span>, because a screen is not a web page, and the dataset should say so. The screen name still goes in <span class="mn">web.webPageDetails.name</span>, because that is the standard field Adobe maps to the Page dimension, and a hit that carries it counts as a page view in Analytics.</p>
 <p>Now watch what happens to each of the three on the way out. They leave together and then part company.</p>
 <table class="mini-tbl"><tbody>
-<tr><td>Screen name<br><span class="mn">web.webPageDetails.name</span></td><td><b>Analytics:</b> becomes the Page dimension automatically, because it is one of the paths the Analytics field group already maps. Nothing to configure.<br><b>Dataset:</b> arrives as that field, used as it stands.</td></tr>
+<tr><td>Screen name<br><span class="mn">web.webPageDetails.name</span></td><td><b>Analytics:</b> becomes the Page dimension automatically, because it is one of the standard fields Adobe maps into Analytics on its own. Nothing to configure.<br><b>Dataset:</b> arrives as that field, used as it stands.</td></tr>
 <tr><td>Property ID<br><span class="mn">_yourtenant.propertyId</span></td><td><b>Analytics:</b> the same value is written a second time into its slot, <span class="mn">_experience.analytics.customDimensions.eVars.eVar10</span>, so it becomes eVar10 with no rule.<br><b>Dataset:</b> arrives as that field, under a name that says what it means.</td></tr>
 <tr><td>View count<br><span class="mn">_experience.analytics.event1to100</span></td><td><b>Analytics:</b> increments <b>event1</b> automatically.<br><b>Dataset:</b> not needed, because reporting on the dataset counts the rows themselves.</td></tr>
 </tbody></table>

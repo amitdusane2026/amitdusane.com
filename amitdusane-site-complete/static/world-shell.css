@@ -787,6 +787,49 @@ body.world-migration,body.world-mobile{padding-top:var(--header-h)}
 .mside-link{font-size:13.5px;font-weight:600;color:var(--accent);text-decoration:none}
 .mside-link:hover{text-decoration:underline}
 
+/* ---------------------------------------------------------------------------
+   THE ARCHITECTURE FIGURE on a procedure guide's front page (partials/
+   archmap.html), 8 December 2026. Three zones read left to right: where the
+   event is built, the Edge, where it lands. Colour encodes two things only:
+   the datastream that routes (accent) and the dataset that is the main
+   record (ok). Everything else stays neutral, so those two stand out.
+   Below 720px the zones stack and the figure moves under the steps, because
+   the steps are what a returning reader came for.
+   --------------------------------------------------------------------------- */
+.view.active:has(> .amap){display:flex;flex-direction:column}
+.amap{margin:0 0 22px;border:1px solid var(--line);border-radius:14px;background:var(--surface);padding:18px 20px 16px;box-shadow:var(--card-shadow)}
+.amap-title{font-size:15px;font-weight:700;line-height:1.4;color:var(--ink);margin:0 0 14px}
+.amap-flow{display:grid;grid-template-columns:minmax(0,1fr) 30px minmax(0,1fr) 30px minmax(0,1.12fr);align-items:start}
+.amap-zone{min-width:0;display:flex;flex-direction:column}
+.amap-zl{font-size:12px;font-weight:700;color:var(--muted);margin:0 0 8px}
+.amap-node{border:1px solid var(--line);background:var(--bg-soft);border-radius:8px;padding:8px 11px;line-height:1.35}
+.amap-node b{display:block;font-size:13.5px;font-weight:700;color:var(--ink)}
+.amap-node span{display:block;font-size:12.5px;color:var(--ink-soft);margin-top:2px}
+.amap-node code{font-family:var(--mono);font-size:11.5px;overflow-wrap:anywhere}
+.amap-node.is-route{background:var(--accent-soft);border-color:var(--accent-line)}
+.amap-node.is-route b{color:var(--accent)}
+.amap-node.is-main{background:var(--ok-soft);border-color:var(--ok)}
+.amap-node.is-main b{color:var(--ok)}
+.amap-down{position:relative;height:18px}
+.amap-down::before{content:"";position:absolute;left:50%;top:3px;bottom:7px;border-left:1.5px solid var(--faint)}
+.amap-down::after{content:"";position:absolute;left:calc(50% - 4px);bottom:2px;border:4.5px solid transparent;border-top:5px solid var(--faint);border-bottom:0}
+.amap-link{position:relative;align-self:stretch;min-height:30px}
+.amap-link::before{content:"";position:absolute;top:50%;left:4px;right:9px;border-top:1.6px solid var(--accent)}
+.amap-link::after{content:"";position:absolute;top:calc(50% - 4.5px);right:3px;border:4.5px solid transparent;border-left:6px solid var(--accent);border-right:0}
+.amap-then{font-size:12.5px;line-height:1.4;color:var(--ink-soft);margin:6px 0 0 10px;padding:1px 0 1px 10px;border-left:2px solid var(--ok)}
+.amap-gap{height:10px}
+.amap-note{font-size:12.5px;line-height:1.4;color:var(--muted);margin-top:8px}
+.amap-cap{margin:14px 0 0;padding-top:10px;border-top:1px solid var(--line-soft);font-size:13px;line-height:1.5;color:var(--muted)}
+@media(max-width:720px){
+  .amap{order:3;margin:22px 0 0;padding:16px 14px 14px}
+  .mhome-foot{order:4}
+  .amap-flow{grid-template-columns:1fr}
+  .amap-link{min-height:26px}
+  .amap-link::before{top:4px;bottom:9px;left:50%;right:auto;border-top:0;border-left:1.6px solid var(--accent)}
+  .amap-link::after{top:auto;bottom:3px;right:auto;left:calc(50% - 4.5px);border:4.5px solid transparent;border-top:6px solid var(--accent);border-bottom:0}
+}
+@media print{.amap{box-shadow:none;break-inside:avoid}}
+
 @media(max-width:780px){
   .smap{grid-template-columns:1fr;gap:0}
   .mfront-head{gap:14px}
