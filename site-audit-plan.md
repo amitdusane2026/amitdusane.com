@@ -22,7 +22,11 @@ status table, and update the table.** Nothing else from earlier sessions is need
    `site-audit/triage.md` (see Triage below), Amit decides on the judgement calls,
    and the fixes are applied in one pass.
 5. **Run up to 8 agents at a time**, in the background. If a session ends mid-round,
-   anything without `END OF FINDINGS` is simply rerun next session.
+   anything without `END OF FINDINGS` is simply rerun next session. Round 1 (8 agents,
+   4 at xhigh) used up the 5-hour usage limit partway through, so prefer 5 or 6 at a
+   time when a round holds several facts batches. An agent stopped by the limit can be
+   resumed with a message once the limit resets; check its file first, since it may
+   already have written `END OF FINDINGS`.
 6. **Effort** (Amit's instruction, 9 Dec 2026): check type F runs at `xhigh`, every
    other type at `high`.
 7. **Adobe Analytics Learning is out of scope** (Amit's instruction, 9 Dec 2026, before
@@ -212,7 +216,7 @@ Only then is a production launch proposed.
 | Round | Batches | Status | Findings file(s) | Notes |
 |---|---|---|---|---|
 | Pilot | MSM-F1, MSM-F2, MSM-LR1, MSM-LR2, MSM-G | done | `MSM-F1.md` (7), `MSM-F2.md` (3), `MSM-LR1.md` (21), `MSM-LR2.md` (21), `MSM-G.md` (2) | 54 findings, 9 Dec 2026 |
-| 1 | AMS-F1, AMS-F2, AMS-LR1, AMS-LR2, AMS-G, AWS-F1, AWS-F2, AWS-LR1 | todo | | |
+| 1 | AMS-F1, AMS-F2, AMS-LR1, AMS-LR2, AMS-G, AWS-F1, AWS-F2, AWS-LR1 | done | `AMS-F1.md` (7), `AMS-F2.md` (7), `AMS-LR1.md` (40), `AMS-LR2.md` (45), `AMS-G.md` (6), `AWS-F1.md` (2), `AWS-F2.md` (4), `AWS-LR1.md` (17) | 128 findings (27 wrong, 2 legal, 31 rule, 68 language), 9 to 10 Dec 2026. The 5-hour usage limit stopped five agents mid-round; four were resumed from where they stopped, AMS-LR1 had already written its file |
 | 2 | AWS-LR2, AWS-G, WSM-F1, WSM-F2, WSM-LR1, WSM-LR2, WSM-G, TECH | todo | | |
 | 3 | CRT-F1, CRT-F2, CRT-F3, CRT-F4, CRT-F5, CRT-F6, CRT-G, BASICS-G | todo | | |
 | 4 | CRT-LR1, CRT-LR2, CRT-LR3, MAB-LR, WEB-LR, MAB-F, WEB-F, ROOT | todo | | |
