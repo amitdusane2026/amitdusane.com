@@ -217,7 +217,7 @@ Only then is a production launch proposed.
 |---|---|---|---|---|
 | Pilot | MSM-F1, MSM-F2, MSM-LR1, MSM-LR2, MSM-G | done | `MSM-F1.md` (7), `MSM-F2.md` (3), `MSM-LR1.md` (21), `MSM-LR2.md` (21), `MSM-G.md` (2) | 54 findings, 9 Dec 2026 |
 | 1 | AMS-F1, AMS-F2, AMS-LR1, AMS-LR2, AMS-G, AWS-F1, AWS-F2, AWS-LR1 | done | `AMS-F1.md` (7), `AMS-F2.md` (7), `AMS-LR1.md` (40), `AMS-LR2.md` (45), `AMS-G.md` (6), `AWS-F1.md` (2), `AWS-F2.md` (4), `AWS-LR1.md` (17) | 128 findings (27 wrong, 2 legal, 31 rule, 68 language), 9 to 10 Dec 2026. The 5-hour usage limit stopped five agents mid-round; four were resumed from where they stopped, AMS-LR1 had already written its file |
-| 2 | AWS-LR2, AWS-G, WSM-F1, WSM-F2, WSM-LR1, WSM-LR2, WSM-G, TECH | todo | | |
+| 2 | AWS-LR2, AWS-G, WSM-F1, WSM-F2, WSM-LR1, WSM-LR2, WSM-G, TECH | done | `AWS-LR2.md` (19), `AWS-G.md` (6), `WSM-F1.md` (8), `WSM-F2.md` (10), `WSM-LR1.md` (36), `WSM-LR2.md` (71), `WSM-G.md` (8), `TECH.md` (10) | 168 findings (36 wrong, 1 legal, 8 broken, 48 rule, 75 language), 10 Dec 2026. TECH: 462 pages, no broken internal links. The usage limit stopped WSM-F2 after its file was complete. For triage: `web-sdk-migration/_index.md` and `kb/_index.md` are still Markdown, against the `.html` rule |
 | 3 | CRT-F1, CRT-F2, CRT-F3, CRT-F4, CRT-F5, CRT-F6, CRT-G, BASICS-G | todo | | |
 | 4 | CRT-LR1, CRT-LR2, CRT-LR3, MAB-LR, WEB-LR, MAB-F, WEB-F, ROOT | todo | | |
 | Triage | `site-audit/triage.md` | todo | | |
