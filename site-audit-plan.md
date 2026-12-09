@@ -109,14 +109,76 @@ AAL-G, are not run.
 | ROOT | LR + G | `mock-tests/` (6), `_index.html`, `about.html`, `credits.html`, the site footers in `layouts/partials/`. Checks that the About page and its structured data (`layouts/partials/schema.html`) make the same claims |
 | BASICS-G | G | `mobile-app-basics/` and `website-basics/` together |
 
+### Round 5: the mock-test question bank (added 10 December 2026)
+
+Amit's instruction: check the bank properly, as a round of its own. The bank was screened
+for overlap with Adobe's practice tests on 4 December 2026, but **none of its 485 active
+questions has ever been fact-checked**: every one carries `checked: null`.
+
+**Where it is checked: the local disk, not the server.** The bank is the private repository
+`amitdusane2026/mock-test-bank`, cloned at `C:\Users\amitd\OneDrive\Documents\Claude Code\mock-test-bank`
+(`bank/AD0-E608.json`, `AD0-E610.json`, `AD0-E604.json`, `exams.json`). The Worker serves
+`worker/src/bank.js`, which is built from those files, so the JSON is the source of truth.
+Checking through the server would mean hundreds of signed requests per exam, and the
+production Worker is not deployed yet. QB-T confirms the built bundle matches the JSON.
+`git fetch` the bank repo before the round and confirm it is level with `origin/main`.
+
+**The bank must never reach the public repository.** Round 5 findings therefore go to
+`mock-test-bank/review/audit-2026-12/<ID>.md`, in the private repository, **not** to
+`site-audit/findings/`. Only the counts are recorded in this file. The practice-test
+transcription, `C:\Users\amitd\OneDrive\Documents\Adobe Certifications Preparation\practice-tests-transcribed.json`,
+is read by the G batches but **no Adobe question text is written anywhere**: findings cite
+the practice-test entry by its number only, as `screening/` already does.
+
+| ID | Check | Scope (active questions only) |
+|---|---|---|
+| QB-F1 | F | AD0-E608 section 1 (48) |
+| QB-F2 | F | AD0-E608 section 2 (48) |
+| QB-F3 | F | AD0-E608 sections 3 and 4 (74) |
+| QB-F4 | F | AD0-E610 sections 1 and 2 (65) |
+| QB-F5 | F | AD0-E610 sections 3, 4 and 5 (52) |
+| QB-F6 | F | AD0-E604 section 1 (46) |
+| QB-F7 | F | AD0-E604 section 2 (59) |
+| QB-F8 | F | AD0-E604 section 3 (59) |
+| QB-F9 | F | AD0-E604 section 4 (34), plus `exams.json` (question count, minutes, pass mark, section names and weights) for all three exams against Adobe's published exam guides |
+| QB-G1 | G | AD0-E608, all active questions, against the practice tests |
+| QB-G2 | G | AD0-E610, the same |
+| QB-G3 | G | AD0-E604, the same |
+| QB-T | T | Structure, scripted, all three exams |
+
+**What each check means for a question bank:**
+
+- **F (facts), at `high`**, with the "more precise is not wrong" line. For every question:
+  the option marked correct is correct; every option marked wrong is actually wrong; the
+  `choose` count matches the number of correct options; the `explanation` and every
+  `whyWrong` line are true; no second option could also be defended as correct; the stem
+  names the real product behaviour, setting or label. Verify against current Adobe
+  documentation for Customer Journey Analytics and Experience Platform. **A wrong answer key
+  is the worst fault in the whole audit**, because a reader learns it as true. Severity
+  `wrong` covers an answer key, option or explanation that is false; `language` covers a
+  stem a non-native reader would misread. Cite each finding by question `id`.
+- **G (legal), at `high`.** Compare each active question with every practice-test entry for
+  that exam. A question fails if it shares the scenario or the option set with one (the
+  rule in `certifications-plan.md` section 4); the same fact in a new scenario passes.
+  Also report anything addressed to Amit personally, real names or real companies as
+  customers, and wording that implies Adobe endorsement. Cite the bank `id` and the
+  practice-test entry number only.
+- **T (structure), at `high`.** A script, no judgement: ids unique; every active question has
+  `stem`, `options`, `correct`, `choose`, `explanation`, and one `whyWrong` per option;
+  `correct` indexes are in range and their count equals `choose`; no duplicate options in
+  a question; no two active questions with the same stem; every section has at least
+  twice its share of a 50-question paper; `worker/src/bank.js` carries exactly the active
+  questions in the JSON; `status` values are only `active`, `retired` or `replace`.
+
 ### Site-wide technical
 
 | ID | Check | Scope |
 |---|---|---|
 | TECH | T | A production build to a scratch folder (command below), crawled. Internal links and anchors that 404, images that do not exist, images without alt text, external links that fail (fetch each unique host's links once), descriptions outside 110 to 160 characters, titles over 70, unbalanced divs, `shot-pending` or `data-newblock` anywhere, pages missing from the sitemap, raw HTML entities visible in titles. **Skip every page built from `content/adobe-analytics-learning/`** (rule 7); a broken link from another section into it is still reported, against the page that carries the link |
 
-Total: 37 batches (5 pilot, 32 after). The plan first said 49; the table held 50, and
-13 were removed with Adobe Analytics Learning.
+Total: 50 batches (5 pilot, 32 in Rounds 1 to 4, 13 in Round 5). The plan first said 49;
+the table held 50, 13 were removed with Adobe Analytics Learning, and Round 5 added 13
+for the question bank.
 
 ---
 
@@ -196,7 +258,7 @@ to `C:\Users\amitd\OneDrive\Documents\Claude Code\Adobe Analytics`.
 
 ---
 
-## Triage, after the last batch
+## Round 6: triage, after the last batch
 
 The orchestrator (not an agent) reads every findings file and writes
 `site-audit/triage.md` in three lists:
@@ -222,7 +284,8 @@ Only then is a production launch proposed.
 | 2 | AWS-LR2, AWS-G, WSM-F1, WSM-F2, WSM-LR1, WSM-LR2, WSM-G, TECH | done | `AWS-LR2.md` (19), `AWS-G.md` (6), `WSM-F1.md` (8), `WSM-F2.md` (10), `WSM-LR1.md` (36), `WSM-LR2.md` (71), `WSM-G.md` (8), `TECH.md` (10) | 168 findings (36 wrong, 1 legal, 8 broken, 48 rule, 75 language), 10 Dec 2026. TECH: 462 pages, no broken internal links. The usage limit stopped WSM-F2 after its file was complete. For triage: `web-sdk-migration/_index.md` and `kb/_index.md` are still Markdown, against the `.html` rule |
 | 3 | CRT-F1, CRT-F2, CRT-F3, CRT-F4, CRT-F5, CRT-F6, CRT-G, BASICS-G | done | `CRT-F1.md` (2), `CRT-F2.md` (1), `CRT-F3.md` (3), `CRT-F4.md` (4), `CRT-F5.md` (5), `CRT-F6.md` (7), `CRT-G.md` (10), `BASICS-G.md` (2) | 34 findings (14 wrong, 8 broken, 11 legal, 1 rule), 10 Dec 2026, run in two halves of four to stay inside the usage limit. The second half ran at high, not xhigh, under the "more precise is not wrong" line in the F brief (Amit's call after reading the first half). Split by lesson `weight`: F1 = E608 exam page + lessons 1 to 14, F3 = E610 exam page + lessons 1 to 12, F5 = E604 exam page + lessons 1 to 14; F2, F4, F6 take the remaining lessons plus glossary, numbers-to-know, commonly-confused and exam-day. CRT-G findings 1 to 6 (possible exam content) can only be settled against Amit's local exclusion list |
 | 4 | CRT-LR1, CRT-LR2, CRT-LR3, MAB-LR, WEB-LR, MAB-F, WEB-F, ROOT | todo | | |
-| Triage | `site-audit/triage.md` | todo | | |
+| 5 | QB-F1 to QB-F9, QB-G1, QB-G2, QB-G3, QB-T | todo | in `mock-test-bank/review/audit-2026-12/`, never here | The question bank. Run in parts of four or five to stay inside the usage limit; QB-T first, since a broken record makes a facts check pointless |
+| 6: Triage | `site-audit/triage.md` for the site; the bank's own triage in `mock-test-bank/review/audit-2026-12/triage.md` | todo | | |
 
 Mark a batch `done` only when its file ends with `END OF FINDINGS`. Mark a round `done`
 when all its batches are. A batch that failed or was cut off stays `todo`.
