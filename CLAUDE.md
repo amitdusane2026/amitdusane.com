@@ -108,6 +108,7 @@ So whenever something written here is made wrong, narrower, or redundant by a la
 | `development-plan.md` | Phases, status, what is next | Deciding what to work on |
 | `page-metadata-rules.md` | Every page's dates, the years of experience, read time, and the byline | Creating or editing any page, adding a template, or pushing to `main` |
 | `template-source/README.md` | How the five downloadable workbooks are built, and how the M19 screenshots are captured | Changing anything in a template, or reshooting a spreadsheet |
+| `site-audit-plan.md` | The independent agent audit: check types, the agent brief, effort levels, status | Auditing anything, and before any new guide, book or section launches |
 
 **Read the relevant one; do not work from memory or from this summary.**
 
@@ -737,6 +738,10 @@ This exists because on 10 Aug 2026 a `git add -A` swept up two files that were s
 **Never chain `git checkout` and a build in one command.** This repository sits inside OneDrive, whose sync layer can delay a restored file becoming readable, so Hugo reads the pre-checkout content and writes a stale page carrying that build's own timestamp. It looks exactly like a failed revert and is not one. Restore, verify the source, then build as a separate step.
 
 Before declaring any section done: the rulebook's 20-item checklist, then the QA Rulebook's 13 points, then a real build with the page count asserted.
+
+**Nothing new launches without an independent audit** (Amit, 10 December 2026). The site works in three layers: the rules are written down, content is built to them, and agents that did not write it check it before it goes live. They check three things: facts against Adobe's current documentation, whether the site's own rules are followed, and legal safety (credits, licences, exam content, real names, endorsement wording). They only report; fixes follow a triage. The brief, check types and effort levels are in `site-audit-plan.md`; reuse them for every new guide, book or section. **Live guides also get a facts re-check from time to time**, because Adobe renames screens and changes defaults underneath them.
+
+Why: readers cannot judge accuracy on day one. They learn over time that the steps work, and one instruction that breaks their app undoes that. The pre-launch audit of December 2026 proved the author's own checks are not enough: it found an iOS sample that did not compile in two guides, a screenshot showing the opposite of its instruction, and a "disable" option that does not exist, all in content reviewed many times. **The audit also tests the rules**: a fault agents keep finding means a rule is being missed or is unclear, and the rule gets fixed too.
 
 ---
 
