@@ -16,10 +16,10 @@ params:
 <p><b>The message names the field and the problem:</b> a path that does not exist, a value of the wrong type, a required field missing.</p>
 <p>Three causes account for most of them.</p>
 <table class="mini-tbl"><tbody>
-<tr><td>Renamed</td><td>A field was renamed in the schema after the app was built, so the app is sending a path that no longer exists.</td></tr>
-<tr><td>Retyped</td><td>A value that used to be text is arriving where a number is expected.</td></tr>
+<tr><td>Renamed</td><td>A release renamed a field in the app, so the app is sending a path the schema never had.</td></tr>
+<tr><td>Retyped</td><td>The app sends text where the schema expects a number.</td></tr>
 <tr><td>Spelling</td><td>The app spells the path differently from the schema, usually a capital letter.</td></tr>
 </tbody></table>
-<p>You fix the first two. The developer fixes the third, but needs the exact path from you.</p>
+<p>The developer fixes all three, but needs the exact path from you.</p>
 <p><b>For your implementation:</b> read the error before forming a theory. It is genuinely quicker than reasoning about what might have changed, and the field it names is almost always the field at fault.</p>
-<div class="arch"><span class="at">&#9873; Architect&rsquo;s Decision</span><p>Never rename or retype a field in a live schema on the assumption that apps will be updated to match. Every already-installed version keeps sending the old shape, and each of those events is rejected until its user updates.</p></div>
+<div class="arch"><span class="at">&#9873; Architect&rsquo;s Decision</span><p>Treat a field as permanent once its schema has a dataset. Platform will not let you rename or retype it, so add a new field rather than planning a change, and keep the old one for app versions that still send it.</p></div>

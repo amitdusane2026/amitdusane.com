@@ -3,7 +3,7 @@ lastmod: 2026-12-10
 published: 2026-12-08
 title: "Why Edge.sendEvent, and not Edge Bridge"
 seotitle: "Edge.sendEvent or Edge Bridge for an Adobe Mobile SDK Migration"
-description: "Edge Bridge keeps every trackState and trackAction call. It is the quicker route, and it leaves the dataset with data shaped for Analytics."
+description: "Edge Bridge keeps every trackState and trackAction call. It is the quicker route, and it leaves the dataset empty until someone maps the data to XDM."
 slug: "edge-path"
 type: kb
 weight: 102
@@ -14,6 +14,6 @@ params:
 <p class="khook">There are two ways to move an app onto the Edge Network. This guide takes one and keeps the other as a fallback.</p>
 <p><b>Edge.sendEvent</b> means rewriting each old call as an XDM event, built from the schema. It is more work in the app, and it gives the dataset real fields with real names.</p>
 <p><b>Edge Bridge</b> is an extension that takes the existing <span class="mn">trackState</span> and <span class="mn">trackAction</span> calls and sends them to the Edge Network unchanged. Analytics keeps working with almost no code change.</p>
-<p>The cost of Edge Bridge is what reaches the dataset: context data, a flat bag of keys. Before anyone outside Analytics can use it, someone has to map it to XDM on Adobe&rsquo;s side, with Data Prep, and update that mapping with every app release.</p>
+<p>The cost of Edge Bridge is the dataset. It sends context data, which the dataset cannot store until someone maps it to XDM on Adobe&rsquo;s side, with Data Prep, and update that mapping with every app release.</p>
 <p>That breaks the aim of the migration. The dataset is meant to be the main record, readable on its own.</p>
 <div class="arch"><span class="at">&#9873; Architect&rsquo;s Decision</span><p>Use Edge.sendEvent. Use Edge Bridge only when the app must move to the Edge in a release that cannot carry the rewrite, and plan the rewrite for the next one.</p></div>

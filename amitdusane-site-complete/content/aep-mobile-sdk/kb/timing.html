@@ -13,7 +13,7 @@ params:
 ---
 <p class="khook">The worst faults on mobile are not the ones that break. They are the ones that work four times out of five.</p>
 <p>The SDK starts in the background. Startup begins when the app launches and finishes a moment later, and during that moment the SDK exists but is not ready.</p>
-<p>Code that asks it a question in that window <b>gets an empty answer rather than an error</b>. Nothing reports a failure. The value is simply missing.</p>
+<p>Code that asks it a question in that window <b>gets its answer later, through a callback</b>. Code that does not wait for the callback reads nothing, and nothing reports a failure.</p>
 <p>Two situations produce it. Tracking calls fired very early, while the first screen is still being set up, may run before the SDK can send anything. And the calls that read the ECID, the identities or the consent state all hand their answers to a callback for exactly this reason. Code written as though they answer immediately reads whatever was there before the answer arrived, which is usually nothing.</p>
 <p>Because it depends on how fast a phone starts, it appears on slow phones and cold launches and disappears on a developer&rsquo;s machine. <b>That is the sign: a fault only some people can reproduce, and never the person investigating it.</b></p>
 <p><b>For your implementation:</b> when a value is missing sometimes rather than always, suspect timing before suspecting configuration. Configuration fails consistently, which is a useful thing about it.</p>

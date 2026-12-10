@@ -22,14 +22,14 @@ params:
   <div class="al"><span class="lbl">Do</span> Agree a threshold with the report users, such as under 2% of visits for a full month.</div>
 </div></div></div>
 <div class="actionblock"><div class="abh">Retire, in this order</div><div class="do-intro">Only when the old share is below the threshold.</div><div class="astep"><div class="an">1</div><div>
-  <div class="al"><span class="lbl">Do</span> <b>If the old versions are v5 (ACP) or the current SDK:</b> remove the Adobe Analytics extension, and the old Identity extension if nothing else uses it, from the tag property. Publish. Old versions stop sending to Analytics when they next download the property, usually at their next launch.</div>
+  <div class="al"><span class="lbl">Do</span> <b>If the old versions are v5 (ACP) or the current SDK:</b> remove the Adobe Analytics extension from the tag property. Publish. Old versions stop sending to Analytics when they next download the property, usually at their next launch.</div>
   <div class="al"><span class="lbl">Do</span> <b>If they are v4:</b> there is nothing to remove, because a v4 app does not read the tag property. Its old versions keep sending until their users update. To end that sooner, the app team sets a minimum supported version, which asks those users to update before they continue.</div>
 </div></div>
 <div class="astep"><div class="an">2</div><div>
   <div class="al"><span class="lbl">Do</span> Wait one full reporting month, so a late surprise can still be undone by adding the extension back.</div>
 </div></div>
 <div class="astep"><div class="an">3</div><div>
-  <div class="al"><span class="lbl">Do</span> Disable the processing rules that read the old context data keys. Disable rather than delete, so they can be read later. Any old version still sending after this arrives with empty eVars, which is why the threshold comes first.</div>
+  <div class="al"><span class="lbl">Do</span> Delete the processing rules that read the old context data keys. View History keeps the old rule set, so they can be read or restored later. Any old version still sending after this arrives with empty eVars, which is why the threshold comes first.</div>
 </div></div></div>
 <p>A minimum supported version is a product decision, not an analytics one, because it affects users. For a v4 app it is the only way to end the old path early; for newer apps it only ends the old path sooner.</p>
 <div class="call mistake"><span class="ct">Where this goes wrong</span><p>The processing rules are deleted on release day, as a tidy-up. Every user who has not yet updated still sends context data, and their eVars go empty that afternoon. Rules come out last, after the extension and after the old share has fallen.</p></div>
