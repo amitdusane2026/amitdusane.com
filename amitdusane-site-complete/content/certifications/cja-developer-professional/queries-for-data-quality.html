@@ -2,9 +2,9 @@
 title: "Simple queries to check data quality"
 seotitle: "Query Service Checks for CJA Data Quality: AD0-E610"
 slug: "queries-for-data-quality"
-description: "Every dataset is a table, and a handful of simple SQL patterns answer most data quality questions before they reach a CJA report."
+description: "Every dataset is a table, and a few simple SQL patterns answer most data quality questions before they reach a CJA report."
 published: 2026-12-04
-lastmod: 2026-12-04
+lastmod: 2026-12-10
 type: certlesson
 exam: "AD0-E610"
 lessonnum: "3.1"
@@ -27,7 +27,7 @@ official:
   <p>The dataset in Adobe Experience Platform (AEP) is the truth that CJA reads. <b>Query Service</b> lets you ask it questions in SQL.</p>
 
   <h2 id="the-idea"><span class="c-n">2</span>The idea</h2>
-  <p>Remember this: <b>every dataset is a table, and a handful of simple SQL patterns answer most data quality questions.</b></p>
+  <p>Remember this: <b>every dataset is a table, and a few simple SQL patterns answer most data quality questions.</b></p>
   <figure class="c-viz"><div class="c-hv"><div class="c-fl"><div class="c-card c-bar2" style="--tc:var(--c3)"><div class="c-k">AEP data lake</div><p>Every dataset is a <b>table</b>. <code>SHOW TABLES</code> lists them. Nested XDM fields are reached with dots: <code>web.webPageDetails.name</code></p></div><div class="c-arrow">↓</div><div class="c-card c-hl"><div class="c-k">Queries &gt; Create query &gt; Query Editor</div><p>Write SQL, press Run. Results and Console tabs below. Saved queries are visible to everyone in the organization with Query Service access.</p></div><div class="c-arrow">↓</div><div class="c-cards" style="--n:3"><div class="c-card"><div class="c-k">Interactive limits</div><p>Timeout <b>10 minutes</b> · max <b>50,000</b> rows returned · <b>5</b> concurrent queries</p></div><div class="c-card"><div class="c-k">In the UI console</div><p>Result count 50 to <b>1,000</b> rows. A LIMIT above 1,000 is ignored there.</p></div><div class="c-card c-ok"><div class="c-k">Keep the result</div><p><b>CREATE TABLE … AS SELECT</b> (CTAS) writes a new dataset.</p></div></div></div></div><figcaption>Query Service is SQL on the AEP data lake. It is how you check the data itself, before or beside CJA.</figcaption></figure>
   <div class="c-rule"><b class="c-lbl">Fact 1:</b> Query Service runs SQL on the <b>AEP data lake</b>, from the Query Editor in the UI, a connected client (such as DBVisualizer) or the API.</div>
   <div class="c-rule"><b class="c-lbl">Fact 2:</b> AEP stores timestamps in <b>UTC</b>. Convert them before you compare days with a report.</div>
@@ -41,7 +41,7 @@ official:
     <figure class="c-shotfig c-full" data-full="/img/cert/aep-editor.webp" data-w="1920" data-h="948" data-boxes="[[12.3,9.8,3.9,6.2],[18,10.3,10.2,5.2],[82,5,16.5,6],[12.2,15.6,69,46.5],[12.5,64.6,8.8,4.6],[81,17.4,9.8,4.8]]" data-title="Query Editor"><button type="button" class="c-shotbtn" aria-label="Open full screen: Query Editor"><span class="c-frame" style="aspect-ratio:2.0253"><img loading="lazy" src="/img/cert/aep-editor.webp" width="1920" height="948" alt="Query Editor"><span class="c-bx c-glow" style="left:12.3%;top:9.8%;width:3.9%;height:6.2%"></span><span class="c-bx c-glow" style="left:18%;top:10.3%;width:10.2%;height:5.2%"></span><span class="c-bx c-glow" style="left:82%;top:5%;width:16.5%;height:6%"></span><span class="c-bx c-glow" style="left:12.2%;top:15.6%;width:69%;height:46.5%"></span><span class="c-bx c-glow" style="left:12.5%;top:64.6%;width:8.8%;height:4.6%"></span><span class="c-bx c-glow" style="left:81%;top:17.4%;width:9.8%;height:4.8%"></span></span></button><figcaption><b>Look at:</b> Top: the Run (play) button, Show 100 results, Undo text, Format text. Top right: the Database selector. The big box is where you type SQL. Below it: Console and Results tabs. Right: Run as CTAS to write the output to a dataset.<span class="c-src">Adobe screenshot: Query Editor. Adobe Experience League documentation, MIT License, &copy; Adobe.</span></figcaption></figure>
     <ul>
       <li>The editor connects to Query Service in a few seconds; the Console tells you when it is connected.</li>
-      <li>Queries run <b>interactively</b>: if you close the browser or leave the page, the query is cancelled.</li>
+      <li>Queries run <b>interactively</b>: if you close the browser or leave the page, the query is canceled.</li>
       <li>Pick the database in the <b>Database</b> selector, type the SQL, press Run. With several queries in the editor, only the first one's results show; highlight one to run just that one.</li>
     </ul>
   </div>
@@ -124,9 +124,9 @@ SELECT to_utc_timestamp('2026-10-13', 'Asia/Kolkata');              -- Pune midn
   <h3>The result</h3>
   <p>Ravi's queries show all orders are in the dataset, every order row has a loyalty ID, and the gap disappears when days are grouped in Asia/Kolkata time. The fix is the data view time zone, not the data.</p>
 
-  <h2 id="unlearn-from-aa"><span class="c-n">4</span>Unlearn from AA</h2>
+  <h2 id="unlearn-from-aa"><span class="c-n">4</span>Unlearn from Adobe Analytics</h2>
   <div class="c-unlearn">
-    <div class="c-h c-aa">AA habit</div><div class="c-h c-cja">CJA reality</div>
+    <div class="c-h c-aa">Adobe Analytics habit</div><div class="c-h c-cja">CJA reality</div>
     <div class="c-aa">Raw hit data means Data Feeds or Data Warehouse exports, analyzed elsewhere.</div>
     <div class="c-cja">Query Service runs SQL directly on the AEP datasets that CJA reads.</div>
     <div class="c-aa">The report suite is processed data, already in the report suite time zone.</div>

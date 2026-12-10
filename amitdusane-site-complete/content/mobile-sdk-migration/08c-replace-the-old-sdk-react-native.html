@@ -1,9 +1,9 @@
 ---
-lastmod: 2026-12-08
+lastmod: 2026-12-10
 published: 2026-12-08
 title: "Replace the old SDK: React Native"
 seotitle: "Replace the Adobe v5 (ACP) React Native SDK with the AEP Packages"
-description: "Swap the ACP packages for the AEP packages, remove the native start-up code, and start the SDK from JavaScript with one call."
+description: "Swap the ACP packages for the AEP packages, remove the native startup code, and start the SDK from JavaScript with one call."
 slug: "replace-the-old-sdk-react-native"
 weight: 8
 type: step
@@ -19,7 +19,7 @@ params:
 <h2>Remove the ACP packages</h2>
 <div class="code"><button class="copy">Copy</button><pre>npm uninstall @adobe/react-native-acpcore
 npm uninstall @adobe/react-native-acpanalytics</pre></div>
-<p>Remove any other <span class="mn">react-native-acp</span> package the same way. Then remove the start-up code the ACP packages needed in the native files: <span class="mn">ACPCore</span> calls in <span class="mn">AppDelegate</span> on iOS, and <span class="mn">MobileCore.start</span> in <span class="mn">MainApplication</span> on Android.</p>
+<p>Remove any other <span class="mn">react-native-acp</span> package the same way. Then remove the startup code the ACP packages needed in the native files: <span class="mn">ACPCore</span> calls in <span class="mn">AppDelegate</span> on iOS, and <span class="mn">MobileCore.start</span> in <span class="mn">MainApplication</span> on Android.</p>
 <p>An app that sends from the native side with the v4 libraries, rather than through these packages, follows the <a href="/mobile-sdk-migration/replace-the-old-sdk-ios/">iOS</a> and <a href="/mobile-sdk-migration/replace-the-old-sdk-android/">Android</a> pages to remove them.</p>
 <h2>Add the AEP packages</h2>
 <div class="code"><button class="copy">Copy</button><pre>npm install @adobe/react-native-aepcore
@@ -27,7 +27,7 @@ npm install @adobe/react-native-aepedge
 npm install @adobe/react-native-aepedgeidentity
 npm install @adobe/react-native-aepedgeconsent
 npm install @adobe/react-native-aepassurance</pre></div>
-<p>On iOS, run <span class="mn">pod install</span> in the <span class="mn">ios</span> folder afterwards, so the native parts are fetched.</p>
+<p>On iOS, run <span class="mn">pod install</span> in the <span class="mn">ios</span> folder afterward, so the native parts are fetched.</p>
 <h2>Start it</h2>
 <div class="code"><button class="copy">Copy</button><pre>import { useEffect } from 'react';
 import { MobileCore, LogLevel } from '@adobe/react-native-aepcore';
@@ -39,6 +39,6 @@ useEffect(() =&gt; {
     .then(() =&gt; console.log("Adobe SDK started"))
     .catch((error) =&gt; console.log("Adobe SDK did not start", error));
 }, []);</pre></div>
-<p>From version 7 of the packages, this one call in JavaScript replaces all the native start-up code. Put it in the app&rsquo;s root component, so it runs once, before the first screen is drawn. Starting the SDK takes a moment, which is why it reports back when it has finished.</p>
-<div class="call mistake"><span class="ct">Where this goes wrong</span><p>The ACP packages are uninstalled, but their start-up lines stay in the native files. The JavaScript build succeeds and the native build fails, often on a machine other than the one where the change was made. Ask for both native builds to be run before the change is merged.</p></div>
+<p>From version 7 of the packages, this one call in JavaScript replaces all the native startup code. Put it in the app&rsquo;s root component, so it runs once, before the first screen is drawn. Starting the SDK takes a moment, which is why it reports back when it has finished.</p>
+<div class="call mistake"><span class="ct">Where this goes wrong</span><p>The ACP packages are uninstalled, but their startup lines stay in the native files. The JavaScript build succeeds and the native build fails, often on a machine other than the one where the change was made. Ask for both native builds to be run before the change is merged.</p></div>
 <div class="call check"><span class="ct">&#10003; Ready when</span><p>No <span class="mn">react-native-acp</span> package is left, the AEP packages are in, both native builds succeed, and SDK logs appear on launch. Continue at <a href="/mobile-sdk-migration/register-the-edge-extensions/">Register the Edge extensions</a>.</p></div>

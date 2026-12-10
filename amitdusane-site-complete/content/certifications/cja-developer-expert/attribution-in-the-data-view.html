@@ -4,7 +4,7 @@ seotitle: "Attribution in the CJA Data View: AD0-E604"
 slug: "attribution-in-the-data-view"
 description: "Attribution decides how a metric shares credit among the dimension values it finds. Every model and lookback window, and where each one is set."
 published: 2026-12-04
-lastmod: 2026-12-04
+lastmod: 2026-12-10
 type: certlesson
 exam: "AD0-E604"
 lessonnum: "2.6"
@@ -45,8 +45,8 @@ official:
     <div class="c-sh"><b class="c-k">1</b><h3>Turn it on</h3></div>
     <span class="c-where">Components tab &gt; select a metric &gt; right panel &gt; Attribution &gt; Set attribution</span>
     <p>Select the Revenue metric. At the bottom of the right panel, open <b>Attribution</b> and tick <b>Set attribution</b>. Three fields appear: <b>Attribution Model</b>, <b>Container</b> and <b>Lookback window</b>. The metrics list in the middle has an <b>Attribution</b> column that then shows the result, such as "Last Touch | Session".</p>
-    <figure class="c-shotfig c-crop" data-full="/img/cert/cja-attribution-settings.webp" data-w="3354" data-h="1854" data-boxes="[[82.3,63.5,15,30.5],[65,38.3,15,4.6]]" data-title="Components tab: Attribution settings"><button type="button" class="c-shotbtn" aria-label="Open full screen: Components tab: Attribution settings"><span class="c-frame c-crop" style="aspect-ratio:0.9271;max-width:464px"><img loading="lazy" src="/img/cert/cja-attribution-settings.webp" width="3354" height="1854" alt="Components tab: Attribution settings" style="width:487.805%;height:250.000%;left:-385.366%;top:-142.500%"><span class="c-bx c-glow" style="left:16.097560975609742%;top:16.25%;width:73.17073170731707%;height:76.25%"></span><span class="c-bx c-glow" style="left:-68.29268292682927%;top:-46.75000000000001%;width:73.17073170731707%;height:11.5%"></span></span></button><figcaption><b>Look at:</b> A metric (In Store Purchases) is selected. In the right panel, Attribution is expanded: Set attribution is ticked, Attribution Model Last Touch, Container Session, and Lookback window greyed out at Reporting window. In the full screen, the Attribution column of the metrics list shows "Last Touch | Session".<span class="c-src">Part of the Components tab. Adobe Experience League documentation, MIT License, &copy; Adobe.</span></figcaption></figure>
-    <p>Look at the Lookback window in that screenshot: it is greyed out at Reporting window. That is not a bug. Step 3 explains why.</p>
+    <figure class="c-shotfig c-crop" data-full="/img/cert/cja-attribution-settings.webp" data-w="3354" data-h="1854" data-boxes="[[82.3,63.5,15,30.5],[65,38.3,15,4.6]]" data-title="Components tab: Attribution settings"><button type="button" class="c-shotbtn" aria-label="Open full screen: Components tab: Attribution settings"><span class="c-frame c-crop" style="aspect-ratio:0.9271;max-width:464px"><img loading="lazy" src="/img/cert/cja-attribution-settings.webp" width="3354" height="1854" alt="Components tab: Attribution settings" style="width:487.805%;height:250.000%;left:-385.366%;top:-142.500%"><span class="c-bx c-glow" style="left:16.097560975609742%;top:16.25%;width:73.17073170731707%;height:76.25%"></span><span class="c-bx c-glow" style="left:-68.29268292682927%;top:-46.75000000000001%;width:73.17073170731707%;height:11.5%"></span></span></button><figcaption><b>Look at:</b> A metric (In Store Purchases) is selected. In the right panel, Attribution is expanded: Set attribution is ticked, Attribution Model Last Touch, Container Session, and Lookback window grayed out at Reporting window. In the full screen, the Attribution column of the metrics list shows "Last Touch | Session".<span class="c-src">Part of the Components tab. Adobe Experience League documentation, MIT License, &copy; Adobe.</span></figcaption></figure>
+    <p>Look at the Lookback window in that screenshot: it is grayed out at Reporting window. That is not a bug. Step 3 explains why.</p>
   </div>
 
   <div class="c-step">
@@ -61,8 +61,8 @@ official:
       <tr><td><b>Participation</b></td><td>100% to every unique touch. Totals add up to more than 100%.</td><td>Which touches are seen most</td></tr>
       <tr><td><b>Same Touch</b></td><td>100% to the touch on the same event as the conversion. Otherwise the credit goes to "None".</td><td>Is the page where people convert working?</td></tr>
       <tr><td><b>U Shaped</b></td><td>40% first, 40% last, 20% shared by the middle. Two touches: 50% each.</td><td>First and last matter most</td></tr>
-      <tr><td><b>J Curve</b></td><td>20% first, 60% last, 20% middle. Two touches: 25% first, 75% last.</td><td>Favors the closer</td></tr>
-      <tr><td><b>Inverse J</b></td><td>60% first, 20% last, 20% middle. Two touches: 75% first, 25% last.</td><td>Favors the opener</td></tr>
+      <tr><td><b>J Curve</b></td><td>20% first, 60% last, 20% middle. Two touches: 25% first, 75% last.</td><td>Favors the last touch</td></tr>
+      <tr><td><b>Inverse J</b></td><td>60% first, 20% last, 20% middle. Two touches: 75% first, 25% last.</td><td>Favors the first touch</td></tr>
       <tr><td><b>Time Decay</b></td><td>Weight 2^(-t/half-life), default half-life 7 days, then normalized to 100%.</td><td>Recent touches count more</td></tr>
       <tr><td><b>Custom</b></td><td>You give weights to first, middle and last. Normalized to 100%. With two touches the middle weight is ignored.</td><td>Your own rule</td></tr>
       <tr><td><b>Algorithmic</b></td><td>Statistical, based on the Harsanyi dividend (a generalization of the Shapley value).</td><td>Let the data decide</td></tr>
@@ -73,7 +73,7 @@ official:
       <span class="c-reveal">Think first, then click.</span>
     </details>
     <p>Two models answer Dan and Priya directly. <b>Participation</b> gives ₹4,000 to each of the four channels, ₹16,000 in total: good for "which channels help", wrong for Finance. <b>Linear</b> gives ₹1,000 each, and the total stays ₹4,000. Partial credit like 0.25 of an order is summed across people and then rounded for reporting. Attribution models only apply when two or more dimension items are in the lookback window; a single item gets <b>100%</b> under every model.</p>
-    <div class="c-trap"><b class="c-lbl">Same Touch trap:</b> in our story the display ad click and the order are different events. With Same Touch, the ₹4,000 goes to <b>None</b>, not to Display.</div>
+    <div class="c-trap"><b class="c-lbl">Same Touch trap:</b> in the Indigo Loom story the display ad click and the order are different events. With Same Touch, the ₹4,000 goes to <b>None</b>, not to Display.</div>
   </div>
 
   <div class="c-step">
@@ -81,7 +81,7 @@ official:
     <span class="c-where">Attribution &gt; Container</span>
     <p>The container decides <b>where</b> CJA looks for touches.</p>
     <ul>
-      <li><b>Session</b>: only inside the session where the conversion happened. It follows the data view's session timeout. When you choose Session, the lookback window is <b>set to Reporting window and cannot be changed</b>. That is the greyed field in the screenshot.</li>
+      <li><b>Session</b>: only inside the session where the conversion happened. It follows the data view's session timeout. When you choose Session, the lookback window is <b>set to Reporting window and cannot be changed</b>. That is the grayed field in the screenshot.</li>
       <li><b>Person</b>: everything the person did, within the lookback window.</li>
       <li>B2B Edition adds Global Account, Account, Opportunity and Buying group.</li>
     </ul>
@@ -95,7 +95,7 @@ official:
     <p>Options: <b>Reporting window</b>, <b>14 days</b>, <b>30 days</b>, <b>60 days</b>, <b>90 days</b>, and <b>Custom time</b> (minutes, hours, days, weeks, months or quarters). B2B Edition adds 13 months.</p>
     <p>A touch set before the lookback window is ignored. If a conversion has no touch at all inside the window, its credit goes to a line item called <b>None</b>. Adobe's advice to shrink None: use a longer lookback window.</p>
     <details class="c-predict">
-      <summary>Container Person, lookback Custom 7 days, First Touch. Who wins in our story?</summary>
+      <summary>Container Person, lookback Custom 7 days, First Touch. Who wins in the Indigo Loom story?</summary>
       <div class="c-ans"><b>Social.</b> The Google ad was 9 days before the order, outside the 7 days. Social (6 days before) is the first touch still inside.</div>
       <span class="c-reveal">Think first, then click.</span>
     </details>
@@ -136,9 +136,9 @@ official:
     <tr><td>App Revenue (same session)</td><td>Last Touch</td><td>Session</td><td>Reporting window (fixed)</td><td>Meera</td></tr>
   </table>
 
-  <h2 id="unlearn-from-aa"><span class="c-n">4</span>Unlearn from AA</h2>
+  <h2 id="unlearn-from-aa"><span class="c-n">4</span>Unlearn from Adobe Analytics</h2>
   <div class="c-unlearn">
-    <div class="c-h c-aa">AA habit</div><div class="c-h c-cja">CJA reality</div>
+    <div class="c-h c-aa">Adobe Analytics habit</div><div class="c-h c-cja">CJA reality</div>
     <div class="c-aa">Who gets credit is decided by each eVar's allocation and expiration in Report Suite Admin. Other models come only from Attribution in Workspace.</div>
     <div class="c-cja">The metric itself carries a default model in the data view. Workspace can still override it per column.</div>
     <div class="c-aa">First touch and last touch channels come from Marketing Channel processing rules in the report suite.</div>

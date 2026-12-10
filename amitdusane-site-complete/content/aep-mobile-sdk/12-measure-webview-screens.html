@@ -18,8 +18,8 @@ params:
 <p>The page inside can carry the Web SDK, exactly as your website does. So there are three arrangements, and picking the wrong one is expensive because the cost arrives late.</p>
 <table class="mini-tbl"><tbody>
 <tr><td>Mobile only</td><td>Right when WebViews are incidental: a terms page, a help center, anything nobody needs measured. Those screens are invisible in reporting, and that is an acceptable gap.</td></tr>
-<tr><td>Both</td><td>Right when WebView screens carry real behaviour, such as checkout. The rest of this step is about making that work.</td></tr>
-<tr><td>Web mostly</td><td>Right for a genuinely hybrid app. The Mobile SDK still earns its place for lifecycle and installs, which no web page can see.</td></tr>
+<tr><td>Both</td><td>Right when WebView screens carry real behavior, such as checkout. The rest of this step is about making that work.</td></tr>
+<tr><td>Web mostly</td><td>Right for a genuinely hybrid app. The Mobile SDK is still needed for lifecycle and installs, which no web page can see.</td></tr>
 </tbody></table>
 <h2>The problem, in one sentence</h2>
 <p>The ECID belongs to the app. A WebView is a browser, and a browser creates its own.</p>
@@ -83,7 +83,7 @@ String url = "https://example.com/loyalty?" + urlVariables;
 // load `url` in the WebView widget</pre></div>
   </div>
 </div>
-<p>What comes back is a query string called <span class="mn">adobe_mc</span>, carrying the ECID as <span class="mn">MCMID</span>, your organisation as <span class="mn">MCORGID</span>, and a timestamp. Append it to the address and stop.</p>
+<p>What comes back is a query string called <span class="mn">adobe_mc</span>, carrying the ECID as <span class="mn">MCMID</span>, your organization as <span class="mn">MCORGID</span>, and a timestamp. Append it to the address and stop.</p>
 <h2>Three details decide whether it works</h2>
 <table class="mini-tbl"><tbody>
 <tr><td>Five minutes</td><td>The parameter expires. Fetch it immediately before the load, not at launch.</td></tr>
@@ -92,4 +92,4 @@ String url = "https://example.com/loyalty?" + urlVariables;
 </tbody></table>
 <div class="call mistake"><span class="ct">Where this goes wrong</span><p>A developer calls <span class="mn">getUrlVariables</span> once at startup and stores the result, which is what anybody would do with a value that looks like a device identifier. Every WebView opened in the first five minutes joins correctly, and every one after that quietly does not. The implementation passes testing, because testing happens in the first five minutes, and the discrepancy that appears later has no obvious cause.</p></div>
 <div class="call margin"><span class="ct">The web half</span><p>If the pages inside your WebViews already run the Web SDK, that side is finished and this step is the whole of the join. The web-side identity work is the same as <a href="/web-sdk-migration/migrate-identity-ecid/">Migrate identity (ECID)</a> in the Web SDK Migration guide.</p></div>
-<div class="call check"><span class="ct">&#10003; Ready when</span><p>You can name which screens are web content rather than guessing. Where those screens carry real behaviour, the identity is handed into them immediately before each load, and you have watched one app journey and one WebView journey arrive under the same ECID.</p></div>
+<div class="call check"><span class="ct">&#10003; Ready when</span><p>You can name which screens are web content rather than guessing. Where those screens carry real behavior, the identity is handed into them immediately before each load, and you have watched one app journey and one WebView journey arrive under the same ECID.</p></div>

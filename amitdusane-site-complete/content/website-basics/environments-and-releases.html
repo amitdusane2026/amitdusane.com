@@ -1,6 +1,6 @@
 ---
 published: 2026-09-11
-lastmod: 2026-12-08
+lastmod: 2026-12-10
 title: "Development, staging and production"
 linkTitle: "Environments"
 seotitle: "Development, Staging and Production Environments Explained"
@@ -34,7 +34,7 @@ params:
 <p>You will often be asked to check tracking before a release. Whether that check means anything depends on which copy of the site you checked. Testing the wrong copy is the most common way a tracking fault reaches the live site after it was approved.</p>
 <h2>Three copies of one site</h2>
 <p>Developers keep several working copies of a website, each called an <b>environment</b>. Most teams have at least three.</p>
-<p>Think of a play. <b>Development</b> is the rehearsal room, where actors try things and make mistakes. <b>Staging</b> is the dress rehearsal on the real stage, with costumes and lights but no audience. <b>Production</b> is opening night, in front of real people.</p>
+<p>Think of a play. <b>Development</b> is the rehearsal room, where actors try things and make mistakes. <b>Staging</b> is the final practice on the real stage, with costumes and lights but no audience. <b>Production</b> is the first show for a real audience.</p>
 <figure class="fig-svg"><svg viewBox="0 0 700 200" role="img" aria-label="Code moves from development to staging to production by deploys. Developers build in development, testers and you check in staging, and real visitors use production. Each copy of the site loads the tag manager library with the same name: development, staging or production." style="width:100%;height:auto;display:block">
 <text x="24" y="22" style="font-size:12.5px;font-weight:700;fill:var(--ink-soft, #3b4048)">Three copies of the site, and three tag libraries to match</text>
 <rect x="24" y="40" width="190" height="50" rx="6" style="fill:var(--bg-soft, #f7f8fa);stroke:var(--line, #e4e6ea);stroke-width:1.5"/>
@@ -76,10 +76,10 @@ params:
 <h2>Released is not the same as switched on</h2>
 <p>Many teams hide new features behind a switch called a feature flag. The code goes to production with the release, but the feature stays off until somebody turns it on, sometimes for a small share of visitors first.</p>
 <p>So a release date and a launch date can be weeks apart. Tracking for a new feature can be live in production and still send nothing, because no visitor can reach the feature yet. When the flag is turned on for some visitors only, the numbers grow in steps.</p>
-<p>Ask two questions about any new feature: when is the code released, and when is the flag turned on, and for whom? Plan your checks for the second date, not the first.</p>
+<p>Ask two questions about any new feature: when is the code released, and when, and for whom, is the flag turned on? Plan your checks for the second date, not the first.</p>
 <h2>Staging is close to production, never identical</h2>
 <p>Staging is built to behave like the live site, but it is not the live site. It usually has test products and fake orders. Payments go to a test account. Search engines are kept out. Some services it connects to are test versions.</p>
-<p>Tracking on staging should also send its data to a separate report suite, so test visits never mix with real ones. So a test on staging proves that the logic works. A short check on production after the release proves that it works for real visitors.</p>
+<p>Tracking on staging should also send its data to a separate report suite, so test visits never mix with real ones. A test on staging proves that the logic works. A short check on production after the release proves that it works for real visitors.</p>
 <h2>The tag manager has its own copies</h2>
 <p>Adobe Tags keeps development, staging and production libraries, each with its own embed code. The site's staging copy should load the staging library, and production should load the production library.</p>
 <div class="call mistake"><span class="ct">Where this goes wrong</span><p>The staging site loads the production tag library. Testers click through the checkout all week, and their test orders arrive in the real report suite. The revenue report for that week includes hundreds of orders nobody paid for.</p></div>

@@ -19,7 +19,7 @@ params:
 <h2>Remove the old SDK</h2>
 <table class="mini-tbl"><tbody>
 <tr><td><b>v4</b></td><td>Remove <span class="mn">pod 'AdobeMobileSDK'</span> from the Podfile, or remove <span class="mn">AdobeMobileLibrary.a</span> under <span class="path">Build Phases &rsaquo; Link Binary With Libraries</span>. Delete <span class="mn">ADBMobileConfig.json</span>. Remove <span class="mn">ADBMobile.h</span> from the bridging header, and every <span class="mn">ADBMobile</span> call.</td></tr>
-<tr><td><b>v5 (ACP)</b></td><td>Remove every pod starting <span class="mn">ACP</span>, such as <span class="mn">ACPCore</span> and <span class="mn">ACPAnalytics</span>. Remove the <span class="mn">ACPCore.configure</span>, <span class="mn">registerExtension</span> and <span class="mn">ACPCore.start</span> code, and the <span class="mn">ACPCore.lifecycleStart</span> and <span class="mn">lifecyclePause</span> calls.</td></tr>
+<tr><td><b>v5 (ACP)</b></td><td>Remove every pod starting with <span class="mn">ACP</span>, such as <span class="mn">ACPCore</span> and <span class="mn">ACPAnalytics</span>. Remove the <span class="mn">ACPCore.configure</span>, <span class="mn">registerExtension</span> and <span class="mn">ACPCore.start</span> code, and the <span class="mn">ACPCore.lifecycleStart</span> and <span class="mn">lifecyclePause</span> calls.</td></tr>
 <tr><td><b>Current</b></td><td>Go to step 9. The Analytics package is removed there.</td></tr>
 </tbody></table>
 <p>The old <span class="mn">trackState</span> and <span class="mn">trackAction</span> calls will no longer build. That is expected: step 10 replaces them. Many teams comment them out here and replace them in the same piece of work.</p>
@@ -30,7 +30,7 @@ https://github.com/adobe/aepsdk-edge-ios
 https://github.com/adobe/aepsdk-edgeidentity-ios
 https://github.com/adobe/aepsdk-edgeconsent-ios
 https://github.com/adobe/aepsdk-assurance-ios</pre></div>
-<p>From the core package, tick <span class="mn">AEPCore</span>, <span class="mn">AEPLifecycle</span> and <span class="mn">AEPSignal</span>. Leave <span class="mn">AEPIdentity</span> out unless the app still uses Target, Audience Manager or Campaign Classic, which need it. An app on CocoaPods adds the same libraries as pods.</p>
+<p>From the core package, select <span class="mn">AEPCore</span>, <span class="mn">AEPLifecycle</span> and <span class="mn">AEPSignal</span>. Leave <span class="mn">AEPIdentity</span> out unless the app still uses Target, Audience Manager or Campaign Classic, which need it. An app on CocoaPods adds the same libraries as pods.</p>
 <h2>Start it</h2>
 <div class="code"><button class="copy">Copy</button><pre>import AEPCore
 import AEPEdge
@@ -47,6 +47,6 @@ func application(_ application: UIApplication,
     MobileCore.initialize(appId: "YOUR_ENVIRONMENT_FILE_ID")
     return true
 }</pre></div>
-<p>The call goes where the old start-up code was. In a SwiftUI app with no AppDelegate, it goes in the structure marked <span class="mn">@main</span>. Either way, the SDK must start before the first screen appears.</p>
+<p>The call goes where the old startup code was. In a SwiftUI app with no AppDelegate, it goes in the structure marked <span class="mn">@main</span>. Either way, the SDK must start before the first screen appears.</p>
 <div class="call mistake"><span class="ct">Where this goes wrong</span><p>The main app is migrated, but a widget or an Apple Watch app is a separate target that still links the v4 library. That target keeps sending to the old path and nobody notices. Ask the developer to list every target and confirm each one.</p></div>
 <div class="call check"><span class="ct">&#10003; Ready when</span><p>No <span class="mn">ADBMobile</span> or <span class="mn">ACP</span> name is left in the project, the five packages are in, and SDK logs appear at debug level on launch. Continue at <a href="/mobile-sdk-migration/register-the-edge-extensions/">Register the Edge extensions</a>.</p></div>

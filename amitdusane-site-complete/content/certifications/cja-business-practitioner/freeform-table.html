@@ -4,7 +4,7 @@ seotitle: "The CJA Freeform Table in Depth: AD0-E608"
 slug: "freeform-table"
 description: "Dimension items in rows, metrics in columns, and everything else dropped onto a row or set behind a gear: breakdowns, sorting, totals and column settings."
 published: 2026-12-03
-lastmod: 2026-12-08
+lastmod: 2026-12-10
 type: certlesson
 exam: "AD0-E608"
 lessonnum: "2.4"
@@ -47,7 +47,7 @@ official:
  <div class="c-card"><div class="c-k"><span style="display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;border-radius:50%;background:var(--bad);color:var(--on-bad,#fff);font-size:11px;font-weight:700;margin-right:4px;vertical-align:1px">1</span><span style="display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;border-radius:50%;background:var(--bad);color:var(--on-bad,#fff);font-size:11px;font-weight:700;margin-right:4px;vertical-align:1px">2</span>Rows</div><p>The dimension (<span style="display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;border-radius:50%;background:var(--bad);color:var(--on-bad,#fff);font-size:11px;font-weight:700;margin-right:4px;vertical-align:1px">1</span>) and its items (<span style="display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;border-radius:50%;background:var(--bad);color:var(--on-bad,#fff);font-size:11px;font-weight:700;margin-right:4px;vertical-align:1px">2</span>). The header shows how many rows per page and the paging.</p></div>
  <div class="c-card"><div class="c-k"><span style="display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;border-radius:50%;background:var(--bad);color:var(--on-bad,#fff);font-size:11px;font-weight:700;margin-right:4px;vertical-align:1px">3</span><span style="display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;border-radius:50%;background:var(--bad);color:var(--on-bad,#fff);font-size:11px;font-weight:700;margin-right:4px;vertical-align:1px">4</span>Columns</div><p>Metrics. A segment stacked on top of a metric (<span style="display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;border-radius:50%;background:var(--bad);color:var(--on-bad,#fff);font-size:11px;font-weight:700;margin-right:4px;vertical-align:1px">4</span>) limits only that column.</p></div>
  <div class="c-card"><div class="c-k"><span style="display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;border-radius:50%;background:var(--bad);color:var(--on-bad,#fff);font-size:11px;font-weight:700;margin-right:4px;vertical-align:1px">5</span><span style="display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;border-radius:50%;background:var(--bad);color:var(--on-bad,#fff);font-size:11px;font-weight:700;margin-right:4px;vertical-align:1px">6</span>Totals, breakdowns</div><p>The total row: table total in black, grand total as "out of". A breakdown (<span style="display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;border-radius:50%;background:var(--bad);color:var(--on-bad,#fff);font-size:11px;font-weight:700;margin-right:4px;vertical-align:1px">6</span>) nests under one row and has its own total.</p></div></div></div>
- <figcaption>An Indigo Loom freeform table. The three Sessions rows add up to more than 48,200: one session can view several categories, and the total counts it once. Orders do the same: one order with a rug and curtains counts in both rows, so the rows add up to more than the total. With multi-valued dimensions Adobe warns the total itself might not be exact. Percentages are each row's share of the table total, so they can add up to more than 100%. Include "No value" is off in this table (step 5).</figcaption></figure>
+ <figcaption>An Indigo Loom freeform table: rows can add up to more than the total.</figcaption></figure>
   <div class="c-rule"><b class="c-lbl">Fact 1:</b> <b>where you drop a component decides what it does</b>: a new row set, a new column, a segment on one column, or a breakdown under one row.</div>
   <div class="c-rule"><b class="c-lbl">Fact 2:</b> with dynamic rows the <b>total row is calculated on the server and de-duplicates</b> People and Sessions. One session that viewed two categories appears in both rows but only once in the total. That answers Ravi.</div>
   <div class="c-rule"><b class="c-lbl">Fact 3:</b> a total row can show two numbers: the <b>table total</b> (black) and the <b>grand total</b> ("out of", gray). Static rows show no gray "out of" number. Percentages use the table total unless you change it.</div>
@@ -112,9 +112,9 @@ official:
       <li>When you copy the table or download it as CSV, the total row is the <b>table total</b>, and it respects the Show totals setting.</li>
       <li>Custom table filters do not change everything. Conditional formatting limits, calculated metrics with the Grand total metric type, and functions that work across rows (Column sum, Mean, Median and similar) still look at all the data.</li>
     </ul>
-    <p>A wording warning about Adobe's Totals page: it says the table total reflects "table segments", and that the grand total adjusts when "a segment is applied ... within the freeform table". The two definitions overlap, and the June 2023 page overlapped the same way with "filters". The reading that fits Adobe's "including the Include None option" is this: the table filter (search and Include "No value") changes only the table total, while a segment on the panel or stacked in the table changes both.</p>
+    <p>The table filter (search and Include "No value") changes only the table total. A segment on the panel or stacked in the table changes both the table total and the grand total.</p>
     <p>Static rows need care. Their total row is controlled in <b>Row settings &gt; Column totals</b>: <b>Show sum of current rows</b> adds up the rows on the client and does not de-duplicate, and <b>Show grand total</b> calculates on the server and de-duplicates. Adobe uses the words "grand total" for two different things here. The same help pages also say that the gray "out of" grand total is not supported for tables or breakdowns with static rows, which is why Adobe's static rows screenshot shows a total with no "out of" number.</p>
-    <p>One more wording conflict to know about: Adobe's Column settings page describes <b>Show totals</b> as a client-side sum that does not de-duplicate, while its Dynamic and static rows page says dynamic rows are summed on the server and de-duplicated. The client-side description matches static rows. For dynamic rows, the table behaves as the Dynamic and static rows page says.</p>
+    <p><b>Show totals</b> works differently for the two row types. Dynamic rows are summed on the server and de-duplicated. Static rows are summed in the browser and not de-duplicated.</p>
     <details class="c-predict">
       <summary>Ravi's dynamic table: Bedsheets 21,400 sessions, Curtains 15,900, Rugs 14,300. Total 48,200. Is the table broken?</summary>
       <div class="c-ans">No. Many sessions viewed more than one category, so they appear in several rows. The dynamic total is calculated on the server and counts each session once. The rows add up to 51,600, and the percentages to more than 100%, for the same reason. The Orders column works the same way: one order with a rug and curtains counts in both rows. With multi-valued dimensions Adobe warns that column totals might not be exact; sparklines and line charts still show the accurate totals.</div>
@@ -211,9 +211,9 @@ official:
     <tr><td>Ravi</td><td>Nothing to fix: dynamic totals de-duplicate sessions, and percentages use the table total</td></tr>
   </table>
 
-  <h2 id="unlearn-from-aa"><span class="c-n">4</span>Unlearn from AA</h2>
+  <h2 id="unlearn-from-aa"><span class="c-n">4</span>Unlearn from Adobe Analytics</h2>
   <div class="c-unlearn">
-    <div class="c-h c-aa">AA habit</div><div class="c-h c-cja">CJA reality</div>
+    <div class="c-h c-aa">Adobe Analytics habit</div><div class="c-h c-cja">CJA reality</div>
     <div class="c-aa">Visits and Unique Visitors in the columns.</div>
     <div class="c-cja">Sessions and People. Events is the count of rows of data.</div>
     <div class="c-aa">"Include Unspecified (None)" in the table filter.</div>

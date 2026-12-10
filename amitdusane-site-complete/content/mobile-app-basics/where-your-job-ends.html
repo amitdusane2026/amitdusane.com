@@ -4,7 +4,7 @@ lastmod: 2026-12-10
 title: "Where your job ends"
 linkTitle: "Who owns what"
 seotitle: "Analytics and Mobile Development: Who Owns What"
-description: "A dividing line worth agreeing on day one, because most mobile implementations fail at the seam rather than on either side of it."
+description: "A dividing line worth agreeing on day one, because most mobile implementations fail where the two sides meet rather than on either side."
 slug: "where-your-job-ends"
 aliases: ["/aep-mobile-sdk/mobile-basics/where-your-job-ends/"]
 type: topic
@@ -40,10 +40,10 @@ params:
 <p>They fail in different ways. An architect fails by specifying something unbuildable or unclear. A builder fails by building something other than what was drawn.</p>
 <p>What matters is the third thing, which is <b>the drawing</b>. Most disputes on a building site are not about skill on either side. They are about what the drawing did not say, and the assumption each party made instead, silently and reasonably. Your specification is the drawing, and it fails the same way: not because it was wrong, but because it was silent exactly where it needed to be specific.</p>
 <h2>The seam, and its three items</h2>
-<p>The seam is small. It has exactly three items, and every one of them is <b>yours to define and theirs to execute</b>. Because they belong to both sides, they are the three things that never get written down.</p>
-<p><b>1. The Environment File ID.</b> One string, given to the developer in <a href="/aep-mobile-sdk/get-the-sdk-into-the-app/">Get the SDK into the app</a>, telling the SDK which Adobe property it belongs to. Development and production values differ, and which build gets which is part of the handover. Handing over the wrong one is the quietest failure available: everything works, and the data lands somewhere nobody is watching.</p>
-<p><b>2. The specification of what to track.</b> Each event named, with its fields, the values they carry, and the type of each. Not a description of a goal. A list somebody can build from without asking a follow-up question. If a developer has to ask what a field should contain, the specification was not finished when it was sent.</p>
-<p><b>3. The firing points.</b> Where in the app each event belongs, in the app&rsquo;s own terms. &ldquo;When the confirmation screen appears&rdquo; is a firing point. &ldquo;On purchase&rdquo; is a description of a business moment, and it is the sentence that produces the wrong implementation. The developer will pick a moment. It will be a reasonable moment, and it will not necessarily be yours.</p>
+<p>The seam, the place where the two sides join, is small. It has exactly three items, and every one of them is <b>yours to define and theirs to execute</b>. Because they belong to both sides, they are the three things that never get written down.</p>
+<p><b>The Environment File ID.</b> One string, given to the developer in <a href="/aep-mobile-sdk/get-the-sdk-into-the-app/">Get the SDK into the app</a>, telling the SDK which Adobe property it belongs to. Development and production values differ, and which build gets which is part of the handover. Handing over the wrong one is the quietest failure available: everything works, and the data lands somewhere nobody is watching.</p>
+<p><b>The specification of what to track.</b> Each event named, with its fields, the values they carry, and the type of each. Not a description of a goal. A list somebody can build from without asking a follow-up question. If a developer has to ask what a field should contain, the specification was not finished when it was sent.</p>
+<p><b>The firing points.</b> Where in the app each event belongs, in the app&rsquo;s own terms. &ldquo;When the confirmation screen appears&rdquo; is a firing point. &ldquo;On purchase&rdquo; is a description of a business moment, and it is the sentence that produces the wrong implementation. The developer will pick a moment. It will be a reasonable moment, and it will not necessarily be yours.</p>
 <div class="call mistake"><span class="ct">Where this goes wrong</span><p>A ticket says &ldquo;track add to cart&rdquo;. The developer fires it when the button is tapped, which is the obvious reading. You meant when the item is actually in the basket, after the stock check that sometimes fails. The numbers run higher than the order system all year, nobody can find a fault, and both parties can point at the ticket and be right.</p></div>
 <figure class="fig-svg"><svg viewBox="0 0 700 252" role="img" aria-label="Everything on Adobe's side belongs to the analytics practitioner and is changeable in a browser without a release. Everything inside the app belongs to the developers and needs a build. Between them sits a seam of exactly three items, the Environment File ID, the specification of what to track, and the firing points, each of which is defined by one side and executed by the other." style="width:100%;height:auto;display:block">
 <text x="24" y="22" style="font-size:12.5px;font-weight:700;fill:var(--ink-soft, #3b4048)">Two territories, and the three things that belong to both</text>
@@ -58,7 +58,7 @@ params:
 <rect x="480" y="40" width="196" height="168" rx="10" style="fill:var(--bg-soft, #f7f8fa);stroke:var(--line, #e4e6ea);stroke-width:1.5"/>
 <text x="496" y="64" style="font-size:11px;font-weight:700;fill:var(--ink-soft, #3b4048)">Theirs</text>
 <text x="496" y="88" style="font-size:11.5px;fill:var(--ink, #1c1f24)">Adding the dependency</text>
-<text x="496" y="110" style="font-size:11.5px;fill:var(--ink, #1c1f24)">Initialising the SDK</text>
+<text x="496" y="110" style="font-size:11.5px;fill:var(--ink, #1c1f24)">Initializing the SDK</text>
 <text x="496" y="132" style="font-size:11.5px;fill:var(--ink, #1c1f24)">Placing the tracking calls</text>
 <text x="496" y="154" style="font-size:11.5px;fill:var(--ink, #1c1f24)">Everything else in the app</text>
 <text x="496" y="197" style="font-size:11px;font-style:italic;fill:var(--ink-soft, #3b4048)">Needs a build, and a release.</text>
@@ -78,12 +78,12 @@ params:
 <p><b>Four of those five are yours, and all four are checkable in a browser in a few minutes.</b> So the order of investigation is your side first, entirely, before anything is raised. Assurance will show you whether the event left the phone, which settles the only question that needs them at all.</p>
 <p>This is not only courtesy. An analytics person who arrives with &ldquo;the event is leaving the phone correctly, it is being rejected by the schema, and here is the field&rdquo; is a colleague. One who arrives with &ldquo;tracking is broken&rdquo; three times in a month, and is wrong twice, spends credibility that is needed later.</p>
 <h2>Owning the specification completely</h2>
-<p>All of which reduces to one position worth taking early and holding: <b>own the specification completely and the code not at all.</b></p>
+<p>So take one position early and keep it: <b>own the specification completely and the code not at all.</b></p>
 <p>That is not a modest claim, because the specification is the hard part. It needs the business question, the data model, the firing points, and what the app is actually able to tell you. A developer cannot write it and should not have to.</p>
 <p>The standard to hold yourself to is one test. <b>A tracking request that names the event, the fields, the values and the firing point is finished</b>, because a developer can build it without asking you anything. Anything less is not a request. It is the start of a conversation, and the conversation is where implementations go wrong.</p>
 <h2>Three things to agree in week one</h2>
 <table class="mini-tbl"><tbody>
 <tr><td>Agree</td><td>The line out loud: Adobe side yours, app internals theirs, and the three seam items written down. It costs ten minutes now and prevents the two-weeks-before-launch version of the same conversation.</td></tr>
 <tr><td>Write</td><td>Every event with its fields, values and firing point, in the app&rsquo;s own words. A firing point stated as a business moment is the most common cause of a number that never reconciles.</td></tr>
-<tr><td>Check</td><td>Your four before raising their one, and bring the Assurance evidence when you do. Four of the five places an event can stop are on your side, which is the opposite of most people&rsquo;s first instinct.</td></tr>
+<tr><td>Check</td><td>The four places on your side, before raising the one on theirs, and bring the Assurance evidence when you do. Four of the five places an event can stop are on your side, which is the opposite of most people&rsquo;s first instinct.</td></tr>
 </tbody></table>

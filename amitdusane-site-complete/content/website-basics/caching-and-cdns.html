@@ -1,6 +1,6 @@
 ---
 published: 2026-09-11
-lastmod: 2026-09-11
+lastmod: 2026-12-10
 title: "Caching: why the old version keeps showing"
 linkTitle: "Caching and CDNs"
 seotitle: "Caching and CDNs Explained for Analytics Practitioners"
@@ -34,7 +34,7 @@ params:
 <p>A published fix is not the same as a fix every visitor has. Between the server and the visitor there are saved copies of the old files. Knowing where they are explains the hours between "it is live" and "it works everywhere", and it stops you testing the old version by mistake.</p>
 <h2>Why sites keep copies</h2>
 <p>Downloading every file on every visit would make sites slow. So browsers and networks keep saved copies of files, called a <b>cache</b>. A visitor who comes back gets the saved copy, and the page appears faster.</p>
-<p>Think of a supermarket. The factory changes a recipe, but the shelves are still full of boxes made last week. Customers buy the old recipe until those boxes are sold. Nobody did anything wrong. The new recipe simply has to wait for the old stock to run out.</p>
+<p>Think of a supermarket. The factory changes a recipe, but the shelves are still full of boxes made last week. Customers buy the old recipe until those boxes are sold. Nobody did anything wrong. The new recipe simply has to wait for the old stock to be sold.</p>
 <h2>Three places an old copy can live</h2>
 <figure class="fig-svg"><svg viewBox="0 0 700 182" role="img" aria-label="A new version of a file sits on your server, but a CDN still holds an old copy for a few more hours, the browser cache holds an old copy until it expires, and so the visitor sees the old file. Cache busting gives a changed file a new name so no old copy can match it; a purge clears the CDN and a hard refresh clears your own browser." style="width:100%;height:auto;display:block">
 <text x="24" y="22" style="font-size:12.5px;font-weight:700;fill:var(--ink-soft, #3b4048)">A new file on the server, and old copies on the way</text>
@@ -73,8 +73,8 @@ params:
 <p>Most modern build tools do this automatically, with names such as <span class="mn">app.4f3a9c.js</span>. When a change seems to reach some visitors and not others, ask whether the file name changed with it.</p>
 <p>A team can also <b>purge</b> the CDN, which deletes the saved copies there so every visitor receives the new file. A purge does not reach the copies already saved inside visitors' browsers.</p>
 <h2>Checking which version you are looking at</h2>
-<p>Your own browser keeps saved copies too. Before you test a fix, do a <b>hard refresh</b>: Ctrl+Shift+R on Windows, or Cmd+Shift+R on a Mac in Chrome. In the network tab you can also tick Disable cache, which ignores saved copies while the tools are open.</p>
+<p>Your own browser keeps saved copies too. Before you test a fix, do a <b>hard refresh</b>: Ctrl+Shift+R on Windows, or Cmd+Shift+R on a Mac in Chrome. In the network tab you can also check Disable cache, which ignores saved copies while the tools are open.</p>
 <p>On a site with Adobe Tags, you can check the library directly. Type this into the console and compare the build time with the time you published.</p>
 <div class="code"><button class="copy">Copy</button><pre>_satellite.buildInfo</pre></div>
 <div class="call mistake"><span class="ct">Where this goes wrong</span><p>A fix is published and tested at once. The tester's browser still holds yesterday's library, so the test fails. A second fix is published on top of the first, which was working. Now there are two changes to separate instead of one.</p></div>
-<p>So after any publish, confirm the version first and test second. It adds a minute, and it avoids the most confusing kind of failed test: one where the fix was right and the test was looking at the past.</p>
+<p>So after any publish, confirm the version first and test second. It adds a minute, and it avoids the most confusing kind of failed test: one where the fix was right and the test was looking at the old version.</p>

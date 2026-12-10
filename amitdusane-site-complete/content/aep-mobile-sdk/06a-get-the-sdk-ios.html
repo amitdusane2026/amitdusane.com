@@ -23,7 +23,7 @@ https://github.com/adobe/aepsdk-edge-ios
 https://github.com/adobe/aepsdk-edgeidentity-ios
 https://github.com/adobe/aepsdk-edgeconsent-ios
 https://github.com/adobe/aepsdk-assurance-ios</pre></div>
-<p>Lifecycle comes inside the Core package, so there is no separate one to add. When Xcode asks which libraries to take from that package, tick <span class="mn">AEPLifecycle</span> as well as <span class="mn">AEPCore</span>, or the import below will not build.</p>
+<p>Lifecycle comes inside the Core package, so there is no separate one to add. When Xcode asks which libraries to take from that package, select <span class="mn">AEPLifecycle</span> as well as <span class="mn">AEPCore</span>, or the import below will not build.</p>
 <p>An older project may use CocoaPods instead. That is fine and changes nothing about what you ask for. It changes the file the developer edits, from the Xcode interface to a text file called a Podfile.</p>
 <h2>Starting the SDK</h2>
 <p>One call does everything. It registers every extension in the app and switches on lifecycle tracking.</p>
@@ -48,4 +48,4 @@ func application(_ application: UIApplication,
 <p>What you actually need is narrower and works either way: <b>the SDK must finish starting before the first screen appears.</b> An event fired before the SDK is ready may never be sent, and nothing reports that it was lost.</p>
 <p>So ask whether the SDK starts before the first screen, rather than which file it sits in.</p>
 <div class="call mistake"><span class="ct">Where this goes wrong</span><p>A developer adds the packages to the main app target and the app compiles perfectly. The widget, the watch app and the internal staff build are separate targets, and the SDK is in none of them. Nobody notices until somebody asks why the widget has never reported anything. Say which targets need the SDK, by name, in the ticket.</p></div>
-<div class="call check"><span class="ct">&#10003; Ready when</span><p>The five packages are in the project, the initialise call carries the development Environment File ID, and SDK logs appear at debug level when the app launches. Then continue at <a href="/aep-mobile-sdk/turn-on-lifecycle/">Turn on lifecycle</a>, which is mostly a step about confirming something you have already done.</p></div>
+<div class="call check"><span class="ct">&#10003; Ready when</span><p>The five packages are in the project, the initialize call carries the development Environment File ID, and SDK logs appear at debug level when the app launches. Then continue at <a href="/aep-mobile-sdk/turn-on-lifecycle/">Turn on lifecycle</a>, which is mostly a step about confirming something you have already done.</p></div>

@@ -1,9 +1,9 @@
 ---
-lastmod: 2026-12-08
+lastmod: 2026-12-10
 published: 2026-12-08
 title: "Replace the old SDK: Flutter"
 seotitle: "Replace the Adobe v5 (ACP) Flutter SDK with the AEP Plugins"
-description: "Swap the flutter_acp plugins for the flutter_aep plugins, remove the native start-up code, and start the SDK from Dart with one call."
+description: "Swap the flutter_acp plugins for the flutter_aep plugins, remove the native startup code, and start the SDK from Dart with one call."
 slug: "replace-the-old-sdk-flutter"
 weight: 8
 type: step
@@ -19,7 +19,7 @@ params:
 <h2>Remove the ACP plugins</h2>
 <div class="code"><button class="copy">Copy</button><pre>flutter pub remove flutter_acpcore
 flutter pub remove flutter_acpanalytics</pre></div>
-<p>Remove any other <span class="mn">flutter_acp</span> plugin the same way. Then remove the start-up code the ACP plugins needed in the native files: <span class="mn">ACPCore</span> calls in <span class="mn">AppDelegate</span> on iOS, and <span class="mn">MobileCore.start</span> in <span class="mn">MainApplication</span> on Android.</p>
+<p>Remove any other <span class="mn">flutter_acp</span> plugin the same way. Then remove the startup code the ACP plugins needed in the native files: <span class="mn">ACPCore</span> calls in <span class="mn">AppDelegate</span> on iOS, and <span class="mn">MobileCore.start</span> in <span class="mn">MainApplication</span> on Android.</p>
 <h2>Add the AEP plugins</h2>
 <div class="code"><button class="copy">Copy</button><pre>flutter pub add flutter_aepcore
 flutter pub add flutter_aepedge
@@ -36,6 +36,6 @@ try {
 } catch (e) {
   debugPrint("Adobe SDK did not start: $e");
 }</pre></div>
-<p>From version 5 of the plugins, this one call in Dart replaces all the native start-up code. Put it in <span class="mn">main()</span> or the first widget&rsquo;s start-up, before the first screen is drawn. Note the <span class="mn">appId:</span> label: without it the code does not compile.</p>
-<div class="call mistake"><span class="ct">Where this goes wrong</span><p>The plugins are swapped in <span class="mn">pubspec.yaml</span>, but the native start-up lines for ACP stay in place. The Dart code compiles and the iOS or Android build fails later. Ask for both native builds to be run before the change is merged.</p></div>
+<p>From version 5 of the plugins, this one call in Dart replaces all the native startup code. Put it in <span class="mn">main()</span> or the first widget&rsquo;s startup, before the first screen is drawn. Note the <span class="mn">appId:</span> label: without it the code does not compile.</p>
+<div class="call mistake"><span class="ct">Where this goes wrong</span><p>The plugins are swapped in <span class="mn">pubspec.yaml</span>, but the native startup lines for ACP stay in place. The Dart code compiles and the iOS or Android build fails later. Ask for both native builds to be run before the change is merged.</p></div>
 <div class="call check"><span class="ct">&#10003; Ready when</span><p>No <span class="mn">flutter_acp</span> plugin is left, the AEP plugins are in, both native builds succeed, and SDK logs appear on launch. Continue at <a href="/mobile-sdk-migration/register-the-edge-extensions/">Register the Edge extensions</a>.</p></div>

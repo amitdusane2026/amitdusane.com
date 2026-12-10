@@ -49,17 +49,17 @@ params:
 <h2>How the SDK finds its own extensions</h2>
 <p>One line starts the whole SDK, and it names no extensions at all.</p>
 <div class="code"><button class="copy">Copy</button><pre>MobileCore.initialize(this, "YOUR_ENVIRONMENT_FILE_ID")</pre></div>
-<p>The merged manifest is what makes that work. Each Adobe library adds a note to it naming its own extension, and on startup the SDK reads those notes and loads what it finds. So the extensions that run are exactly the libraries in the app, and there is no second list to fall out of date.</p>
+<p>The merged manifest is what makes that work. Each Adobe library adds a note to it naming its own extension, and on startup the SDK reads those notes and loads what it finds. So the extensions that run are exactly the libraries in the app, and there is no second list to become wrong.</p>
 <p>It also gives you a quick check. At debug log level the SDK logs each extension as it registers. Ask a developer for the startup log and count those lines against what you asked for in the ticket.</p>
-<h2>Build type, flavour and variant</h2>
+<h2>Build type, flavor and variant</h2>
 <p>One set of Android code can produce several versions of the app. Two words describe them, and a third combines them.</p>
 <table class="mini-tbl"><tbody>
 <tr><td>Build type</td><td>Debug or release. Decides logging, speed, and often which Adobe property gets the data.</td></tr>
-<tr><td>Flavour</td><td>Optional. Different editions from one set of code, such as one per brand.</td></tr>
+<tr><td>Flavor</td><td>Optional. Different editions from one set of code, such as one per brand.</td></tr>
 <tr><td>Variant</td><td>The two combined, such as <span class="mn">brandaRelease</span>. The exact answer to &ldquo;which app am I looking at&rdquo;.</td></tr>
 </tbody></table>
 <p>The Environment File ID is often set per variant, so each brand reports to its own place. When test data appears in a live report, asking which variant produced the build usually settles it in one reply.</p>
 <h2>Where startup lives, and the silence when it is missing</h2>
-<p>An Android app has one usual place for code that must run before anything else: a class that extends <span class="mn">Application</span>, with the startup work in its <span class="mn">onCreate</span> method. Starting the Adobe SDK belongs there.</p>
+<p>An Android app has one usual place for code that must run before anything else: a block of code that Android runs first, called the <span class="mn">Application</span> class. The startup work goes in its <span class="mn">onCreate</span> method. Starting the Adobe SDK belongs there.</p>
 <p>Writing that class is not enough. <b>The manifest has to point at it</b>, through an <span class="mn">android:name</span> attribute. Without that line, Android quietly uses its own default class instead. The SDK never starts, and not one event is ever sent.</p>
 <div class="call mistake"><span class="ct">Where this goes wrong</span><p>A reviewer reads the change, sees the startup code exactly where it was asked for, and approves it. The line in the manifest was never added. Weeks later the report is empty and the code still looks correct to everybody who opens it. When an Android app sends nothing at all, check that the manifest names the Application class before you check anything else.</p></div>

@@ -1,6 +1,6 @@
 ---
 published: 2026-09-06
-lastmod: 2026-09-11
+lastmod: 2026-12-10
 title: "React Native and Flutter"
 linkTitle: "React Native and Flutter"
 seotitle: "React Native and Flutter for Analytics Practitioners"
@@ -47,23 +47,23 @@ params:
 <p>Flutter comes from Google. It is written in a language called Dart, which you will not meet anywhere else.</p>
 <p>Flutter does not use the phone&rsquo;s own buttons. It draws every pixel itself. That sounds like a disadvantage and mostly is not. Drawing everything means a Flutter app looks exactly the same on both phones, which designers like and which keeps a brand consistent.</p>
 <p>The trade is that a Flutter app can feel very slightly unlike the phone it is running on. Most users never notice. For your work, Flutter and React Native behave almost identically, and everything below applies to both.</p>
-<div class="call margin"><span class="ct">Why a team chose one</span><p>Almost always cost and staffing, not technology. A company with web developers picks React Native, because those people can start on Monday. A company starting fresh, or one that wants the same look on both phones, more often picks Flutter. Neither choice was made with analytics in mind, and neither is a problem for you.</p></div>
+<div class="call margin"><span class="ct">Why a team chose one</span><p>Almost always cost and staffing, not technology. A company with web developers picks React Native, because those people can start at once. A company starting fresh, or one that wants the same look on both phones, more often picks Flutter. Neither choice was made with analytics in mind, and neither is a problem for you.</p></div>
 <h2>Nothing on the Adobe side changes</h2>
 <p>This is the part worth carrying into a meeting. The schema, the datastream, the tag property, the extensions, consent, identity and Assurance are all identical. None of them knows how the app was built, and none of them cares. They sit on Adobe servers and receive events that look the same whatever produced them.</p>
 <p>Three things change, and all three are on the app side.</p>
-<h2>1. The language your tracking is written in</h2>
+<h2>The language your tracking is written in</h2>
 <p>Not Swift or Kotlin, but JavaScript, or Dart if the app is Flutter. When you read a code sample in Adobe documentation, you need the plugin version rather than the native one. The method names look similar but are not always identical, so a sample copied from the wrong page will not run.</p>
-<h2>2. How the SDK gets in</h2>
+<h2>How the SDK gets in</h2>
 <p>A native project adds the SDK through a tool called Swift Package Manager, CocoaPods or Gradle. A React Native project adds it through the JavaScript package manager, npm or Yarn. A Flutter project uses its own tool. It is the same idea every time, and only the command differs. <a href="/aep-mobile-sdk/get-the-sdk-into-the-app/">Get the SDK into the app</a> covers the commands.</p>
-<h2>3. How many times each request is built</h2>
+<h2>How many times each request is built</h2>
 <p>This one is good news. One set of code means one implementation. An event fires from one place, so it cannot drift between iPhone and Android.</p>
 <p>On a native project, two developers read the same ticket and can build it slightly differently, and then the two numbers never match. On a cross-platform project that cannot happen.</p>
 <h2>The one real risk</h2>
-<p>The plugins are wrappers around the native SDK, and a wrapper can fall behind the thing it wraps. When Adobe ships something new, the native SDK gets it first. The React Native and Flutter plugins follow, usually within weeks and sometimes longer.</p>
-<p>In practice this rarely causes trouble. Everything you need for an implementation like this one has been supported for years: sending events, identity, consent, lifecycle and Assurance. It becomes a problem only when somebody wants a newer or unusual feature, and it becomes a problem late, after the schema is agreed and the work has started.</p>
+<p>The plugins are wrappers around the native SDK, and a wrapper can be slower than the thing it wraps to add new features. When Adobe ships something new, the native SDK gets it first. The React Native and Flutter plugins follow, usually within weeks and sometimes longer.</p>
+<p>In practice this rarely causes trouble. Everything a standard implementation needs has been supported for years: sending events, identity, consent, lifecycle and Assurance. It becomes a problem only when somebody wants a newer or unusual feature, and it becomes a problem late, after the schema is agreed and the work has started.</p>
 <p>So at the very beginning, ask which plugin version the project is on and whether it supports everything on your list. It takes a developer two minutes.</p>
-<h2>How to recognise one without asking</h2>
-<p>You can usually tell from the files, and you do not need to read any of them. Recognising the shape is enough.</p>
+<h2>How to recognize one without asking</h2>
+<p>You can usually tell from the files, and you do not need to read any of them. Recognizing the shape is enough.</p>
 <table class="mini-tbl"><tbody>
 <tr><td>React Native</td><td>Files ending <span class="mn">.js</span>, <span class="mn">.jsx</span> or <span class="mn">.ts</span>, and a file called <span class="mn">package.json</span>.</td></tr>
 <tr><td>Flutter</td><td>Files ending <span class="mn">.dart</span>, and a file called <span class="mn">pubspec.yaml</span>.</td></tr>

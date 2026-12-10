@@ -4,7 +4,7 @@ seotitle: "Calculated Metric Functions in CJA: AD0-E608"
 slug: "calculated-metric-functions"
 description: "Table functions give one answer for a whole column, row functions give one per row. The functions the exam tests, and how to tell which one a question needs."
 published: 2026-12-03
-lastmod: 2026-12-03
+lastmod: 2026-12-10
 type: certlesson
 exam: "AD0-E608"
 lessonnum: "1.7"
@@ -57,7 +57,7 @@ official:
     <span class="c-where">Function pages mark each function [Table] or [Row]</span>
     <p>Dan's above-average flag needs both kinds. MEAN(Orders) is a table function: 75 on every row. Orders &gt; MEAN(Orders) compares each row with it. Wrapped in IF, it returns 1 or 0 per product.</p>
     <p>Several table functions take an <b>include_zeros</b> argument: whether to include zeros in the computation.</p>
-    <p>Watch the wording on Adobe's pages. Both function pages describe this same case (extra zero rows you do not want in the mean) and then say "you would check the include-zeros parameter", which contradicts the argument's own definition. If an exam question quotes that sentence, recognize it; in the product, include_zeros decides whether zeros count.</p>
+    <p>In the product, include_zeros decides whether zero rows count in the mean: leave it off when you do not want extra zero rows in the result.</p>
     <figure class="c-viz"><div class="c-hv"><div class="c-cap2">Dan adds Page Views next to Revenue. A new product, Rugs, appears with page views but no revenue.</div><div class="c-two"><div class="c-card"><div class="c-k">MEAN(Revenue), include zeros</div><p>₹1,20,000 + ₹80,000 + ₹40,000 + <b>₹0</b> = ₹2,40,000 ÷ 4 = <b>₹60,000</b></p></div><div class="c-card c-ok"><div class="c-k">MEAN(Revenue), zeros not included</div><p>₹2,40,000 ÷ 3 = <b>₹80,000</b>, the average of products that sold</p></div></div><p class="c-note">The include_zeros parameter on functions such as Mean, Median, Column Minimum, Percentile and Quartile decides whether rows with 0 count. Sometimes 0 means "nothing happened"; sometimes it matters.</p></div><figcaption>Adding another metric to a table can add zero rows. Decide whether they belong in the calculation.</figcaption></figure>
     <details class="c-predict">
       <summary>Dan adds a second metric to his table and MEAN(Revenue) drops, though no product's revenue changed. Why?</summary>
@@ -128,9 +128,9 @@ official:
     <tr><td>Ravi</td><td>ROUND(Revenue ÷ Orders)</td></tr>
   </table>
 
-  <h2 id="unlearn-from-aa"><span class="c-n">4</span>Unlearn from AA</h2>
+  <h2 id="unlearn-from-aa"><span class="c-n">4</span>Unlearn from Adobe Analytics</h2>
   <div class="c-unlearn">
-    <div class="c-h c-aa">AA habit</div><div class="c-h c-cja">CJA reality</div>
+    <div class="c-h c-aa">Adobe Analytics habit</div><div class="c-h c-cja">CJA reality</div>
     <div class="c-aa">Approximate Count Distinct counts the values of a report suite variable, such as a customer ID eVar (the example Adobe's page still uses).</div>
     <div class="c-cja">It counts the items of any dimension in the data view, from any dataset in the connection: customer IDs, store IDs, channels.</div>
     <div class="c-aa">Functions belong to "advanced calculated metrics".</div>

@@ -10,8 +10,8 @@ aliases: ["/aep-mobile-sdk/mobile-basics/the-app-lifecycle/"]
 type: topic
 weight: 301
 params:
-  group: behaviour
-  oneline: "An app moves between four states: not running, foreground, background and terminated. Only foreground time counts towards session length. On the Edge Network path every return to the foreground is a new launch."
+  group: behavior
+  oneline: "An app moves between four states: not running, foreground, background and terminated. Only foreground time counts toward session length. On the Edge Network path every return to the foreground is a new launch."
   cando: "Say what actually starts a new app session, and know which report decided the number in front of you."
   words:
     - t: "Session"
@@ -19,7 +19,7 @@ params:
     - t: "Session timeout"
       d: "Five minutes by default. Used only by the older Analytics extension; the Edge Network path ignores it."
     - t: "Foreground"
-      d: "On screen and being used. The only state that counts towards session length."
+      d: "On screen and being used. The only state that counts toward session length."
     - t: "Background"
       d: "Off screen but still in memory. Session length stops counting here."
     - t: "Cold start"
@@ -35,13 +35,13 @@ params:
 <p>A web page has two moments that matter: it loads, and it goes away. An app has neither. The states it moves through instead decide what can be measured at all, and they are the reason an app session and a website visit are not the same thing.</p>
 <h2>A page loads and unloads. An app does neither.</h2>
 <p>A web page has a clean life. It is requested, it loads, the reader does things, then they leave and it is destroyed. Nothing survives. The next page is a fresh load.</p>
-<p>Analytics has hooked onto both ends of that for twenty years. Load is a page view, and leaving is the end of one.</p>
+<p>Analytics has measured both ends of that for twenty years. Load is a page view, and leaving is the end of one.</p>
 <p>An app is opened once and then stays. It stays in memory while somebody uses it. It stays in memory when they leave it. It is still there, holding everything it had, when they come back forty minutes later. There is no reload and no fresh start.</p>
-<p>So the SDK hangs on different moments instead. Those moments are the <b>lifecycle</b>, and there are four states worth knowing by name.</p>
+<p>So the SDK uses different moments instead. Those moments are the <b>lifecycle</b>, and there are four states worth knowing by name.</p>
 <h2>The four states</h2>
 <table class="mini-tbl"><tbody>
 <tr><td>Not running</td><td>Installed, not in memory. Opening it now is a <b>cold start</b>: everything is built from nothing. Anything the app wrote to storage is still waiting.</td></tr>
-<tr><td>Foreground</td><td>On screen, being used. The only state in which anybody is looking at anything, and the only state that counts towards session length.</td></tr>
+<tr><td>Foreground</td><td>On screen, being used. The only state in which anybody is looking at anything, and the only state that counts toward session length.</td></tr>
 <tr><td>Background</td><td>Off screen, still in memory. Somebody took a call or locked the phone. Coming back is nearly instant, because nothing has to be rebuilt. Session length stops counting while the app is here.</td></tr>
 <tr><td>Terminated</td><td>Gone from memory. Sometimes a person swiped it away. Far more often the operating system removed it to free memory. Nobody is told.</td></tr>
 </tbody></table>
@@ -84,7 +84,7 @@ params:
 <h2>What happens when the person comes back</h2>
 <p>Leaving the foreground stops the clock. What happens on the way back depends on how the app sends its data.</p>
 <p><b>On the Edge Network path</b>, which is how every new implementation works, each return sends a new Launch event and each exit a Close event. There is no session timeout. A call, a message, a quick look at a train time: each return is its own launch, and sessions are worked out later, when you report.</p>
-<p><b>On the older Analytics extension</b>, a return counts as a new launch only if the app stayed in the background for longer than the <b>session timeout</b>. That timeout is five minutes by default and is set in tags. Small interruptions then carry on the same session.</p>
+<p><b>On the older Analytics extension</b>, a return counts as a new launch only if the app stayed in the background for longer than the <b>session timeout</b>. That timeout is five minutes by default and is set in tags. Small interruptions then continue the same session.</p>
 <p>So the same app, used the same way, reports far more launches on the Edge Network path. Neither number is wrong, but nobody should compare the two without knowing which path each came from.</p>
 <p>On both paths, session length counts foreground time only, so the minutes spent on that call are never added to it.</p>
 <h2>Which report decides what a session means</h2>
@@ -93,10 +93,10 @@ params:
 <p>Customer Journey Analytics does not fix the rule at all. You choose it yourself in the data view, and the choice covers every dataset in that view, website and app alike. One person on a laptop and a phone can be a single person there, inside a single session.</p>
 <p>So find out which of the three a number is before explaining it. Most arguments about app sessions are two people holding two different metrics and believing they hold the same one.</p>
 <h2>The termination you will never see</h2>
-<p><b>You cannot reliably measure app closes.</b> When the operating system terminates a backgrounded app, it does not run your code first. There is no final event, no chance to send anything, and no notification afterwards. The app stops existing, and the SDK was not told either.</p>
+<p><b>You cannot reliably measure app closes.</b> When the operating system terminates a backgrounded app, it does not run your code first. There is no final event, no chance to send anything, and no notification afterward. The app stops existing, and the SDK was not told either.</p>
 <p>This is why session length is measured from the foreground events rather than from anything at the end. The close you can see is the app leaving the foreground. What happens after that is invisible by design, on both platforms.</p>
 <p>So anybody asking how many people closed the app deliberately is asking for a number that does not exist.</p>
-<div class="call mistake"><span class="ct">Where this goes wrong</span><p>A tracking plan asks for an app-close event. A developer builds one against the last hook the platform offers. It fires when somebody swipes the app away and stays silent for every operating-system termination, which is most of them. The number that arrives looks like a real count of people leaving. It is a partial count of one particular way of leaving.</p></div>
+<div class="call mistake"><span class="ct">Where this goes wrong</span><p>A tracking plan asks for an app-close event. A developer builds one against the last moment the platform reports. It fires when somebody swipes the app away and stays silent for every operating-system termination, which is most of them. The number that arrives looks like a real count of people leaving. It is a partial count of one particular way of leaving.</p></div>
 <h2>What this does to your numbers</h2>
 <p>Three effects follow, and all three arrive without anybody writing a line of tracking code.</p>
 <p><b>Launches are not installs.</b> A launch is the first foreground moment after the app was not running, and on the Edge Network path also every return from the background. On the older Analytics extension, a return counts only after the session timeout. Installs are the first launch after installation, and upgrades the first after a version change. All of it arrives automatically from two events, switched on in <a href="/aep-mobile-sdk/turn-on-lifecycle/">Turn on lifecycle</a>.</p>

@@ -10,7 +10,7 @@ aliases: ["/aep-mobile-sdk/mobile-basics/screens-not-pages/"]
 type: topic
 weight: 302
 params:
-  group: behaviour
+  group: behavior
   oneline: "A screen is the app's version of a page, but it has no URL, no referrer, and no reload when the person goes back to it."
   cando: "Explain why pressing back sends no second screen view, and name which session metric a chart is really using."
   words:
@@ -34,19 +34,19 @@ params:
 <table class="mini-tbl"><tbody>
 <tr><td>A URL</td><td>So it has a name nobody had to invent.</td></tr>
 <tr><td>A referrer</td><td>So you know where the reader came from.</td></tr>
-<tr><td>A load</td><td>One moment that begins the page, and can be hooked.</td></tr>
+<tr><td>A load</td><td>One moment that begins the page, and tracking can start there.</td></tr>
 <tr><td>An end</td><td>It is destroyed when the reader leaves, so the next one starts clean.</td></tr>
 </tbody></table>
-<p>A screen has none of these. It has no address, so its name is whatever a developer decided to call it, which is very often the name of a class rather than anything a person would recognise. It has no referrer. It has no single load moment, because it can appear in several ways. And it is not destroyed when the person moves on, which is the difference that causes the most trouble.</p>
+<p>A screen has none of these. It has no address, so its name is whatever a developer decided to call it, which is very often the name of a class rather than anything a person would recognize. It has no referrer. It has no single load moment, because it can appear in several ways. And it is not destroyed when the person moves on, which is the difference that causes the most trouble.</p>
 <h2>The stack, and why going back is not a new view</h2>
 <p>Screens are arranged in a stack, like plates. Opening a product from a list puts the product screen on top. <b>The list screen underneath is not gone.</b> It is still in memory, still holding its scroll position, still holding whatever was typed into its search box.</p>
 <p>Press back and the top plate is removed. The list is on screen again, exactly as it was. And here is the important part: <b>it did not reload.</b> Nothing was requested and nothing was rebuilt.</p>
 <p>So if your tracking fires a screen view when a screen is created, that second appearance of the list produces nothing at all.</p>
 <p>On the web this problem does not exist, because going back genuinely loads a page. In an app it has to be handled on purpose, by tracking the moment a screen <b>appears</b> rather than the moment it is <b>built</b>. Both platforms provide that moment. Somebody just has to choose it, and that is the decision <a href="/aep-mobile-sdk/track-screens-and-actions/">Track screens and actions</a> asks you to make.</p>
-<p>A tracking plan that says &ldquo;fire a screen view for each screen&rdquo; has not made it.</p>
+<p>A tracking plan that says &ldquo;fire a screen view for each screen&rdquo; has not made that decision.</p>
 <figure class="fig-svg"><svg viewBox="0 0 700 268" role="img" aria-label="On the web each navigation destroys the current page and loads a new one, so every arrival is a fresh load and a page view. In an app screens stack on top of one another, so going back removes the top screen and reveals the one underneath, which was never destroyed and never reloads, and therefore produces no second screen view unless one was asked for deliberately." style="width:100%;height:auto;display:block">
 <text x="24" y="22" style="font-size:12.5px;font-weight:700;fill:var(--ink-soft, #3b4048)">Going back on the web, and going back in an app</text>
-<text x="24" y="50" style="font-size:11px;font-weight:700;fill:var(--ink-soft, #3b4048)">Web &#8212; each arrival is a fresh load</text>
+<text x="24" y="50" style="font-size:11px;font-weight:700;fill:var(--ink-soft, #3b4048)">Web: each arrival is a fresh load</text>
 <rect x="24" y="62" width="96" height="40" rx="6" style="fill:var(--bg-soft, #f7f8fa);stroke:var(--line, #e4e6ea);stroke-width:1.5"/>
 <text x="72" y="86" text-anchor="middle" style="font-size:11.5px;fill:var(--ink, #1c1f24)">List page</text>
 <line x1="120" y1="82" x2="152" y2="82" style="stroke:var(--faint, #9aa1ab);stroke-width:1.5"/>
@@ -62,7 +62,7 @@ params:
 <text x="416" y="80" style="font-size:11px;font-weight:700;fill:var(--ok, #1f7a4d)">a real load,</text>
 <text x="416" y="96" style="font-size:11px;font-weight:700;fill:var(--ok, #1f7a4d)">so a second page view</text>
 <line x1="24" y1="124" x2="676" y2="124" style="stroke:var(--line, #e4e6ea);stroke-width:1;stroke-dasharray:4 4"/>
-<text x="24" y="148" style="font-size:11px;font-weight:700;fill:var(--ink-soft, #3b4048)">App &#8212; screens stack, and nothing underneath is destroyed</text>
+<text x="24" y="148" style="font-size:11px;font-weight:700;fill:var(--ink-soft, #3b4048)">App: screens stack, and nothing underneath is destroyed</text>
 <rect x="24" y="204" width="180" height="34" rx="6" style="fill:var(--bg-soft, #f7f8fa);stroke:var(--line, #e4e6ea);stroke-width:1.5"/>
 <text x="114" y="226" text-anchor="middle" style="font-size:11.5px;fill:var(--ink, #1c1f24)">List screen</text>
 <rect x="40" y="166" width="180" height="34" rx="6" style="fill:var(--accent-soft, #e6f2f0);stroke:var(--accent, #0f6b62);stroke-width:1.5"/>
@@ -85,7 +85,7 @@ params:
 <h2>The comparison that will mislead everybody</h2>
 <p><b>Do not put SDK launches and website visits in the same trend line.</b> Not with a footnote, and not with a caveat in the title. The chart is the claim, and nobody reads the footnote.</p>
 <p>They count different things. A line putting them side by side invites exactly one conclusion: either the app is more engaging or the website is collapsing. Neither is supported by the numbers underneath. The arithmetic is not wrong. What the chart implies is wrong, which is worse, because nothing on it admits that.</p>
-<p>Comparing like with like is a different matter and is often right. Visits against visits works inside Adobe Analytics. Customer Journey Analytics goes further. One data view gives the app and the site the same session definition, over one person who may use both. The combined number is then a real answer rather than two metrics pushed together in a chart.</p>
+<p>Comparing the same metric on both sides is different and is often right. Visits against visits works inside Adobe Analytics. Customer Journey Analytics goes further. One data view gives the app and the site the same session definition, over one person who may use both. The combined number is then a real answer rather than two metrics pushed together in a chart.</p>
 <h2>Naming screens</h2>
 <p>Since a screen has no URL, somebody has to name it, and that somebody should be you.</p>
 <p>The temptation is to reuse the website&rsquo;s page names so the two line up in reporting. It looks tidy. It is really a promise that two products will stay matched, and neither team has made that promise.</p>

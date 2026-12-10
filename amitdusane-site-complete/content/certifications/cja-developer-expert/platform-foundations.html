@@ -21,7 +21,7 @@ official:
 ---
 <h2 id="the-problem"><span class="c-n">1</span>The problem</h2>
   <div class="c-story">
-    <p style="margin-top:0">Indigo Loom sells home textiles: a website, a mobile app, 40 stores, a call center and a loyalty program. Its data comes from everywhere: the website, the app, store tills that export a file each night, a call center system that can only send HTTP messages, a CRM with an Adobe source connector, and two years of history in an old Adobe Analytics report suite. Next year: self-service kiosks.</p>
+    <p style="margin-top:0">Indigo Loom sells home textiles: a website, a mobile app, 40 stores, a call center and a loyalty program. Its data comes from everywhere: the website, the app, store point-of-sale (POS) systems that export a file each night, a call center system that can only send HTTP messages, a CRM with an Adobe source connector, and two years of history in an old Adobe Analytics report suite. Next year: self-service kiosks.</p>
   </div>
   <div class="c-say"><span class="c-who">Ravi, BI</span>"Can one CJA connection read both our Dev and Prod data? And the kiosks have no browser. How do they send data?"</div>
   <div class="c-say"><span class="c-who">Meera, Mobile app</span>"Do we tag the app the same way as the website?"</div>
@@ -51,7 +51,7 @@ official:
     <span class="c-where">Schemas &gt; Create schema</span>
     <figure class="c-shotfig c-full" data-full="/img/cert/aep-loyalty-members-schema-editor.webp" data-w="1920" data-h="957" data-boxes="[[1,48.5,11,11],[12.5,30,16.5,10.2],[12.5,42.5,16.5,4.4],[30.8,22.8,20.4,46.4],[82.4,50.5,5,6]]" data-title="Schema Editor"><button type="button" class="c-shotbtn" aria-label="Open full screen: Schema Editor"><span class="c-frame" style="aspect-ratio:2.0063"><img loading="lazy" src="/img/cert/aep-loyalty-members-schema-editor.webp" width="1920" height="957" alt="Schema Editor"><span class="c-bx c-glow" style="left:1%;top:48.5%;width:11%;height:11%"></span><span class="c-bx c-glow" style="left:12.5%;top:30%;width:16.5%;height:10.2%"></span><span class="c-bx c-glow" style="left:12.5%;top:42.5%;width:16.5%;height:4.4%"></span><span class="c-bx c-glow" style="left:30.8%;top:22.8%;width:20.4%;height:46.4%"></span><span class="c-bx c-glow" style="left:82.4%;top:50.5%;width:5%;height:6%"></span></span></button><figcaption><b>Look at:</b> Left rail: Schemas and Datasets under Data management. Breadcrumb Schemas > Loyalty Members. Composition panel: Class (XDM Individual Profile), Field groups, Identities, Relationships. Middle: the Structure tree of fields. Right: Schema properties with the Profile toggle.<span class="c-src">Adobe screenshot: Schema Editor. Adobe Experience League documentation, MIT License, &copy; Adobe.</span></figcaption></figure>
     <ol>
-      <li>Choose <b>manual</b> creation, or ML-assisted from a CSV file.</li>
+      <li>Choose <b>manual</b> creation, or assisted by machine learning from a CSV file.</li>
       <li>Choose the base class: <b>XDM Individual Profile</b>, <b>XDM ExperienceEvent</b>, or <b>Other</b>.</li>
       <li>Name it (unique) and add <b>field groups</b>. The list only offers field groups compatible with the class.</li>
       <li>Add custom fields; they go under your tenant object.</li>
@@ -138,7 +138,7 @@ official:
     <span class="c-where">Experience Platform &gt; Sources (catalog) · Workflows · HTTP API</span>
     <ul>
       <li><b>Source connector</b>: for systems Adobe supports, such as CRM, cloud storage and databases. Configure it in the Sources catalog. Indigo Loom's CRM.</li>
-      <li><b>Batch</b>: flat files in CSV, JSON or Parquet from a system with no connector. In the UI: <b>Workflows &gt; Map CSV to XDM schema</b> (AI suggests the field mapping). Indigo Loom's nightly store till file.</li>
+      <li><b>Batch</b>: flat files in CSV, JSON or Parquet from a system with no connector. In the UI: <b>Workflows &gt; Map CSV to XDM schema</b> (AI suggests the field mapping). Indigo Loom's nightly store POS file.</li>
       <li><b>Streaming</b>: a system that can send over HTTP but has no connector. Create an <b>HTTP API</b> source connection, which gives a streaming endpoint; choose XDM compatible if the data already matches an XDM schema. Indigo Loom's call center.</li>
       <li><b>Ad hoc</b>: <b>Create dataset from CSV file</b> builds an ad hoc schema from the columns automatically. Meant for lookup or profile data; Adobe advises against ad hoc datasets for event or summary data.</li>
     </ul>
@@ -204,14 +204,14 @@ official:
     <tr><td>Store kiosks</td><td>Edge Network Server API</td><td>Kiosk session ID; loyalty ID when scanned</td></tr>
     <tr><td>Old report suite history</td><td>Analytics source connector</td><td>AAID, ECID (endUserIDs fields)</td></tr>
     <tr><td>CRM</td><td>Source connector</td><td>Loyalty ID</td></tr>
-    <tr><td>Nightly till file</td><td>Batch ingestion</td><td>Loyalty ID</td></tr>
+    <tr><td>Nightly POS file</td><td>Batch ingestion</td><td>Loyalty ID</td></tr>
     <tr><td>Call center system</td><td>Streaming ingestion, HTTP API</td><td>Loyalty ID</td></tr>
   </table>
   <p>All of it lands in the Production sandbox, in datasets built on schemas with identities marked. A connection then combines these datasets.</p>
 
-  <h2 id="unlearn-from-aa"><span class="c-n">4</span>Unlearn from AA</h2>
+  <h2 id="unlearn-from-aa"><span class="c-n">4</span>Unlearn from Adobe Analytics</h2>
   <div class="c-unlearn">
-    <div class="c-h c-aa">AA habit</div><div class="c-h c-cja">CJA reality</div>
+    <div class="c-h c-aa">Adobe Analytics habit</div><div class="c-h c-cja">CJA reality</div>
     <div class="c-aa">Data goes into a report suite, defined by its variables.</div>
     <div class="c-cja">Data goes into Experience Platform datasets, defined by XDM schemas, inside a sandbox.</div>
     <div class="c-aa">AppMeasurement sends image requests to Analytics.</div>

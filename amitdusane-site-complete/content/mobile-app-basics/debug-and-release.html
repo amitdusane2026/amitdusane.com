@@ -37,8 +37,8 @@ params:
 <p>Every project produces at least two kinds of build from one set of code. A <b>debug build</b> is what a developer runs while working. A <b>release build</b> is what goes to a store.</p>
 <p>They come from identical files and they are not identical programs, because the instructions given to the compiler are different.</p>
 <table class="mini-tbl"><tbody>
-<tr><td>Debug</td><td>Logging kept, so a developer can watch what the app does. Little optimisation, so it compiles fast and runs slowly. Usually points at test services.</td></tr>
-<tr><td>Release</td><td>Logging removed. Heavily optimised, so work is rearranged and anything unnecessary is dropped. Signed for the store and pointed at production.</td></tr>
+<tr><td>Debug</td><td>Logging kept, so a developer can watch what the app does. Little optimization, so it compiles fast and runs slowly. Usually points at test services.</td></tr>
+<tr><td>Release</td><td>Logging removed. Heavily optimized, so work is rearranged and anything unnecessary is dropped. Signed for the store and pointed at production.</td></tr>
 </tbody></table>
 <p>Every one of the debug choices exists to make the app easier to inspect while it is being worked on, and all of them are correct for that. But the release build is the only one that ever reaches a customer, or produces a number your business acts on.</p>
 <figure class="fig-svg"><svg viewBox="0 0 700 254" role="img" aria-label="One body of source code produces a debug build and a release build. The debug build keeps logging, skips optimisation and usually carries the development Environment File ID, and it is the build most teams validate on. The release build strips logging, optimises, carries the production Environment File ID, and is the only one customers install." style="width:100%;height:auto;display:block">
@@ -52,11 +52,11 @@ params:
 <polygon points="176,184 170,177 165,182" style="fill:var(--faint, #9aa1ab)"/>
 <rect x="178" y="44" width="212" height="70" rx="7" style="fill:var(--accent-soft, #e6f2f0);stroke:var(--accent-line, #c2e0db);stroke-width:1.5"/>
 <text x="192" y="66" style="font-size:11.5px;font-weight:700;fill:var(--accent, #0f6b62)">Debug build</text>
-<text x="192" y="84" style="font-size:11px;fill:var(--ink-soft, #3b4048)">logging kept &#183; not optimised</text>
+<text x="192" y="84" style="font-size:11px;fill:var(--ink-soft, #3b4048)">logging kept &#183; not optimized</text>
 <text x="192" y="101" style="font-size:11px;fill:var(--ink-soft, #3b4048)">development Environment File ID</text>
 <rect x="178" y="152" width="212" height="70" rx="7" style="fill:var(--warn-soft, #fbf2e3);stroke:var(--warn, #9a5b00);stroke-width:1.5"/>
 <text x="192" y="174" style="font-size:11.5px;font-weight:700;fill:var(--warn, #9a5b00)">Release build</text>
-<text x="192" y="192" style="font-size:11px;fill:var(--ink-soft, #3b4048)">logging stripped &#183; optimised</text>
+<text x="192" y="192" style="font-size:11px;fill:var(--ink-soft, #3b4048)">logging stripped &#183; optimized</text>
 <text x="192" y="209" style="font-size:11px;fill:var(--ink-soft, #3b4048)">production Environment File ID</text>
 <line x1="390" y1="79" x2="424" y2="79" style="stroke:var(--faint, #9aa1ab);stroke-width:1.5"/>
 <polygon points="424,79 415,75 415,83" style="fill:var(--faint, #9aa1ab)"/>
@@ -74,15 +74,15 @@ params:
 <p>A rehearsal is the same play, the same cast and the same script. It also has the lights on and somebody whispering the lines to any actor who forgets them. The director can stop everything and take a scene again. Everybody knows the conditions are generous, and that is the point of holding one.</p>
 <p>Opening night removes all of it at once. The play has not changed. Anything the prompter was quietly covering is now exposed, and there is no way to stop.</p>
 <p>That is the relationship between the two builds. The logging a developer reads is the prompter. The relaxed timing of an unoptimised build is the pause while somebody finds their place. Both disappear on the night, and neither says in advance what it was covering.</p>
-<h2>Three ways the difference bites</h2>
+<h2>Three ways the difference causes problems</h2>
 <p>Most of the time the two builds behave identically, and that is what makes the differences dangerous. A difference that appeared every time would have been found years ago. These appear occasionally: often enough to reach production, rarely enough to survive testing.</p>
-<p><b>1. Optimisation changes timing.</b> A release build runs faster and reorders work that a debug build did in a leisurely sequence. Code can contain a race, where two things assume an order nobody actually guaranteed. That code works for years in debug and fails in release. The version that costs you events is the SDK starting up while the first screen is already drawing. An event fired before the SDK is ready may never be sent, and nothing reports that it was lost.</p>
-<p><b>2. Removed logging takes the evidence with it.</b> The log lines a developer relied on to prove the tracking worked are not in a release build. So the build you most need to understand is the one that tells you least about itself. Unless validation was planned around that from the start, the natural response is to go back to a debug build, and the whole problem repeats.</p>
-<p><b>3. The two builds usually report to different places.</b> This is the one that produces wrong numbers rather than missing ones, and it deserves its own section.</p>
+<p><b>Optimization changes timing.</b> A release build runs faster and reorders work that a debug build did in a leisurely sequence. Code can contain a race, where two things assume an order nobody actually guaranteed. That code works for years in debug and fails in release. The version that costs you events is the SDK starting up while the first screen is already drawing. An event fired before the SDK is ready may never be sent, and nothing reports that it was lost.</p>
+<p><b>Removed logging takes the evidence with it.</b> The log lines a developer relied on to prove the tracking worked are not in a release build. So the build you most need to understand is the one that tells you least about itself. Unless validation was planned around that from the start, the natural response is to go back to a debug build, and the whole problem repeats.</p>
+<p><b>The two builds usually report to different places.</b> This is the one that produces wrong numbers rather than missing ones, and it deserves its own section.</p>
 <h2>Where the test traffic goes</h2>
 <p>The SDK is told which Adobe property it belongs to by an <b>Environment File ID</b>. That value very often differs between debug and release, and that is deliberate rather than a mistake. Development traffic should land in a development environment and production traffic in production.</p>
 <p>It also means the build a developer validates on and the build the business reports from point at two different places. Everything can look perfect in the development environment for weeks while the production configuration carries a value nobody has checked.</p>
-<p>The failure runs the other way too, and that version is more embarrassing. A build configured to report to production gets passed round the office for two weeks of testing, and quietly fills the report the business is watching with staff traffic. Nothing errors. The numbers simply include forty people who were never customers and who all behave like unusually thorough shoppers.</p>
+<p>The failure runs the other way too, and that version is more embarrassing. A build configured to report to production gets shared around the office for two weeks of testing, and quietly fills the report the business is watching with staff traffic. Nothing shows an error. The numbers simply include forty people who were never customers and who all behave like unusually thorough shoppers.</p>
 <p>On iPhone this value is usually decided by the build configuration, which is one of the three words in <a href="/mobile-app-basics/ios-swift-and-xcode/">iOS: Swift, Xcode, and what your developer is looking at</a>. So asking which configuration produced a build is the same question as asking where its data went, phrased in the words the person answering already uses.</p>
 <div class="call mistake"><span class="ct">Where this goes wrong</span><p>An implementation is approved from a debug build, on a developer&rsquo;s machine, pointed at the development environment. Every event is correct. The release build carries a placeholder Environment File ID that was never updated, and reports nowhere at all. Nobody finds out until somebody opens the production report after launch, and by then the fix needs another release and another store review.</p></div>
 <h2>The only build worth approving</h2>
