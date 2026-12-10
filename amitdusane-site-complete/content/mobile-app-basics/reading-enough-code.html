@@ -1,6 +1,6 @@
 ---
 published: 2026-09-07
-lastmod: 2026-09-12
+lastmod: 2026-12-10
 title: "Reading enough code to be useful"
 linkTitle: "Reading tracking code"
 seotitle: "How Analytics Practitioners Can Read Mobile Tracking Code"
@@ -53,15 +53,15 @@ params:
 <p>That is enough to read a tracking call. It is not enough to review one or to suggest a change, and those are different jobs you are not being asked to do.</p>
 <h2>The same call, in two languages</h2>
 <p>Here it is in Swift, which is iPhone. Two things happen: a list of values is built, then it is sent.</p>
-<div class="code"><button class="copy">Copy</button><pre>var xdmData : [String: Any] = ["eventType" : "SampleXDMEvent",
-                              "sample": "data"]
+<div class="code"><button class="copy">Copy</button><pre>var xdmData : [String: Any] = ["eventType" : "commerce.productViews",
+                              "page": "product"]
 let experienceEvent = ExperienceEvent(xdm: xdmData)
 Edge.sendEvent(experienceEvent: experienceEvent)</pre></div>
 <p>Read it as a sentence. The first part builds a labelled list of values, and the words in quotes are yours: <span class="mn">eventType</span> is a field name from your schema, and the value beside it is what will arrive in the dataset. The last line sends it. <span class="mn">Edge</span> tells you which extension is sending, and <span class="mn">sendEvent</span> tells you what it is doing.</p>
 <p>Now the same thing on Android, in Kotlin. The punctuation changes and nothing else does.</p>
 <div class="code"><button class="copy">Copy</button><pre>val xdmData = mutableMapOf&lt;String, Any&gt;()
-xdmData["eventType"] = "SampleXDMEvent"
-xdmData["sample"] = "data"
+xdmData["eventType"] = "commerce.productViews"
+xdmData["page"] = "product"
 val experienceEvent = ExperienceEvent.Builder()
   .setXdmSchema(xdmData)
   .build()
