@@ -1,6 +1,6 @@
 ---
 published: 2026-09-06
-lastmod: 2026-12-08
+lastmod: 2026-12-10
 title: "Track screens and actions"
 seotitle: "Tracking Screens and Actions with the Adobe Mobile SDK"
 description: "One API sends everything. What goes inside an ExperienceEvent, and how to specify it so a developer cannot guess wrong."
@@ -108,7 +108,7 @@ var xdmData: [String: Any] = [
     ] ]
 ]</pre></div>
 <p>Replace <span class="mn">_yourtenant</span> with your own tenant prefix. That is where every custom field in your schema lives.</p><p>The <span class="mn">eventType</span> says what happened: a screen was shown, which is <span class="mn">application.scene</span>. It is not <span class="mn">web.webpagedetails.pageViews</span>, because a screen is not a web page, and the dataset should say so. The screen name still goes in <span class="mn">web.webPageDetails.name</span>, because that is the standard field Adobe maps to the Page dimension, and a hit that carries it counts as a page view in Analytics.</p>
-<p>Now watch what happens to each of the three on the way out. They leave together and then part company.</p>
+<p>Now watch what happens to each of the three on the way out. They leave the app together and then go to different places.</p>
 <table class="mini-tbl"><tbody>
 <tr><td>Screen name<br><span class="mn">web.webPageDetails.name</span></td><td><b>Analytics:</b> becomes the Page dimension automatically, because it is one of the standard fields Adobe maps into Analytics on its own. Nothing to configure.<br><b>Dataset:</b> arrives as that field, used as it stands.</td></tr>
 <tr><td>Property ID<br><span class="mn">_yourtenant.propertyId</span></td><td><b>Analytics:</b> the same value is written a second time into its slot, <span class="mn">_experience.analytics.customDimensions.eVars.eVar10</span>, so it becomes eVar10 with no rule.<br><b>Dataset:</b> arrives as that field, under a name that says what it means.</td></tr>
@@ -138,7 +138,7 @@ var xdmData: [String: Any] = [
 ]</pre></div>
 <p>The <span class="mn">web.webInteraction</span> lines make the search count in Analytics as a custom link, as on the add to basket event. The term takes the same route as the property ID: its own field for the dataset, and a second copy in eVar11 for Analytics.</p>
 <p>The count is the interesting one. CJA can total, average and segment <span class="mn">resultCount</span> as it stands, because a number in a dataset is already a metric. Adobe Analytics cannot, so the same number is written again into a numeric event, which is what <span class="mn">event2</span> is doing. <b>One value, sent once, shaped twice.</b></p>
-<div class="call mistake"><span class="ct">Where this goes wrong</span><p>The term is specified and the result count is not, because nobody asks what a search with no results looks like. Six months later somebody wants to know how often people search and find nothing, which is the single most actionable thing internal search reports. The answer is a schema change, an app change and a release. The value was free on the day the event was designed.</p></div>
+<div class="call mistake"><span class="ct">Where this goes wrong</span><p>The term is specified and the result count is not, because nobody asks what a search with no results looks like. Six months later somebody wants to know how often people search and find nothing, which is the most useful thing an internal search report can show. The answer is a schema change, an app change and a release. The value was free on the day the event was designed.</p></div>
 <h2>Now change your mind, and see what it costs</h2>
 <p>This is the test worth running on any specification before it goes to a developer. Marketing comes back wanting the result count grouped into ranges, so zero, one to five, and six or more can be compared.</p>
 <p><b>In CJA, this afternoon.</b> The raw number is in the dataset, so the ranges are a derived field on top of it. They apply to data already collected as well as to tomorrow&rsquo;s.</p>

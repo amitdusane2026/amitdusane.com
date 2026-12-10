@@ -13,7 +13,7 @@ params:
 ---
 <p class="khook">On the web, consent is a banner. In an app, consent is a default, and the banner is only how that default gets replaced.</p>
 <p>A browser has a page already loading, and for a returning visitor a stored answer. An app on first launch has neither. Somebody has just downloaded it and opened it, and the SDK starts immediately, so events begin before anything has had a chance to ask a question.</p>
-<p>The Consent extension holds a default that governs that window. There are three.</p>
+<p>The Consent extension holds a default that governs that window. There are three possible defaults.</p>
 <table class="mini-tbl"><tbody>
 <tr><td>Pending</td><td>Holds events in a queue and sends nothing. When the answer arrives the queue is either delivered or thrown away.</td></tr>
 <tr><td>Yes</td><td>Collects from the first millisecond, before the question has been asked.</td></tr>
@@ -21,5 +21,5 @@ params:
 </tbody></table>
 <p><b>Pending is the only one that neither collects before permission nor throws away the session of somebody who says yes.</b></p>
 <p>It is a setting on the tag property rather than app code, so it changes without a release. That makes it one of the few genuinely reversible decisions in a mobile implementation.</p>
-<p><b>For your implementation:</b> set the default deliberately and have somebody with legal responsibility agree it. Then wire both answers rather than only the acceptance. An app that records agreement alone has implemented a button, not consent.</p>
+<p><b>For your implementation:</b> set the default deliberately and have somebody with legal responsibility approve it. Then wire both answers rather than only the acceptance. An app that records agreement alone has implemented a button, not consent.</p>
 <div class="arch"><span class="at">&#9873; Architect&rsquo;s Decision</span><p>Pending, unless instructed otherwise in writing. It sends nothing before an answer, and the queue means it costs you no data from the people who consent.</p></div>

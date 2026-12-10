@@ -1,6 +1,6 @@
 ---
 published: 2026-06-08
-lastmod: 2026-12-08
+lastmod: 2026-12-10
 title: "The Analytics field group"
 seotitle: "The Adobe Analytics ExperienceEvent Field Group, and When to Skip It"
 description: "What the Analytics ExperienceEvent Full Extension field group does, and why a web schema built for the dataset leaves it out and uses the data object."
@@ -24,5 +24,5 @@ both land in eVar12. Only the first adds a column to the dataset.</div>
 <p>Both routes skip processing rules. The difference is entirely in the dataset. With the data object, the dataset holds <code>_yourtenant.customerType</code>; with the field group, it holds that and <code>eVar12</code>, the same value under a second, meaningless name.</p>
 <h3>Where you will still meet it</h3>
 <p><b>Existing implementations.</b> Many Web SDK sites built before this advice changed use the field group, and they work. Moving them is not urgent; build new mappings in the data object, and do not add new values to the slots.</p>
-<p><b>Mobile apps.</b> Adobe documents the field group, not the data object, as the way to set custom Analytics variables from the Mobile SDK, so the Mobile SDK guide on this site uses it. The principle is the same in both guides: the meaningful field is the record, and the Analytics copy sits beside it.</p>
+<p><b>Mobile apps.</b> On mobile, custom Analytics variables are set through the field group, not the data object, so the Mobile SDK guide on this site uses it. The principle is the same in both guides: the meaningful field is the record, and the Analytics copy sits beside it.</p>
 <div class="call margin"><span class="ct">Do not use both for one variable</span><p>If a value reaches eVar12 through the field group and through the data object on the same hit, the data object wins. For <code>events</code> it is stricter: the data object's events string replaces every event Analytics would have taken from XDM on that hit.</p></div></section>

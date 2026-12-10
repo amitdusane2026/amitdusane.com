@@ -3,7 +3,7 @@ published: 2026-06-08
 lastmod: 2026-12-10
 title: "One library (alloy)"
 seotitle: "Loading & Configuring the Web SDK (alloy)"
-description: "How the Web SDK library (alloy.js) is loaded and configured when migrating from AppMeasurement."
+description: "How the Web SDK library (alloy.js) is loaded and configured through the Tags extension when migrating from AppMeasurement, and what it replaces."
 slug: "library"
 type: kb
 weight: 213
@@ -19,6 +19,6 @@ params:
 <h3>You rarely touch the raw library</h3>
 <p>In a Tags-managed world, the AEP Web SDK extension wraps <code>alloy.js</code> for you. The extension's UI fields map directly onto the underlying <code>configure</code> command, <code>datastreamId</code>, <code>orgId</code>, <code>edgeDomain</code>, consent defaults, identity migration, so you configure in the Tags UI and the extension emits the right calls. The raw <code>alloy("configure", {…})</code> form exists for non-Tags implementations, but it's the exception.</p>
 <h3>The first-party edge domain</h3>
-<p>Point collection at a first-party subdomain you own (e.g. <code>data.example.com</code>) via a CNAME to the Edge. This keeps requests in a first-party context, resilient to ITP and ad-blockers, and is set as the extension's Edge Domain. Provision the CNAME and its certificate early; the lead time can otherwise block go-live.</p>
+<p>Point collection at a first-party subdomain you own (e.g. <code>data.example.com</code>) via a CNAME to the Edge. This keeps requests in a first-party context, which helps with cookie lifetime and some blockers, and is set as the extension's Edge Domain. Provision the CNAME and its certificate early; the lead time can otherwise block go-live.</p>
 <h3>Retiring the old identity library</h3>
-<p>Because alloy owns identity natively, the Experience Cloud ID Service extension becomes redundant, but you don't yank it carelessly. Keep ECID migration enabled so continuity holds, and only disable the legacy extension per section during decommission. Never let both manage identity on the same page.</p></section>
+<p>Because alloy owns identity natively, the Experience Cloud ID Service extension becomes redundant, but you do not remove it all at once. Keep ECID migration enabled so continuity holds, and only disable the legacy extension per section during decommission. Never let both manage identity on the same page.</p></section>

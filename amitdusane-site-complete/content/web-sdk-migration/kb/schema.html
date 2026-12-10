@@ -1,9 +1,9 @@
 ---
 published: 2026-06-08
-lastmod: 2026-12-08
+lastmod: 2026-12-10
 title: "Schema & XDM"
 seotitle: "XDM Schemas for Adobe Web SDK"
-description: "What an XDM schema is and the shape all Web SDK data must take when migrating from AppMeasurement."
+description: "What an XDM schema is, how it is built from a class and field groups, and the shape all Web SDK data must take when migrating from AppMeasurement."
 slug: "schema"
 type: kb
 weight: 102
@@ -11,9 +11,9 @@ params:
   group: concepts
   grouplabel: "Concepts"
 ---
-<p class="khook">A schema is the blueprint of your data. Like an architect's drawing of a house, it holds nothing itself; there's no furniture in a blueprint, yet it decides where every room and doorway goes, and once built, you live inside those decisions every day.</p>
+<p class="khook">A schema is the blueprint of your data. Like an architect's drawing of a house, it holds nothing itself; It holds no data itself, just as a blueprint holds no furniture. But it decides where every room goes, and once the house is built you live with it. every day.</p>
 <p>In Experience Platform, the schema defines the exact shape every event must take before the Edge will accept it: which fields exist, what type each is, and where each value belongs. <b>XDM</b> (Experience Data Model) is the shared vocabulary those fields are drawn from, the standard that lets Analytics, CJA, and AEP all read the same structure.</p>
-<p>Concretely: you pick the <b>Experience Event</b> class (time-series behaviour), then add field groups that contribute fields. The Edge rejects, drops, any payload that doesn't conform, which is why validation later leans so heavily on schema checks.</p>
+<p>Concretely: you pick the <b>Experience Event</b> class (time-series behaviour), then add field groups that contribute fields. The Edge rejects (drops) any payload that does not conform, which is why validation later leans so heavily on schema checks.</p>
 <p><b>For your migration:</b> a clean, well-structured schema is what makes the dataset readable by anyone, not only by Analytics users, while Analytics keeps working beside it. The schema is the contract every event signs.</p><div class="arch"><span class="at">⚑ Architect's Decision</span><p>Use the Experience Event class. Keep the schema clean and minimal, treat every field as a long-term commitment, and never enable Profile until validated.</p></div><section class="kb-full-static"><div class="fulltag">Full detail, the complete reference</div><h3>Class, then field groups</h3>
 <p>An XDM schema is built in two layers. First a <b>class</b> sets the fundamental behaviour: <b>Experience Event</b> for time-series things that happen at a moment (page views, clicks, purchases) or <b>Individual Profile</b> for slow-changing attributes about a person. Web analytics is overwhelmingly event data, so you choose Experience Event. Then <b>field groups</b> contribute the actual fields, reusable bundles you snap onto the class like pre-drawn room templates onto a floor plan.</p>
 <h3>The field groups this migration uses</h3>

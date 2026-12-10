@@ -1,6 +1,6 @@
 ---
 published: 2026-09-06
-lastmod: 2026-09-11
+lastmod: 2026-12-10
 title: "WebView and hybrid apps"
 linkTitle: "WebView and hybrid"
 seotitle: "WebView Apps and When to Use the Web SDK Instead"
@@ -89,11 +89,11 @@ params:
 <p>There is a second problem in the same place. The two can measure the same thing twice. The app fires an event when the WebView opens, and the page fires its own event when it loads. One action has now produced two records, and reports quietly run high. Nobody sees an error, because nothing has gone wrong in a way any system can detect.</p>
 <h2>How the two sides are joined</h2>
 <p>You will be asked whether this can be fixed. It can, and the mechanism is worth knowing in outline.</p>
-<p>The app reads its own ECID from the SDK and passes it into the WebView. There are two ordinary ways to do that. The ECID can be added to the web address the WebView loads, as a parameter the page reads on arrival. Or the app can put it directly into the page once the page has loaded.</p>
-<p>The page then tells the Web SDK to use that identity instead of creating its own. Both sides are now talking about the same person, and the app journey and the page journey join into one. <a href="/aep-mobile-sdk/set-up-identity/">Set up identity</a> carries the exact call.</p>
+<p>The app reads its own ECID from the SDK and passes it into the WebView: it adds the ECID to the web address the WebView loads. The Web SDK on the page reads it automatically on its first request and uses it instead of creating its own.</p>
+<p>Both sides are now talking about the same person, and the app journey and the page journey join into one. <a href="/aep-mobile-sdk/set-up-identity/">Set up identity</a> carries the exact call.</p>
 <p>Two details decide whether it works.</p>
 <table class="mini-tbl"><tbody>
-<tr><td>Every one</td><td>The identity has to be passed into every WebView, not just the first, because each one is a fresh browser.</td></tr>
+<tr><td>Every one</td><td>The identity has to be passed into every WebView, not just the first, because the value passed in expires after five minutes.</td></tr>
 <tr><td>Early</td><td>It has to be passed before the page sends anything. If the first event carries the wrong identity, nothing later can repair it.</td></tr>
 </tbody></table>
 <div class="call mistake"><span class="ct">Where this goes wrong</span><p>Nobody mentions the WebView screens, because nobody thinks of them as screens. The implementation is built, checked and approved. Then somebody asks why checkout conversion looks impossible. Two implementations were measuring one journey and disagreeing about who the customer was, and the fix needed a plan that was never made.</p></div>

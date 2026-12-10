@@ -25,7 +25,7 @@ Severity across all 522: 116 wrong, 20 legal, 114 rule, 254 language, 18 broken.
 
 ## Decisions for Amit
 
-**Decided 10 December 2026: Amit approved all ten as recommended** (D1 to D10 below). D5 and D8 are therefore not fixed; WSM-LR1.13, WSM-LR1.14 and MAB-LR.7 count as rejected. Every other D item is fixed as its recommendation says.
+**Decided 10 December 2026: Amit approved all ten as recommended** (D1 to D10 below). D5 and D8 are therefore not fixed; WSM-LR1.13, WSM-LR1.14 and MAB-LR.7 count as rejected. Every other D item is fixed as its recommendation says. **D1 changed the same day:** Amit ruled out a hotfix. Nothing goes live until the single launch in two or three days, so the Web SDK Migration fixes ship with everything else, from develop.
 
 **D1. Hotfix Web SDK Migration on production before the launch?** It is the only live guide with findings, and 24 of its `wrong`/`broken` findings sit in files that are on `main`. Six of them make a reader's implementation produce wrong data or fail:
 - WSM-F1.1: step 9 says the Type field turns a hit into a click. It does not, so clicks are counted as **page views** unless linkType and linkName are also set.

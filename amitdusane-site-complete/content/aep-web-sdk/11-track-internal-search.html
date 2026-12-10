@@ -1,6 +1,6 @@
 ---
 published: 2026-12-08
-lastmod: 2026-12-08
+lastmod: 2026-12-10
 title: "Track internal search"
 seotitle: "Track Internal Search with the Adobe Web SDK"
 description: "Add one rule that runs on search results pages and adds the search term and result count to the page view, for the dataset and for Analytics."
@@ -34,7 +34,7 @@ Data - Analytics
   __adobe.analytics.events           event1,event2=%Search Results%</div>
 <p>In the events list, <span class="mn">event1</span> counts one search. <span class="mn">event2=14</span> adds 14 to the Search results metric, because step 7 made event2 numeric. Analytics needs both, because it can only total a number that arrives as an event.</p>
 <p>The dataset needs neither. Each results page is already one row, so counting searches is counting rows. And <span class="mn">resultCount</span> is a number in a field, which Customer Journey Analytics can total, average and filter as it is.</p>
-<div class="call danger"><span class="ct">&#9888; The events list replaces, it does not add</span><p>Only one value of <span class="mn">events</span> is sent: the last one set. If a later rule sets <span class="mn">events</span> again, this one is lost, and no error is shown. When two rules both add events on the same page, set the full list in one place.</p></div>
+<div class="call danger"><span class="ct">&#9888; Each events list replaces the one before</span><p>Only one value of <span class="mn">events</span> is sent: the last one set. If a later rule sets <span class="mn">events</span> again, this one is lost, and no error is shown. When two rules both add events on the same page, set the full list in one place.</p></div>
 <h2>Change your mind, and see what it costs</h2>
 <p>A month later, marketing wants results grouped: no results, one to five, six or more. In Customer Journey Analytics this is a derived field on <span class="mn">resultCount</span>, made in an afternoon, and it works on the data already collected. In Analytics it needs a new eVar and a processing rule, and it works only from that day forward. That difference is the reason the dataset is the main record.</p>
 <div class="call check"><span class="ct">&#10003; You should see</span><p>On a results page, one event with <code>_yourtenant.search</code> filled and <code>events: "event1,event2=14"</code>. On any other page, neither appears.</p></div>

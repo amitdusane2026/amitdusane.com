@@ -3,7 +3,7 @@ published: 2026-06-08
 lastmod: 2026-12-10
 title: "The consent model"
 seotitle: "The Consent Model in the Adobe Web SDK"
-description: "How consent works in the Adobe Web SDK — gating an event queue rather than a single beacon — with your CMP."
+description: "How consent works in the Adobe Web SDK: events wait in a queue until the visitor chooses, instead of the beacon being blocked, and how to wire it to your CMP."
 slug: "consent"
 type: kb
 weight: 105
@@ -11,7 +11,7 @@ params:
   group: concepts
   grouplabel: "Concepts"
 ---
-<p class="khook">Old consent was a blocked pipe: no permission, no beacon, no data. New consent is a valve on a queue, events wait safely behind it until the visitor says go.</p>
+<p class="khook">Old consent was a blocked pipe: no permission, no beacon, no data. New consent is a valve on a queue. Events wait safely behind it until the visitor agrees.</p>
 <p>Three parts work together. <code>defaultConsent</code> sets the posture before the visitor chooses, <code>pending</code> queues events locally and sends nothing (the GDPR-friendly default), <code>in</code> collects, <code>out</code> discards. <code>setConsent</code> records the actual choice and flushes or drops the queue. The <code>kndctr_..._consent</code> cookie persists the preference, written either way.</p>
 <p>You wire the choice with a <b>Set Consent</b> rule action, fired on Window Loaded for Adobe-standard consent, or from a <code>__tcfapi</code> <code>useractioncomplete</code> listener for IAB TCF. The SDK keeps the choice in its consent cookie, but it cannot read your CMP, so re-assert it each load to keep the two matching.</p>
 <p><b>For your migration:</b> with <code>pending</code>, a mis-wired Set Consent leaves every event queued forever, which looks exactly like "Analytics is down" when nothing is actually broken. It's the most misdiagnosed failure in the whole migration.</p><div class="arch"><span class="at">⚑ Architect's Decision</span><p>Default to <code>pending</code> in regulated regions. Treat a queued-but-not-sending state as a consent-wiring bug to fix, not an outage to panic over.</p></div><section class="kb-full-static"><div class="fulltag">Full detail, the complete reference</div><h3>From blocking the beacon to gating a queue</h3>

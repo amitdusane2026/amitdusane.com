@@ -3,7 +3,7 @@ published: 2026-06-08
 lastmod: 2026-12-10
 title: "Rule order & sendEvent"
 seotitle: "Rule Order & sendEvent in the Web SDK"
-description: "How to order tag rules and the sendEvent call to fix the race condition in a Web SDK migration."
+description: "How to order tag rules and the Send event action in a Web SDK migration, so the event is never sent before its variables are filled."
 slug: "ruleorder"
 type: kb
 weight: 318
@@ -15,7 +15,7 @@ params:
 <p>The Web SDK splits collection into two rule actions: <b>Update Variable</b> (fill your <code>XDM - Global</code> object) and <b>Send Event</b> (dispatch it). The trouble is that Tags sorts rule components by their <b>Order</b> value before running them, so a Send Event with a default order can fire before the variables are populated.</p>
 <p>The fix is deterministic ordering: give variable-setting rules a low Order (e.g. 1) and the terminal Send Event a high Order (e.g. 100, above the default of 50), and enable the property setting <b>"Run rule components in sequence."</b> On event-driven and SPA sites this matters even more, because multiple rules compete.</p>
 <p><b>For your migration:</b> this is the single most common build bug, a payload that arrives with cart items but no page context, or half its events missing. Order discipline makes it disappear.</p><div class="arch"><span class="at">⚑ Architect's Decision</span><p>Set variables in low-Order rules, send in high-Order rules, and enable "run components in sequence." Never rely on default ordering.</p></div><section class="kb-full-static"><div class="fulltag">Full detail, the complete reference</div><h3>The two-rule pattern</h3>
-<p>Collection now splits into two actions: <b>Update Variable</b> fills your <code>XDM - Global</code> object, and <b>Send Event</b> dispatches it. The clean structure is one rule (or rule component) that sets everything, and a terminal one that sends, assemble the sandwich, then hand it over.</p>
+<p>Collection now splits into two actions: <b>Update Variable</b> fills your <code>XDM - Global</code> object, and <b>Send Event</b> dispatches it. The clean structure is one rule (or rule component) that sets everything, and a final one that sends. Assemble the sandwich, then hand it over.</p>
 <h3>Why order is a real bug, not a nicety</h3>
 <p>Tags sorts rule components by their <b>Order</b> value <i>before</i> executing them. So a Send Event left at the default order can fire <i>before</i> the variables are populated, shipping a payload with, say, cart items but no page context, or half its events missing. On event-driven and SPA sites, where multiple rules react to the same moment, this is even more likely.</p>
 <h3>The fix</h3>

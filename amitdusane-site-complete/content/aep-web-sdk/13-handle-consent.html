@@ -1,6 +1,6 @@
 ---
 published: 2026-12-08
-lastmod: 2026-12-08
+lastmod: 2026-12-10
 title: "Handle consent"
 seotitle: "Handle Visitor Consent with the Adobe Web SDK"
 description: "Choose the default consent for visitors who have not answered your banner, then send each choice with the Set consent action, on the banner and every page load."
@@ -29,6 +29,6 @@ params:
   <div class="shot-frame"><img src="/img/guides/adobe-web-sdk-extension-default-consent.webp" width="515" height="243" loading="lazy" alt="The Privacy section of the Web SDK extension, with the default consent options In, Out, Pending and Provided by data element."><button type="button" class="shot-zoom-btn" aria-label="Enlarge this screenshot">&#10530;</button></div>
   <div class="shot-note">The fourth option reads the default from a data element, for sites that decide by country. <span class="shot-src">Adobe screenshot: Web SDK extension configuration. Adobe Experience League documentation, MIT License, &copy; Adobe. <a href="/credits/">Credits and license</a>.</span></div>
 </div>
-<p>How the rules in actions 2 and 3 start depends on your consent tool. Most tools fire a browser event or set a value when the visitor chooses. The developer who installed the banner can tell you which.</p>
+<p>How the rules from items 2 and 3 above start depends on your consent tool. Most tools fire a browser event or set a value when the visitor chooses. The developer who installed the banner can tell you which.</p>
 <div class="call danger"><span class="ct">&#9888; Pending without Set consent looks like an outage</span><p>With the default at Pending, the Web SDK holds every event until it receives a Set consent. If no rule sends it, no data arrives at all, and nothing reports an error. Test both answers on the development site before you go further.</p></div>
-<div class="call check"><span class="ct">&#10003; You should see</span><p>In the Debugger, a consent request when you answer the banner. Before the visitor answers, events follow your default: sent with In, none with Out, held with Pending. After accepting, events flow. After refusing, no further events are sent; events sent before the answer cannot be recalled.</p></div>
+<div class="call check"><span class="ct">&#10003; You should see</span><p>In the Debugger, a consent request when you answer the banner. Before the visitor answers, events follow your default: sent with In, none with Out, held with Pending. After the visitor accepts, events are sent. After the visitor refuses, no further events are sent; events sent before the answer cannot be recalled.</p></div>

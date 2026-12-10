@@ -1,6 +1,6 @@
 ---
 published: 2026-09-06
-lastmod: 2026-09-08
+lastmod: 2026-12-10
 title: "What a rejection looks like"
 seotitle: "Reading an AEP Error Response When the Edge Rejects a Payload"
 description: "The Edge refuses payloads that do not match the schema, and it names the field. Reading that message is faster than any other kind of investigation."
@@ -20,6 +20,6 @@ params:
 <tr><td>Retyped</td><td>A value that used to be text is arriving where a number is expected.</td></tr>
 <tr><td>Spelling</td><td>The app spells the path differently from the schema, usually a capital letter.</td></tr>
 </tbody></table>
-<p>The first two are fixed on your side. Even the third begins with you supplying the exact path rather than describing it.</p>
+<p>You fix the first two. The developer fixes the third, but needs the exact path from you.</p>
 <p><b>For your implementation:</b> read the error before forming a theory. It is genuinely quicker than reasoning about what might have changed, and the field it names is almost always the field at fault.</p>
-<div class="arch"><span class="at">&#9873; Architect&rsquo;s Decision</span><p>Never rename or retype a field in a live schema on the assumption that apps will catch up. Every already-installed version keeps sending the old shape, and each of those events is rejected until its user updates.</p></div>
+<div class="arch"><span class="at">&#9873; Architect&rsquo;s Decision</span><p>Never rename or retype a field in a live schema on the assumption that apps will be updated to match. Every already-installed version keeps sending the old shape, and each of those events is rejected until its user updates.</p></div>
