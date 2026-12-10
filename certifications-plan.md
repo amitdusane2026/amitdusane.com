@@ -248,6 +248,8 @@ Exam settings (count, minutes, pass mark, section weights) sit in one small file
 5. **Rewrite for the public.** "Priya asks" style scenarios stay. Anything addressed to Amit goes.
 6. **Check balance.** Every section must have enough questions for its share of a 50-question exam, with room to spare, so two attempts do not repeat most of the paper.
 7. **Separate from the lessons.** No mock-test question may also appear in a lesson's "Check yourself".
+8. **Screen the lessons beyond Check yourself** (added after the December 2026 audit). Every worked example and every predict question inside a step is screened against the practice tests too: two predict questions matched practice entries outright. And a lesson never says what the exam "asks", "likes" or "wants"; it teaches the fact.
+9. **When a stem changes, read every option, every whyWrong line and the explanation again.** The audit found six wrong answer keys and a dozen questions whose feedback described an older stem (a whyWrong about 1 March on a June question, "his" for Meera, "First Touch" options under a Linear stem), all left behind by rewrites. Fixes go through `tools/apply-audit.js`, which keeps the old stem and options under `previous` and resets `checked`.
 
 ### Phase 3, done 4 December 2026, awaiting Amit's review
 

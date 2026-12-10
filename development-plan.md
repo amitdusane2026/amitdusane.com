@@ -3455,3 +3455,25 @@ excluded.
 site, 66 on the question bank). The bank findings stay local in
 mock-test-bank/review/audit-2026-12/. Nothing has been fixed yet. Next: Round 6
 triage, in a fresh session.
+
+## 10 December 2026: Round 6, triage and the fix pass
+
+The triage (site-audit/triage.md) sorted 522 site findings: 470 to fix, 25
+duplicates merged, 23 in ten decisions, 4 rejected. Amit approved the ten
+decisions as recommended and asked for every fix on develop, with no hotfix:
+everything goes to production together at launch, in two to three days.
+
+Fixed on develop: wrong facts and broken links in the guides, Basics and
+the books; American spelling and usage across the site (outside Adobe
+Analytics Learning); "Unlearn from AA" spelled out in 78 lessons; the
+Web SDK Migration landing pages moved from .md to .html; staff names filled
+out of seven certification screenshots; two screenshots that showed the
+wrong thing removed. The question bank was fixed in its own private repo:
+32 questions edited, 10 retired, 18 replaced, 2 added. The 12 rules the
+findings showed were missed went into the rulebook, CLAUDE.md,
+certifications-plan.md and site-audit-plan.md, and the pre-commit hook now
+refuses a description outside 110 to 160 characters. 462 pages.
+
+Open for Amit: the Usage tab claim in bank question e604-s-15, the AD0-E610
+exam settings against his own exam guide, and his own review on staging
+before the launch push.

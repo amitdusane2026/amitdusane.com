@@ -6,7 +6,7 @@
  *   node metadata-check.js --all      every tracked file in the site
  *                                     (deploy.yml runs this before building)
  *
- * Three checks, each a rule nothing else enforces:
+ * Four checks, each a rule nothing else enforces:
  *   1. No typed year count of Amit's experience, anywhere in the site.
  *      partials/years.html computes it from params.careerStart.
  *   2. No template other than partials/byline.html writes a byline part
@@ -14,6 +14,9 @@
  *      words, and none other than partials/pagedates.html decides a date.
  *   3. No content page has a `published` date after today (UTC): Hugo reads
  *      it as the publish date and silently drops the page.
+ *   4. A content page's description, where it has one, is 110 to 160
+ *      characters (content-component-rulebook.html). Added after the
+ *      December 2026 audit found 25 pages outside that range.
  * Exit 1 with the offending file and line on any failure.
  */
 const { execFileSync } = require('child_process');
@@ -59,6 +62,12 @@ for (const f of files) {
     const fm = (text.match(/^---\r?\n([\s\S]*?)\r?\n---/) || [, ''])[1];
     const pub = (fm.match(/^published:\s*["']?(\d{4}-\d{2}-\d{2})/m) || [])[1];
     if (pub && pub > today) bad.push(`${f}: published ${pub} is after today (${today} UTC). Hugo would drop this page.`);
+    const dm = fm.match(/^description:\s*(.*)$/m);
+    if (dm) {
+      let d = dm[1].trim();
+      if (/^["']/.test(d)) d = d.slice(1, -1).replace(/\\"/g, '"');
+      if (d.length < 110 || d.length > 160) bad.push(`${f}: description is ${d.length} characters; it must be 110 to 160.`);
+    }
   }
 }
 

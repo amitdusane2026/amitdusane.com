@@ -103,6 +103,7 @@ Content files cannot call a partial, so **content never states Amit's experience
 | Dates at go-live | `release-dates.js --apply` | `deploy.yml` runs `release-dates.js --check` against the commit `main` held before the push. Any wrong date: the deploy stops, lists the pages, and the live site stays as it was |
 | No typed year counts | `partials/years.html` | `metadata-check.js`, in the pre-commit hook (staged files) and in `deploy.yml` (the whole site) |
 | One byline, one date source | `partials/byline.html`, `partials/pagedates.html` | `metadata-check.js`: a template other than those two that writes its own "Published", "Updated", "min read" or experience line is refused |
+| Description 110 to 160 characters | the author, per the rulebook | `metadata-check.js`, staged files and the whole site; added 10 December 2026 after the audit found 25 pages outside the range |
 | Experience current | build time | `deploy.yml`'s yearly rebuild on 2 February |
 | Read time never 0 | `math.Max 1` in the byline | — |
 | The hook is installed | `git config core.hooksPath .githooks` | the session-start hook sets it every session, on every clone, web sessions included |
