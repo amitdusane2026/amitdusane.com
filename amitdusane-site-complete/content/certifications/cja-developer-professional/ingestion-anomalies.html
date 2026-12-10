@@ -4,7 +4,7 @@ seotitle: "Spotting CJA Ingestion Anomalies: AD0-E610"
 slug: "ingestion-anomalies"
 description: "Three places, three levels: Experience Platform shows batches, CJA connection details show rows, Query Service shows values. Where to look for what."
 published: 2026-12-04
-lastmod: 2026-12-04
+lastmod: 2026-12-10
 type: certlesson
 exam: "AD0-E610"
 lessonnum: "3.2"
@@ -141,7 +141,7 @@ official:
     <tr><td>Records deleted</td><td>Deletions in AEP; includes replaced records (profile loaded twice: 2 added, 1 deleted).</td></tr>
     <tr><td>Dataset deleted in AEP</td><td>Data flow stops; its data is deleted from all connections.</td></tr>
     <tr><td>Sandbox deleted or reset</td><td>Its connections, data views and their components are deleted.</td></tr>
-    <tr><td>Twice the rows</td><td>Break down by Platform Dataset ID: usually the same data in two datasets of the connection.</td></tr>
+    <tr><td>Twice the rows</td><td>Break down by Dataset ID: usually the same data in two datasets of the connection.</td></tr>
     <tr><td>Timestamps</td><td>UTC storage. Up to 10 years past, 1 month future. Before 1900 dropped. Older than 24 hours = backfill.</td></tr>
     <tr><td>AA comparison</td><td>Query rows per day vs data feed rows (exclude exclude_hit ≠ 0, hit_source 0, 3, 5, 7, 8, 9, 10, page_event 53, 63).</td></tr>
   </table>
@@ -152,7 +152,7 @@ official:
   <details class="c-qa"><summary>1. Connection details show many skipped records for the call center dataset. Name two likely causes.</summary>
     <div class="c-ans"><b class="c-r">Missing timestamps, and missing or invalid Person IDs.</b></div></details>
   <details class="c-qa"><summary>2. A batch has status Failed with a parsing error. Did any of its rows reach the dataset?</summary>
-    <div class="c-ans"><b class="c-r">No, unless partial ingestion was enabled and errors stayed under the threshold.</b> A failed batch is a terminal state; correct and resubmit.</div></details>
+    <div class="c-ans"><b class="c-r">No.</b> A Failed batch writes nothing to the dataset. With partial ingestion under the threshold, the batch would not have failed. Correct and resubmit.</div></details>
   <details class="c-qa"><summary>3. A batch is in Retrying. What does it tell you?</summary>
     <div class="c-ans"><b class="c-r">Promotion hit an error and is being retried, so ingestion may be delayed.</b> After too many retries it becomes Stalled.</div></details>
   <details class="c-qa"><summary>4. One Person ID value has 5 million events this month. What is happening?</summary>
@@ -165,9 +165,9 @@ official:
     <div class="c-ans"><b class="c-r">CJA accepts future event data only up to one month ahead.</b></div></details>
 
     <details class="c-qa"><summary>8. Which way does each of these move CJA's event count against the AEP row count: skipped records, and the same data in two datasets of the connection?</summary>
-    <div class="c-ans"><b class="c-r">Skipped records lower CJA's count; the same data in two datasets raises it.</b> Records skipped are in Connection details; a breakdown by Platform Dataset ID shows the second.</div></details>
+    <div class="c-ans"><b class="c-r">Skipped records lower CJA's count; the same data in two datasets raises it.</b> Records skipped are in Connection details; a breakdown by Dataset ID shows the second.</div></details>
   <details class="c-qa"><summary>9. Which standard dimension tells you which dataset each event came from?</summary>
-    <div class="c-ans"><b class="c-r">Platform Dataset ID.</b> Break any count down by it.</div></details>
+    <div class="c-ans"><b class="c-r">Dataset ID.</b> Break any count down by it.</div></details>
   <details class="c-qa"><summary>10. Before an old dataset is deleted in AEP, what should the team know about the CJA connections that include it?</summary>
     <div class="c-ans"><b class="c-r">Its data will be deleted automatically</b> from every connection that includes it, and its data flow stops.</div></details>
 

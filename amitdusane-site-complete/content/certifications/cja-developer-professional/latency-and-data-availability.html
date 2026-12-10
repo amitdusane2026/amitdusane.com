@@ -52,7 +52,7 @@ official:
       <tr><td>Analytics source connector</td><td>135 minutes</td><td>90 minutes</td><td><b>225 minutes</b> (3.75 hours)</td></tr>
       <tr><td>Web SDK or streaming, dataset stitched</td><td>60 minutes</td><td>240 minutes</td><td><b>300 minutes</b> (5 hours)</td></tr>
     </table>
-    <p><i>These totals add up Adobe's per-hop guardrails; Adobe does not publish an end-to-end figure.</i></p>
+    <p><i>These totals add up Adobe's per-hop guardrails. For the Analytics source connector Adobe also publishes the total: under 3.75 hours, or under 7 hours with stitching.</i></p>
     <p>Priya's answer: today's web orders appear within 150 minutes (2.5 hours) at most: up to 60 minutes into the data lake, then up to 90 minutes into CJA. Adobe calls these guardrails, not contractual SLAs, and real times are often faster.</p>
     <div class="c-was"><span class="c-wl">2023 documentation</span>Two hops of up to <b>90 minutes</b> each: data ingestion into the data lake (from the Analytics source connector or other sources), then from the data lake into CJA. No guardrails page gave separate times for Edge Network or streaming (under 60 minutes) or the Analytics source connector (under 2.25 hours, 135 minutes). There were no Priority Ingestion tiers and no "older than 24 hours is backfill" rule; the FAQ's backfill examples were a 10-million-row lookup dataset within 7 days and 500 billion rows within 30 days.</div>
   </div>
@@ -121,7 +121,7 @@ official:
     <tr><td>Backfill</td><td>Small within 7 days, large within 30 days. Older than 24 hours = backfill, lower priority.</td></tr>
     <tr><td>Priority ingestion</td><td>Basic 24 hours (Foundation, Select), Intermediate 72 hours (Prime), Advanced 1 week (Ultimate), within 90 min.</td></tr>
     <tr><td>Into the data lake</td><td>Edge Network or streaming under 60 minutes. Analytics source connector under 2.25 hours (135 minutes).</td></tr>
-    <tr><td>End to end, at most</td><td>Web SDK or streaming 150 minutes (2.5 hours). Analytics source connector 225 minutes (3.75 hours). Web SDK with stitching 300 minutes (5 hours). These totals add up Adobe's per-hop guardrails; Adobe does not publish an end-to-end figure.</td></tr>
+    <tr><td>End to end, at most</td><td>Web SDK or streaming 150 minutes (2.5 hours). Analytics source connector 225 minutes (3.75 hours). Web SDK with stitching 300 minutes (5 hours). These totals add up Adobe's per-hop guardrails. For the Analytics source connector Adobe also publishes the total: under 3.75 hours, or under 7 hours with stitching.</td></tr>
     <tr><td>Analytics source connector history</td><td>13 months (production), 3 months (non-production). Backfill under 4 weeks.</td></tr>
     <tr><td>Backfill requests</td><td>Up to 10 periods per dataset. Backfill all existing data, or Request backfill with dates.</td></tr>
     <tr><td>Connection details</td><td>Records added, skipped, deleted, batches; update every 10 minutes.</td></tr>
@@ -133,7 +133,7 @@ official:
   <details class="c-qa"><summary>1. Once an event is in the data lake, how soon is it typically in CJA?</summary>
     <div class="c-ans"><b class="c-r">Within 90 minutes.</b></div></details>
   <details class="c-qa"><summary>2. A Web SDK event is sent at 09:00, no stitching. Following the guardrails, by when is it in CJA at the latest? And the same event from the Analytics source connector?</summary>
-    <div class="c-ans"><b class="c-r">11:30 (60 + 90 = 150 minutes). From the Analytics source connector: 12:45 (135 + 90 = 225 minutes).</b> These totals add up Adobe's per-hop guardrails; Adobe does not publish an end-to-end figure.</div></details>
+    <div class="c-ans"><b class="c-r">11:30 (60 + 90 = 150 minutes). From the Analytics source connector: 12:45 (135 + 90 = 225 minutes).</b> These totals add up Adobe's per-hop guardrails. For the Analytics source connector Adobe also publishes the total: under 3.75 hours, or under 7 hours with stitching.</div></details>
   <details class="c-qa"><summary>3. The same dataset has identity stitching enabled. What changes?</summary>
     <div class="c-ans"><b class="c-r">The data lake to CJA hop takes up to 4 hours, so up to 5 hours in total.</b></div></details>
   <details class="c-qa"><summary>4. On the CJA Select package, a batch contains today's events and some events from three days ago. How are the old ones treated?</summary>

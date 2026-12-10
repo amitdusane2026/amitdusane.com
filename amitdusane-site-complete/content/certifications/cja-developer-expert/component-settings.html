@@ -77,7 +77,6 @@ official:
       <li><b>Deduplication ID</b> (optional): deduplicate by a dimension instead of the metric itself. The classic choice is a Purchase ID or Order ID.</li>
       <li><b>Value to keep</b>: <b>Keep first instance</b> (the purchase confirmation case) or <b>Keep last instance</b> (for example, many profile updates in one session where only the last one should count).</li>
     </ul>
-    <div class="c-trap"><b class="c-lbl">Watch out:</b> Person scope is evaluated by <b>complete months in UTC</b>. A reporting window that covers part of a month may miss some first or last instances.</div>
   </div>
 
   <div class="c-step">
@@ -159,7 +158,7 @@ official:
     <div class="c-aa">Currency is converted when the hit is collected, to the report suite currency.</div>
     <div class="c-cja">Currency is converted at report time, through USD, with the daily rate of the event date.</div>
   </div>
-  <div class="c-trap"><b class="c-lbl">Exam warning:</b> wrong answers often put a dimension-only setting on a metric (Substring, Persistence, Value bucketing on a metric) or a metric-only setting on a dimension (Metric deduplication, Attribution). Check the setmap picture.</div>
+  <div class="c-trap"><b class="c-lbl">Exam warning:</b> wrong answers often put a dimension-only setting on a metric (Substring, Persistence, Value bucketing on a metric) or a metric-only setting on a dimension (Metric deduplication, Attribution). Check the picture in The idea.</div>
   <div class="c-trap"><b class="c-lbl">Behavior or Format?</b> <b>Behavior</b> changes how values are read or counted: Lower case for dimensions, Count values or Count instances for metrics. <b>Format</b> controls how a value is displayed: decimals, currency (with optional currency conversion), percent, time, date and Boolean labels. It never merges rows or removes values. "Liverpool" and "LIVERPOOL" in one row is <b>Behavior &gt; Lower case</b>; inconsistent decimal places is <b>Format</b>. And Value bucketing needs an <b>Integer or Double</b> field set as a <b>dimension</b>.</div>
 
   <h2 id="exact-details"><span class="c-n">5</span>Exact details</h2>
@@ -167,7 +166,7 @@ official:
     <tr><th>Setting</th><th>For</th><th>Key facts</th></tr>
     <tr><td>Behavior</td><td>Dimensions and metrics</td><td>Dimension: Lower case. Metric: Count values or Count instances (Integer, Double), Values to count (Boolean).</td></tr>
     <tr><td>Include exclude values</td><td>Dimensions and metrics</td><td>Case sensitive (String, default on, matching only). If all / any criteria are met. Failing values treated as never existing. Before attribution and segments.</td></tr>
-    <tr><td>Metric deduplication</td><td>Metrics</td><td>Off by default. Scope Session or Person (B2B more). Optional Deduplication ID. Keep first or last instance. Person scope by complete UTC months.</td></tr>
+    <tr><td>Metric deduplication</td><td>Metrics</td><td>Off by default. Scope Session or Person (B2B more). Optional Deduplication ID. Keep first or last instance. Person: first occurrence in the reporting window.</td></tr>
     <tr><td>Value bucketing</td><td>Integer or Double dimensions</td><td>Less than, Including and less than, Greater than or equal to. Up to 20 buckets.</td></tr>
     <tr><td>No value options</td><td>Dimensions</td><td>Rename, show or hide by default, Treat "No value" as a value (not numeric). Show or hide can be overridden in Workspace.</td></tr>
     <tr><td>Format</td><td>Mostly metrics</td><td>Decimal, Time, Percent, Currency. Decimal places (not Integer). Upward trend Good or Bad. Date, Date-Time, True and False labels. Currency conversion through USD, ISO 4217 uppercase code dimension, 4 years of daily rates. Not overridable in Workspace.</td></tr>
