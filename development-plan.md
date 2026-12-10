@@ -3445,7 +3445,13 @@ and are correct. 462 pages.
 
 Amit then asked for an independent check of the whole site before launch:
 facts, language, house rules, legal and technical, by agents that only report.
-site-audit-plan.md holds the 49 batches, the agent brief, the effort levels and
+site-audit-plan.md holds the batches, the agent brief, the effort levels and
 the status table; findings go to site-audit/findings/. Pilot first (Mobile SDK
-Migration), then six rounds, then one triage and one fix pass. Not started:
-Amit will say when.
+Migration), then four rounds on the site and a fifth on the mock-test question
+bank, then a triage (Round 6) and one fix pass. Adobe Analytics Learning is
+excluded.
+
+10 December 2026: all 50 agent batches done, 608 findings in total (542 on the
+site, 66 on the question bank). The bank findings stay local in
+mock-test-bank/review/audit-2026-12/. Nothing has been fixed yet. Next: Round 6
+triage, in a fresh session.
