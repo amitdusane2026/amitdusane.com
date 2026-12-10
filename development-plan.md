@@ -3474,6 +3474,7 @@ findings showed were missed went into the rulebook, CLAUDE.md,
 certifications-plan.md and site-audit-plan.md, and the pre-commit hook now
 refuses a description outside 110 to 160 characters. 462 pages.
 
-Open for Amit: the Usage tab claim in bank question e604-s-15, the AD0-E610
-exam settings against his own exam guide, and his own review on staging
-before the launch push.
+Both open items were closed the same day: Amit kept e604-s-15 and the
+Usage and licensing lesson unchanged, and Adobe's exam page confirmed the
+AD0-E610 settings. What remains is his own review on staging before the
+launch push.
