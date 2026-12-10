@@ -1794,3 +1794,47 @@ body.page-plain .credits .k-license p{font-size:14px;line-height:1.6}
 @media(max-width:620px){
   .hm-cols .tile{box-sizing:border-box;min-height:92px}
 }
+
+/* ============================================================================
+   CONSENT BAR, added 10 December 2026. Built by consent.js; Google Analytics
+   loads only after Accept (head.html). Header tokens, so it follows light and
+   dark like the header, and the light-only About page keeps it light.
+
+   Accept and Decline are the SAME button, deliberately: declining has to be as
+   easy and as visible as accepting. While the bar shows, the body is padded by
+   its height so nothing is hidden behind it, the floating marks lift above it,
+   and the Ask Amit bar waits until the question is answered.
+   ============================================================================ */
+.consent-bar{position:fixed;z-index:1000;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom, 0px));
+  display:flex;align-items:center;gap:18px;box-sizing:border-box;padding:14px 16px 14px 20px;border-radius:12px;
+  background:var(--hdr-bg);color:var(--hdr-ink);border:1px solid var(--hdr-line);box-shadow:0 10px 30px rgba(15,23,42,.2)}
+[data-theme="dark"] .consent-bar{box-shadow:0 10px 30px rgba(0,0,0,.55)}
+.consent-text{flex:1;margin:0;font-size:15px;line-height:1.5;color:var(--hdr-ink)}
+.consent-text a{color:inherit;text-decoration:underline;text-underline-offset:2px;white-space:nowrap}
+.consent-btns{display:flex;gap:8px;flex:none}
+.consent-btn{min-width:104px;padding:9px 18px;border-radius:8px;border:1.5px solid var(--hdr-ink);background:transparent;
+  color:var(--hdr-ink);font:inherit;font-size:15px;font-weight:600;cursor:pointer}
+.consent-btn:hover{background:var(--hdr-field)}
+.consent-btn:focus-visible{outline:2px solid var(--hdr-accent);outline-offset:2px}
+body.consent-open{padding-bottom:calc(var(--consent-h, 0px) + 24px)}
+body.consent-open .ask-bar{display:none !important}
+body.consent-open .author-fab,body.consent-open .wf-nav-fab{bottom:calc(var(--consent-h, 0px) + 24px + env(safe-area-inset-bottom, 0px)) !important}
+@media(min-width:900px){
+  .consent-bar{left:50%;right:auto;width:min(820px, calc(100vw - 48px));transform:translateX(-50%)}
+}
+@media(max-width:560px){
+  .consent-bar{flex-direction:column;align-items:stretch;gap:12px;padding:14px 14px 12px}
+  .consent-btn{flex:1}
+}
+/* The home page is always dark and does not follow the theme, so the bar takes
+   the home palette there rather than the header's light or dark one. */
+body.page-home .consent-bar{background:var(--h-surface);border-color:var(--h-line);box-shadow:0 12px 34px rgba(0,0,0,.6)}
+body.page-home .consent-text{color:var(--h-ink2)}
+body.page-home .consent-btn{border-color:var(--h-ink);color:var(--h-ink)}
+body.page-home .consent-btn:hover{background:rgba(255,255,255,.08)}
+/* The privacy page's controls: the current choice, and the button to change it. */
+.consent-ctl{margin:18px 0 26px;padding:16px 18px;border:1px solid var(--hdr-line);border-radius:12px;background:var(--hdr-field)}
+.consent-ctl .consent-state{margin:0 0 12px;font-size:16px;font-weight:600;color:var(--hdr-ink)}
+.consent-ctl .consent-btns{justify-content:flex-start}
+@media print{.consent-bar{display:none !important}body.consent-open{padding-bottom:0}}
+

@@ -63,11 +63,22 @@
          with the attempted path carried in the title so it stays diagnosable. */ -}}
   {{- $ga := site.Config.Services.GoogleAnalytics.ID -}}
   {{- $is404 := eq .Kind "404" -}}
+  {{- /* THIRD GATE, ADDED 10 DECEMBER 2026: THE READER'S CONSENT.
+         Nothing from Google is requested until the reader clicks Accept on the
+         consent bar (consent.js). The loader below is only defined here; it
+         runs at once if an earlier visit stored "granted" in localStorage
+         ("site-consent"), and otherwise consent.js calls it on Accept. Decline,
+         or no answer, means gtag is never fetched and no cookie is set. Like
+         the hostname gate, this one can only withhold tracking. */ -}}
   {{ if and (strings.Contains .Site.BaseURL "amitdusane.com") $ga }}
   <script>
   (function(){
     var h = location.hostname;
     if (h !== "amitdusane.com" && h !== "www.amitdusane.com") { return; }
+    var loaded = false;
+    window.adLoadAnalytics = function(){
+    if (loaded) { return; }
+    loaded = true;
     var id = {{ $ga }};
     var s = document.createElement("script");
     s.async = true;
@@ -85,6 +96,10 @@
     {{ else }}
     gtag("config", id);
     {{ end }}
+    };
+    var c = null;
+    try { c = localStorage.getItem("site-consent"); } catch (e) {}
+    if (c === "granted") { window.adLoadAnalytics(); }
   })();
   </script>
   {{ end }}

@@ -289,7 +289,7 @@
   <footer class="gfoot">
     <span class="gfoot-brand">{{ partial "logo.html" (dict "size" 22 "hidden" true) }} <b>amitdusane.com</b></span>
     <span class="gfoot-line">&copy; {{ now.Year }} Amit G Dusane &middot; {{ .Site.Params.jobTitle }}</span>
-    <p class="gfoot-credit">Screenshots credited to Adobe&rsquo;s documentation are used under the MIT and Apache 2.0 licenses. This site is independent of Adobe. <a href="{{ "/credits/" | relURL }}">Credits and licenses</a></p>
+    <p class="gfoot-credit">Screenshots credited to Adobe&rsquo;s documentation are used under the MIT and Apache 2.0 licenses. This site is independent of Adobe. <a href="{{ "/credits/" | relURL }}">Credits and licenses</a> &middot; <a href="{{ "/privacy/" | relURL }}">Privacy and cookies</a></p>
   </footer>
 {{ end }}
 
@@ -449,5 +449,8 @@
   <script src="{{ "askbar.js" | relURL }}?v={{ substr (sha256 (readFile "static/askbar.js")) 0 10 }}"></script>
   {{/* Fills the print document. One builder for every world. */}}
   <script src="{{ "printdoc.js" | relURL }}?v={{ substr (sha256 (readFile "static/printdoc.js")) 0 10 }}"></script>
+  {{/* The consent bar. Last, so it sits above everything else in the body
+       order; Google Analytics waits for its Accept (head.html). */}}
+  <script src="{{ "consent.js" | relURL }}?v={{ substr (sha256 (readFile "static/consent.js")) 0 10 }}"></script>
 </body>
 </html>
