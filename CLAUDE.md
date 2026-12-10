@@ -14,6 +14,7 @@ Adobe Analytics/                     <- working directory, supporting docs live 
 ├── diagram-spec.html                <- the drawing standard, and the redraw programme
 ├── diagram-check.js                 <- the per-figure pass, automated. Paste once, call per page
 ├── template-source/                 <- the source the five downloadable workbooks are BUILT from
+├── social-cards/                    <- the source of every share card: sections.js renders all section cards in one format (logo, section name, tagline = hugo.toml punch_a/punch_b, facts); og-home.html is the home card
 └── amitdusane-site-complete/        <- the Hugo site, website files ONLY
 ```
 
