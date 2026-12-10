@@ -1,6 +1,6 @@
 ---
 published: 2026-06-08
-lastmod: 2026-12-08
+lastmod: 2026-12-10
 title: "Plugin cookbook"
 seotitle: "AppMeasurement Plugins in the Web SDK (doPlugins)"
 description: "How to move doPlugins logic to onBeforeEventSend when migrating Adobe Analytics plugins to the Web SDK."
@@ -13,7 +13,7 @@ params:
 ---
 <p>The old <code>doPlugins</code> was your "last call", the function that ran in the split second before every hit, your final chance to set or tweak variables. The Web SDK has no equivalent function, so that logic moves to two homes: the <b>onBeforeEventSend</b> callback (a global last-call that mutates the payload before it sends) and the <b>Common Web SDK Plugins</b> extension, which ports the most-used plugins as native data elements.</p>
 <table class="mini-tbl">
-<tbody><tr><td>getQueryParam</td><td><b>Clean</b>, URL Parameter data element</td></tr>
+<tbody><tr><td>getQueryParam</td><td><b>Clean</b>, Query String Parameter data element</td></tr>
 <tr><td>getValOnce</td><td><b>Clean</b>, Common Web SDK Plugins data element</td></tr>
 <tr><td>getPreviousValue</td><td><b>Clean</b>, plugins data element (on SPAs, verify it reads <i>previous</i>, not current)</td></tr>
 <tr><td>getTimeParting</td><td><b>Clean</b>, plugins data element, or use Workspace time dimensions</td></tr>
@@ -28,9 +28,8 @@ params:
 <div class="code"><button class="copy">Copy</button><pre>s.campaign = s.Util.getQueryParam("cid");
 s.campaign = s.getValOnce(s.campaign, "s_camp", 0);
 if (s.campaign) { s.events = s.apl(s.events, "event1", ",", 2); }</pre></div>
-<p>The Web SDK rebuild is three named pieces, no doPlugins: a <b>URL Parameter</b> data element for <code>cid</code>; a <b>getValOnce</b> data element (from the plugins extension) wrapping it; mapped into <code>xdm.marketing.trackingCode</code>. The <code>apl</code> step has no native element, so it goes in onBeforeEventSend:</p>
-<div class="code"><button class="copy">Copy</button><pre>function (content) {
-  var tc = content.xdm &amp;&amp; content.xdm.marketing &amp;&amp; content.xdm.marketing.trackingCode;
+<p>The Web SDK rebuild is three named pieces, no doPlugins: a <b>Query String Parameter</b> data element for <code>cid</code>; a <b>getValOnce</b> data element (from the plugins extension) wrapping it; mapped into <code>xdm.marketing.trackingCode</code>. The <code>apl</code> step has no native element, so it goes in onBeforeEventSend:</p>
+<div class="code"><button class="copy">Copy</button><pre>  var tc = content.xdm &amp;&amp; content.xdm.marketing &amp;&amp; content.xdm.marketing.trackingCode;
   if (tc) {
     content.data = content.data || {};
     content.data.__adobe = content.data.__adobe || {};
@@ -39,11 +38,10 @@ if (s.campaign) { s.events = s.apl(s.events, "event1", ",", 2); }</pre></div>
     var list = a.events ? a.events.split(",") : [];
     if (list.indexOf("event1") &lt; 0) { list.push("event1"); }
     a.events = list.join(",");
-  }
-}</pre></div>
+  }</pre></div>
 <h3>The honest cookbook</h3>
 <table class="mini-tbl">
-<tbody><tr><td>getQueryParam</td><td>Clean, URL Parameter data element</td></tr>
+<tbody><tr><td>getQueryParam</td><td>Clean, Query String Parameter data element</td></tr>
 <tr><td>getValOnce</td><td>Clean, plugins data element</td></tr>
 <tr><td>getPreviousValue</td><td>Clean, but on SPAs verify it reads previous, not current</td></tr>
 <tr><td>getTimeParting</td><td>Clean, or use Workspace time dimensions instead</td></tr>

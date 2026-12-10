@@ -1,6 +1,6 @@
 ---
 published: 2026-06-08
-lastmod: 2026-12-08
+lastmod: 2026-12-10
 title: "Build the Send Event rule"
 seotitle: "Build the Send Event Rule in Adobe Web SDK"
 description: "Build the rule that fills the xdm and data objects and sends one event, and fix the rule-order race when migrating Adobe Analytics to the Web SDK."
@@ -24,7 +24,7 @@ params:
 </div></div>
 <div class="astep"><div class="an">4</div><div>
   <div class="al"><span class="lbl">Do</span> Action 3 = <b>AEP Web SDK › Send event</b> (replaces "Send Beacon").</div>
-  <div class="al"><span class="lbl">Value</span> Type <code>web.webpagedetails.pageViews</code> (page views) or <code>web.webinteraction.linkClicks</code> (clicks) · XDM <code>%XDM - Global%</code> · Data <code>%Data - Analytics%</code>.</div>
+  <div class="al"><span class="lbl">Value</span> Type <code>web.webpagedetails.pageViews</code> (page views) or <code>web.webinteraction.linkClicks</code> (clicks: also set <code>web.webInteraction.type</code> and <code>web.webInteraction.name</code> in the XDM object, or Analytics counts a page view) · XDM <code>%XDM - Global%</code> · Data <code>%Data - Analytics%</code>.</div>
 </div></div></div>
 <div class="shot-box">
   <div class="shot-title">Update variable, filling the data object</div>
@@ -62,14 +62,14 @@ params:
 <text x="452" y="148" font-size="10.5" fill="var(--muted)" font-style="italic">then</text>
 <rect x="300" y="162" width="280" height="62" rx="9" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.6"></rect>
 <rect x="496" y="172" width="72" height="20" rx="10" fill="var(--bg)" stroke="var(--accent-line)" stroke-width="1.2"></rect>
-<text x="532" y="186" text-anchor="middle" font-size="10" font-weight="700" fill="var(--accent)">Order 50</text>
+<text x="532" y="186" text-anchor="middle" font-size="10" font-weight="700" fill="var(--accent)">Order 100</text>
 <text x="316" y="190" font-size="13.5" font-weight="700">②  Send Event</text>
 <text x="316" y="209" font-size="11" fill="var(--ink-soft)" class="mn">type web...pageViews</text>
 <line x1="580" y1="193" x2="616" y2="193" stroke="var(--accent)" stroke-width="1.8" marker-end="url(#ahA2)"></line>
 <text x="624" y="190" font-size="11" font-weight="700" fill="var(--accent)">one</text>
 <text x="624" y="203" font-size="11" font-weight="700" fill="var(--accent)">sendEvent</text>
 <text x="440" y="252" text-anchor="middle" font-size="10.5" fill="var(--muted)">Run rule components in sequence</text>
-</svg><figcaption>Two legacy beacons (<span class="mn">s.t()</span>, <span class="mn">s.tl()</span>) collapse into one <span class="mn">sendEvent</span>, fed by ordered actions: <b>Update variable</b> (low Order) <b>then</b> Send event (high Order).</figcaption></figure><div class="call mistake"><span class="ct">⚠ Common mistake</span><p>Leaving rule <b>Order</b> at defaults, so a Send Event fires before the variables populate. The payload arrives missing half its data. Fix: variable rules low Order (1), terminal Send Event high Order (50); enable <b>"Run rule components in sequence."</b></p></div>
+</svg><figcaption>Two legacy beacons (<span class="mn">s.t()</span>, <span class="mn">s.tl()</span>) collapse into one <span class="mn">sendEvent</span>, fed by ordered actions: <b>Update variable</b> (low Order) <b>then</b> Send event (high Order).</figcaption></figure><div class="call mistake"><span class="ct">⚠ Common mistake</span><p>Leaving rule <b>Order</b> at defaults, so a Send Event fires before the variables populate. The payload arrives missing half its data. Fix: variable rules low Order (1), terminal Send Event high Order (100, above the default of 50); enable <b>"Run rule components in sequence."</b></p></div>
 <div class="call danger"><span class="ct">⚠ Kill the global s object</span><p>Any custom code referencing <code>s.eVar1</code> / <code>s.events</code> throws once AppMeasurement is removed. Rewrite it to fill <code>XDM - Global</code> and <code>Data - Analytics</code>, and send through Send event.</p></div>
 <h2>What survives from the old way, and what does not</h2><p>Worth saying plainly, because it is the reassuring half of this migration. <b>The rule survives.</b> It still lives in the tag property, it still runs in the browser, it still reads your data layer, and you still write it. Everything you learned building rules for AppMeasurement transfers directly. What changes is the output: the rule fills two objects, a structured XDM record and an Analytics copy, rather than setting <span class="mn">s.eVar1</span> on a global object one line at a time.</p><p>That is worth knowing because it is not true everywhere. In a mobile app there is no page and no data layer for a rule to read values from, so the app itself has to supply every value. The web keeps the model you already have. If you also work on apps, <a href="/aep-mobile-sdk/kb/where-xdm-comes-from/">Where XDM values come from</a> in the Mobile SDK guide sets out that difference.</p><h2>One page load, followed all the way through</h2><p>Everything above is mechanism. This is a requirement followed from the sentence somebody says in a meeting to the point where it can be reported on in two products. The requirement: <i>we need to know which page people are on, and which of our country sites they are using, and we need to count page views.</i></p><p>Three values, and they leave the rule together in one payload:</p><div class="gmap">pageName        →  web.webPageDetails.name
 URL             →  web.webPageDetails.URL

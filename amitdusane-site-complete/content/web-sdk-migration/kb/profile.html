@@ -1,6 +1,6 @@
 ---
 published: 2026-06-08
-lastmod: 2026-12-08
+lastmod: 2026-12-10
 title: "The Profile lock"
 seotitle: "The Profile Toggle on a Web SDK Schema"
 description: "Why you leave the Profile toggle off on your XDM schema while migrating to the Web SDK, and what happens to a schema once it is on."
@@ -12,7 +12,7 @@ params:
   grouplabel: "Decisions"
 ---
 <p class="khook">Think of the schema like wet concrete. While it's wet you can shape it freely. Enable Profile and you've let it set, beautiful if the shape is right, a jackhammer job if it isn't.</p>
-<p>The <b>Profile</b> toggle makes a schema eligible for Real-Time Customer Profile, the unified, cross-source profile that powers RT-CDP and AJO. The moment a Profile-enabled schema ingests data, it <b>locks</b>: you can't remove fields or disable Profile without resetting the entire sandbox.</p>
+<p>The <b>Profile</b> toggle makes a schema eligible for Real-Time Customer Profile, the unified, cross-source profile that powers RT-CDP and AJO. The moment a Profile-enabled schema is saved, Profile <b>locks</b>: it cannot be turned off without resetting the entire sandbox. And once any schema has data, Profile or not, you can only add fields, never remove them.</p>
 <div class="shot-box">
   <div class="shot-title">Where the Profile toggle is</div>
   <div class="shot-frame"><img src="/img/guides/adobe-xdm-schema-profile-toggle.webp" width="356" height="560" loading="lazy" alt="The Schema properties panel in the Adobe Experience Platform schema editor, with the Profile toggle switched off."><button type="button" class="shot-zoom-btn" aria-label="Enlarge this screenshot">&#10530;</button></div>
@@ -22,7 +22,7 @@ params:
 <p><b>For your migration:</b> leave Profile OFF. Build the cleanest XDM you can, validate for weeks, and only enable Profile later, deliberately, when a profile use-case actually arrives. This is the single most common irreversible mistake in the whole project.</p><div class="arch"><span class="at">⚑ Architect's Decision</span><p>Leave Profile OFF during the Analytics migration. Enable it only when a real-time profile use-case genuinely exists, and treat that as its own signed-off decision.</p></div><section class="kb-full-static"><div class="fulltag">Full detail, the complete reference</div><h3>What Profile is</h3>
 <p>The Profile toggle makes a schema eligible for <b>Real-Time Customer Profile</b>, Adobe's unified, cross-source view of a person that powers Real-Time CDP and Journey Optimizer. It's a genuinely powerful capability, and entirely unnecessary for this migration, which writes to a dataset without it.</p>
 <h3>Why it's treated like a live wire</h3>
-<p>The moment a Profile-enabled schema ingests data, it <b>locks</b>. You can no longer remove fields, change certain field types, or disable Profile, the only way back is resetting the entire sandbox, which discards everything in it. There is no "undo." This is the single most common irreversible mistake in a Web SDK project, usually made by someone flipping the toggle "to see what it does."</p>
+<p>The moment a Profile-enabled schema is saved, Profile <b>locks</b>. You can no longer disable Profile, and once data arrives you cannot remove fields or change their types. The only way back is resetting the entire sandbox, which discards everything in it. There is no "undo." This is the single most common irreversible mistake in a Web SDK project, usually made by someone flipping the toggle "to see what it does."</p>
 <div class="shot-box">
   <div class="shot-title">The warning before it locks</div>
   <div class="shot-frame"><img src="/img/guides/adobe-xdm-schema-enable-profile-warning.webp" width="669" height="226" loading="lazy" alt="The Enable for Profile dialog, warning that once the schema is enabled and saved, it cannot be disabled."><button type="button" class="shot-zoom-btn" aria-label="Enlarge this screenshot">&#10530;</button></div>
