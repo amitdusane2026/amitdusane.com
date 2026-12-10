@@ -39,12 +39,12 @@ html,body{margin:0}
 .card{width:1200px;height:630px;box-sizing:border-box;position:relative;overflow:hidden;font-family:"Plex",sans-serif;color:#fff;
   background:#0f1319 radial-gradient(1000px 700px at 0% -10%, ${colour[c][0]}55, ${colour[c][0]}14 40%, transparent 70%)}
 .card::before{content:"";position:absolute;left:0;top:0;bottom:0;width:10px;background:${colour[c][0]}}
-.head{position:absolute;left:86px;top:72px;display:flex;align-items:center;gap:12px}
-.head svg{width:52px;height:52px;color:#fff}
-.word{font-family:"Manrope",sans-serif;font-weight:700;font-size:30px;letter-spacing:-.4px}
-.sep{width:1px;height:30px;background:#3a4250;margin:0 14px}
-.sec{font-size:27px;font-weight:600;color:${colour[c][1]}}
-.tag{position:absolute;left:86px;right:80px;top:190px;height:300px;display:flex;flex-direction:column;justify-content:center}
+.head{position:absolute;left:78px;top:52px;display:flex;align-items:center;gap:18px}
+.head svg{width:118px;height:118px;color:#fff}
+.word{font-family:"Manrope",sans-serif;font-weight:700;font-size:40px;letter-spacing:-.5px}
+.sep{width:1px;height:40px;background:#3a4250;margin:0 10px}
+.sec{font-size:32px;font-weight:600;color:${colour[c][1]}}
+.tag{position:absolute;left:86px;right:80px;top:212px;height:280px;display:flex;flex-direction:column;justify-content:center}
 .tag div{font-size:64px;line-height:1.14;font-weight:700;letter-spacing:-.012em;white-space:nowrap}
 .a{color:#8d97a7;margin-bottom:10px}
 .facts{position:absolute;left:86px;bottom:52px;font-size:23px;color:#8d97a7}
@@ -61,7 +61,7 @@ html,body{margin:0}
 // Each line stays on one line; shrink the pair until the longer one fits
 // the card, rather than leave one word stranded on a line of its own. Same size for both lines.
 document.fonts.ready.then(() => { const t = document.getElementById('tag'); let s = 64;
-  const over = () => [...t.children].some(d => d.scrollWidth > t.clientWidth) || [...t.children].reduce((h, d) => h + d.offsetHeight + 10, 0) > 300;
+  const over = () => [...t.children].some(d => d.scrollWidth > t.clientWidth) || [...t.children].reduce((h, d) => h + d.offsetHeight + 10, 0) > 280;
   while (over() && s > 40) { s -= 2; t.querySelectorAll('div').forEach(d => d.style.fontSize = s + 'px'); } });
 </script></body></html>
 `;
