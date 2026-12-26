@@ -11,6 +11,9 @@
    - No choice yet: a bar at the foot of the screen, Accept and Decline at the
      same size, because declining has to be as easy as accepting. Ignoring the
      bar is a decline in effect: nothing loads.
+   - The question is about Google Analytics only. The page counter in head.html
+     runs whatever the reader answers, so nothing here may say "nothing is
+     collected" (26 December 2026).
    - The bar never covers content: the body gets bottom padding equal to its
      height, and the Ask Amit bar waits until the question is answered.
    - The privacy page carries an element with data-consent-controls; this file
@@ -68,8 +71,8 @@
     bar.setAttribute('aria-label', 'Analytics consent');
     bar.setAttribute('data-nosnippet', '');
     bar.innerHTML =
-      '<p class="consent-text">This site uses Google Analytics to see which pages help readers. ' +
-      'Nothing is collected unless you accept. <a href="' + PRIVACY + '">Privacy and cookies</a></p>' +
+      '<p class="consent-text">This site uses Google Analytics cookies to see which pages help readers. ' +
+      'Is that okay? <a href="' + PRIVACY + '">Privacy and cookies</a></p>' +
       '<div class="consent-btns">' +
       '<button type="button" class="consent-btn" data-v="denied">Decline</button>' +
       '<button type="button" class="consent-btn" data-v="granted">Accept</button>' +
@@ -90,8 +93,8 @@
     if (!box) return;
     var v = get();
     var state = v === 'granted' ? 'You have allowed Google Analytics on this site.'
-      : v === 'denied' ? 'You have declined Google Analytics. Nothing is collected.'
-      : 'You have not chosen yet, so nothing is collected.';
+      : v === 'denied' ? 'You have declined Google Analytics cookies.'
+      : 'You have not chosen yet, so Google Analytics is off.';
     box.innerHTML = '<p class="consent-state">' + state + '</p>' +
       '<div class="consent-btns">' +
       (v === 'granted'

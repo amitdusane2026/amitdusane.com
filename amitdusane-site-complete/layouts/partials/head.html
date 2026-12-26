@@ -103,6 +103,29 @@
   })();
   </script>
   {{ end }}
+  {{- /* THE PAGE COUNTER, added 26 December 2026 at Amit's request. Google
+         Analytics counts only readers who accept, so it cannot say how often
+         pages are opened. This can: Cloudflare Web Analytics, one count per
+         page view, no cookies and nothing stored in the browser.
+         IT DOES NOT WAIT FOR CONSENT, so no text on the site may say that
+         nothing is collected without it. The privacy page names it.
+         Same two gates as Google Analytics: the build's baseURL and the exact
+         hostname, so staging and local copies never count. Not on the 404,
+         whose requested paths would read as real pages. The attribute must be
+         set before the script is added, because the script looks for it. */ -}}
+  {{ if and (strings.Contains .Site.BaseURL "amitdusane.com") .Site.Params.pageCounterToken (not $is404) }}
+  <script>
+  (function(){
+    var h = location.hostname;
+    if (h !== "amitdusane.com" && h !== "www.amitdusane.com") { return; }
+    var s = document.createElement("script");
+    s.type = "module";
+    s.setAttribute("data-cf-beacon", JSON.stringify({ token: {{ .Site.Params.pageCounterToken }} }));
+    s.src = "https://static.cloudflareinsights.com/beacon.min.js";
+    document.head.appendChild(s);
+  })();
+  </script>
+  {{ end }}
   {{- /* Per-page title + description. Real query-intent versions land in Phase 4. */ -}}
   <title>{{ if .Params.seotitle }}{{ .Params.seotitle }}{{ else if .IsHome }}{{ .Site.Title }} · Adobe Experience Platform{{ else }}{{ .Title }} · {{ .Site.Title }}{{ end }}</title>
   <meta name="description" content="{{ with .Description }}{{ . }}{{ else }}{{ .Summary | plainify | truncate 150 }}{{ end }}">
