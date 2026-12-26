@@ -72,7 +72,7 @@
     bar.setAttribute('data-nosnippet', '');
     bar.innerHTML =
       '<p class="consent-text">This site uses Google Analytics cookies to see which pages help readers. ' +
-      'Is that okay? <a href="' + PRIVACY + '">Privacy and cookies</a></p>' +
+      '<a href="' + PRIVACY + '">Privacy and cookies</a></p>' +
       '<div class="consent-btns">' +
       '<button type="button" class="consent-btn" data-v="denied">Decline</button>' +
       '<button type="button" class="consent-btn" data-v="granted">Accept</button>' +
